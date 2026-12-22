@@ -8,6 +8,7 @@ from .schemas import RunState
 def run_report(state: RunState) -> str:
     u = state.usage_totals()
     v0, v = state.initial_validation, state.validation
+    cost = "unknown" if u["cost_usd"] is None else f"${u['cost_usd']:.4f}"
     lines = [
         f"# Req2SysML run `{state.run_id}`", "",
         f"- Strategy: **{state.strategy}**",
@@ -17,7 +18,7 @@ def run_report(state: RunState) -> str:
         f"- Final stage: `{state.stage}`; elapsed {state.elapsed_s:.1f} s",
         f"- LLM calls: {u['llm_calls']} (repair calls: {u['repair_calls']}); tokens in/out: "
         f"{u['input_tokens'] + u['cache_read_tokens'] + u['cache_write_tokens']}/{u['output_tokens']}; "
-        f"cost: {'$%.4f' % u['cost_usd'] if u['cost_usd'] is not None else 'unknown'}",
+        f"cost: {cost}",
         "",
         "## 1. Syntactic and semantic validation (OMG SysML v2 Pilot Implementation)", "",
         "| | Initial model | Final model |", "|---|---|---|",

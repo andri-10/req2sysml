@@ -26,8 +26,8 @@ class Validator(ABC):
         p = Path(path)
         return self.validate_text(p.read_text(encoding="utf-8"), source_id=str(p))
 
-    def close(self) -> None:  # pragma: no cover - default no-op
-        pass
+    def close(self) -> None:  # noqa: B027 - optional hook, default no-op
+        return None
 
     def __enter__(self):
         return self

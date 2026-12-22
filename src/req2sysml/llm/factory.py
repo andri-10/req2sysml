@@ -23,7 +23,15 @@ def create_client(cfg: LLMConfig) -> LLMClient:
 
         return ClaudeCLIClient(cfg.model, **common)
     if cfg.provider == "mock":
+        import json
+        import os
+        from pathlib import Path
+
         from .mock import MockLLMClient
 
-        return MockLLMClient(model=cfg.model)
+        script = None
+        if os.environ.get("REQ2SYSML_MOCK_SCRIPT"):
+            # JSON object {stage: [response, ...]} - deterministic offline runs (tests, CI demo)
+            script = json.loads(Path(os.environ["REQ2SYSML_MOCK_SCRIPT"]).read_text(encoding="utf-8"))
+        return MockLLMClient(script=script, model=cfg.model)
     raise LLMError(f"Unknown LLM provider: {cfg.provider}")
