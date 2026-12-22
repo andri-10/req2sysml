@@ -179,6 +179,14 @@ def results_table(agg: pd.DataFrame) -> str:
     return "\n".join(lines)
 
 
+def _digits(col: str) -> int:
+    if "cost" in col:
+        return 4
+    if "tokens" in col:
+        return 0
+    return 2
+
+
 def detail_tables(agg: pd.DataFrame) -> str:
     sections = []
 
@@ -186,7 +194,7 @@ def detail_tables(agg: pd.DataFrame) -> str:
         head = "| Model | Strategy | " + " | ".join(c[1] for c in cols) + " |"
         sep = "|---|---|" + "---|" * len(cols)
         body = [f"| {r['model']} | {STRATEGY_LABEL[r['strategy']]} | " +
-                " | ".join(_fmt(r[c[0]], c[2]) for c in cols) + " |" for _, r in agg.iterrows()]
+                " | ".join(_fmt(r[c[0]], c[2], _digits(c[0])) for c in cols) + " |" for _, r in agg.iterrows()]
         sections.append(f"### {title}\n\n" + "\n".join([head, sep, *body]))
 
     table("Syntactic and semantic validity (OMG SysML v2 Pilot Implementation)", [
