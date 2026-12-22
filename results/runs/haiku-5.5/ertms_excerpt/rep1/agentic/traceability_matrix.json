@@ -1,0 +1,206 @@
+{
+  "analysis_basis": "parser_semantic_model",
+  "rows": [
+    {
+      "requirement_id": "4.9.5.1",
+      "requirement_text": "The ETCS on-board shall be capable of sending train integrity information, detected by a system outside ETCS, to the trackside.",
+      "classification": "functional",
+      "model_element": "integrityReporting",
+      "satisfied_by": [
+        "EtcsOnboard::trainIntegrityManager"
+      ],
+      "verified_by": [
+        "integrityReportingTest"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "4.9.5.4",
+      "requirement_text": "The driver shall be able to manually confirm the train integrity to the RBC, and this confirmation shall only be possible while the train is stationary.",
+      "classification": "functional",
+      "model_element": "driverIntegrityConfirmation",
+      "satisfied_by": [
+        "EtcsOnboard::trainIntegrityManager"
+      ],
+      "verified_by": [
+        "driverConfirmationStationaryTest"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "4.9.9.1",
+      "requirement_text": "The ETCS on-board shall be capable of sending train data to the trackside after driver confirmation or when entering an RBC area.",
+      "classification": "functional",
+      "model_element": "trainDataReporting",
+      "satisfied_by": [
+        "EtcsOnboard::trainDataReporter"
+      ],
+      "verified_by": [
+        "trainDataTriggerTest"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "4.9.10.1",
+      "requirement_text": "The system shall support revoking an already issued Movement Authority for a train, in a co-operative way between the RBC and the train.",
+      "classification": "functional",
+      "model_element": "maRevocationCooperative",
+      "satisfied_by": [
+        "EtcsOnboard::movementAuthorityManager"
+      ],
+      "verified_by": [
+        "maRevocationCooperativeTest"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "4.9.10.2",
+      "requirement_text": "The co-operative revocation of the Movement Authority shall be possible to a new target location proposed by the RBC.",
+      "classification": "functional",
+      "model_element": "maRevocationNewTarget",
+      "satisfied_by": [
+        "EtcsOnboard::movementAuthorityManager"
+      ],
+      "verified_by": [
+        "maRevocationCooperativeTest"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "4.9.10.3",
+      "requirement_text": "The ETCS on-board shall check the proposed new target location for acceptance.",
+      "classification": "functional",
+      "model_element": "newTargetAcceptanceCheck",
+      "satisfied_by": [
+        "EtcsOnboard::movementAuthorityManager"
+      ],
+      "verified_by": [
+        "maRevocationAcceptanceTest"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "4.9.10.4",
+      "requirement_text": "If the train cannot stop at the proposed new target location, the train shall reject the revocation request and keep the old target location.",
+      "classification": "functional",
+      "model_element": "maRevocationRejection",
+      "satisfied_by": [
+        "EtcsOnboard::movementAuthorityManager"
+      ],
+      "verified_by": [
+        "maRevocationAcceptanceTest"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "4.9.12.1",
+      "requirement_text": "The train shall be able to automatically transition from one RBC area to another without driver intervention.",
+      "classification": "functional",
+      "model_element": "automaticRbcTransition",
+      "satisfied_by": [
+        "EtcsOnboard::rbcTransitionManager"
+      ],
+      "verified_by": [
+        "rbcTransitionTest"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "4.9.12.2",
+      "requirement_text": "If the train is equipped with two operational radios, a transition from one RBC to another shall incur no performance penalty in train spacing or train speed.",
+      "classification": "non-functional (performance)",
+      "model_element": "dualRadioNoPenalty",
+      "satisfied_by": [
+        "EtcsOnboard::radioManager"
+      ],
+      "verified_by": [
+        "dualRadioTransitionAnalysis"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "4.9.12.3",
+      "requirement_text": "If the train is equipped with only one operational radio, a transition from one RBC to another shall still be possible, although it may result in a performance penalty.",
+      "classification": "functional",
+      "model_element": "singleRadioTransition",
+      "satisfied_by": [
+        "EtcsOnboard::rbcTransitionManager"
+      ],
+      "verified_by": [
+        "rbcTransitionTest"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "5.2.1.1",
+      "requirement_text": "If trainborne equipment failures compromise the safety of train supervision, the ETCS trainborne equipment shall immediately command the brake and bring the train to a stop.",
+      "classification": "non-functional (safety)",
+      "model_element": "failureImmediateBrake",
+      "satisfied_by": [
+        "EtcsOnboard::failureSupervisor"
+      ],
+      "verified_by": [
+        "failureBrakeTest"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "5.2.1.2a",
+      "requirement_text": "The ETCS trainborne equipment shall display the occurrence of a failure on the DMI.",
+      "classification": "functional",
+      "model_element": "failureDisplay",
+      "satisfied_by": [
+        "EtcsOnboard::driverInterface"
+      ],
+      "verified_by": [
+        "failureDisplayInspection"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "5.2.1.2c",
+      "requirement_text": "In ETCS with RBC, the restriction on performance shall, if possible, be transmitted to the RBC.",
+      "classification": "functional",
+      "model_element": "restrictionReporting",
+      "satisfied_by": [
+        "EtcsOnboard::failureSupervisor"
+      ],
+      "verified_by": [
+        "restrictionReportingTest"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    }
+  ],
+  "issues": [],
+  "satisfaction_coverage": 1.0,
+  "verification_coverage": 1.0,
+  "requirement_element_coverage": 1.0,
+  "n_requirements": 13,
+  "note": "Coverage measures the *existence* of well-formed, resolved links in the parsed model. It does not establish that a link is semantically correct, and a modeled verification case does not mean the real system has passed verification."
+}

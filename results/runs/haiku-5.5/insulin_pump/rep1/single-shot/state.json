@@ -1,0 +1,3542 @@
+{
+  "run_id": "haiku-5.5/insulin_pump/rep1/single-shot",
+  "started_at": "2026-12-22T17:07:43.463307+00:00",
+  "finished_at": "2026-12-22T18:08:31+0100",
+  "strategy": "single-shot",
+  "config": {
+    "llm": {
+      "provider": "claude-cli",
+      "model": "claude-haiku-5-5",
+      "temperature": 0.0,
+      "max_tokens": 16000,
+      "timeout_s": 900.0,
+      "base_url": null,
+      "max_retries": 2,
+      "input_price_per_mtok": null,
+      "output_price_per_mtok": null
+    },
+    "pipeline": {
+      "strategy": "single-shot",
+      "max_repairs": 5,
+      "separate_classification": true,
+      "repeated_error_patience": 2,
+      "max_document_chars": 60000,
+      "syntax_guide": true
+    },
+    "validator": {
+      "kind": "pilot",
+      "pilot_version": "0.64.0",
+      "pilot_release": "2026-10",
+      "home": "~/.cache/req2sysml/pilot-0.64.0",
+      "java": "java",
+      "javac": "javac",
+      "timeout_s": 120.0,
+      "jvm_args": [
+        "-Xmx2g"
+      ]
+    },
+    "output_dir": "results/runs",
+    "log_level": "INFO",
+    "llm_resolved": {
+      "provider": "claude-cli",
+      "model": "claude-haiku-5-5",
+      "temperature": 0.0,
+      "max_tokens": 16000
+    }
+  },
+  "stage": "done",
+  "stage_history": [
+    {
+      "stage": "ingest",
+      "started": 1797959263.4633925,
+      "elapsed_s": 0.0,
+      "blocks": 13
+    },
+    {
+      "stage": "generate_single_shot",
+      "started": 1797959263.463834,
+      "elapsed_s": 47.761,
+      "lines": 258
+    },
+    {
+      "stage": "validate",
+      "started": 1797959311.2252874,
+      "elapsed_s": 0.405,
+      "valid": true,
+      "errors": 0
+    },
+    {
+      "stage": "trace",
+      "started": 1797959311.6307695,
+      "elapsed_s": 0.001,
+      "satisfaction": 1.0,
+      "verification": 1.0
+    },
+    {
+      "stage": "report",
+      "started": 1797959311.6322708,
+      "elapsed_s": 0.0
+    }
+  ],
+  "document": {
+    "path": "benchmarks/datasets/insulin_pump/requirements.md",
+    "name": "requirements.md",
+    "format": "markdown",
+    "text": "# Ambulatory Insulin Pump - Requirements\n\nThe ambulatory insulin pump delivers basal and bolus insulin to patients with type 1 diabetes. A continuous glucose monitor (CGM) and the patient's smartphone are external devices.\n\n## 1. Background\n\nThis specification covers the pump only, not the infusion set.\n\n## 2. Functional requirements\n\n- **IP-01**: The pump shall deliver basal insulin according to a programmable 24-hour profile.\n- **IP-02**: The patient shall be able to request a bolus dose between 0.05 and 25 units.\n- **IP-03**: The pump shall receive glucose readings from the CGM every 5 minutes.\n- **IP-04**: The pump shall suspend basal delivery when the CGM glucose value falls below 70 mg/dL.\n- **IP-05**: The pump shall display the remaining insulin, the battery status and the last bolus.\n\n## 3. Non-functional requirements\n\n- **IP-06**: The pump shall detect an occlusion and alarm before more than 1 unit of insulin is missed.\n- **IP-07**: A single fault shall not result in delivery of more than 0.5 units of insulin above the programmed amount.\n- **IP-08**: Delivery accuracy shall be within ±5 % for bolus volumes of 1 unit or more.\n- **IP-09**: The pump shall warn the patient at least 4 hours before the battery or the reservoir is depleted.\n- **IP-10**: Only paired devices shall be able to send commands to the pump.\n- **IP-11**: The pump software shall be developed according to IEC 62304 class C.\n",
+    "blocks": [
+      {
+        "text": "The ambulatory insulin pump delivers basal and bolus insulin to patients with type 1 diabetes. A continuous glucose monitor (CGM) and the patient's smartphone are external devices.",
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "Ambulatory Insulin Pump - Requirements",
+          "line_start": 3,
+          "line_end": 3
+        },
+        "candidate_id": null
+      },
+      {
+        "text": "This specification covers the pump only, not the infusion set.",
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "1. Background",
+          "line_start": 7,
+          "line_end": 7
+        },
+        "candidate_id": null
+      },
+      {
+        "text": "- **IP-01**: The pump shall deliver basal insulin according to a programmable 24-hour profile.",
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "2. Functional requirements",
+          "line_start": 11,
+          "line_end": 11
+        },
+        "candidate_id": null
+      },
+      {
+        "text": "- **IP-02**: The patient shall be able to request a bolus dose between 0.05 and 25 units.",
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "2. Functional requirements",
+          "line_start": 12,
+          "line_end": 12
+        },
+        "candidate_id": null
+      },
+      {
+        "text": "- **IP-03**: The pump shall receive glucose readings from the CGM every 5 minutes.",
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "2. Functional requirements",
+          "line_start": 13,
+          "line_end": 13
+        },
+        "candidate_id": null
+      },
+      {
+        "text": "- **IP-04**: The pump shall suspend basal delivery when the CGM glucose value falls below 70 mg/dL.",
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "2. Functional requirements",
+          "line_start": 14,
+          "line_end": 14
+        },
+        "candidate_id": null
+      },
+      {
+        "text": "- **IP-05**: The pump shall display the remaining insulin, the battery status and the last bolus.",
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "2. Functional requirements",
+          "line_start": 15,
+          "line_end": 15
+        },
+        "candidate_id": null
+      },
+      {
+        "text": "- **IP-06**: The pump shall detect an occlusion and alarm before more than 1 unit of insulin is missed.",
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "3. Non-functional requirements",
+          "line_start": 19,
+          "line_end": 19
+        },
+        "candidate_id": null
+      },
+      {
+        "text": "- **IP-07**: A single fault shall not result in delivery of more than 0.5 units of insulin above the programmed amount.",
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "3. Non-functional requirements",
+          "line_start": 20,
+          "line_end": 20
+        },
+        "candidate_id": null
+      },
+      {
+        "text": "- **IP-08**: Delivery accuracy shall be within ±5 % for bolus volumes of 1 unit or more.",
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "3. Non-functional requirements",
+          "line_start": 21,
+          "line_end": 21
+        },
+        "candidate_id": null
+      },
+      {
+        "text": "- **IP-09**: The pump shall warn the patient at least 4 hours before the battery or the reservoir is depleted.",
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "3. Non-functional requirements",
+          "line_start": 22,
+          "line_end": 22
+        },
+        "candidate_id": null
+      },
+      {
+        "text": "- **IP-10**: Only paired devices shall be able to send commands to the pump.",
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "3. Non-functional requirements",
+          "line_start": 23,
+          "line_end": 23
+        },
+        "candidate_id": null
+      },
+      {
+        "text": "- **IP-11**: The pump software shall be developed according to IEC 62304 class C.",
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "3. Non-functional requirements",
+          "line_start": 24,
+          "line_end": 24
+        },
+        "candidate_id": null
+      }
+    ],
+    "page_count": null,
+    "sha256": "afd839fd65f536c3f35cae082e6c1a89c57b0b1d414004f62a492bdeaf1ab563"
+  },
+  "requirements": {
+    "document": "requirements.md",
+    "requirements": [
+      {
+        "id": "IP-01",
+        "id_from_source": false,
+        "original_text": "The pump shall deliver basal insulin according to a programmable 24-hour profile.",
+        "normalized_text": "The pump shall deliver basal insulin according to a programmable 24-hour profile.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": null,
+          "page": null,
+          "section": null,
+          "line_start": null,
+          "line_end": null
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [],
+        "confidence": null,
+        "inferred_notes": [
+          "recovered from the generated model (single-shot); type not classified"
+        ]
+      },
+      {
+        "id": "IP-02",
+        "id_from_source": false,
+        "original_text": "The patient shall be able to request a bolus dose between 0.05 and 25 units.",
+        "normalized_text": "The patient shall be able to request a bolus dose between 0.05 and 25 units.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": null,
+          "page": null,
+          "section": null,
+          "line_start": null,
+          "line_end": null
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [],
+        "confidence": null,
+        "inferred_notes": [
+          "recovered from the generated model (single-shot); type not classified"
+        ]
+      },
+      {
+        "id": "IP-03",
+        "id_from_source": false,
+        "original_text": "The pump shall receive glucose readings from the CGM every 5 minutes.",
+        "normalized_text": "The pump shall receive glucose readings from the CGM every 5 minutes.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": null,
+          "page": null,
+          "section": null,
+          "line_start": null,
+          "line_end": null
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [],
+        "confidence": null,
+        "inferred_notes": [
+          "recovered from the generated model (single-shot); type not classified"
+        ]
+      },
+      {
+        "id": "IP-04",
+        "id_from_source": false,
+        "original_text": "The pump shall suspend basal delivery when the CGM glucose value falls below 70 mg/dL.",
+        "normalized_text": "The pump shall suspend basal delivery when the CGM glucose value falls below 70 mg/dL.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": null,
+          "page": null,
+          "section": null,
+          "line_start": null,
+          "line_end": null
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [],
+        "confidence": null,
+        "inferred_notes": [
+          "recovered from the generated model (single-shot); type not classified"
+        ]
+      },
+      {
+        "id": "IP-05",
+        "id_from_source": false,
+        "original_text": "The pump shall display the remaining insulin, the battery status and the last bolus.",
+        "normalized_text": "The pump shall display the remaining insulin, the battery status and the last bolus.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": null,
+          "page": null,
+          "section": null,
+          "line_start": null,
+          "line_end": null
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [],
+        "confidence": null,
+        "inferred_notes": [
+          "recovered from the generated model (single-shot); type not classified"
+        ]
+      },
+      {
+        "id": "IP-06",
+        "id_from_source": false,
+        "original_text": "The pump shall detect an occlusion and alarm before more than 1 unit of insulin is missed.",
+        "normalized_text": "The pump shall detect an occlusion and alarm before more than 1 unit of insulin is missed.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": null,
+          "page": null,
+          "section": null,
+          "line_start": null,
+          "line_end": null
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [],
+        "confidence": null,
+        "inferred_notes": [
+          "recovered from the generated model (single-shot); type not classified"
+        ]
+      },
+      {
+        "id": "IP-07",
+        "id_from_source": false,
+        "original_text": "A single fault shall not result in delivery of more than 0.5 units of insulin above the programmed amount.",
+        "normalized_text": "A single fault shall not result in delivery of more than 0.5 units of insulin above the programmed amount.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": null,
+          "page": null,
+          "section": null,
+          "line_start": null,
+          "line_end": null
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [],
+        "confidence": null,
+        "inferred_notes": [
+          "recovered from the generated model (single-shot); type not classified"
+        ]
+      },
+      {
+        "id": "IP-08",
+        "id_from_source": false,
+        "original_text": "Delivery accuracy shall be within ±5 % for bolus volumes of 1 unit or more.",
+        "normalized_text": "Delivery accuracy shall be within ±5 % for bolus volumes of 1 unit or more.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": null,
+          "page": null,
+          "section": null,
+          "line_start": null,
+          "line_end": null
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [],
+        "confidence": null,
+        "inferred_notes": [
+          "recovered from the generated model (single-shot); type not classified"
+        ]
+      },
+      {
+        "id": "IP-09",
+        "id_from_source": false,
+        "original_text": "The pump shall warn the patient at least 4 hours before the battery or the reservoir is depleted.",
+        "normalized_text": "The pump shall warn the patient at least 4 hours before the battery or the reservoir is depleted.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": null,
+          "page": null,
+          "section": null,
+          "line_start": null,
+          "line_end": null
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [],
+        "confidence": null,
+        "inferred_notes": [
+          "recovered from the generated model (single-shot); type not classified"
+        ]
+      },
+      {
+        "id": "IP-10",
+        "id_from_source": false,
+        "original_text": "Only paired devices shall be able to send commands to the pump.",
+        "normalized_text": "Only paired devices shall be able to send commands to the pump.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": null,
+          "page": null,
+          "section": null,
+          "line_start": null,
+          "line_end": null
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [],
+        "confidence": null,
+        "inferred_notes": [
+          "recovered from the generated model (single-shot); type not classified"
+        ]
+      },
+      {
+        "id": "IP-11",
+        "id_from_source": false,
+        "original_text": "The pump software shall be developed according to IEC 62304 class C.",
+        "normalized_text": "The pump software shall be developed according to IEC 62304 class C.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": null,
+          "page": null,
+          "section": null,
+          "line_start": null,
+          "line_end": null
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [],
+        "confidence": null,
+        "inferred_notes": [
+          "recovered from the generated model (single-shot); type not classified"
+        ]
+      }
+    ],
+    "notes": [
+      "requirements recovered from the parsed single-shot model"
+    ]
+  },
+  "architecture": null,
+  "current_model": "package AmbulatoryInsulinPumpModel {\n    private import ScalarValues::*;\n    private import ISQ::*;\n    private import SI::*;\n\n    // ---------------- Interfaces ----------------\n    item def GlucoseReading;\n    item def BolusRequest;\n    item def PumpCommand;\n\n    port def CgmPort {\n        out item reading : GlucoseReading;\n    }\n    port def PatientInputPort {\n        out item request : BolusRequest;\n    }\n    port def DevicePort {\n        out item command : PumpCommand;\n    }\n\n    // ---------------- Component definitions ----------------\n    part def CgmInterface {\n        port cgmIn : ~CgmPort;\n        attribute receptionInterval : DurationValue;\n    }\n    part def BasalDelivery {\n        attribute suspendThreshold : Real;   // mg/dL\n        attribute basalSuspended : Boolean;\n    }\n    part def BolusDelivery {\n        port requestIn : ~PatientInputPort;\n        attribute minBolus : Real;           // units\n        attribute maxBolus : Real;           // units\n        attribute deviation : Real;          // percent\n    }\n    part def OcclusionMonitor {\n        attribute missedInsulin : Real;      // units\n    }\n    part def FaultSafety {\n        attribute overDelivery : Real;       // units\n    }\n    part def ReservoirMonitor {\n        attribute warningLeadTime : DurationValue;\n    }\n    part def CommandSecurity {\n        port deviceIn : ~DevicePort;\n        attribute pairedOnly : Boolean;\n    }\n    part def DisplayUnit;\n\n    part def InsulinPump {\n        part cgmInterface : CgmInterface;\n        part basalDelivery : BasalDelivery;\n        part bolusDelivery : BolusDelivery;\n        part occlusionMonitor : OcclusionMonitor;\n        part faultSafety : FaultSafety;\n        part reservoirMonitor : ReservoirMonitor;\n        part commandSecurity : CommandSecurity;\n        part displayUnit : DisplayUnit;\n    }\n\n    // ---------------- External devices ----------------\n    part def Cgm {\n        port readingOut : CgmPort;\n    }\n    part def Smartphone {\n        port commandOut : DevicePort;\n    }\n    part def Patient {\n        port inputOut : PatientInputPort;\n    }\n\n    // ---------------- System structure ----------------\n    part def InsulinPumpSystem {\n        part pump : InsulinPump;\n        part cgm : Cgm;\n        part smartphone : Smartphone;\n        part patient : Patient;\n\n        connect cgm.readingOut to pump.cgmInterface.cgmIn;\n        connect smartphone.commandOut to pump.commandSecurity.deviceIn;\n        connect patient.inputOut to pump.bolusDelivery.requestIn;\n    }\n\n    part system : InsulinPumpSystem;\n\n    // ---------------- Requirements ----------------\n    requirement <'IP-01'> basalProfile {\n        doc /* The pump shall deliver basal insulin according to a programmable 24-hour profile. */\n    }\n\n    requirement <'IP-02'> bolusRequest {\n        doc /* The patient shall be able to request a bolus dose between 0.05 and 25 units. */\n        subject requestSubject : BolusDelivery;\n        attribute minRequestable : Real = 0.05;\n        attribute maxRequestable : Real = 25.0;\n        require constraint {\n            requestSubject.minBolus >= minRequestable and requestSubject.maxBolus <= maxRequestable\n        }\n    }\n\n    requirement <'IP-03'> glucoseReadingInterval {\n        doc /* The pump shall receive glucose readings from the CGM every 5 minutes. */\n        subject intervalSubject : CgmInterface;\n        attribute maxReceptionInterval : DurationValue = 5 [min];\n        require constraint {\n            intervalSubject.receptionInterval <= maxReceptionInterval\n        }\n    }\n\n    requirement <'IP-04'> basalSuspension {\n        doc /* The pump shall suspend basal delivery when the CGM glucose value falls below 70 mg/dL. */\n        subject suspensionSubject : BasalDelivery;\n        attribute glucoseThreshold : Real = 70.0;\n        require constraint {\n            suspensionSubject.suspendThreshold == glucoseThreshold\n        }\n    }\n\n    requirement <'IP-05'> statusDisplay {\n        doc /* The pump shall display the remaining insulin, the battery status and the last bolus. */\n    }\n\n    requirement <'IP-06'> occlusionDetection {\n        doc /* The pump shall detect an occlusion and alarm before more than 1 unit of insulin is missed. */\n        subject occlusionSubject : OcclusionMonitor;\n        attribute maxMissedInsulin : Real = 1.0;\n        require constraint {\n            occlusionSubject.missedInsulin <= maxMissedInsulin\n        }\n    }\n\n    requirement <'IP-07'> singleFaultLimit {\n        doc /* A single fault shall not result in delivery of more than 0.5 units of insulin above the programmed amount. */\n        subject faultSubject : FaultSafety;\n        attribute maxOverDelivery : Real = 0.5;\n        require constraint {\n            faultSubject.overDelivery <= maxOverDelivery\n        }\n    }\n\n    requirement <'IP-08'> deliveryAccuracy {\n        doc /* Delivery accuracy shall be within ±5 % for bolus volumes of 1 unit or more. */\n        subject accuracySubject : BolusDelivery;\n        attribute maxDeviation : Real = 5.0;\n        require constraint {\n            accuracySubject.deviation <= maxDeviation\n        }\n    }\n\n    requirement <'IP-09'> depletionWarning {\n        doc /* The pump shall warn the patient at least 4 hours before the battery or the reservoir is depleted. */\n        subject warningSubject : ReservoirMonitor;\n        attribute minWarningLeadTime : DurationValue = 4 [h];\n        require constraint {\n            warningSubject.warningLeadTime >= minWarningLeadTime\n        }\n    }\n\n    requirement <'IP-10'> pairedCommandsOnly {\n        doc /* Only paired devices shall be able to send commands to the pump. */\n    }\n\n    requirement <'IP-11'> softwareLifecycleClassC {\n        doc /* The pump software shall be developed according to IEC 62304 class C. */\n    }\n\n    // ---------------- Satisfaction ----------------\n    satisfy basalProfile by system.pump.basalDelivery;\n    satisfy bolusRequest by system.pump.bolusDelivery;\n    satisfy glucoseReadingInterval by system.pump.cgmInterface;\n    satisfy basalSuspension by system.pump.basalDelivery;\n    satisfy statusDisplay by system.pump.displayUnit;\n    satisfy occlusionDetection by system.pump.occlusionMonitor;\n    satisfy singleFaultLimit by system.pump.faultSafety;\n    satisfy deliveryAccuracy by system.pump.bolusDelivery;\n    satisfy depletionWarning by system.pump.reservoirMonitor;\n    satisfy pairedCommandsOnly by system.pump.commandSecurity;\n    satisfy softwareLifecycleClassC by system.pump;\n\n    // ---------------- Verification ----------------\n    verification verifyBasalProfile {\n        subject testSubject : InsulinPumpSystem;\n        objective {\n            verify basalProfile;\n        }\n    }\n\n    verification verifyBolusRequest {\n        subject testSubject : InsulinPumpSystem;\n        objective {\n            verify bolusRequest;\n        }\n    }\n\n    verification verifyGlucoseReadingInterval {\n        subject testSubject : InsulinPumpSystem;\n        objective {\n            verify glucoseReadingInterval;\n        }\n    }\n\n    verification verifyBasalSuspension {\n        subject testSubject : InsulinPumpSystem;\n        objective {\n            verify basalSuspension;\n        }\n    }\n\n    verification verifyStatusDisplay {\n        subject testSubject : InsulinPumpSystem;\n        objective {\n            verify statusDisplay;\n        }\n    }\n\n    verification verifyOcclusionDetection {\n        subject testSubject : InsulinPumpSystem;\n        objective {\n            verify occlusionDetection;\n        }\n    }\n\n    verification verifySingleFaultLimit {\n        subject testSubject : InsulinPumpSystem;\n        objective {\n            verify singleFaultLimit;\n        }\n    }\n\n    verification verifyDeliveryAccuracy {\n        subject testSubject : InsulinPumpSystem;\n        objective {\n            verify deliveryAccuracy;\n        }\n    }\n\n    verification verifyDepletionWarning {\n        subject testSubject : InsulinPumpSystem;\n        objective {\n            verify depletionWarning;\n        }\n    }\n\n    verification verifyPairedCommandsOnly {\n        subject testSubject : InsulinPumpSystem;\n        objective {\n            verify pairedCommandsOnly;\n        }\n    }\n\n    verification verifySoftwareLifecycleClassC {\n        subject testSubject : InsulinPumpSystem;\n        objective {\n            verify softwareLifecycleClassC;\n        }\n    }\n}\n",
+  "model_versions": [
+    "results/runs/haiku-5.5/insulin_pump/rep1/single-shot/models/model_v0.sysml"
+  ],
+  "validation": {
+    "validator": "sysml-v2-pilot-implementation",
+    "validator_version": "0.64.0",
+    "valid": true,
+    "syntax_ok": true,
+    "diagnostics": [],
+    "model": {
+      "elements": [
+        {
+          "kind": "Package",
+          "name": "AmbulatoryInsulinPumpModel",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel",
+          "owner": null,
+          "types": [],
+          "line": 1
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "GlucoseReading",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::GlucoseReading",
+          "owner": "AmbulatoryInsulinPumpModel",
+          "types": [],
+          "line": 7
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "BolusRequest",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::BolusRequest",
+          "owner": "AmbulatoryInsulinPumpModel",
+          "types": [],
+          "line": 8
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "PumpCommand",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::PumpCommand",
+          "owner": "AmbulatoryInsulinPumpModel",
+          "types": [],
+          "line": 9
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "CgmPort",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::CgmPort",
+          "owner": "AmbulatoryInsulinPumpModel",
+          "types": [],
+          "line": 11
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "reading",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::CgmPort::reading",
+          "owner": "AmbulatoryInsulinPumpModel::CgmPort",
+          "types": [
+            "AmbulatoryInsulinPumpModel::GlucoseReading"
+          ],
+          "line": 12
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "PatientInputPort",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::PatientInputPort",
+          "owner": "AmbulatoryInsulinPumpModel",
+          "types": [],
+          "line": 14
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "request",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::PatientInputPort::request",
+          "owner": "AmbulatoryInsulinPumpModel::PatientInputPort",
+          "types": [
+            "AmbulatoryInsulinPumpModel::BolusRequest"
+          ],
+          "line": 15
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "DevicePort",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::DevicePort",
+          "owner": "AmbulatoryInsulinPumpModel",
+          "types": [],
+          "line": 17
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "command",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::DevicePort::command",
+          "owner": "AmbulatoryInsulinPumpModel::DevicePort",
+          "types": [
+            "AmbulatoryInsulinPumpModel::PumpCommand"
+          ],
+          "line": 18
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "CgmInterface",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::CgmInterface",
+          "owner": "AmbulatoryInsulinPumpModel",
+          "types": [],
+          "line": 22
+        },
+        {
+          "kind": "PortUsage",
+          "name": "cgmIn",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::CgmInterface::cgmIn",
+          "owner": "AmbulatoryInsulinPumpModel::CgmInterface",
+          "types": [
+            "AmbulatoryInsulinPumpModel::CgmPort::'~CgmPort'"
+          ],
+          "line": 23
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "receptionInterval",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::CgmInterface::receptionInterval",
+          "owner": "AmbulatoryInsulinPumpModel::CgmInterface",
+          "types": [
+            "ISQBase::DurationValue"
+          ],
+          "line": 24
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "BasalDelivery",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::BasalDelivery",
+          "owner": "AmbulatoryInsulinPumpModel",
+          "types": [],
+          "line": 26
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "suspendThreshold",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::BasalDelivery::suspendThreshold",
+          "owner": "AmbulatoryInsulinPumpModel::BasalDelivery",
+          "types": [
+            "ScalarValues::Real"
+          ],
+          "line": 27
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "basalSuspended",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::BasalDelivery::basalSuspended",
+          "owner": "AmbulatoryInsulinPumpModel::BasalDelivery",
+          "types": [
+            "ScalarValues::Boolean"
+          ],
+          "line": 28
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "BolusDelivery",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::BolusDelivery",
+          "owner": "AmbulatoryInsulinPumpModel",
+          "types": [],
+          "line": 30
+        },
+        {
+          "kind": "PortUsage",
+          "name": "requestIn",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::BolusDelivery::requestIn",
+          "owner": "AmbulatoryInsulinPumpModel::BolusDelivery",
+          "types": [
+            "AmbulatoryInsulinPumpModel::PatientInputPort::'~PatientInputPort'"
+          ],
+          "line": 31
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "minBolus",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::BolusDelivery::minBolus",
+          "owner": "AmbulatoryInsulinPumpModel::BolusDelivery",
+          "types": [
+            "ScalarValues::Real"
+          ],
+          "line": 32
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "maxBolus",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::BolusDelivery::maxBolus",
+          "owner": "AmbulatoryInsulinPumpModel::BolusDelivery",
+          "types": [
+            "ScalarValues::Real"
+          ],
+          "line": 33
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "deviation",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::BolusDelivery::deviation",
+          "owner": "AmbulatoryInsulinPumpModel::BolusDelivery",
+          "types": [
+            "ScalarValues::Real"
+          ],
+          "line": 34
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "OcclusionMonitor",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::OcclusionMonitor",
+          "owner": "AmbulatoryInsulinPumpModel",
+          "types": [],
+          "line": 36
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "missedInsulin",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::OcclusionMonitor::missedInsulin",
+          "owner": "AmbulatoryInsulinPumpModel::OcclusionMonitor",
+          "types": [
+            "ScalarValues::Real"
+          ],
+          "line": 37
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "FaultSafety",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::FaultSafety",
+          "owner": "AmbulatoryInsulinPumpModel",
+          "types": [],
+          "line": 39
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "overDelivery",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::FaultSafety::overDelivery",
+          "owner": "AmbulatoryInsulinPumpModel::FaultSafety",
+          "types": [
+            "ScalarValues::Real"
+          ],
+          "line": 40
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "ReservoirMonitor",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::ReservoirMonitor",
+          "owner": "AmbulatoryInsulinPumpModel",
+          "types": [],
+          "line": 42
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "warningLeadTime",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::ReservoirMonitor::warningLeadTime",
+          "owner": "AmbulatoryInsulinPumpModel::ReservoirMonitor",
+          "types": [
+            "ISQBase::DurationValue"
+          ],
+          "line": 43
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "CommandSecurity",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::CommandSecurity",
+          "owner": "AmbulatoryInsulinPumpModel",
+          "types": [],
+          "line": 45
+        },
+        {
+          "kind": "PortUsage",
+          "name": "deviceIn",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::CommandSecurity::deviceIn",
+          "owner": "AmbulatoryInsulinPumpModel::CommandSecurity",
+          "types": [
+            "AmbulatoryInsulinPumpModel::DevicePort::'~DevicePort'"
+          ],
+          "line": 46
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "pairedOnly",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::CommandSecurity::pairedOnly",
+          "owner": "AmbulatoryInsulinPumpModel::CommandSecurity",
+          "types": [
+            "ScalarValues::Boolean"
+          ],
+          "line": 47
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "DisplayUnit",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::DisplayUnit",
+          "owner": "AmbulatoryInsulinPumpModel",
+          "types": [],
+          "line": 49
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "InsulinPump",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::InsulinPump",
+          "owner": "AmbulatoryInsulinPumpModel",
+          "types": [],
+          "line": 51
+        },
+        {
+          "kind": "PartUsage",
+          "name": "cgmInterface",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::InsulinPump::cgmInterface",
+          "owner": "AmbulatoryInsulinPumpModel::InsulinPump",
+          "types": [
+            "AmbulatoryInsulinPumpModel::CgmInterface"
+          ],
+          "line": 52
+        },
+        {
+          "kind": "PartUsage",
+          "name": "basalDelivery",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::InsulinPump::basalDelivery",
+          "owner": "AmbulatoryInsulinPumpModel::InsulinPump",
+          "types": [
+            "AmbulatoryInsulinPumpModel::BasalDelivery"
+          ],
+          "line": 53
+        },
+        {
+          "kind": "PartUsage",
+          "name": "bolusDelivery",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::InsulinPump::bolusDelivery",
+          "owner": "AmbulatoryInsulinPumpModel::InsulinPump",
+          "types": [
+            "AmbulatoryInsulinPumpModel::BolusDelivery"
+          ],
+          "line": 54
+        },
+        {
+          "kind": "PartUsage",
+          "name": "occlusionMonitor",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::InsulinPump::occlusionMonitor",
+          "owner": "AmbulatoryInsulinPumpModel::InsulinPump",
+          "types": [
+            "AmbulatoryInsulinPumpModel::OcclusionMonitor"
+          ],
+          "line": 55
+        },
+        {
+          "kind": "PartUsage",
+          "name": "faultSafety",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::InsulinPump::faultSafety",
+          "owner": "AmbulatoryInsulinPumpModel::InsulinPump",
+          "types": [
+            "AmbulatoryInsulinPumpModel::FaultSafety"
+          ],
+          "line": 56
+        },
+        {
+          "kind": "PartUsage",
+          "name": "reservoirMonitor",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::InsulinPump::reservoirMonitor",
+          "owner": "AmbulatoryInsulinPumpModel::InsulinPump",
+          "types": [
+            "AmbulatoryInsulinPumpModel::ReservoirMonitor"
+          ],
+          "line": 57
+        },
+        {
+          "kind": "PartUsage",
+          "name": "commandSecurity",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::InsulinPump::commandSecurity",
+          "owner": "AmbulatoryInsulinPumpModel::InsulinPump",
+          "types": [
+            "AmbulatoryInsulinPumpModel::CommandSecurity"
+          ],
+          "line": 58
+        },
+        {
+          "kind": "PartUsage",
+          "name": "displayUnit",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::InsulinPump::displayUnit",
+          "owner": "AmbulatoryInsulinPumpModel::InsulinPump",
+          "types": [
+            "AmbulatoryInsulinPumpModel::DisplayUnit"
+          ],
+          "line": 59
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "Cgm",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::Cgm",
+          "owner": "AmbulatoryInsulinPumpModel",
+          "types": [],
+          "line": 63
+        },
+        {
+          "kind": "PortUsage",
+          "name": "readingOut",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::Cgm::readingOut",
+          "owner": "AmbulatoryInsulinPumpModel::Cgm",
+          "types": [
+            "AmbulatoryInsulinPumpModel::CgmPort"
+          ],
+          "line": 64
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "Smartphone",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::Smartphone",
+          "owner": "AmbulatoryInsulinPumpModel",
+          "types": [],
+          "line": 66
+        },
+        {
+          "kind": "PortUsage",
+          "name": "commandOut",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::Smartphone::commandOut",
+          "owner": "AmbulatoryInsulinPumpModel::Smartphone",
+          "types": [
+            "AmbulatoryInsulinPumpModel::DevicePort"
+          ],
+          "line": 67
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "Patient",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::Patient",
+          "owner": "AmbulatoryInsulinPumpModel",
+          "types": [],
+          "line": 69
+        },
+        {
+          "kind": "PortUsage",
+          "name": "inputOut",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::Patient::inputOut",
+          "owner": "AmbulatoryInsulinPumpModel::Patient",
+          "types": [
+            "AmbulatoryInsulinPumpModel::PatientInputPort"
+          ],
+          "line": 70
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "InsulinPumpSystem",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::InsulinPumpSystem",
+          "owner": "AmbulatoryInsulinPumpModel",
+          "types": [],
+          "line": 74
+        },
+        {
+          "kind": "PartUsage",
+          "name": "pump",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::InsulinPumpSystem::pump",
+          "owner": "AmbulatoryInsulinPumpModel::InsulinPumpSystem",
+          "types": [
+            "AmbulatoryInsulinPumpModel::InsulinPump"
+          ],
+          "line": 75
+        },
+        {
+          "kind": "PartUsage",
+          "name": "cgm",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::InsulinPumpSystem::cgm",
+          "owner": "AmbulatoryInsulinPumpModel::InsulinPumpSystem",
+          "types": [
+            "AmbulatoryInsulinPumpModel::Cgm"
+          ],
+          "line": 76
+        },
+        {
+          "kind": "PartUsage",
+          "name": "smartphone",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::InsulinPumpSystem::smartphone",
+          "owner": "AmbulatoryInsulinPumpModel::InsulinPumpSystem",
+          "types": [
+            "AmbulatoryInsulinPumpModel::Smartphone"
+          ],
+          "line": 77
+        },
+        {
+          "kind": "PartUsage",
+          "name": "patient",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::InsulinPumpSystem::patient",
+          "owner": "AmbulatoryInsulinPumpModel::InsulinPumpSystem",
+          "types": [
+            "AmbulatoryInsulinPumpModel::Patient"
+          ],
+          "line": 78
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "AmbulatoryInsulinPumpModel::InsulinPumpSystem",
+          "types": [],
+          "line": 80
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "AmbulatoryInsulinPumpModel::InsulinPumpSystem",
+          "types": [],
+          "line": 81
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "AmbulatoryInsulinPumpModel::InsulinPumpSystem",
+          "types": [],
+          "line": 82
+        },
+        {
+          "kind": "PartUsage",
+          "name": "system",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::system",
+          "owner": "AmbulatoryInsulinPumpModel",
+          "types": [
+            "AmbulatoryInsulinPumpModel::InsulinPumpSystem"
+          ],
+          "line": 85
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "basalProfile",
+          "short_name": "IP-01",
+          "qualified_name": "AmbulatoryInsulinPumpModel::basalProfile",
+          "owner": "AmbulatoryInsulinPumpModel",
+          "types": [],
+          "line": 88
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "bolusRequest",
+          "short_name": "IP-02",
+          "qualified_name": "AmbulatoryInsulinPumpModel::bolusRequest",
+          "owner": "AmbulatoryInsulinPumpModel",
+          "types": [],
+          "line": 92
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "minRequestable",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::bolusRequest::minRequestable",
+          "owner": "AmbulatoryInsulinPumpModel::bolusRequest",
+          "types": [
+            "ScalarValues::Real"
+          ],
+          "line": 95
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "maxRequestable",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::bolusRequest::maxRequestable",
+          "owner": "AmbulatoryInsulinPumpModel::bolusRequest",
+          "types": [
+            "ScalarValues::Real"
+          ],
+          "line": 96
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "AmbulatoryInsulinPumpModel::bolusRequest",
+          "types": [],
+          "line": 97
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "glucoseReadingInterval",
+          "short_name": "IP-03",
+          "qualified_name": "AmbulatoryInsulinPumpModel::glucoseReadingInterval",
+          "owner": "AmbulatoryInsulinPumpModel",
+          "types": [],
+          "line": 102
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "maxReceptionInterval",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::glucoseReadingInterval::maxReceptionInterval",
+          "owner": "AmbulatoryInsulinPumpModel::glucoseReadingInterval",
+          "types": [
+            "ISQBase::DurationValue"
+          ],
+          "line": 105
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "AmbulatoryInsulinPumpModel::glucoseReadingInterval",
+          "types": [],
+          "line": 106
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "basalSuspension",
+          "short_name": "IP-04",
+          "qualified_name": "AmbulatoryInsulinPumpModel::basalSuspension",
+          "owner": "AmbulatoryInsulinPumpModel",
+          "types": [],
+          "line": 111
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "glucoseThreshold",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::basalSuspension::glucoseThreshold",
+          "owner": "AmbulatoryInsulinPumpModel::basalSuspension",
+          "types": [
+            "ScalarValues::Real"
+          ],
+          "line": 114
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "AmbulatoryInsulinPumpModel::basalSuspension",
+          "types": [],
+          "line": 115
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "statusDisplay",
+          "short_name": "IP-05",
+          "qualified_name": "AmbulatoryInsulinPumpModel::statusDisplay",
+          "owner": "AmbulatoryInsulinPumpModel",
+          "types": [],
+          "line": 120
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "occlusionDetection",
+          "short_name": "IP-06",
+          "qualified_name": "AmbulatoryInsulinPumpModel::occlusionDetection",
+          "owner": "AmbulatoryInsulinPumpModel",
+          "types": [],
+          "line": 124
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "maxMissedInsulin",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::occlusionDetection::maxMissedInsulin",
+          "owner": "AmbulatoryInsulinPumpModel::occlusionDetection",
+          "types": [
+            "ScalarValues::Real"
+          ],
+          "line": 127
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "AmbulatoryInsulinPumpModel::occlusionDetection",
+          "types": [],
+          "line": 128
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "singleFaultLimit",
+          "short_name": "IP-07",
+          "qualified_name": "AmbulatoryInsulinPumpModel::singleFaultLimit",
+          "owner": "AmbulatoryInsulinPumpModel",
+          "types": [],
+          "line": 133
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "maxOverDelivery",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::singleFaultLimit::maxOverDelivery",
+          "owner": "AmbulatoryInsulinPumpModel::singleFaultLimit",
+          "types": [
+            "ScalarValues::Real"
+          ],
+          "line": 136
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "AmbulatoryInsulinPumpModel::singleFaultLimit",
+          "types": [],
+          "line": 137
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "deliveryAccuracy",
+          "short_name": "IP-08",
+          "qualified_name": "AmbulatoryInsulinPumpModel::deliveryAccuracy",
+          "owner": "AmbulatoryInsulinPumpModel",
+          "types": [],
+          "line": 142
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "maxDeviation",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::deliveryAccuracy::maxDeviation",
+          "owner": "AmbulatoryInsulinPumpModel::deliveryAccuracy",
+          "types": [
+            "ScalarValues::Real"
+          ],
+          "line": 145
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "AmbulatoryInsulinPumpModel::deliveryAccuracy",
+          "types": [],
+          "line": 146
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "depletionWarning",
+          "short_name": "IP-09",
+          "qualified_name": "AmbulatoryInsulinPumpModel::depletionWarning",
+          "owner": "AmbulatoryInsulinPumpModel",
+          "types": [],
+          "line": 151
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "minWarningLeadTime",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::depletionWarning::minWarningLeadTime",
+          "owner": "AmbulatoryInsulinPumpModel::depletionWarning",
+          "types": [
+            "ISQBase::DurationValue"
+          ],
+          "line": 154
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "AmbulatoryInsulinPumpModel::depletionWarning",
+          "types": [],
+          "line": 155
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "pairedCommandsOnly",
+          "short_name": "IP-10",
+          "qualified_name": "AmbulatoryInsulinPumpModel::pairedCommandsOnly",
+          "owner": "AmbulatoryInsulinPumpModel",
+          "types": [],
+          "line": 160
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "softwareLifecycleClassC",
+          "short_name": "IP-11",
+          "qualified_name": "AmbulatoryInsulinPumpModel::softwareLifecycleClassC",
+          "owner": "AmbulatoryInsulinPumpModel",
+          "types": [],
+          "line": 164
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifyBasalProfile",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::verifyBasalProfile",
+          "owner": "AmbulatoryInsulinPumpModel",
+          "types": [],
+          "line": 182
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::verifyBasalProfile::obj",
+          "owner": "AmbulatoryInsulinPumpModel::verifyBasalProfile",
+          "types": [],
+          "line": 184
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifyBolusRequest",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::verifyBolusRequest",
+          "owner": "AmbulatoryInsulinPumpModel",
+          "types": [],
+          "line": 189
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::verifyBolusRequest::obj",
+          "owner": "AmbulatoryInsulinPumpModel::verifyBolusRequest",
+          "types": [],
+          "line": 191
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifyGlucoseReadingInterval",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::verifyGlucoseReadingInterval",
+          "owner": "AmbulatoryInsulinPumpModel",
+          "types": [],
+          "line": 196
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::verifyGlucoseReadingInterval::obj",
+          "owner": "AmbulatoryInsulinPumpModel::verifyGlucoseReadingInterval",
+          "types": [],
+          "line": 198
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifyBasalSuspension",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::verifyBasalSuspension",
+          "owner": "AmbulatoryInsulinPumpModel",
+          "types": [],
+          "line": 203
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::verifyBasalSuspension::obj",
+          "owner": "AmbulatoryInsulinPumpModel::verifyBasalSuspension",
+          "types": [],
+          "line": 205
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifyStatusDisplay",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::verifyStatusDisplay",
+          "owner": "AmbulatoryInsulinPumpModel",
+          "types": [],
+          "line": 210
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::verifyStatusDisplay::obj",
+          "owner": "AmbulatoryInsulinPumpModel::verifyStatusDisplay",
+          "types": [],
+          "line": 212
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifyOcclusionDetection",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::verifyOcclusionDetection",
+          "owner": "AmbulatoryInsulinPumpModel",
+          "types": [],
+          "line": 217
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::verifyOcclusionDetection::obj",
+          "owner": "AmbulatoryInsulinPumpModel::verifyOcclusionDetection",
+          "types": [],
+          "line": 219
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifySingleFaultLimit",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::verifySingleFaultLimit",
+          "owner": "AmbulatoryInsulinPumpModel",
+          "types": [],
+          "line": 224
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::verifySingleFaultLimit::obj",
+          "owner": "AmbulatoryInsulinPumpModel::verifySingleFaultLimit",
+          "types": [],
+          "line": 226
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifyDeliveryAccuracy",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::verifyDeliveryAccuracy",
+          "owner": "AmbulatoryInsulinPumpModel",
+          "types": [],
+          "line": 231
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::verifyDeliveryAccuracy::obj",
+          "owner": "AmbulatoryInsulinPumpModel::verifyDeliveryAccuracy",
+          "types": [],
+          "line": 233
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifyDepletionWarning",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::verifyDepletionWarning",
+          "owner": "AmbulatoryInsulinPumpModel",
+          "types": [],
+          "line": 238
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::verifyDepletionWarning::obj",
+          "owner": "AmbulatoryInsulinPumpModel::verifyDepletionWarning",
+          "types": [],
+          "line": 240
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifyPairedCommandsOnly",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::verifyPairedCommandsOnly",
+          "owner": "AmbulatoryInsulinPumpModel",
+          "types": [],
+          "line": 245
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::verifyPairedCommandsOnly::obj",
+          "owner": "AmbulatoryInsulinPumpModel::verifyPairedCommandsOnly",
+          "types": [],
+          "line": 247
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifySoftwareLifecycleClassC",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::verifySoftwareLifecycleClassC",
+          "owner": "AmbulatoryInsulinPumpModel",
+          "types": [],
+          "line": 252
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::verifySoftwareLifecycleClassC::obj",
+          "owner": "AmbulatoryInsulinPumpModel::verifySoftwareLifecycleClassC",
+          "types": [],
+          "line": 254
+        }
+      ],
+      "requirements": [
+        {
+          "role": "usage",
+          "name": "basalProfile",
+          "short_name": "IP-01",
+          "qualified_name": "AmbulatoryInsulinPumpModel::basalProfile",
+          "req_id": "IP-01",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The pump shall deliver basal insulin according to a programmable 24-hour profile. "
+          ],
+          "line": 88
+        },
+        {
+          "role": "usage",
+          "name": "bolusRequest",
+          "short_name": "IP-02",
+          "qualified_name": "AmbulatoryInsulinPumpModel::bolusRequest",
+          "req_id": "IP-02",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The patient shall be able to request a bolus dose between 0.05 and 25 units. "
+          ],
+          "line": 92
+        },
+        {
+          "role": "usage",
+          "name": "glucoseReadingInterval",
+          "short_name": "IP-03",
+          "qualified_name": "AmbulatoryInsulinPumpModel::glucoseReadingInterval",
+          "req_id": "IP-03",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The pump shall receive glucose readings from the CGM every 5 minutes. "
+          ],
+          "line": 102
+        },
+        {
+          "role": "usage",
+          "name": "basalSuspension",
+          "short_name": "IP-04",
+          "qualified_name": "AmbulatoryInsulinPumpModel::basalSuspension",
+          "req_id": "IP-04",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The pump shall suspend basal delivery when the CGM glucose value falls below 70 mg/dL. "
+          ],
+          "line": 111
+        },
+        {
+          "role": "usage",
+          "name": "statusDisplay",
+          "short_name": "IP-05",
+          "qualified_name": "AmbulatoryInsulinPumpModel::statusDisplay",
+          "req_id": "IP-05",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The pump shall display the remaining insulin, the battery status and the last bolus. "
+          ],
+          "line": 120
+        },
+        {
+          "role": "usage",
+          "name": "occlusionDetection",
+          "short_name": "IP-06",
+          "qualified_name": "AmbulatoryInsulinPumpModel::occlusionDetection",
+          "req_id": "IP-06",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The pump shall detect an occlusion and alarm before more than 1 unit of insulin is missed. "
+          ],
+          "line": 124
+        },
+        {
+          "role": "usage",
+          "name": "singleFaultLimit",
+          "short_name": "IP-07",
+          "qualified_name": "AmbulatoryInsulinPumpModel::singleFaultLimit",
+          "req_id": "IP-07",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "A single fault shall not result in delivery of more than 0.5 units of insulin above the programmed amount. "
+          ],
+          "line": 133
+        },
+        {
+          "role": "usage",
+          "name": "deliveryAccuracy",
+          "short_name": "IP-08",
+          "qualified_name": "AmbulatoryInsulinPumpModel::deliveryAccuracy",
+          "req_id": "IP-08",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "Delivery accuracy shall be within ±5 % for bolus volumes of 1 unit or more. "
+          ],
+          "line": 142
+        },
+        {
+          "role": "usage",
+          "name": "depletionWarning",
+          "short_name": "IP-09",
+          "qualified_name": "AmbulatoryInsulinPumpModel::depletionWarning",
+          "req_id": "IP-09",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The pump shall warn the patient at least 4 hours before the battery or the reservoir is depleted. "
+          ],
+          "line": 151
+        },
+        {
+          "role": "usage",
+          "name": "pairedCommandsOnly",
+          "short_name": "IP-10",
+          "qualified_name": "AmbulatoryInsulinPumpModel::pairedCommandsOnly",
+          "req_id": "IP-10",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "Only paired devices shall be able to send commands to the pump. "
+          ],
+          "line": 160
+        },
+        {
+          "role": "usage",
+          "name": "softwareLifecycleClassC",
+          "short_name": "IP-11",
+          "qualified_name": "AmbulatoryInsulinPumpModel::softwareLifecycleClassC",
+          "req_id": "IP-11",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The pump software shall be developed according to IEC 62304 class C. "
+          ],
+          "line": 164
+        }
+      ],
+      "satisfy": [
+        {
+          "requirement": "AmbulatoryInsulinPumpModel::basalProfile",
+          "requirement_req_id": "IP-01",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "AmbulatoryInsulinPumpModel::InsulinPump::basalDelivery",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "AmbulatoryInsulinPumpModel::BasalDelivery"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "AmbulatoryInsulinPumpModel",
+          "source_text": "satisfy basalProfile by system.pump.basalDelivery;",
+          "line": 169
+        },
+        {
+          "requirement": "AmbulatoryInsulinPumpModel::bolusRequest",
+          "requirement_req_id": "IP-02",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "AmbulatoryInsulinPumpModel::InsulinPump::bolusDelivery",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "AmbulatoryInsulinPumpModel::BolusDelivery"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "AmbulatoryInsulinPumpModel",
+          "source_text": "satisfy bolusRequest by system.pump.bolusDelivery;",
+          "line": 170
+        },
+        {
+          "requirement": "AmbulatoryInsulinPumpModel::glucoseReadingInterval",
+          "requirement_req_id": "IP-03",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "AmbulatoryInsulinPumpModel::InsulinPump::cgmInterface",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "AmbulatoryInsulinPumpModel::CgmInterface"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "AmbulatoryInsulinPumpModel",
+          "source_text": "satisfy glucoseReadingInterval by system.pump.cgmInterface;",
+          "line": 171
+        },
+        {
+          "requirement": "AmbulatoryInsulinPumpModel::basalSuspension",
+          "requirement_req_id": "IP-04",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "AmbulatoryInsulinPumpModel::InsulinPump::basalDelivery",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "AmbulatoryInsulinPumpModel::BasalDelivery"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "AmbulatoryInsulinPumpModel",
+          "source_text": "satisfy basalSuspension by system.pump.basalDelivery;",
+          "line": 172
+        },
+        {
+          "requirement": "AmbulatoryInsulinPumpModel::statusDisplay",
+          "requirement_req_id": "IP-05",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "AmbulatoryInsulinPumpModel::InsulinPump::displayUnit",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "AmbulatoryInsulinPumpModel::DisplayUnit"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "AmbulatoryInsulinPumpModel",
+          "source_text": "satisfy statusDisplay by system.pump.displayUnit;",
+          "line": 173
+        },
+        {
+          "requirement": "AmbulatoryInsulinPumpModel::occlusionDetection",
+          "requirement_req_id": "IP-06",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "AmbulatoryInsulinPumpModel::InsulinPump::occlusionMonitor",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "AmbulatoryInsulinPumpModel::OcclusionMonitor"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "AmbulatoryInsulinPumpModel",
+          "source_text": "satisfy occlusionDetection by system.pump.occlusionMonitor;",
+          "line": 174
+        },
+        {
+          "requirement": "AmbulatoryInsulinPumpModel::singleFaultLimit",
+          "requirement_req_id": "IP-07",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "AmbulatoryInsulinPumpModel::InsulinPump::faultSafety",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "AmbulatoryInsulinPumpModel::FaultSafety"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "AmbulatoryInsulinPumpModel",
+          "source_text": "satisfy singleFaultLimit by system.pump.faultSafety;",
+          "line": 175
+        },
+        {
+          "requirement": "AmbulatoryInsulinPumpModel::deliveryAccuracy",
+          "requirement_req_id": "IP-08",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "AmbulatoryInsulinPumpModel::InsulinPump::bolusDelivery",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "AmbulatoryInsulinPumpModel::BolusDelivery"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "AmbulatoryInsulinPumpModel",
+          "source_text": "satisfy deliveryAccuracy by system.pump.bolusDelivery;",
+          "line": 176
+        },
+        {
+          "requirement": "AmbulatoryInsulinPumpModel::depletionWarning",
+          "requirement_req_id": "IP-09",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "AmbulatoryInsulinPumpModel::InsulinPump::reservoirMonitor",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "AmbulatoryInsulinPumpModel::ReservoirMonitor"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "AmbulatoryInsulinPumpModel",
+          "source_text": "satisfy depletionWarning by system.pump.reservoirMonitor;",
+          "line": 177
+        },
+        {
+          "requirement": "AmbulatoryInsulinPumpModel::pairedCommandsOnly",
+          "requirement_req_id": "IP-10",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "AmbulatoryInsulinPumpModel::InsulinPump::commandSecurity",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "AmbulatoryInsulinPumpModel::CommandSecurity"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "AmbulatoryInsulinPumpModel",
+          "source_text": "satisfy pairedCommandsOnly by system.pump.commandSecurity;",
+          "line": 178
+        },
+        {
+          "requirement": "AmbulatoryInsulinPumpModel::softwareLifecycleClassC",
+          "requirement_req_id": "IP-11",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "AmbulatoryInsulinPumpModel::InsulinPumpSystem::pump",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "AmbulatoryInsulinPumpModel::InsulinPump"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "AmbulatoryInsulinPumpModel",
+          "source_text": "satisfy softwareLifecycleClassC by system.pump;",
+          "line": 179
+        }
+      ],
+      "verify": [
+        {
+          "verification_case": "AmbulatoryInsulinPumpModel::verifyBasalProfile",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "AmbulatoryInsulinPumpModel::basalProfile",
+          "requirement_req_id": "IP-01",
+          "requirement_resolved": true,
+          "source_text": "basalProfile;",
+          "line": 185
+        },
+        {
+          "verification_case": "AmbulatoryInsulinPumpModel::verifyBolusRequest",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "AmbulatoryInsulinPumpModel::bolusRequest",
+          "requirement_req_id": "IP-02",
+          "requirement_resolved": true,
+          "source_text": "bolusRequest;",
+          "line": 192
+        },
+        {
+          "verification_case": "AmbulatoryInsulinPumpModel::verifyGlucoseReadingInterval",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "AmbulatoryInsulinPumpModel::glucoseReadingInterval",
+          "requirement_req_id": "IP-03",
+          "requirement_resolved": true,
+          "source_text": "glucoseReadingInterval;",
+          "line": 199
+        },
+        {
+          "verification_case": "AmbulatoryInsulinPumpModel::verifyBasalSuspension",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "AmbulatoryInsulinPumpModel::basalSuspension",
+          "requirement_req_id": "IP-04",
+          "requirement_resolved": true,
+          "source_text": "basalSuspension;",
+          "line": 206
+        },
+        {
+          "verification_case": "AmbulatoryInsulinPumpModel::verifyStatusDisplay",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "AmbulatoryInsulinPumpModel::statusDisplay",
+          "requirement_req_id": "IP-05",
+          "requirement_resolved": true,
+          "source_text": "statusDisplay;",
+          "line": 213
+        },
+        {
+          "verification_case": "AmbulatoryInsulinPumpModel::verifyOcclusionDetection",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "AmbulatoryInsulinPumpModel::occlusionDetection",
+          "requirement_req_id": "IP-06",
+          "requirement_resolved": true,
+          "source_text": "occlusionDetection;",
+          "line": 220
+        },
+        {
+          "verification_case": "AmbulatoryInsulinPumpModel::verifySingleFaultLimit",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "AmbulatoryInsulinPumpModel::singleFaultLimit",
+          "requirement_req_id": "IP-07",
+          "requirement_resolved": true,
+          "source_text": "singleFaultLimit;",
+          "line": 227
+        },
+        {
+          "verification_case": "AmbulatoryInsulinPumpModel::verifyDeliveryAccuracy",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "AmbulatoryInsulinPumpModel::deliveryAccuracy",
+          "requirement_req_id": "IP-08",
+          "requirement_resolved": true,
+          "source_text": "deliveryAccuracy;",
+          "line": 234
+        },
+        {
+          "verification_case": "AmbulatoryInsulinPumpModel::verifyDepletionWarning",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "AmbulatoryInsulinPumpModel::depletionWarning",
+          "requirement_req_id": "IP-09",
+          "requirement_resolved": true,
+          "source_text": "depletionWarning;",
+          "line": 241
+        },
+        {
+          "verification_case": "AmbulatoryInsulinPumpModel::verifyPairedCommandsOnly",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "AmbulatoryInsulinPumpModel::pairedCommandsOnly",
+          "requirement_req_id": "IP-10",
+          "requirement_resolved": true,
+          "source_text": "pairedCommandsOnly;",
+          "line": 248
+        },
+        {
+          "verification_case": "AmbulatoryInsulinPumpModel::verifySoftwareLifecycleClassC",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "AmbulatoryInsulinPumpModel::softwareLifecycleClassC",
+          "requirement_req_id": "IP-11",
+          "requirement_resolved": true,
+          "source_text": "softwareLifecycleClassC;",
+          "line": 255
+        }
+      ]
+    },
+    "exception": null,
+    "elapsed_ms": 403.541374
+  },
+  "initial_validation": {
+    "validator": "sysml-v2-pilot-implementation",
+    "validator_version": "0.64.0",
+    "valid": true,
+    "syntax_ok": true,
+    "diagnostics": [],
+    "model": {
+      "elements": [
+        {
+          "kind": "Package",
+          "name": "AmbulatoryInsulinPumpModel",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel",
+          "owner": null,
+          "types": [],
+          "line": 1
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "GlucoseReading",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::GlucoseReading",
+          "owner": "AmbulatoryInsulinPumpModel",
+          "types": [],
+          "line": 7
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "BolusRequest",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::BolusRequest",
+          "owner": "AmbulatoryInsulinPumpModel",
+          "types": [],
+          "line": 8
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "PumpCommand",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::PumpCommand",
+          "owner": "AmbulatoryInsulinPumpModel",
+          "types": [],
+          "line": 9
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "CgmPort",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::CgmPort",
+          "owner": "AmbulatoryInsulinPumpModel",
+          "types": [],
+          "line": 11
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "reading",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::CgmPort::reading",
+          "owner": "AmbulatoryInsulinPumpModel::CgmPort",
+          "types": [
+            "AmbulatoryInsulinPumpModel::GlucoseReading"
+          ],
+          "line": 12
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "PatientInputPort",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::PatientInputPort",
+          "owner": "AmbulatoryInsulinPumpModel",
+          "types": [],
+          "line": 14
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "request",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::PatientInputPort::request",
+          "owner": "AmbulatoryInsulinPumpModel::PatientInputPort",
+          "types": [
+            "AmbulatoryInsulinPumpModel::BolusRequest"
+          ],
+          "line": 15
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "DevicePort",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::DevicePort",
+          "owner": "AmbulatoryInsulinPumpModel",
+          "types": [],
+          "line": 17
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "command",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::DevicePort::command",
+          "owner": "AmbulatoryInsulinPumpModel::DevicePort",
+          "types": [
+            "AmbulatoryInsulinPumpModel::PumpCommand"
+          ],
+          "line": 18
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "CgmInterface",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::CgmInterface",
+          "owner": "AmbulatoryInsulinPumpModel",
+          "types": [],
+          "line": 22
+        },
+        {
+          "kind": "PortUsage",
+          "name": "cgmIn",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::CgmInterface::cgmIn",
+          "owner": "AmbulatoryInsulinPumpModel::CgmInterface",
+          "types": [
+            "AmbulatoryInsulinPumpModel::CgmPort::'~CgmPort'"
+          ],
+          "line": 23
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "receptionInterval",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::CgmInterface::receptionInterval",
+          "owner": "AmbulatoryInsulinPumpModel::CgmInterface",
+          "types": [
+            "ISQBase::DurationValue"
+          ],
+          "line": 24
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "BasalDelivery",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::BasalDelivery",
+          "owner": "AmbulatoryInsulinPumpModel",
+          "types": [],
+          "line": 26
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "suspendThreshold",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::BasalDelivery::suspendThreshold",
+          "owner": "AmbulatoryInsulinPumpModel::BasalDelivery",
+          "types": [
+            "ScalarValues::Real"
+          ],
+          "line": 27
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "basalSuspended",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::BasalDelivery::basalSuspended",
+          "owner": "AmbulatoryInsulinPumpModel::BasalDelivery",
+          "types": [
+            "ScalarValues::Boolean"
+          ],
+          "line": 28
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "BolusDelivery",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::BolusDelivery",
+          "owner": "AmbulatoryInsulinPumpModel",
+          "types": [],
+          "line": 30
+        },
+        {
+          "kind": "PortUsage",
+          "name": "requestIn",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::BolusDelivery::requestIn",
+          "owner": "AmbulatoryInsulinPumpModel::BolusDelivery",
+          "types": [
+            "AmbulatoryInsulinPumpModel::PatientInputPort::'~PatientInputPort'"
+          ],
+          "line": 31
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "minBolus",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::BolusDelivery::minBolus",
+          "owner": "AmbulatoryInsulinPumpModel::BolusDelivery",
+          "types": [
+            "ScalarValues::Real"
+          ],
+          "line": 32
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "maxBolus",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::BolusDelivery::maxBolus",
+          "owner": "AmbulatoryInsulinPumpModel::BolusDelivery",
+          "types": [
+            "ScalarValues::Real"
+          ],
+          "line": 33
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "deviation",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::BolusDelivery::deviation",
+          "owner": "AmbulatoryInsulinPumpModel::BolusDelivery",
+          "types": [
+            "ScalarValues::Real"
+          ],
+          "line": 34
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "OcclusionMonitor",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::OcclusionMonitor",
+          "owner": "AmbulatoryInsulinPumpModel",
+          "types": [],
+          "line": 36
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "missedInsulin",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::OcclusionMonitor::missedInsulin",
+          "owner": "AmbulatoryInsulinPumpModel::OcclusionMonitor",
+          "types": [
+            "ScalarValues::Real"
+          ],
+          "line": 37
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "FaultSafety",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::FaultSafety",
+          "owner": "AmbulatoryInsulinPumpModel",
+          "types": [],
+          "line": 39
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "overDelivery",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::FaultSafety::overDelivery",
+          "owner": "AmbulatoryInsulinPumpModel::FaultSafety",
+          "types": [
+            "ScalarValues::Real"
+          ],
+          "line": 40
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "ReservoirMonitor",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::ReservoirMonitor",
+          "owner": "AmbulatoryInsulinPumpModel",
+          "types": [],
+          "line": 42
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "warningLeadTime",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::ReservoirMonitor::warningLeadTime",
+          "owner": "AmbulatoryInsulinPumpModel::ReservoirMonitor",
+          "types": [
+            "ISQBase::DurationValue"
+          ],
+          "line": 43
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "CommandSecurity",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::CommandSecurity",
+          "owner": "AmbulatoryInsulinPumpModel",
+          "types": [],
+          "line": 45
+        },
+        {
+          "kind": "PortUsage",
+          "name": "deviceIn",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::CommandSecurity::deviceIn",
+          "owner": "AmbulatoryInsulinPumpModel::CommandSecurity",
+          "types": [
+            "AmbulatoryInsulinPumpModel::DevicePort::'~DevicePort'"
+          ],
+          "line": 46
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "pairedOnly",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::CommandSecurity::pairedOnly",
+          "owner": "AmbulatoryInsulinPumpModel::CommandSecurity",
+          "types": [
+            "ScalarValues::Boolean"
+          ],
+          "line": 47
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "DisplayUnit",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::DisplayUnit",
+          "owner": "AmbulatoryInsulinPumpModel",
+          "types": [],
+          "line": 49
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "InsulinPump",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::InsulinPump",
+          "owner": "AmbulatoryInsulinPumpModel",
+          "types": [],
+          "line": 51
+        },
+        {
+          "kind": "PartUsage",
+          "name": "cgmInterface",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::InsulinPump::cgmInterface",
+          "owner": "AmbulatoryInsulinPumpModel::InsulinPump",
+          "types": [
+            "AmbulatoryInsulinPumpModel::CgmInterface"
+          ],
+          "line": 52
+        },
+        {
+          "kind": "PartUsage",
+          "name": "basalDelivery",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::InsulinPump::basalDelivery",
+          "owner": "AmbulatoryInsulinPumpModel::InsulinPump",
+          "types": [
+            "AmbulatoryInsulinPumpModel::BasalDelivery"
+          ],
+          "line": 53
+        },
+        {
+          "kind": "PartUsage",
+          "name": "bolusDelivery",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::InsulinPump::bolusDelivery",
+          "owner": "AmbulatoryInsulinPumpModel::InsulinPump",
+          "types": [
+            "AmbulatoryInsulinPumpModel::BolusDelivery"
+          ],
+          "line": 54
+        },
+        {
+          "kind": "PartUsage",
+          "name": "occlusionMonitor",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::InsulinPump::occlusionMonitor",
+          "owner": "AmbulatoryInsulinPumpModel::InsulinPump",
+          "types": [
+            "AmbulatoryInsulinPumpModel::OcclusionMonitor"
+          ],
+          "line": 55
+        },
+        {
+          "kind": "PartUsage",
+          "name": "faultSafety",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::InsulinPump::faultSafety",
+          "owner": "AmbulatoryInsulinPumpModel::InsulinPump",
+          "types": [
+            "AmbulatoryInsulinPumpModel::FaultSafety"
+          ],
+          "line": 56
+        },
+        {
+          "kind": "PartUsage",
+          "name": "reservoirMonitor",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::InsulinPump::reservoirMonitor",
+          "owner": "AmbulatoryInsulinPumpModel::InsulinPump",
+          "types": [
+            "AmbulatoryInsulinPumpModel::ReservoirMonitor"
+          ],
+          "line": 57
+        },
+        {
+          "kind": "PartUsage",
+          "name": "commandSecurity",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::InsulinPump::commandSecurity",
+          "owner": "AmbulatoryInsulinPumpModel::InsulinPump",
+          "types": [
+            "AmbulatoryInsulinPumpModel::CommandSecurity"
+          ],
+          "line": 58
+        },
+        {
+          "kind": "PartUsage",
+          "name": "displayUnit",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::InsulinPump::displayUnit",
+          "owner": "AmbulatoryInsulinPumpModel::InsulinPump",
+          "types": [
+            "AmbulatoryInsulinPumpModel::DisplayUnit"
+          ],
+          "line": 59
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "Cgm",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::Cgm",
+          "owner": "AmbulatoryInsulinPumpModel",
+          "types": [],
+          "line": 63
+        },
+        {
+          "kind": "PortUsage",
+          "name": "readingOut",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::Cgm::readingOut",
+          "owner": "AmbulatoryInsulinPumpModel::Cgm",
+          "types": [
+            "AmbulatoryInsulinPumpModel::CgmPort"
+          ],
+          "line": 64
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "Smartphone",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::Smartphone",
+          "owner": "AmbulatoryInsulinPumpModel",
+          "types": [],
+          "line": 66
+        },
+        {
+          "kind": "PortUsage",
+          "name": "commandOut",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::Smartphone::commandOut",
+          "owner": "AmbulatoryInsulinPumpModel::Smartphone",
+          "types": [
+            "AmbulatoryInsulinPumpModel::DevicePort"
+          ],
+          "line": 67
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "Patient",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::Patient",
+          "owner": "AmbulatoryInsulinPumpModel",
+          "types": [],
+          "line": 69
+        },
+        {
+          "kind": "PortUsage",
+          "name": "inputOut",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::Patient::inputOut",
+          "owner": "AmbulatoryInsulinPumpModel::Patient",
+          "types": [
+            "AmbulatoryInsulinPumpModel::PatientInputPort"
+          ],
+          "line": 70
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "InsulinPumpSystem",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::InsulinPumpSystem",
+          "owner": "AmbulatoryInsulinPumpModel",
+          "types": [],
+          "line": 74
+        },
+        {
+          "kind": "PartUsage",
+          "name": "pump",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::InsulinPumpSystem::pump",
+          "owner": "AmbulatoryInsulinPumpModel::InsulinPumpSystem",
+          "types": [
+            "AmbulatoryInsulinPumpModel::InsulinPump"
+          ],
+          "line": 75
+        },
+        {
+          "kind": "PartUsage",
+          "name": "cgm",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::InsulinPumpSystem::cgm",
+          "owner": "AmbulatoryInsulinPumpModel::InsulinPumpSystem",
+          "types": [
+            "AmbulatoryInsulinPumpModel::Cgm"
+          ],
+          "line": 76
+        },
+        {
+          "kind": "PartUsage",
+          "name": "smartphone",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::InsulinPumpSystem::smartphone",
+          "owner": "AmbulatoryInsulinPumpModel::InsulinPumpSystem",
+          "types": [
+            "AmbulatoryInsulinPumpModel::Smartphone"
+          ],
+          "line": 77
+        },
+        {
+          "kind": "PartUsage",
+          "name": "patient",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::InsulinPumpSystem::patient",
+          "owner": "AmbulatoryInsulinPumpModel::InsulinPumpSystem",
+          "types": [
+            "AmbulatoryInsulinPumpModel::Patient"
+          ],
+          "line": 78
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "AmbulatoryInsulinPumpModel::InsulinPumpSystem",
+          "types": [],
+          "line": 80
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "AmbulatoryInsulinPumpModel::InsulinPumpSystem",
+          "types": [],
+          "line": 81
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "AmbulatoryInsulinPumpModel::InsulinPumpSystem",
+          "types": [],
+          "line": 82
+        },
+        {
+          "kind": "PartUsage",
+          "name": "system",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::system",
+          "owner": "AmbulatoryInsulinPumpModel",
+          "types": [
+            "AmbulatoryInsulinPumpModel::InsulinPumpSystem"
+          ],
+          "line": 85
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "basalProfile",
+          "short_name": "IP-01",
+          "qualified_name": "AmbulatoryInsulinPumpModel::basalProfile",
+          "owner": "AmbulatoryInsulinPumpModel",
+          "types": [],
+          "line": 88
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "bolusRequest",
+          "short_name": "IP-02",
+          "qualified_name": "AmbulatoryInsulinPumpModel::bolusRequest",
+          "owner": "AmbulatoryInsulinPumpModel",
+          "types": [],
+          "line": 92
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "minRequestable",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::bolusRequest::minRequestable",
+          "owner": "AmbulatoryInsulinPumpModel::bolusRequest",
+          "types": [
+            "ScalarValues::Real"
+          ],
+          "line": 95
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "maxRequestable",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::bolusRequest::maxRequestable",
+          "owner": "AmbulatoryInsulinPumpModel::bolusRequest",
+          "types": [
+            "ScalarValues::Real"
+          ],
+          "line": 96
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "AmbulatoryInsulinPumpModel::bolusRequest",
+          "types": [],
+          "line": 97
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "glucoseReadingInterval",
+          "short_name": "IP-03",
+          "qualified_name": "AmbulatoryInsulinPumpModel::glucoseReadingInterval",
+          "owner": "AmbulatoryInsulinPumpModel",
+          "types": [],
+          "line": 102
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "maxReceptionInterval",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::glucoseReadingInterval::maxReceptionInterval",
+          "owner": "AmbulatoryInsulinPumpModel::glucoseReadingInterval",
+          "types": [
+            "ISQBase::DurationValue"
+          ],
+          "line": 105
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "AmbulatoryInsulinPumpModel::glucoseReadingInterval",
+          "types": [],
+          "line": 106
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "basalSuspension",
+          "short_name": "IP-04",
+          "qualified_name": "AmbulatoryInsulinPumpModel::basalSuspension",
+          "owner": "AmbulatoryInsulinPumpModel",
+          "types": [],
+          "line": 111
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "glucoseThreshold",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::basalSuspension::glucoseThreshold",
+          "owner": "AmbulatoryInsulinPumpModel::basalSuspension",
+          "types": [
+            "ScalarValues::Real"
+          ],
+          "line": 114
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "AmbulatoryInsulinPumpModel::basalSuspension",
+          "types": [],
+          "line": 115
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "statusDisplay",
+          "short_name": "IP-05",
+          "qualified_name": "AmbulatoryInsulinPumpModel::statusDisplay",
+          "owner": "AmbulatoryInsulinPumpModel",
+          "types": [],
+          "line": 120
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "occlusionDetection",
+          "short_name": "IP-06",
+          "qualified_name": "AmbulatoryInsulinPumpModel::occlusionDetection",
+          "owner": "AmbulatoryInsulinPumpModel",
+          "types": [],
+          "line": 124
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "maxMissedInsulin",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::occlusionDetection::maxMissedInsulin",
+          "owner": "AmbulatoryInsulinPumpModel::occlusionDetection",
+          "types": [
+            "ScalarValues::Real"
+          ],
+          "line": 127
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "AmbulatoryInsulinPumpModel::occlusionDetection",
+          "types": [],
+          "line": 128
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "singleFaultLimit",
+          "short_name": "IP-07",
+          "qualified_name": "AmbulatoryInsulinPumpModel::singleFaultLimit",
+          "owner": "AmbulatoryInsulinPumpModel",
+          "types": [],
+          "line": 133
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "maxOverDelivery",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::singleFaultLimit::maxOverDelivery",
+          "owner": "AmbulatoryInsulinPumpModel::singleFaultLimit",
+          "types": [
+            "ScalarValues::Real"
+          ],
+          "line": 136
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "AmbulatoryInsulinPumpModel::singleFaultLimit",
+          "types": [],
+          "line": 137
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "deliveryAccuracy",
+          "short_name": "IP-08",
+          "qualified_name": "AmbulatoryInsulinPumpModel::deliveryAccuracy",
+          "owner": "AmbulatoryInsulinPumpModel",
+          "types": [],
+          "line": 142
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "maxDeviation",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::deliveryAccuracy::maxDeviation",
+          "owner": "AmbulatoryInsulinPumpModel::deliveryAccuracy",
+          "types": [
+            "ScalarValues::Real"
+          ],
+          "line": 145
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "AmbulatoryInsulinPumpModel::deliveryAccuracy",
+          "types": [],
+          "line": 146
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "depletionWarning",
+          "short_name": "IP-09",
+          "qualified_name": "AmbulatoryInsulinPumpModel::depletionWarning",
+          "owner": "AmbulatoryInsulinPumpModel",
+          "types": [],
+          "line": 151
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "minWarningLeadTime",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::depletionWarning::minWarningLeadTime",
+          "owner": "AmbulatoryInsulinPumpModel::depletionWarning",
+          "types": [
+            "ISQBase::DurationValue"
+          ],
+          "line": 154
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "AmbulatoryInsulinPumpModel::depletionWarning",
+          "types": [],
+          "line": 155
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "pairedCommandsOnly",
+          "short_name": "IP-10",
+          "qualified_name": "AmbulatoryInsulinPumpModel::pairedCommandsOnly",
+          "owner": "AmbulatoryInsulinPumpModel",
+          "types": [],
+          "line": 160
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "softwareLifecycleClassC",
+          "short_name": "IP-11",
+          "qualified_name": "AmbulatoryInsulinPumpModel::softwareLifecycleClassC",
+          "owner": "AmbulatoryInsulinPumpModel",
+          "types": [],
+          "line": 164
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifyBasalProfile",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::verifyBasalProfile",
+          "owner": "AmbulatoryInsulinPumpModel",
+          "types": [],
+          "line": 182
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::verifyBasalProfile::obj",
+          "owner": "AmbulatoryInsulinPumpModel::verifyBasalProfile",
+          "types": [],
+          "line": 184
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifyBolusRequest",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::verifyBolusRequest",
+          "owner": "AmbulatoryInsulinPumpModel",
+          "types": [],
+          "line": 189
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::verifyBolusRequest::obj",
+          "owner": "AmbulatoryInsulinPumpModel::verifyBolusRequest",
+          "types": [],
+          "line": 191
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifyGlucoseReadingInterval",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::verifyGlucoseReadingInterval",
+          "owner": "AmbulatoryInsulinPumpModel",
+          "types": [],
+          "line": 196
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::verifyGlucoseReadingInterval::obj",
+          "owner": "AmbulatoryInsulinPumpModel::verifyGlucoseReadingInterval",
+          "types": [],
+          "line": 198
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifyBasalSuspension",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::verifyBasalSuspension",
+          "owner": "AmbulatoryInsulinPumpModel",
+          "types": [],
+          "line": 203
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::verifyBasalSuspension::obj",
+          "owner": "AmbulatoryInsulinPumpModel::verifyBasalSuspension",
+          "types": [],
+          "line": 205
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifyStatusDisplay",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::verifyStatusDisplay",
+          "owner": "AmbulatoryInsulinPumpModel",
+          "types": [],
+          "line": 210
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::verifyStatusDisplay::obj",
+          "owner": "AmbulatoryInsulinPumpModel::verifyStatusDisplay",
+          "types": [],
+          "line": 212
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifyOcclusionDetection",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::verifyOcclusionDetection",
+          "owner": "AmbulatoryInsulinPumpModel",
+          "types": [],
+          "line": 217
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::verifyOcclusionDetection::obj",
+          "owner": "AmbulatoryInsulinPumpModel::verifyOcclusionDetection",
+          "types": [],
+          "line": 219
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifySingleFaultLimit",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::verifySingleFaultLimit",
+          "owner": "AmbulatoryInsulinPumpModel",
+          "types": [],
+          "line": 224
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::verifySingleFaultLimit::obj",
+          "owner": "AmbulatoryInsulinPumpModel::verifySingleFaultLimit",
+          "types": [],
+          "line": 226
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifyDeliveryAccuracy",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::verifyDeliveryAccuracy",
+          "owner": "AmbulatoryInsulinPumpModel",
+          "types": [],
+          "line": 231
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::verifyDeliveryAccuracy::obj",
+          "owner": "AmbulatoryInsulinPumpModel::verifyDeliveryAccuracy",
+          "types": [],
+          "line": 233
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifyDepletionWarning",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::verifyDepletionWarning",
+          "owner": "AmbulatoryInsulinPumpModel",
+          "types": [],
+          "line": 238
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::verifyDepletionWarning::obj",
+          "owner": "AmbulatoryInsulinPumpModel::verifyDepletionWarning",
+          "types": [],
+          "line": 240
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifyPairedCommandsOnly",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::verifyPairedCommandsOnly",
+          "owner": "AmbulatoryInsulinPumpModel",
+          "types": [],
+          "line": 245
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::verifyPairedCommandsOnly::obj",
+          "owner": "AmbulatoryInsulinPumpModel::verifyPairedCommandsOnly",
+          "types": [],
+          "line": 247
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifySoftwareLifecycleClassC",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::verifySoftwareLifecycleClassC",
+          "owner": "AmbulatoryInsulinPumpModel",
+          "types": [],
+          "line": 252
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "AmbulatoryInsulinPumpModel::verifySoftwareLifecycleClassC::obj",
+          "owner": "AmbulatoryInsulinPumpModel::verifySoftwareLifecycleClassC",
+          "types": [],
+          "line": 254
+        }
+      ],
+      "requirements": [
+        {
+          "role": "usage",
+          "name": "basalProfile",
+          "short_name": "IP-01",
+          "qualified_name": "AmbulatoryInsulinPumpModel::basalProfile",
+          "req_id": "IP-01",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The pump shall deliver basal insulin according to a programmable 24-hour profile. "
+          ],
+          "line": 88
+        },
+        {
+          "role": "usage",
+          "name": "bolusRequest",
+          "short_name": "IP-02",
+          "qualified_name": "AmbulatoryInsulinPumpModel::bolusRequest",
+          "req_id": "IP-02",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The patient shall be able to request a bolus dose between 0.05 and 25 units. "
+          ],
+          "line": 92
+        },
+        {
+          "role": "usage",
+          "name": "glucoseReadingInterval",
+          "short_name": "IP-03",
+          "qualified_name": "AmbulatoryInsulinPumpModel::glucoseReadingInterval",
+          "req_id": "IP-03",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The pump shall receive glucose readings from the CGM every 5 minutes. "
+          ],
+          "line": 102
+        },
+        {
+          "role": "usage",
+          "name": "basalSuspension",
+          "short_name": "IP-04",
+          "qualified_name": "AmbulatoryInsulinPumpModel::basalSuspension",
+          "req_id": "IP-04",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The pump shall suspend basal delivery when the CGM glucose value falls below 70 mg/dL. "
+          ],
+          "line": 111
+        },
+        {
+          "role": "usage",
+          "name": "statusDisplay",
+          "short_name": "IP-05",
+          "qualified_name": "AmbulatoryInsulinPumpModel::statusDisplay",
+          "req_id": "IP-05",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The pump shall display the remaining insulin, the battery status and the last bolus. "
+          ],
+          "line": 120
+        },
+        {
+          "role": "usage",
+          "name": "occlusionDetection",
+          "short_name": "IP-06",
+          "qualified_name": "AmbulatoryInsulinPumpModel::occlusionDetection",
+          "req_id": "IP-06",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The pump shall detect an occlusion and alarm before more than 1 unit of insulin is missed. "
+          ],
+          "line": 124
+        },
+        {
+          "role": "usage",
+          "name": "singleFaultLimit",
+          "short_name": "IP-07",
+          "qualified_name": "AmbulatoryInsulinPumpModel::singleFaultLimit",
+          "req_id": "IP-07",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "A single fault shall not result in delivery of more than 0.5 units of insulin above the programmed amount. "
+          ],
+          "line": 133
+        },
+        {
+          "role": "usage",
+          "name": "deliveryAccuracy",
+          "short_name": "IP-08",
+          "qualified_name": "AmbulatoryInsulinPumpModel::deliveryAccuracy",
+          "req_id": "IP-08",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "Delivery accuracy shall be within ±5 % for bolus volumes of 1 unit or more. "
+          ],
+          "line": 142
+        },
+        {
+          "role": "usage",
+          "name": "depletionWarning",
+          "short_name": "IP-09",
+          "qualified_name": "AmbulatoryInsulinPumpModel::depletionWarning",
+          "req_id": "IP-09",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The pump shall warn the patient at least 4 hours before the battery or the reservoir is depleted. "
+          ],
+          "line": 151
+        },
+        {
+          "role": "usage",
+          "name": "pairedCommandsOnly",
+          "short_name": "IP-10",
+          "qualified_name": "AmbulatoryInsulinPumpModel::pairedCommandsOnly",
+          "req_id": "IP-10",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "Only paired devices shall be able to send commands to the pump. "
+          ],
+          "line": 160
+        },
+        {
+          "role": "usage",
+          "name": "softwareLifecycleClassC",
+          "short_name": "IP-11",
+          "qualified_name": "AmbulatoryInsulinPumpModel::softwareLifecycleClassC",
+          "req_id": "IP-11",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The pump software shall be developed according to IEC 62304 class C. "
+          ],
+          "line": 164
+        }
+      ],
+      "satisfy": [
+        {
+          "requirement": "AmbulatoryInsulinPumpModel::basalProfile",
+          "requirement_req_id": "IP-01",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "AmbulatoryInsulinPumpModel::InsulinPump::basalDelivery",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "AmbulatoryInsulinPumpModel::BasalDelivery"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "AmbulatoryInsulinPumpModel",
+          "source_text": "satisfy basalProfile by system.pump.basalDelivery;",
+          "line": 169
+        },
+        {
+          "requirement": "AmbulatoryInsulinPumpModel::bolusRequest",
+          "requirement_req_id": "IP-02",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "AmbulatoryInsulinPumpModel::InsulinPump::bolusDelivery",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "AmbulatoryInsulinPumpModel::BolusDelivery"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "AmbulatoryInsulinPumpModel",
+          "source_text": "satisfy bolusRequest by system.pump.bolusDelivery;",
+          "line": 170
+        },
+        {
+          "requirement": "AmbulatoryInsulinPumpModel::glucoseReadingInterval",
+          "requirement_req_id": "IP-03",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "AmbulatoryInsulinPumpModel::InsulinPump::cgmInterface",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "AmbulatoryInsulinPumpModel::CgmInterface"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "AmbulatoryInsulinPumpModel",
+          "source_text": "satisfy glucoseReadingInterval by system.pump.cgmInterface;",
+          "line": 171
+        },
+        {
+          "requirement": "AmbulatoryInsulinPumpModel::basalSuspension",
+          "requirement_req_id": "IP-04",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "AmbulatoryInsulinPumpModel::InsulinPump::basalDelivery",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "AmbulatoryInsulinPumpModel::BasalDelivery"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "AmbulatoryInsulinPumpModel",
+          "source_text": "satisfy basalSuspension by system.pump.basalDelivery;",
+          "line": 172
+        },
+        {
+          "requirement": "AmbulatoryInsulinPumpModel::statusDisplay",
+          "requirement_req_id": "IP-05",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "AmbulatoryInsulinPumpModel::InsulinPump::displayUnit",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "AmbulatoryInsulinPumpModel::DisplayUnit"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "AmbulatoryInsulinPumpModel",
+          "source_text": "satisfy statusDisplay by system.pump.displayUnit;",
+          "line": 173
+        },
+        {
+          "requirement": "AmbulatoryInsulinPumpModel::occlusionDetection",
+          "requirement_req_id": "IP-06",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "AmbulatoryInsulinPumpModel::InsulinPump::occlusionMonitor",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "AmbulatoryInsulinPumpModel::OcclusionMonitor"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "AmbulatoryInsulinPumpModel",
+          "source_text": "satisfy occlusionDetection by system.pump.occlusionMonitor;",
+          "line": 174
+        },
+        {
+          "requirement": "AmbulatoryInsulinPumpModel::singleFaultLimit",
+          "requirement_req_id": "IP-07",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "AmbulatoryInsulinPumpModel::InsulinPump::faultSafety",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "AmbulatoryInsulinPumpModel::FaultSafety"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "AmbulatoryInsulinPumpModel",
+          "source_text": "satisfy singleFaultLimit by system.pump.faultSafety;",
+          "line": 175
+        },
+        {
+          "requirement": "AmbulatoryInsulinPumpModel::deliveryAccuracy",
+          "requirement_req_id": "IP-08",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "AmbulatoryInsulinPumpModel::InsulinPump::bolusDelivery",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "AmbulatoryInsulinPumpModel::BolusDelivery"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "AmbulatoryInsulinPumpModel",
+          "source_text": "satisfy deliveryAccuracy by system.pump.bolusDelivery;",
+          "line": 176
+        },
+        {
+          "requirement": "AmbulatoryInsulinPumpModel::depletionWarning",
+          "requirement_req_id": "IP-09",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "AmbulatoryInsulinPumpModel::InsulinPump::reservoirMonitor",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "AmbulatoryInsulinPumpModel::ReservoirMonitor"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "AmbulatoryInsulinPumpModel",
+          "source_text": "satisfy depletionWarning by system.pump.reservoirMonitor;",
+          "line": 177
+        },
+        {
+          "requirement": "AmbulatoryInsulinPumpModel::pairedCommandsOnly",
+          "requirement_req_id": "IP-10",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "AmbulatoryInsulinPumpModel::InsulinPump::commandSecurity",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "AmbulatoryInsulinPumpModel::CommandSecurity"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "AmbulatoryInsulinPumpModel",
+          "source_text": "satisfy pairedCommandsOnly by system.pump.commandSecurity;",
+          "line": 178
+        },
+        {
+          "requirement": "AmbulatoryInsulinPumpModel::softwareLifecycleClassC",
+          "requirement_req_id": "IP-11",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "AmbulatoryInsulinPumpModel::InsulinPumpSystem::pump",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "AmbulatoryInsulinPumpModel::InsulinPump"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "AmbulatoryInsulinPumpModel",
+          "source_text": "satisfy softwareLifecycleClassC by system.pump;",
+          "line": 179
+        }
+      ],
+      "verify": [
+        {
+          "verification_case": "AmbulatoryInsulinPumpModel::verifyBasalProfile",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "AmbulatoryInsulinPumpModel::basalProfile",
+          "requirement_req_id": "IP-01",
+          "requirement_resolved": true,
+          "source_text": "basalProfile;",
+          "line": 185
+        },
+        {
+          "verification_case": "AmbulatoryInsulinPumpModel::verifyBolusRequest",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "AmbulatoryInsulinPumpModel::bolusRequest",
+          "requirement_req_id": "IP-02",
+          "requirement_resolved": true,
+          "source_text": "bolusRequest;",
+          "line": 192
+        },
+        {
+          "verification_case": "AmbulatoryInsulinPumpModel::verifyGlucoseReadingInterval",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "AmbulatoryInsulinPumpModel::glucoseReadingInterval",
+          "requirement_req_id": "IP-03",
+          "requirement_resolved": true,
+          "source_text": "glucoseReadingInterval;",
+          "line": 199
+        },
+        {
+          "verification_case": "AmbulatoryInsulinPumpModel::verifyBasalSuspension",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "AmbulatoryInsulinPumpModel::basalSuspension",
+          "requirement_req_id": "IP-04",
+          "requirement_resolved": true,
+          "source_text": "basalSuspension;",
+          "line": 206
+        },
+        {
+          "verification_case": "AmbulatoryInsulinPumpModel::verifyStatusDisplay",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "AmbulatoryInsulinPumpModel::statusDisplay",
+          "requirement_req_id": "IP-05",
+          "requirement_resolved": true,
+          "source_text": "statusDisplay;",
+          "line": 213
+        },
+        {
+          "verification_case": "AmbulatoryInsulinPumpModel::verifyOcclusionDetection",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "AmbulatoryInsulinPumpModel::occlusionDetection",
+          "requirement_req_id": "IP-06",
+          "requirement_resolved": true,
+          "source_text": "occlusionDetection;",
+          "line": 220
+        },
+        {
+          "verification_case": "AmbulatoryInsulinPumpModel::verifySingleFaultLimit",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "AmbulatoryInsulinPumpModel::singleFaultLimit",
+          "requirement_req_id": "IP-07",
+          "requirement_resolved": true,
+          "source_text": "singleFaultLimit;",
+          "line": 227
+        },
+        {
+          "verification_case": "AmbulatoryInsulinPumpModel::verifyDeliveryAccuracy",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "AmbulatoryInsulinPumpModel::deliveryAccuracy",
+          "requirement_req_id": "IP-08",
+          "requirement_resolved": true,
+          "source_text": "deliveryAccuracy;",
+          "line": 234
+        },
+        {
+          "verification_case": "AmbulatoryInsulinPumpModel::verifyDepletionWarning",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "AmbulatoryInsulinPumpModel::depletionWarning",
+          "requirement_req_id": "IP-09",
+          "requirement_resolved": true,
+          "source_text": "depletionWarning;",
+          "line": 241
+        },
+        {
+          "verification_case": "AmbulatoryInsulinPumpModel::verifyPairedCommandsOnly",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "AmbulatoryInsulinPumpModel::pairedCommandsOnly",
+          "requirement_req_id": "IP-10",
+          "requirement_resolved": true,
+          "source_text": "pairedCommandsOnly;",
+          "line": 248
+        },
+        {
+          "verification_case": "AmbulatoryInsulinPumpModel::verifySoftwareLifecycleClassC",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "AmbulatoryInsulinPumpModel::softwareLifecycleClassC",
+          "requirement_req_id": "IP-11",
+          "requirement_resolved": true,
+          "source_text": "softwareLifecycleClassC;",
+          "line": 255
+        }
+      ]
+    },
+    "exception": null,
+    "elapsed_ms": 403.541374
+  },
+  "repair_attempts": [
+    {
+      "iteration": 0,
+      "model_path": "results/runs/haiku-5.5/insulin_pump/rep1/single-shot/models/model_v0.sysml",
+      "diagnostics_path": "results/runs/haiku-5.5/insulin_pump/rep1/single-shot/models/model_v0.diagnostics.json",
+      "valid": true,
+      "error_count": 0,
+      "error_signatures": [],
+      "unchanged_from_previous": false,
+      "lost_requirement_ids": [],
+      "note": null
+    }
+  ],
+  "repair_count": 0,
+  "repair_stop_reason": "valid",
+  "traceability": {
+    "analysis_basis": "parser_semantic_model",
+    "rows": [
+      {
+        "requirement_id": "IP-01",
+        "requirement_text": "The pump shall deliver basal insulin according to a programmable 24-hour profile.",
+        "classification": "functional",
+        "model_element": "basalProfile",
+        "satisfied_by": [
+          "InsulinPump::basalDelivery"
+        ],
+        "verified_by": [
+          "verifyBasalProfile"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "IP-02",
+        "requirement_text": "The patient shall be able to request a bolus dose between 0.05 and 25 units.",
+        "classification": "functional",
+        "model_element": "bolusRequest",
+        "satisfied_by": [
+          "InsulinPump::bolusDelivery"
+        ],
+        "verified_by": [
+          "verifyBolusRequest"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "IP-03",
+        "requirement_text": "The pump shall receive glucose readings from the CGM every 5 minutes.",
+        "classification": "functional",
+        "model_element": "glucoseReadingInterval",
+        "satisfied_by": [
+          "InsulinPump::cgmInterface"
+        ],
+        "verified_by": [
+          "verifyGlucoseReadingInterval"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "IP-04",
+        "requirement_text": "The pump shall suspend basal delivery when the CGM glucose value falls below 70 mg/dL.",
+        "classification": "functional",
+        "model_element": "basalSuspension",
+        "satisfied_by": [
+          "InsulinPump::basalDelivery"
+        ],
+        "verified_by": [
+          "verifyBasalSuspension"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "IP-05",
+        "requirement_text": "The pump shall display the remaining insulin, the battery status and the last bolus.",
+        "classification": "functional",
+        "model_element": "statusDisplay",
+        "satisfied_by": [
+          "InsulinPump::displayUnit"
+        ],
+        "verified_by": [
+          "verifyStatusDisplay"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "IP-06",
+        "requirement_text": "The pump shall detect an occlusion and alarm before more than 1 unit of insulin is missed.",
+        "classification": "functional",
+        "model_element": "occlusionDetection",
+        "satisfied_by": [
+          "InsulinPump::occlusionMonitor"
+        ],
+        "verified_by": [
+          "verifyOcclusionDetection"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "IP-07",
+        "requirement_text": "A single fault shall not result in delivery of more than 0.5 units of insulin above the programmed amount.",
+        "classification": "functional",
+        "model_element": "singleFaultLimit",
+        "satisfied_by": [
+          "InsulinPump::faultSafety"
+        ],
+        "verified_by": [
+          "verifySingleFaultLimit"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "IP-08",
+        "requirement_text": "Delivery accuracy shall be within ±5 % for bolus volumes of 1 unit or more.",
+        "classification": "functional",
+        "model_element": "deliveryAccuracy",
+        "satisfied_by": [
+          "InsulinPump::bolusDelivery"
+        ],
+        "verified_by": [
+          "verifyDeliveryAccuracy"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "IP-09",
+        "requirement_text": "The pump shall warn the patient at least 4 hours before the battery or the reservoir is depleted.",
+        "classification": "functional",
+        "model_element": "depletionWarning",
+        "satisfied_by": [
+          "InsulinPump::reservoirMonitor"
+        ],
+        "verified_by": [
+          "verifyDepletionWarning"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "IP-10",
+        "requirement_text": "Only paired devices shall be able to send commands to the pump.",
+        "classification": "functional",
+        "model_element": "pairedCommandsOnly",
+        "satisfied_by": [
+          "InsulinPump::commandSecurity"
+        ],
+        "verified_by": [
+          "verifyPairedCommandsOnly"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "IP-11",
+        "requirement_text": "The pump software shall be developed according to IEC 62304 class C.",
+        "classification": "functional",
+        "model_element": "softwareLifecycleClassC",
+        "satisfied_by": [
+          "InsulinPumpSystem::pump"
+        ],
+        "verified_by": [
+          "verifySoftwareLifecycleClassC"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      }
+    ],
+    "issues": [],
+    "satisfaction_coverage": 1.0,
+    "verification_coverage": 1.0,
+    "requirement_element_coverage": 1.0,
+    "n_requirements": 11,
+    "note": "Coverage measures the *existence* of well-formed, resolved links in the parsed model. It does not establish that a link is semantically correct, and a modeled verification case does not mean the real system has passed verification."
+  },
+  "llm_calls": [
+    {
+      "stage": "single_shot",
+      "provider": "claude-cli",
+      "model": "claude-haiku-5-5",
+      "input_tokens": 2,
+      "output_tokens": 12007,
+      "cache_read_tokens": 3075,
+      "cache_write_tokens": 1559,
+      "cost_usd": 0.00634625,
+      "latency_s": 47.012,
+      "prompt_path": "results/runs/haiku-5.5/insulin_pump/rep1/single-shot/llm/01_single_shot.prompt.md",
+      "response_path": "results/runs/haiku-5.5/insulin_pump/rep1/single-shot/llm/01_single_shot.response.md",
+      "error": null
+    }
+  ],
+  "errors": [],
+  "elapsed_s": 48.176
+}

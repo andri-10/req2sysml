@@ -1,0 +1,4023 @@
+{
+  "run_id": "haiku-5.5-noguide/adaptive_cruise_control/rep1/agentic",
+  "started_at": "2026-12-22T17:25:31.637374+00:00",
+  "finished_at": "2026-12-22T18:27:40+0100",
+  "strategy": "agentic",
+  "config": {
+    "llm": {
+      "provider": "claude-cli",
+      "model": "claude-haiku-5-5",
+      "temperature": 0.0,
+      "max_tokens": 16000,
+      "timeout_s": 900.0,
+      "base_url": null,
+      "max_retries": 2,
+      "input_price_per_mtok": null,
+      "output_price_per_mtok": null
+    },
+    "pipeline": {
+      "strategy": "agentic",
+      "max_repairs": 5,
+      "separate_classification": true,
+      "repeated_error_patience": 2,
+      "max_document_chars": 60000,
+      "syntax_guide": false
+    },
+    "validator": {
+      "kind": "pilot",
+      "pilot_version": "0.64.0",
+      "pilot_release": "2026-10",
+      "home": "~/.cache/req2sysml/pilot-0.64.0",
+      "java": "java",
+      "javac": "javac",
+      "timeout_s": 120.0,
+      "jvm_args": [
+        "-Xmx2g"
+      ]
+    },
+    "output_dir": "results/runs",
+    "log_level": "INFO",
+    "llm_resolved": {
+      "provider": "claude-cli",
+      "model": "claude-haiku-5-5",
+      "temperature": 0.0,
+      "max_tokens": 16000
+    }
+  },
+  "stage": "done",
+  "stage_history": [
+    {
+      "stage": "ingest",
+      "started": 1797960331.6374683,
+      "elapsed_s": 0.0,
+      "blocks": 12
+    },
+    {
+      "stage": "extract",
+      "started": 1797960331.637895,
+      "elapsed_s": 25.625,
+      "requirements": 10
+    },
+    {
+      "stage": "classify",
+      "started": 1797960357.2635138,
+      "elapsed_s": 8.305,
+      "separate_pass": true
+    },
+    {
+      "stage": "architect",
+      "started": 1797960365.5685713,
+      "elapsed_s": 43.039,
+      "components": 7
+    },
+    {
+      "stage": "generate",
+      "started": 1797960408.6073134,
+      "elapsed_s": 51.122,
+      "lines": 219
+    },
+    {
+      "stage": "validate",
+      "started": 1797960459.729165,
+      "elapsed_s": 0.382,
+      "valid": true,
+      "errors": 0
+    },
+    {
+      "stage": "repair",
+      "started": 1797960460.111996,
+      "elapsed_s": 0.0,
+      "repairs": 0,
+      "stop_reason": "valid"
+    },
+    {
+      "stage": "trace",
+      "started": 1797960460.1130538,
+      "elapsed_s": 0.001,
+      "satisfaction": 1.0,
+      "verification": 1.0
+    },
+    {
+      "stage": "report",
+      "started": 1797960460.121246,
+      "elapsed_s": 0.0
+    }
+  ],
+  "document": {
+    "path": "benchmarks/datasets/adaptive_cruise_control/requirements.md",
+    "name": "requirements.md",
+    "format": "markdown",
+    "text": "# Adaptive Cruise Control Function - Requirements\n\nAdaptive cruise control (ACC) keeps a driver-selected speed and automatically maintains a safe distance to the vehicle ahead. The powertrain and brake systems are existing vehicle systems.\n\n## 1. Background\n\nThe function is intended for highways and rural roads.\n\n## 2. Functional requirements\n\n- **ACC-01**: The driver shall be able to activate ACC and set a target speed between 30 and 180 km/h.\n- **ACC-02**: ACC shall maintain the set speed when no vehicle is detected ahead.\n- **ACC-03**: ACC shall detect a preceding vehicle in the same lane up to 150 m ahead.\n- **ACC-04**: ACC shall adjust the vehicle speed to keep the time gap selected by the driver to the preceding vehicle.\n- **ACC-05**: The driver shall be able to select one of three time gaps: 1.0 s, 1.5 s or 2.0 s.\n- **ACC-06**: ACC shall deactivate immediately when the driver presses the brake pedal.\n- **ACC-07**: ACC shall warn the driver acoustically and visually when the required deceleration exceeds the ACC braking limit.\n\n## 3. Non-functional requirements\n\n- **ACC-08**: The deceleration commanded by ACC shall not exceed 3.5 m/s².\n- **ACC-09**: The ACC function shall be developed according to ISO 26262 ASIL B.\n- **ACC-10**: ACC shall react to a cut-in vehicle within 300 ms of its detection.\n",
+    "blocks": [
+      {
+        "text": "Adaptive cruise control (ACC) keeps a driver-selected speed and automatically maintains a safe distance to the vehicle ahead. The powertrain and brake systems are existing vehicle systems.",
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "Adaptive Cruise Control Function - Requirements",
+          "line_start": 3,
+          "line_end": 3
+        },
+        "candidate_id": null
+      },
+      {
+        "text": "The function is intended for highways and rural roads.",
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "1. Background",
+          "line_start": 7,
+          "line_end": 7
+        },
+        "candidate_id": null
+      },
+      {
+        "text": "- **ACC-01**: The driver shall be able to activate ACC and set a target speed between 30 and 180 km/h.",
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "2. Functional requirements",
+          "line_start": 11,
+          "line_end": 11
+        },
+        "candidate_id": "ACC-01"
+      },
+      {
+        "text": "- **ACC-02**: ACC shall maintain the set speed when no vehicle is detected ahead.",
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "2. Functional requirements",
+          "line_start": 12,
+          "line_end": 12
+        },
+        "candidate_id": "ACC-02"
+      },
+      {
+        "text": "- **ACC-03**: ACC shall detect a preceding vehicle in the same lane up to 150 m ahead.",
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "2. Functional requirements",
+          "line_start": 13,
+          "line_end": 13
+        },
+        "candidate_id": "ACC-03"
+      },
+      {
+        "text": "- **ACC-04**: ACC shall adjust the vehicle speed to keep the time gap selected by the driver to the preceding vehicle.",
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "2. Functional requirements",
+          "line_start": 14,
+          "line_end": 14
+        },
+        "candidate_id": "ACC-04"
+      },
+      {
+        "text": "- **ACC-05**: The driver shall be able to select one of three time gaps: 1.0 s, 1.5 s or 2.0 s.",
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "2. Functional requirements",
+          "line_start": 15,
+          "line_end": 15
+        },
+        "candidate_id": "ACC-05"
+      },
+      {
+        "text": "- **ACC-06**: ACC shall deactivate immediately when the driver presses the brake pedal.",
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "2. Functional requirements",
+          "line_start": 16,
+          "line_end": 16
+        },
+        "candidate_id": "ACC-06"
+      },
+      {
+        "text": "- **ACC-07**: ACC shall warn the driver acoustically and visually when the required deceleration exceeds the ACC braking limit.",
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "2. Functional requirements",
+          "line_start": 17,
+          "line_end": 17
+        },
+        "candidate_id": "ACC-07"
+      },
+      {
+        "text": "- **ACC-08**: The deceleration commanded by ACC shall not exceed 3.5 m/s².",
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "3. Non-functional requirements",
+          "line_start": 21,
+          "line_end": 21
+        },
+        "candidate_id": "ACC-08"
+      },
+      {
+        "text": "- **ACC-09**: The ACC function shall be developed according to ISO 26262 ASIL B.",
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "3. Non-functional requirements",
+          "line_start": 22,
+          "line_end": 22
+        },
+        "candidate_id": "ACC-09"
+      },
+      {
+        "text": "- **ACC-10**: ACC shall react to a cut-in vehicle within 300 ms of its detection.",
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "3. Non-functional requirements",
+          "line_start": 23,
+          "line_end": 23
+        },
+        "candidate_id": "ACC-10"
+      }
+    ],
+    "page_count": null,
+    "sha256": "a523aa8e4846bba8d7570cdb9ea45dd790eb48af7415bb79b33df056804ff11e"
+  },
+  "requirements": {
+    "document": "requirements.md",
+    "requirements": [
+      {
+        "id": "ACC-01",
+        "id_from_source": true,
+        "original_text": "The driver shall be able to activate ACC and set a target speed between 30 and 180 km/h.",
+        "normalized_text": "The ACC shall allow the driver to activate ACC and set a target speed from 30 km/h to 180 km/h.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "2. Functional requirements",
+          "line_start": 11,
+          "line_end": 11
+        },
+        "constraints": [
+          {
+            "parameter": "target speed",
+            "operator": ">=",
+            "value": "30",
+            "unit": "km/h",
+            "source_quote": "set a target speed between 30 and 180 km/h",
+            "verified_in_source": true
+          },
+          {
+            "parameter": "target speed",
+            "operator": "<=",
+            "value": "180",
+            "unit": "km/h",
+            "source_quote": "set a target speed between 30 and 180 km/h",
+            "verified_in_source": true
+          }
+        ],
+        "acceptance_criteria": [],
+        "ambiguity": [],
+        "confidence": 0.95,
+        "inferred_notes": []
+      },
+      {
+        "id": "ACC-02",
+        "id_from_source": true,
+        "original_text": "ACC shall maintain the set speed when no vehicle is detected ahead.",
+        "normalized_text": "The ACC shall maintain the set speed when no preceding vehicle is detected ahead.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "2. Functional requirements",
+          "line_start": 12,
+          "line_end": 12
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [
+          "'ahead' has no stated detection distance in this requirement; the detection range is only given in ACC-03"
+        ],
+        "confidence": 0.9,
+        "inferred_notes": []
+      },
+      {
+        "id": "ACC-03",
+        "id_from_source": true,
+        "original_text": "ACC shall detect a preceding vehicle in the same lane up to 150 m ahead.",
+        "normalized_text": "The ACC shall detect a preceding vehicle in the same lane at distances up to 150 m ahead.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "2. Functional requirements",
+          "line_start": 13,
+          "line_end": 13
+        },
+        "constraints": [
+          {
+            "parameter": "detection distance ahead",
+            "operator": "<=",
+            "value": "150",
+            "unit": "m",
+            "source_quote": "detect a preceding vehicle in the same lane up to 150 m ahead",
+            "verified_in_source": true
+          }
+        ],
+        "acceptance_criteria": [],
+        "ambiguity": [
+          "'up to 150 m' does not state whether 150 m is a minimum or maximum detection range; '<=' is a reading of 'up to'"
+        ],
+        "confidence": 0.85,
+        "inferred_notes": []
+      },
+      {
+        "id": "ACC-04",
+        "id_from_source": true,
+        "original_text": "ACC shall adjust the vehicle speed to keep the time gap selected by the driver to the preceding vehicle.",
+        "normalized_text": "The ACC shall adjust the vehicle speed to maintain the driver-selected time gap to the preceding vehicle.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "2. Functional requirements",
+          "line_start": 14,
+          "line_end": 14
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [
+          "no tolerance or accuracy is stated for maintaining the time gap"
+        ],
+        "confidence": 0.9,
+        "inferred_notes": [
+          "Selectable time gap values are defined in ACC-05."
+        ]
+      },
+      {
+        "id": "ACC-05",
+        "id_from_source": true,
+        "original_text": "The driver shall be able to select one of three time gaps: 1.0 s, 1.5 s or 2.0 s.",
+        "normalized_text": "The ACC shall allow the driver to select one of three time gaps: 1.0 s, 1.5 s or 2.0 s.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "2. Functional requirements",
+          "line_start": 15,
+          "line_end": 15
+        },
+        "constraints": [
+          {
+            "parameter": "selectable time gap",
+            "operator": "in",
+            "value": "1.0, 1.5, 2.0",
+            "unit": "s",
+            "source_quote": "select one of three time gaps: 1.0 s, 1.5 s or 2.0 s",
+            "verified_in_source": false
+          }
+        ],
+        "acceptance_criteria": [],
+        "ambiguity": [],
+        "confidence": 0.95,
+        "inferred_notes": [
+          "constraint 'selectable time gap in 1.0, 1.5, 2.0 s' not found verbatim in the source"
+        ]
+      },
+      {
+        "id": "ACC-06",
+        "id_from_source": true,
+        "original_text": "ACC shall deactivate immediately when the driver presses the brake pedal.",
+        "normalized_text": "The ACC shall deactivate when the driver presses the brake pedal.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "2. Functional requirements",
+          "line_start": 16,
+          "line_end": 16
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [
+          "vague term 'immediately' has no measurable response time"
+        ],
+        "confidence": 0.9,
+        "inferred_notes": []
+      },
+      {
+        "id": "ACC-07",
+        "id_from_source": true,
+        "original_text": "ACC shall warn the driver acoustically and visually when the required deceleration exceeds the ACC braking limit.",
+        "normalized_text": "The ACC shall warn the driver acoustically and visually when the required deceleration exceeds the ACC braking limit.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "2. Functional requirements",
+          "line_start": 17,
+          "line_end": 17
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [
+          "'ACC braking limit' is not given a value in this requirement",
+          "timing of the acoustic and visual warning is not specified"
+        ],
+        "confidence": 0.85,
+        "inferred_notes": [
+          "The relationship between the 'ACC braking limit' and the deceleration limit in ACC-08 is not stated in the source."
+        ]
+      },
+      {
+        "id": "ACC-08",
+        "id_from_source": true,
+        "original_text": "The deceleration commanded by ACC shall not exceed 3.5 m/s².",
+        "normalized_text": "The ACC shall command a deceleration that does not exceed 3.5 m/s².",
+        "type": "non-functional",
+        "subtype": "safety",
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "3. Non-functional requirements",
+          "line_start": 21,
+          "line_end": 21
+        },
+        "constraints": [
+          {
+            "parameter": "commanded deceleration",
+            "operator": "<=",
+            "value": "3.5",
+            "unit": "m/s²",
+            "source_quote": "The deceleration commanded by ACC shall not exceed 3.5 m/s²",
+            "verified_in_source": true
+          }
+        ],
+        "acceptance_criteria": [],
+        "ambiguity": [],
+        "confidence": 0.9,
+        "inferred_notes": []
+      },
+      {
+        "id": "ACC-09",
+        "id_from_source": true,
+        "original_text": "The ACC function shall be developed according to ISO 26262 ASIL B.",
+        "normalized_text": "The ACC function shall be developed according to ISO 26262 at ASIL B.",
+        "type": "non-functional",
+        "subtype": "compliance",
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "3. Non-functional requirements",
+          "line_start": 22,
+          "line_end": 22
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [
+          "the source does not specify which ISO 26262 work products or evidence are required to demonstrate ASIL B compliance"
+        ],
+        "confidence": 0.9,
+        "inferred_notes": []
+      },
+      {
+        "id": "ACC-10",
+        "id_from_source": true,
+        "original_text": "ACC shall react to a cut-in vehicle within 300 ms of its detection.",
+        "normalized_text": "The ACC shall react to a cut-in vehicle within 300 ms of its detection.",
+        "type": "non-functional",
+        "subtype": "performance",
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "3. Non-functional requirements",
+          "line_start": 23,
+          "line_end": 23
+        },
+        "constraints": [
+          {
+            "parameter": "reaction time after cut-in vehicle detection",
+            "operator": "<=",
+            "value": "300",
+            "unit": "ms",
+            "source_quote": "react to a cut-in vehicle within 300 ms of its detection",
+            "verified_in_source": true
+          }
+        ],
+        "acceptance_criteria": [],
+        "ambiguity": [
+          "'react' is not defined; the observable reaction expected of ACC is not specified"
+        ],
+        "confidence": 0.9,
+        "inferred_notes": []
+      }
+    ],
+    "notes": [
+      "Blocks B1 and B2 (title, introduction, background) are context and were not extracted as requirements.",
+      "Requirements ACC-01 to ACC-10 are numbered in the source; the document has no gaps in numbering.",
+      "The document contains no explicit acceptance criteria section; acceptance_criteria arrays are therefore empty.",
+      "ACC-07 refers to an 'ACC braking limit' that is not quantified in the document; ACC-08 gives a deceleration limit of 3.5 m/s² for commanded deceleration, but the source does not state that these are the same limit.",
+      "ACC-03 ('up to 150 m') is ambiguous as to whether 150 m is a minimum or maximum detection range.",
+      "Several requirements use undefined or unmeasured terms ('immediately' in ACC-06, 'react' in ACC-10, 'acoustically and visually' timing in ACC-07) that should be clarified before verification."
+    ]
+  },
+  "architecture": {
+    "system_name": "AdaptiveCruiseControl",
+    "description": "The AdaptiveCruiseControl system provides longitudinal speed control for the ego vehicle. It lets the driver activate the function and set a target speed between 30 and 180 km/h, and select one of three time gaps (1.0 s, 1.5 s or 2.0 s). Without a preceding vehicle, it holds the set speed. With a preceding vehicle detected in the same lane up to 150 m ahead, it adjusts speed to maintain the selected time gap. It deactivates on brake pedal input, limits commanded deceleration to 3.5 m/s², warns the driver when the required deceleration exceeds the ACC braking limit, and reacts to cut-in vehicles within 300 ms of detection. The logical architecture separates the human-machine interface, forward target detection and the longitudinal control logic, and treats the brake system, brake pedal sensing and vehicle bus as external interfaces.",
+    "boundary": [
+      "Inside: AccController (longitudinal control logic, deactivation, deceleration limiting, cut-in reaction)",
+      "Inside: ForwardTargetDetector (same-lane preceding and cut-in vehicle detection up to 150 m)",
+      "Inside: AccHmi (driver activation, set speed, time gap selection, acoustic and visual warnings)",
+      "Outside: Driver (human actor who operates the HMI and supervises the function)",
+      "Outside: VehicleBrakeSystem (executes the commanded deceleration)",
+      "Outside: BrakePedalSensor (provides the brake pedal state)",
+      "Outside: VehicleBus (provides ego vehicle speed and related state)",
+      "Outside: Powertrain and engine control, steering, and the perception hardware implementation details beyond the target data interface"
+    ],
+    "components": [
+      {
+        "name": "AccController",
+        "usage_name": "accController",
+        "description": "Core longitudinal controller. Computes the speed and deceleration commands to hold the set speed or the selected time gap, applies the 3.5 m/s² deceleration limit, deactivates on brake pedal input, detects when the required deceleration exceeds the ACC braking limit, and reacts to cut-in vehicles.",
+        "parent": null,
+        "ports": [
+          {
+            "name": "driverCmdIn",
+            "port_type": "DriverCommandPort",
+            "direction": "in",
+            "items": [
+              "DriverCommand"
+            ]
+          },
+          {
+            "name": "targetIn",
+            "port_type": "TargetDataPort",
+            "direction": "in",
+            "items": [
+              "TargetVehicleData"
+            ]
+          },
+          {
+            "name": "egoStateIn",
+            "port_type": "EgoStatePort",
+            "direction": "in",
+            "items": [
+              "EgoVehicleState"
+            ]
+          },
+          {
+            "name": "brakePedalIn",
+            "port_type": "BrakePedalPort",
+            "direction": "in",
+            "items": [
+              "BrakePedalState"
+            ]
+          },
+          {
+            "name": "decelCmdOut",
+            "port_type": "DecelerationCommandPort",
+            "direction": "out",
+            "items": [
+              "DecelerationCommand"
+            ]
+          },
+          {
+            "name": "warningOut",
+            "port_type": "WarningPort",
+            "direction": "out",
+            "items": [
+              "WarningMessage"
+            ]
+          }
+        ],
+        "attributes": [
+          {
+            "name": "maxCommandedDeceleration",
+            "type": "Real",
+            "value": "3.5",
+            "unit": "m/s²",
+            "source_requirement": "ACC-08"
+          },
+          {
+            "name": "cutInReactionTimeLimit",
+            "type": "DurationValue",
+            "value": "300",
+            "unit": "ms",
+            "source_requirement": "ACC-10"
+          }
+        ],
+        "multiplicity": null,
+        "external": false
+      },
+      {
+        "name": "ForwardTargetDetector",
+        "usage_name": "forwardTargetDetector",
+        "description": "Detects vehicles in the ego lane ahead, including cut-in vehicles, and provides their relative range and speed to the controller. Detection range is limited to 150 m.",
+        "parent": null,
+        "ports": [
+          {
+            "name": "targetOut",
+            "port_type": "TargetDataPort",
+            "direction": "out",
+            "items": [
+              "TargetVehicleData"
+            ]
+          }
+        ],
+        "attributes": [
+          {
+            "name": "detectionRangeMax",
+            "type": "Real",
+            "value": "150",
+            "unit": "m",
+            "source_requirement": "ACC-03"
+          }
+        ],
+        "multiplicity": null,
+        "external": false
+      },
+      {
+        "name": "AccHmi",
+        "usage_name": "accHmi",
+        "description": "Driver interface. Accepts activation, set speed in the 30 to 180 km/h range, and time gap selection among 1.0, 1.5 and 2.0 s. Presents acoustic and visual warnings from the controller.",
+        "parent": null,
+        "ports": [
+          {
+            "name": "driverCmdOut",
+            "port_type": "DriverCommandPort",
+            "direction": "out",
+            "items": [
+              "DriverCommand"
+            ]
+          },
+          {
+            "name": "warningIn",
+            "port_type": "WarningPort",
+            "direction": "in",
+            "items": [
+              "WarningMessage"
+            ]
+          }
+        ],
+        "attributes": [
+          {
+            "name": "setSpeedMin",
+            "type": "Real",
+            "value": "30",
+            "unit": "km/h",
+            "source_requirement": "ACC-01"
+          },
+          {
+            "name": "setSpeedMax",
+            "type": "Real",
+            "value": "180",
+            "unit": "km/h",
+            "source_requirement": "ACC-01"
+          },
+          {
+            "name": "selectableTimeGaps",
+            "type": "String",
+            "value": "1.0, 1.5, 2.0",
+            "unit": "s",
+            "source_requirement": "ACC-05"
+          }
+        ],
+        "multiplicity": null,
+        "external": false
+      },
+      {
+        "name": "Driver",
+        "usage_name": "driver",
+        "description": "Vehicle driver who activates the ACC, sets the target speed and time gap, responds to warnings, and can override the function with the brake pedal.",
+        "parent": null,
+        "ports": [],
+        "attributes": [],
+        "multiplicity": null,
+        "external": true
+      },
+      {
+        "name": "VehicleBrakeSystem",
+        "usage_name": "vehicleBrakeSystem",
+        "description": "External brake actuation system that executes the deceleration commanded by the ACC controller.",
+        "parent": null,
+        "ports": [
+          {
+            "name": "decelCmdIn",
+            "port_type": "DecelerationCommandPort",
+            "direction": "in",
+            "items": [
+              "DecelerationCommand"
+            ]
+          }
+        ],
+        "attributes": [],
+        "multiplicity": null,
+        "external": true
+      },
+      {
+        "name": "BrakePedalSensor",
+        "usage_name": "brakePedalSensor",
+        "description": "External sensor that reports brake pedal application to the ACC controller.",
+        "parent": null,
+        "ports": [
+          {
+            "name": "brakePedalOut",
+            "port_type": "BrakePedalPort",
+            "direction": "out",
+            "items": [
+              "BrakePedalState"
+            ]
+          }
+        ],
+        "attributes": [],
+        "multiplicity": null,
+        "external": true
+      },
+      {
+        "name": "VehicleBus",
+        "usage_name": "vehicleBus",
+        "description": "External in-vehicle network providing ego vehicle speed and related state.",
+        "parent": null,
+        "ports": [
+          {
+            "name": "egoStateOut",
+            "port_type": "EgoStatePort",
+            "direction": "out",
+            "items": [
+              "EgoVehicleState"
+            ]
+          }
+        ],
+        "attributes": [],
+        "multiplicity": null,
+        "external": true
+      }
+    ],
+    "port_types": [
+      "DriverCommandPort",
+      "TargetDataPort",
+      "EgoStatePort",
+      "BrakePedalPort",
+      "DecelerationCommandPort",
+      "WarningPort"
+    ],
+    "interfaces": [],
+    "connections": [
+      {
+        "name": "driverCommand",
+        "source": "accHmi.driverCmdOut",
+        "target": "accController.driverCmdIn",
+        "interface": null,
+        "description": "Driver activation, set speed and time gap selection sent to the controller."
+      },
+      {
+        "name": "warningToHmi",
+        "source": "accController.warningOut",
+        "target": "accHmi.warningIn",
+        "interface": null,
+        "description": "Deceleration-limit warning request presented as acoustic and visual warning."
+      },
+      {
+        "name": "targetData",
+        "source": "forwardTargetDetector.targetOut",
+        "target": "accController.targetIn",
+        "interface": null,
+        "description": "Same-lane preceding and cut-in vehicle data for gap control and cut-in reaction."
+      },
+      {
+        "name": "egoState",
+        "source": "vehicleBus.egoStateOut",
+        "target": "accController.egoStateIn",
+        "interface": null,
+        "description": "Ego vehicle speed used for set speed and time gap control."
+      },
+      {
+        "name": "brakePedalState",
+        "source": "brakePedalSensor.brakePedalOut",
+        "target": "accController.brakePedalIn",
+        "interface": null,
+        "description": "Brake pedal state used to deactivate the ACC."
+      },
+      {
+        "name": "decelCommand",
+        "source": "accController.decelCmdOut",
+        "target": "vehicleBrakeSystem.decelCmdIn",
+        "interface": null,
+        "description": "Deceleration command limited to 3.5 m/s² sent to the brake system."
+      }
+    ],
+    "allocations": [
+      {
+        "requirement_id": "ACC-01",
+        "components": [
+          "accHmi"
+        ],
+        "rationale": "The driver activates the ACC and sets the target speed through the HMI, which enforces the 30 to 180 km/h range."
+      },
+      {
+        "requirement_id": "ACC-02",
+        "components": [
+          "accController"
+        ],
+        "rationale": "Speed hold without a preceding vehicle is a longitudinal control function of the controller."
+      },
+      {
+        "requirement_id": "ACC-03",
+        "components": [
+          "forwardTargetDetector"
+        ],
+        "rationale": "Same-lane preceding vehicle detection up to 150 m is performed by the forward target detector."
+      },
+      {
+        "requirement_id": "ACC-04",
+        "components": [
+          "accController"
+        ],
+        "rationale": "Time gap control computes the speed adjustment that maintains the selected gap to the preceding vehicle."
+      },
+      {
+        "requirement_id": "ACC-05",
+        "components": [
+          "accHmi"
+        ],
+        "rationale": "Time gap selection among 1.0, 1.5 and 2.0 s is a driver input realised by the HMI."
+      },
+      {
+        "requirement_id": "ACC-06",
+        "components": [
+          "accController"
+        ],
+        "rationale": "Deactivation on brake pedal press is decided by the controller from the brake pedal state."
+      },
+      {
+        "requirement_id": "ACC-07",
+        "components": [
+          "accHmi"
+        ],
+        "rationale": "Acoustic and visual driver warnings are output by the HMI on request from the controller."
+      },
+      {
+        "requirement_id": "ACC-08",
+        "components": [
+          "accController"
+        ],
+        "rationale": "The controller computes the deceleration command and enforces the 3.5 m/s² upper bound before output."
+      },
+      {
+        "requirement_id": "ACC-09",
+        "components": [
+          "accController"
+        ],
+        "rationale": "The ISO 26262 ASIL B development applies to the function realised by the controller, the safety-relevant control element."
+      },
+      {
+        "requirement_id": "ACC-10",
+        "components": [
+          "accController"
+        ],
+        "rationale": "Cut-in reaction logic in the controller must respond within 300 ms of detection from the target data."
+      }
+    ],
+    "verifications": [
+      {
+        "name": "activationAndSetSpeedTest",
+        "requirement_ids": [
+          "ACC-01"
+        ],
+        "method": "test",
+        "description": "Verify activation and set speed selection at the lower limit (30 km/h), upper limit (180 km/h) and values outside the range on the HMI."
+      },
+      {
+        "name": "speedHoldTest",
+        "requirement_ids": [
+          "ACC-02"
+        ],
+        "method": "test",
+        "description": "On a clear road with no preceding vehicle, verify the ego speed converges to and holds the set speed."
+      },
+      {
+        "name": "detectionRangeTest",
+        "requirement_ids": [
+          "ACC-03"
+        ],
+        "method": "test",
+        "description": "Place a same-lane target at known distances up to 150 m and verify detection; confirm no detection of targets in other lanes."
+      },
+      {
+        "name": "timeGapControlTest",
+        "requirement_ids": [
+          "ACC-04"
+        ],
+        "method": "test",
+        "description": "Follow a preceding vehicle with each selected time gap and verify the achieved gap matches the selection within tolerance."
+      },
+      {
+        "name": "timeGapSelectionInspection",
+        "requirement_ids": [
+          "ACC-05"
+        ],
+        "method": "inspection",
+        "description": "Inspect the HMI design and software to confirm exactly three time gap options (1.0, 1.5, 2.0 s) are selectable."
+      },
+      {
+        "name": "brakeDeactivationTest",
+        "requirement_ids": [
+          "ACC-06"
+        ],
+        "method": "test",
+        "description": "With ACC active, apply the brake pedal and verify the ACC deactivates."
+      },
+      {
+        "name": "decelerationWarningTest",
+        "requirement_ids": [
+          "ACC-07"
+        ],
+        "method": "test",
+        "description": "Simulate a required deceleration above the ACC braking limit and verify the acoustic and visual warnings are issued."
+      },
+      {
+        "name": "decelerationLimitAnalysis",
+        "requirement_ids": [
+          "ACC-08"
+        ],
+        "method": "analysis",
+        "description": "Analyse the controller deceleration command path and verify by bench and simulation tests that the commanded deceleration never exceeds 3.5 m/s²."
+      },
+      {
+        "name": "iso26262ComplianceInspection",
+        "requirement_ids": [
+          "ACC-09"
+        ],
+        "method": "inspection",
+        "description": "Audit the safety plan, ASIL B work products and safety case against ISO 26262 for the ACC function."
+      },
+      {
+        "name": "cutInReactionTimingTest",
+        "requirement_ids": [
+          "ACC-10"
+        ],
+        "method": "test",
+        "description": "Inject a cut-in target scenario and measure the time from detection to controller reaction; verify it is 300 ms or less."
+      }
+    ],
+    "assumptions": [
+      "Ego vehicle speed is provided by the VehicleBus; the ACC does not measure wheel speed itself.",
+      "Brake pedal state is provided by an existing sensor; the ACC does not own the pedal sensing hardware.",
+      "The VehicleBrakeSystem accepts a deceleration request and executes it; the ACC does not model brake hydraulics.",
+      "The ACC does not command acceleration above the driver set speed, and acceleration limits are not specified in the requirements.",
+      "Forward target detection is a single sensor-fusion element; the sensor technology (radar, camera or both) is not specified.",
+      "Cut-in detection is derived from the same target data stream used for preceding vehicle tracking.",
+      "The ACC braking limit used for the ACC-07 warning equals the 3.5 m/s² bound from ACC-08.",
+      "Set speed and time gap selections are retained by the HMI or controller across ignition cycles only if the implementation chooses to do so; this is not specified.",
+      "Driver override by accelerator pedal or steering is not specified and is not modelled.",
+      "The ISO 26262 ASIL B decomposition across components is not specified; the controller is assumed to be the primary safety element.",
+      "Multiple simultaneous targets are handled by the detector and controller; the requirement set does not state a target selection policy.",
+      "Sensor and controller timing budgets are assumed to be allocated so the 300 ms cut-in reaction includes detection-to-command latency."
+    ]
+  },
+  "current_model": "package AdaptiveCruiseControlModel {\n\tdoc /* SysML v2 model of the AdaptiveCruiseControl (ACC) system: structure, interfaces, requirements, allocations and verification. */\n\n\tprivate import ScalarValues::*;\n\n\t// ---------------- Items ----------------\n\titem def DriverCommand;\n\titem def TargetVehicleData;\n\titem def EgoVehicleState;\n\titem def BrakePedalState;\n\titem def DecelerationCommand;\n\titem def WarningMessage;\n\n\t// ---------------- Port definitions ----------------\n\tport def DriverCommandPort { out item driverCommand : DriverCommand; }\n\tport def TargetDataPort { out item targetData : TargetVehicleData; }\n\tport def EgoStatePort { out item egoState : EgoVehicleState; }\n\tport def BrakePedalPort { out item brakePedalState : BrakePedalState; }\n\tport def DecelerationCommandPort { out item decelCommand : DecelerationCommand; }\n\tport def WarningPort { out item warning : WarningMessage; }\n\n\t// ---------------- Part definitions: internal components ----------------\n\tpart def AccHmi {\n\t\tattribute setSpeedMin : Real = 30;    // km/h\n\t\tattribute setSpeedMax : Real = 180;   // km/h\n\t\tattribute timeGap1 : Real = 1.0;      // s\n\t\tattribute timeGap2 : Real = 1.5;      // s\n\t\tattribute timeGap3 : Real = 2.0;      // s\n\n\t\tport driverCmdOut : DriverCommandPort;\n\t\tport warningIn : ~WarningPort;\n\t}\n\n\tpart def ForwardTargetDetector {\n\t\tattribute detectionRangeMax : Real = 150;   // m\n\n\t\tport targetOut : TargetDataPort;\n\t}\n\n\tpart def AccController {\n\t\tattribute maxCommandedDeceleration : Real = 3.5;   // m/s^2\n\t\tattribute cutInReactionTimeLimit : Real = 300;     // ms\n\n\t\tport driverCmdIn : ~DriverCommandPort;\n\t\tport targetIn : ~TargetDataPort;\n\t\tport egoStateIn : ~EgoStatePort;\n\t\tport brakePedalIn : ~BrakePedalPort;\n\t\tport decelCmdOut : DecelerationCommandPort;\n\t\tport warningOut : WarningPort;\n\t}\n\n\t// ---------------- Part definitions: external elements ----------------\n\tpart def Driver;\n\n\tpart def VehicleBrakeSystem {\n\t\tport decelCmdIn : ~DecelerationCommandPort;\n\t}\n\n\tpart def BrakePedalSensor {\n\t\tport brakePedalOut : BrakePedalPort;\n\t}\n\n\tpart def VehicleBus {\n\t\tport egoStateOut : EgoStatePort;\n\t}\n\n\t// ---------------- System ----------------\n\tpart def AdaptiveCruiseControlSystem {\n\t\tpart accHmi : AccHmi;\n\t\tpart forwardTargetDetector : ForwardTargetDetector;\n\t\tpart accController : AccController;\n\n\t\tpart driver : Driver;\n\t\tpart vehicleBrakeSystem : VehicleBrakeSystem;\n\t\tpart brakePedalSensor : BrakePedalSensor;\n\t\tpart vehicleBus : VehicleBus;\n\n\t\tconnection driverCommand connect accHmi.driverCmdOut to accController.driverCmdIn;\n\t\tconnection warningToHmi connect accController.warningOut to accHmi.warningIn;\n\t\tconnection targetData connect forwardTargetDetector.targetOut to accController.targetIn;\n\t\tconnection egoState connect vehicleBus.egoStateOut to accController.egoStateIn;\n\t\tconnection brakePedalState connect brakePedalSensor.brakePedalOut to accController.brakePedalIn;\n\t\tconnection decelCommand connect accController.decelCmdOut to vehicleBrakeSystem.decelCmdIn;\n\t}\n\n\tpart adaptiveCruiseControlSystem : AdaptiveCruiseControlSystem;\n\n\t// ---------------- Requirements ----------------\n\trequirement <'ACC-01'> activateAndSetTargetSpeed {\n\t\tdoc /* The driver shall be able to activate ACC and set a target speed between 30 and 180 km/h. */\n\t\tsubject hmi : AccHmi;\n\t\tattribute targetSpeed : Real;\n\t\trequire constraint { targetSpeed >= hmi.setSpeedMin and targetSpeed <= hmi.setSpeedMax }\n\t}\n\n\trequirement <'ACC-02'> speedHoldWithoutTarget {\n\t\tdoc /* ACC shall maintain the set speed when no vehicle is detected ahead. */\n\t\tsubject sut : AdaptiveCruiseControlSystem;\n\t}\n\n\trequirement <'ACC-03'> sameLaneDetectionRange {\n\t\tdoc /* ACC shall detect a preceding vehicle in the same lane up to 150 m ahead. */\n\t\tsubject detector : ForwardTargetDetector;\n\t\tattribute detectedDistance : Real;\n\t\trequire constraint { detectedDistance <= detector.detectionRangeMax }\n\t}\n\n\trequirement <'ACC-04'> timeGapControl {\n\t\tdoc /* ACC shall adjust the vehicle speed to keep the time gap selected by the driver to the preceding vehicle. */\n\t\tsubject sut : AdaptiveCruiseControlSystem;\n\t}\n\n\trequirement <'ACC-05'> timeGapSelection {\n\t\tdoc /* The driver shall be able to select one of three time gaps: 1.0 s, 1.5 s or 2.0 s. */\n\t\tsubject hmi : AccHmi;\n\t}\n\n\trequirement <'ACC-06'> brakeDeactivation {\n\t\tdoc /* ACC shall deactivate immediately when the driver presses the brake pedal. */\n\t\tsubject sut : AdaptiveCruiseControlSystem;\n\t}\n\n\trequirement <'ACC-07'> decelerationLimitWarning {\n\t\tdoc /* ACC shall warn the driver acoustically and visually when the required deceleration exceeds the ACC braking limit. */\n\t\tsubject sut : AdaptiveCruiseControlSystem;\n\t}\n\n\trequirement <'ACC-08'> commandedDecelerationLimit {\n\t\tdoc /* The deceleration commanded by ACC shall not exceed 3.5 m/s². */\n\t\tsubject controller : AccController;\n\t\tattribute commandedDeceleration : Real;\n\t\trequire constraint { commandedDeceleration <= controller.maxCommandedDeceleration }\n\t}\n\n\trequirement <'ACC-09'> iso26262Compliance {\n\t\tdoc /* The ACC function shall be developed according to ISO 26262 ASIL B. */\n\t\tsubject sut : AdaptiveCruiseControlSystem;\n\t}\n\n\trequirement <'ACC-10'> cutInReactionTime {\n\t\tdoc /* ACC shall react to a cut-in vehicle within 300 ms of its detection. */\n\t\tsubject controller : AccController;\n\t\tattribute reactionTime : Real;\n\t\trequire constraint { reactionTime <= controller.cutInReactionTimeLimit }\n\t}\n\n\t// ---------------- Allocations (satisfy) ----------------\n\tsatisfy activateAndSetTargetSpeed by adaptiveCruiseControlSystem.accHmi;\n\tsatisfy speedHoldWithoutTarget by adaptiveCruiseControlSystem.accController;\n\tsatisfy sameLaneDetectionRange by adaptiveCruiseControlSystem.forwardTargetDetector;\n\tsatisfy timeGapControl by adaptiveCruiseControlSystem.accController;\n\tsatisfy timeGapSelection by adaptiveCruiseControlSystem.accHmi;\n\tsatisfy brakeDeactivation by adaptiveCruiseControlSystem.accController;\n\tsatisfy decelerationLimitWarning by adaptiveCruiseControlSystem.accHmi;\n\tsatisfy commandedDecelerationLimit by adaptiveCruiseControlSystem.accController;\n\tsatisfy iso26262Compliance by adaptiveCruiseControlSystem.accController;\n\tsatisfy cutInReactionTime by adaptiveCruiseControlSystem.accController;\n\n\t// ---------------- Verification cases ----------------\n\tverification activationAndSetSpeedTest {\n\t\tdoc /* Method: test. Verify activation and set speed selection at the lower limit (30 km/h), upper limit (180 km/h) and values outside the range on the HMI. */\n\t\tsubject sut : AdaptiveCruiseControlSystem;\n\t\tobjective { verify activateAndSetTargetSpeed; }\n\t}\n\n\tverification speedHoldTest {\n\t\tdoc /* Method: test. On a clear road with no preceding vehicle, verify the ego speed converges to and holds the set speed. */\n\t\tsubject sut : AdaptiveCruiseControlSystem;\n\t\tobjective { verify speedHoldWithoutTarget; }\n\t}\n\n\tverification detectionRangeTest {\n\t\tdoc /* Method: test. Place a same-lane target at known distances up to 150 m and verify detection; confirm no detection of targets in other lanes. */\n\t\tsubject sut : AdaptiveCruiseControlSystem;\n\t\tobjective { verify sameLaneDetectionRange; }\n\t}\n\n\tverification timeGapControlTest {\n\t\tdoc /* Method: test. Follow a preceding vehicle with each selected time gap and verify the achieved gap matches the selection within tolerance. */\n\t\tsubject sut : AdaptiveCruiseControlSystem;\n\t\tobjective { verify timeGapControl; }\n\t}\n\n\tverification timeGapSelectionInspection {\n\t\tdoc /* Method: inspection. Inspect the HMI design and software to confirm exactly three time gap options (1.0, 1.5, 2.0 s) are selectable. */\n\t\tsubject sut : AdaptiveCruiseControlSystem;\n\t\tobjective { verify timeGapSelection; }\n\t}\n\n\tverification brakeDeactivationTest {\n\t\tdoc /* Method: test. With ACC active, apply the brake pedal and verify the ACC deactivates. */\n\t\tsubject sut : AdaptiveCruiseControlSystem;\n\t\tobjective { verify brakeDeactivation; }\n\t}\n\n\tverification decelerationWarningTest {\n\t\tdoc /* Method: test. Simulate a required deceleration above the ACC braking limit and verify the acoustic and visual warnings are issued. */\n\t\tsubject sut : AdaptiveCruiseControlSystem;\n\t\tobjective { verify decelerationLimitWarning; }\n\t}\n\n\tverification decelerationLimitAnalysis {\n\t\tdoc /* Method: analysis. Analyse the controller deceleration command path and verify by bench and simulation tests that the commanded deceleration never exceeds 3.5 m/s². */\n\t\tsubject sut : AdaptiveCruiseControlSystem;\n\t\tobjective { verify commandedDecelerationLimit; }\n\t}\n\n\tverification iso26262ComplianceInspection {\n\t\tdoc /* Method: inspection. Audit the safety plan, ASIL B work products and safety case against ISO 26262 for the ACC function. */\n\t\tsubject sut : AdaptiveCruiseControlSystem;\n\t\tobjective { verify iso26262Compliance; }\n\t}\n\n\tverification cutInReactionTimingTest {\n\t\tdoc /* Method: test. Inject a cut-in target scenario and measure the time from detection to controller reaction; verify it is 300 ms or less. */\n\t\tsubject sut : AdaptiveCruiseControlSystem;\n\t\tobjective { verify cutInReactionTime; }\n\t}\n}\n",
+  "model_versions": [
+    "results/runs/haiku-5.5-noguide/adaptive_cruise_control/rep1/agentic/models/model_v0.sysml"
+  ],
+  "validation": {
+    "validator": "sysml-v2-pilot-implementation",
+    "validator_version": "0.64.0",
+    "valid": true,
+    "syntax_ok": true,
+    "diagnostics": [
+      {
+        "severity": "warning",
+        "category": "semantic",
+        "message": "Bound features should have conforming types",
+        "line": 149,
+        "column": 36,
+        "end_line": 149,
+        "end_column": 77,
+        "code": "validateBindingConnectorTypeConformance"
+      },
+      {
+        "severity": "warning",
+        "category": "semantic",
+        "message": "Bound features should have conforming types",
+        "line": 151,
+        "column": 28,
+        "end_line": 151,
+        "end_column": 69,
+        "code": "validateBindingConnectorTypeConformance"
+      },
+      {
+        "severity": "warning",
+        "category": "semantic",
+        "message": "Bound features should have conforming types",
+        "line": 153,
+        "column": 31,
+        "end_line": 153,
+        "end_column": 72,
+        "code": "validateBindingConnectorTypeConformance"
+      },
+      {
+        "severity": "warning",
+        "category": "semantic",
+        "message": "Bound features should have conforming types",
+        "line": 154,
+        "column": 38,
+        "end_line": 154,
+        "end_column": 72,
+        "code": "validateBindingConnectorTypeConformance"
+      },
+      {
+        "severity": "warning",
+        "category": "semantic",
+        "message": "Bound features should have conforming types",
+        "line": 156,
+        "column": 32,
+        "end_line": 156,
+        "end_column": 73,
+        "code": "validateBindingConnectorTypeConformance"
+      }
+    ],
+    "model": {
+      "elements": [
+        {
+          "kind": "Package",
+          "name": "AdaptiveCruiseControlModel",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel",
+          "owner": null,
+          "types": [],
+          "line": 1
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "DriverCommand",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::DriverCommand",
+          "owner": "AdaptiveCruiseControlModel",
+          "types": [],
+          "line": 7
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "TargetVehicleData",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::TargetVehicleData",
+          "owner": "AdaptiveCruiseControlModel",
+          "types": [],
+          "line": 8
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "EgoVehicleState",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::EgoVehicleState",
+          "owner": "AdaptiveCruiseControlModel",
+          "types": [],
+          "line": 9
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "BrakePedalState",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::BrakePedalState",
+          "owner": "AdaptiveCruiseControlModel",
+          "types": [],
+          "line": 10
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "DecelerationCommand",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::DecelerationCommand",
+          "owner": "AdaptiveCruiseControlModel",
+          "types": [],
+          "line": 11
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "WarningMessage",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::WarningMessage",
+          "owner": "AdaptiveCruiseControlModel",
+          "types": [],
+          "line": 12
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "DriverCommandPort",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::DriverCommandPort",
+          "owner": "AdaptiveCruiseControlModel",
+          "types": [],
+          "line": 15
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "driverCommand",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::DriverCommandPort::driverCommand",
+          "owner": "AdaptiveCruiseControlModel::DriverCommandPort",
+          "types": [
+            "AdaptiveCruiseControlModel::DriverCommand"
+          ],
+          "line": 15
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "TargetDataPort",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::TargetDataPort",
+          "owner": "AdaptiveCruiseControlModel",
+          "types": [],
+          "line": 16
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "targetData",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::TargetDataPort::targetData",
+          "owner": "AdaptiveCruiseControlModel::TargetDataPort",
+          "types": [
+            "AdaptiveCruiseControlModel::TargetVehicleData"
+          ],
+          "line": 16
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "EgoStatePort",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::EgoStatePort",
+          "owner": "AdaptiveCruiseControlModel",
+          "types": [],
+          "line": 17
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "egoState",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::EgoStatePort::egoState",
+          "owner": "AdaptiveCruiseControlModel::EgoStatePort",
+          "types": [
+            "AdaptiveCruiseControlModel::EgoVehicleState"
+          ],
+          "line": 17
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "BrakePedalPort",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::BrakePedalPort",
+          "owner": "AdaptiveCruiseControlModel",
+          "types": [],
+          "line": 18
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "brakePedalState",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::BrakePedalPort::brakePedalState",
+          "owner": "AdaptiveCruiseControlModel::BrakePedalPort",
+          "types": [
+            "AdaptiveCruiseControlModel::BrakePedalState"
+          ],
+          "line": 18
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "DecelerationCommandPort",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::DecelerationCommandPort",
+          "owner": "AdaptiveCruiseControlModel",
+          "types": [],
+          "line": 19
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "decelCommand",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::DecelerationCommandPort::decelCommand",
+          "owner": "AdaptiveCruiseControlModel::DecelerationCommandPort",
+          "types": [
+            "AdaptiveCruiseControlModel::DecelerationCommand"
+          ],
+          "line": 19
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "WarningPort",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::WarningPort",
+          "owner": "AdaptiveCruiseControlModel",
+          "types": [],
+          "line": 20
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "warning",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::WarningPort::warning",
+          "owner": "AdaptiveCruiseControlModel::WarningPort",
+          "types": [
+            "AdaptiveCruiseControlModel::WarningMessage"
+          ],
+          "line": 20
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "AccHmi",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::AccHmi",
+          "owner": "AdaptiveCruiseControlModel",
+          "types": [],
+          "line": 23
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "setSpeedMin",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::AccHmi::setSpeedMin",
+          "owner": "AdaptiveCruiseControlModel::AccHmi",
+          "types": [
+            "ScalarValues::Real"
+          ],
+          "line": 24
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "setSpeedMax",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::AccHmi::setSpeedMax",
+          "owner": "AdaptiveCruiseControlModel::AccHmi",
+          "types": [
+            "ScalarValues::Real"
+          ],
+          "line": 25
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "timeGap1",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::AccHmi::timeGap1",
+          "owner": "AdaptiveCruiseControlModel::AccHmi",
+          "types": [
+            "ScalarValues::Real"
+          ],
+          "line": 26
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "timeGap2",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::AccHmi::timeGap2",
+          "owner": "AdaptiveCruiseControlModel::AccHmi",
+          "types": [
+            "ScalarValues::Real"
+          ],
+          "line": 27
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "timeGap3",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::AccHmi::timeGap3",
+          "owner": "AdaptiveCruiseControlModel::AccHmi",
+          "types": [
+            "ScalarValues::Real"
+          ],
+          "line": 28
+        },
+        {
+          "kind": "PortUsage",
+          "name": "driverCmdOut",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::AccHmi::driverCmdOut",
+          "owner": "AdaptiveCruiseControlModel::AccHmi",
+          "types": [
+            "AdaptiveCruiseControlModel::DriverCommandPort"
+          ],
+          "line": 30
+        },
+        {
+          "kind": "PortUsage",
+          "name": "warningIn",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::AccHmi::warningIn",
+          "owner": "AdaptiveCruiseControlModel::AccHmi",
+          "types": [
+            "AdaptiveCruiseControlModel::WarningPort::'~WarningPort'"
+          ],
+          "line": 31
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "ForwardTargetDetector",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::ForwardTargetDetector",
+          "owner": "AdaptiveCruiseControlModel",
+          "types": [],
+          "line": 34
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "detectionRangeMax",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::ForwardTargetDetector::detectionRangeMax",
+          "owner": "AdaptiveCruiseControlModel::ForwardTargetDetector",
+          "types": [
+            "ScalarValues::Real"
+          ],
+          "line": 35
+        },
+        {
+          "kind": "PortUsage",
+          "name": "targetOut",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::ForwardTargetDetector::targetOut",
+          "owner": "AdaptiveCruiseControlModel::ForwardTargetDetector",
+          "types": [
+            "AdaptiveCruiseControlModel::TargetDataPort"
+          ],
+          "line": 37
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "AccController",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::AccController",
+          "owner": "AdaptiveCruiseControlModel",
+          "types": [],
+          "line": 40
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "maxCommandedDeceleration",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::AccController::maxCommandedDeceleration",
+          "owner": "AdaptiveCruiseControlModel::AccController",
+          "types": [
+            "ScalarValues::Real"
+          ],
+          "line": 41
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "cutInReactionTimeLimit",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::AccController::cutInReactionTimeLimit",
+          "owner": "AdaptiveCruiseControlModel::AccController",
+          "types": [
+            "ScalarValues::Real"
+          ],
+          "line": 42
+        },
+        {
+          "kind": "PortUsage",
+          "name": "driverCmdIn",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::AccController::driverCmdIn",
+          "owner": "AdaptiveCruiseControlModel::AccController",
+          "types": [
+            "AdaptiveCruiseControlModel::DriverCommandPort::'~DriverCommandPort'"
+          ],
+          "line": 44
+        },
+        {
+          "kind": "PortUsage",
+          "name": "targetIn",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::AccController::targetIn",
+          "owner": "AdaptiveCruiseControlModel::AccController",
+          "types": [
+            "AdaptiveCruiseControlModel::TargetDataPort::'~TargetDataPort'"
+          ],
+          "line": 45
+        },
+        {
+          "kind": "PortUsage",
+          "name": "egoStateIn",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::AccController::egoStateIn",
+          "owner": "AdaptiveCruiseControlModel::AccController",
+          "types": [
+            "AdaptiveCruiseControlModel::EgoStatePort::'~EgoStatePort'"
+          ],
+          "line": 46
+        },
+        {
+          "kind": "PortUsage",
+          "name": "brakePedalIn",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::AccController::brakePedalIn",
+          "owner": "AdaptiveCruiseControlModel::AccController",
+          "types": [
+            "AdaptiveCruiseControlModel::BrakePedalPort::'~BrakePedalPort'"
+          ],
+          "line": 47
+        },
+        {
+          "kind": "PortUsage",
+          "name": "decelCmdOut",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::AccController::decelCmdOut",
+          "owner": "AdaptiveCruiseControlModel::AccController",
+          "types": [
+            "AdaptiveCruiseControlModel::DecelerationCommandPort"
+          ],
+          "line": 48
+        },
+        {
+          "kind": "PortUsage",
+          "name": "warningOut",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::AccController::warningOut",
+          "owner": "AdaptiveCruiseControlModel::AccController",
+          "types": [
+            "AdaptiveCruiseControlModel::WarningPort"
+          ],
+          "line": 49
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "Driver",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::Driver",
+          "owner": "AdaptiveCruiseControlModel",
+          "types": [],
+          "line": 53
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "VehicleBrakeSystem",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::VehicleBrakeSystem",
+          "owner": "AdaptiveCruiseControlModel",
+          "types": [],
+          "line": 55
+        },
+        {
+          "kind": "PortUsage",
+          "name": "decelCmdIn",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::VehicleBrakeSystem::decelCmdIn",
+          "owner": "AdaptiveCruiseControlModel::VehicleBrakeSystem",
+          "types": [
+            "AdaptiveCruiseControlModel::DecelerationCommandPort::'~DecelerationCommandPort'"
+          ],
+          "line": 56
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "BrakePedalSensor",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::BrakePedalSensor",
+          "owner": "AdaptiveCruiseControlModel",
+          "types": [],
+          "line": 59
+        },
+        {
+          "kind": "PortUsage",
+          "name": "brakePedalOut",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::BrakePedalSensor::brakePedalOut",
+          "owner": "AdaptiveCruiseControlModel::BrakePedalSensor",
+          "types": [
+            "AdaptiveCruiseControlModel::BrakePedalPort"
+          ],
+          "line": 60
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "VehicleBus",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::VehicleBus",
+          "owner": "AdaptiveCruiseControlModel",
+          "types": [],
+          "line": 63
+        },
+        {
+          "kind": "PortUsage",
+          "name": "egoStateOut",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::VehicleBus::egoStateOut",
+          "owner": "AdaptiveCruiseControlModel::VehicleBus",
+          "types": [
+            "AdaptiveCruiseControlModel::EgoStatePort"
+          ],
+          "line": 64
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "AdaptiveCruiseControlSystem",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::AdaptiveCruiseControlSystem",
+          "owner": "AdaptiveCruiseControlModel",
+          "types": [],
+          "line": 68
+        },
+        {
+          "kind": "PartUsage",
+          "name": "accHmi",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::AdaptiveCruiseControlSystem::accHmi",
+          "owner": "AdaptiveCruiseControlModel::AdaptiveCruiseControlSystem",
+          "types": [
+            "AdaptiveCruiseControlModel::AccHmi"
+          ],
+          "line": 69
+        },
+        {
+          "kind": "PartUsage",
+          "name": "forwardTargetDetector",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::AdaptiveCruiseControlSystem::forwardTargetDetector",
+          "owner": "AdaptiveCruiseControlModel::AdaptiveCruiseControlSystem",
+          "types": [
+            "AdaptiveCruiseControlModel::ForwardTargetDetector"
+          ],
+          "line": 70
+        },
+        {
+          "kind": "PartUsage",
+          "name": "accController",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::AdaptiveCruiseControlSystem::accController",
+          "owner": "AdaptiveCruiseControlModel::AdaptiveCruiseControlSystem",
+          "types": [
+            "AdaptiveCruiseControlModel::AccController"
+          ],
+          "line": 71
+        },
+        {
+          "kind": "PartUsage",
+          "name": "driver",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::AdaptiveCruiseControlSystem::driver",
+          "owner": "AdaptiveCruiseControlModel::AdaptiveCruiseControlSystem",
+          "types": [
+            "AdaptiveCruiseControlModel::Driver"
+          ],
+          "line": 73
+        },
+        {
+          "kind": "PartUsage",
+          "name": "vehicleBrakeSystem",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::AdaptiveCruiseControlSystem::vehicleBrakeSystem",
+          "owner": "AdaptiveCruiseControlModel::AdaptiveCruiseControlSystem",
+          "types": [
+            "AdaptiveCruiseControlModel::VehicleBrakeSystem"
+          ],
+          "line": 74
+        },
+        {
+          "kind": "PartUsage",
+          "name": "brakePedalSensor",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::AdaptiveCruiseControlSystem::brakePedalSensor",
+          "owner": "AdaptiveCruiseControlModel::AdaptiveCruiseControlSystem",
+          "types": [
+            "AdaptiveCruiseControlModel::BrakePedalSensor"
+          ],
+          "line": 75
+        },
+        {
+          "kind": "PartUsage",
+          "name": "vehicleBus",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::AdaptiveCruiseControlSystem::vehicleBus",
+          "owner": "AdaptiveCruiseControlModel::AdaptiveCruiseControlSystem",
+          "types": [
+            "AdaptiveCruiseControlModel::VehicleBus"
+          ],
+          "line": 76
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": "driverCommand",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::AdaptiveCruiseControlSystem::driverCommand",
+          "owner": "AdaptiveCruiseControlModel::AdaptiveCruiseControlSystem",
+          "types": [],
+          "line": 78
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": "warningToHmi",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::AdaptiveCruiseControlSystem::warningToHmi",
+          "owner": "AdaptiveCruiseControlModel::AdaptiveCruiseControlSystem",
+          "types": [],
+          "line": 79
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": "targetData",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::AdaptiveCruiseControlSystem::targetData",
+          "owner": "AdaptiveCruiseControlModel::AdaptiveCruiseControlSystem",
+          "types": [],
+          "line": 80
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": "egoState",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::AdaptiveCruiseControlSystem::egoState",
+          "owner": "AdaptiveCruiseControlModel::AdaptiveCruiseControlSystem",
+          "types": [],
+          "line": 81
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": "brakePedalState",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::AdaptiveCruiseControlSystem::brakePedalState",
+          "owner": "AdaptiveCruiseControlModel::AdaptiveCruiseControlSystem",
+          "types": [],
+          "line": 82
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": "decelCommand",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::AdaptiveCruiseControlSystem::decelCommand",
+          "owner": "AdaptiveCruiseControlModel::AdaptiveCruiseControlSystem",
+          "types": [],
+          "line": 83
+        },
+        {
+          "kind": "PartUsage",
+          "name": "adaptiveCruiseControlSystem",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::adaptiveCruiseControlSystem",
+          "owner": "AdaptiveCruiseControlModel",
+          "types": [
+            "AdaptiveCruiseControlModel::AdaptiveCruiseControlSystem"
+          ],
+          "line": 86
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "activateAndSetTargetSpeed",
+          "short_name": "ACC-01",
+          "qualified_name": "AdaptiveCruiseControlModel::activateAndSetTargetSpeed",
+          "owner": "AdaptiveCruiseControlModel",
+          "types": [],
+          "line": 89
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "targetSpeed",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::activateAndSetTargetSpeed::targetSpeed",
+          "owner": "AdaptiveCruiseControlModel::activateAndSetTargetSpeed",
+          "types": [
+            "ScalarValues::Real"
+          ],
+          "line": 92
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "AdaptiveCruiseControlModel::activateAndSetTargetSpeed",
+          "types": [],
+          "line": 93
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "speedHoldWithoutTarget",
+          "short_name": "ACC-02",
+          "qualified_name": "AdaptiveCruiseControlModel::speedHoldWithoutTarget",
+          "owner": "AdaptiveCruiseControlModel",
+          "types": [],
+          "line": 96
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "sameLaneDetectionRange",
+          "short_name": "ACC-03",
+          "qualified_name": "AdaptiveCruiseControlModel::sameLaneDetectionRange",
+          "owner": "AdaptiveCruiseControlModel",
+          "types": [],
+          "line": 101
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "detectedDistance",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::sameLaneDetectionRange::detectedDistance",
+          "owner": "AdaptiveCruiseControlModel::sameLaneDetectionRange",
+          "types": [
+            "ScalarValues::Real"
+          ],
+          "line": 104
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "AdaptiveCruiseControlModel::sameLaneDetectionRange",
+          "types": [],
+          "line": 105
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "timeGapControl",
+          "short_name": "ACC-04",
+          "qualified_name": "AdaptiveCruiseControlModel::timeGapControl",
+          "owner": "AdaptiveCruiseControlModel",
+          "types": [],
+          "line": 108
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "timeGapSelection",
+          "short_name": "ACC-05",
+          "qualified_name": "AdaptiveCruiseControlModel::timeGapSelection",
+          "owner": "AdaptiveCruiseControlModel",
+          "types": [],
+          "line": 113
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "brakeDeactivation",
+          "short_name": "ACC-06",
+          "qualified_name": "AdaptiveCruiseControlModel::brakeDeactivation",
+          "owner": "AdaptiveCruiseControlModel",
+          "types": [],
+          "line": 118
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "decelerationLimitWarning",
+          "short_name": "ACC-07",
+          "qualified_name": "AdaptiveCruiseControlModel::decelerationLimitWarning",
+          "owner": "AdaptiveCruiseControlModel",
+          "types": [],
+          "line": 123
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "commandedDecelerationLimit",
+          "short_name": "ACC-08",
+          "qualified_name": "AdaptiveCruiseControlModel::commandedDecelerationLimit",
+          "owner": "AdaptiveCruiseControlModel",
+          "types": [],
+          "line": 128
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "commandedDeceleration",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::commandedDecelerationLimit::commandedDeceleration",
+          "owner": "AdaptiveCruiseControlModel::commandedDecelerationLimit",
+          "types": [
+            "ScalarValues::Real"
+          ],
+          "line": 131
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "AdaptiveCruiseControlModel::commandedDecelerationLimit",
+          "types": [],
+          "line": 132
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "iso26262Compliance",
+          "short_name": "ACC-09",
+          "qualified_name": "AdaptiveCruiseControlModel::iso26262Compliance",
+          "owner": "AdaptiveCruiseControlModel",
+          "types": [],
+          "line": 135
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "cutInReactionTime",
+          "short_name": "ACC-10",
+          "qualified_name": "AdaptiveCruiseControlModel::cutInReactionTime",
+          "owner": "AdaptiveCruiseControlModel",
+          "types": [],
+          "line": 140
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "reactionTime",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::cutInReactionTime::reactionTime",
+          "owner": "AdaptiveCruiseControlModel::cutInReactionTime",
+          "types": [
+            "ScalarValues::Real"
+          ],
+          "line": 143
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "AdaptiveCruiseControlModel::cutInReactionTime",
+          "types": [],
+          "line": 144
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "activationAndSetSpeedTest",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::activationAndSetSpeedTest",
+          "owner": "AdaptiveCruiseControlModel",
+          "types": [],
+          "line": 160
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::activationAndSetSpeedTest::obj",
+          "owner": "AdaptiveCruiseControlModel::activationAndSetSpeedTest",
+          "types": [],
+          "line": 163
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "speedHoldTest",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::speedHoldTest",
+          "owner": "AdaptiveCruiseControlModel",
+          "types": [],
+          "line": 166
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::speedHoldTest::obj",
+          "owner": "AdaptiveCruiseControlModel::speedHoldTest",
+          "types": [],
+          "line": 169
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "detectionRangeTest",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::detectionRangeTest",
+          "owner": "AdaptiveCruiseControlModel",
+          "types": [],
+          "line": 172
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::detectionRangeTest::obj",
+          "owner": "AdaptiveCruiseControlModel::detectionRangeTest",
+          "types": [],
+          "line": 175
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "timeGapControlTest",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::timeGapControlTest",
+          "owner": "AdaptiveCruiseControlModel",
+          "types": [],
+          "line": 178
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::timeGapControlTest::obj",
+          "owner": "AdaptiveCruiseControlModel::timeGapControlTest",
+          "types": [],
+          "line": 181
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "timeGapSelectionInspection",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::timeGapSelectionInspection",
+          "owner": "AdaptiveCruiseControlModel",
+          "types": [],
+          "line": 184
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::timeGapSelectionInspection::obj",
+          "owner": "AdaptiveCruiseControlModel::timeGapSelectionInspection",
+          "types": [],
+          "line": 187
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "brakeDeactivationTest",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::brakeDeactivationTest",
+          "owner": "AdaptiveCruiseControlModel",
+          "types": [],
+          "line": 190
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::brakeDeactivationTest::obj",
+          "owner": "AdaptiveCruiseControlModel::brakeDeactivationTest",
+          "types": [],
+          "line": 193
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "decelerationWarningTest",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::decelerationWarningTest",
+          "owner": "AdaptiveCruiseControlModel",
+          "types": [],
+          "line": 196
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::decelerationWarningTest::obj",
+          "owner": "AdaptiveCruiseControlModel::decelerationWarningTest",
+          "types": [],
+          "line": 199
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "decelerationLimitAnalysis",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::decelerationLimitAnalysis",
+          "owner": "AdaptiveCruiseControlModel",
+          "types": [],
+          "line": 202
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::decelerationLimitAnalysis::obj",
+          "owner": "AdaptiveCruiseControlModel::decelerationLimitAnalysis",
+          "types": [],
+          "line": 205
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "iso26262ComplianceInspection",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::iso26262ComplianceInspection",
+          "owner": "AdaptiveCruiseControlModel",
+          "types": [],
+          "line": 208
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::iso26262ComplianceInspection::obj",
+          "owner": "AdaptiveCruiseControlModel::iso26262ComplianceInspection",
+          "types": [],
+          "line": 211
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "cutInReactionTimingTest",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::cutInReactionTimingTest",
+          "owner": "AdaptiveCruiseControlModel",
+          "types": [],
+          "line": 214
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::cutInReactionTimingTest::obj",
+          "owner": "AdaptiveCruiseControlModel::cutInReactionTimingTest",
+          "types": [],
+          "line": 217
+        }
+      ],
+      "requirements": [
+        {
+          "role": "usage",
+          "name": "activateAndSetTargetSpeed",
+          "short_name": "ACC-01",
+          "qualified_name": "AdaptiveCruiseControlModel::activateAndSetTargetSpeed",
+          "req_id": "ACC-01",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The driver shall be able to activate ACC and set a target speed between 30 and 180 km/h. "
+          ],
+          "line": 89
+        },
+        {
+          "role": "usage",
+          "name": "speedHoldWithoutTarget",
+          "short_name": "ACC-02",
+          "qualified_name": "AdaptiveCruiseControlModel::speedHoldWithoutTarget",
+          "req_id": "ACC-02",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "ACC shall maintain the set speed when no vehicle is detected ahead. "
+          ],
+          "line": 96
+        },
+        {
+          "role": "usage",
+          "name": "sameLaneDetectionRange",
+          "short_name": "ACC-03",
+          "qualified_name": "AdaptiveCruiseControlModel::sameLaneDetectionRange",
+          "req_id": "ACC-03",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "ACC shall detect a preceding vehicle in the same lane up to 150 m ahead. "
+          ],
+          "line": 101
+        },
+        {
+          "role": "usage",
+          "name": "timeGapControl",
+          "short_name": "ACC-04",
+          "qualified_name": "AdaptiveCruiseControlModel::timeGapControl",
+          "req_id": "ACC-04",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "ACC shall adjust the vehicle speed to keep the time gap selected by the driver to the preceding vehicle. "
+          ],
+          "line": 108
+        },
+        {
+          "role": "usage",
+          "name": "timeGapSelection",
+          "short_name": "ACC-05",
+          "qualified_name": "AdaptiveCruiseControlModel::timeGapSelection",
+          "req_id": "ACC-05",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The driver shall be able to select one of three time gaps: 1.0 s, 1.5 s or 2.0 s. "
+          ],
+          "line": 113
+        },
+        {
+          "role": "usage",
+          "name": "brakeDeactivation",
+          "short_name": "ACC-06",
+          "qualified_name": "AdaptiveCruiseControlModel::brakeDeactivation",
+          "req_id": "ACC-06",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "ACC shall deactivate immediately when the driver presses the brake pedal. "
+          ],
+          "line": 118
+        },
+        {
+          "role": "usage",
+          "name": "decelerationLimitWarning",
+          "short_name": "ACC-07",
+          "qualified_name": "AdaptiveCruiseControlModel::decelerationLimitWarning",
+          "req_id": "ACC-07",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "ACC shall warn the driver acoustically and visually when the required deceleration exceeds the ACC braking limit. "
+          ],
+          "line": 123
+        },
+        {
+          "role": "usage",
+          "name": "commandedDecelerationLimit",
+          "short_name": "ACC-08",
+          "qualified_name": "AdaptiveCruiseControlModel::commandedDecelerationLimit",
+          "req_id": "ACC-08",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The deceleration commanded by ACC shall not exceed 3.5 m/s². "
+          ],
+          "line": 128
+        },
+        {
+          "role": "usage",
+          "name": "iso26262Compliance",
+          "short_name": "ACC-09",
+          "qualified_name": "AdaptiveCruiseControlModel::iso26262Compliance",
+          "req_id": "ACC-09",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The ACC function shall be developed according to ISO 26262 ASIL B. "
+          ],
+          "line": 135
+        },
+        {
+          "role": "usage",
+          "name": "cutInReactionTime",
+          "short_name": "ACC-10",
+          "qualified_name": "AdaptiveCruiseControlModel::cutInReactionTime",
+          "req_id": "ACC-10",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "ACC shall react to a cut-in vehicle within 300 ms of its detection. "
+          ],
+          "line": 140
+        }
+      ],
+      "satisfy": [
+        {
+          "requirement": "AdaptiveCruiseControlModel::activateAndSetTargetSpeed",
+          "requirement_req_id": "ACC-01",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "AdaptiveCruiseControlModel::AdaptiveCruiseControlSystem::accHmi",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "AdaptiveCruiseControlModel::AccHmi"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "AdaptiveCruiseControlModel",
+          "source_text": "satisfy activateAndSetTargetSpeed by adaptiveCruiseControlSystem.accHmi;",
+          "line": 148
+        },
+        {
+          "requirement": "AdaptiveCruiseControlModel::speedHoldWithoutTarget",
+          "requirement_req_id": "ACC-02",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "AdaptiveCruiseControlModel::AdaptiveCruiseControlSystem::accController",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "AdaptiveCruiseControlModel::AccController"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "AdaptiveCruiseControlModel",
+          "source_text": "satisfy speedHoldWithoutTarget by adaptiveCruiseControlSystem.accController;",
+          "line": 149
+        },
+        {
+          "requirement": "AdaptiveCruiseControlModel::sameLaneDetectionRange",
+          "requirement_req_id": "ACC-03",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "AdaptiveCruiseControlModel::AdaptiveCruiseControlSystem::forwardTargetDetector",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "AdaptiveCruiseControlModel::ForwardTargetDetector"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "AdaptiveCruiseControlModel",
+          "source_text": "satisfy sameLaneDetectionRange by adaptiveCruiseControlSystem.forwardTargetDetector;",
+          "line": 150
+        },
+        {
+          "requirement": "AdaptiveCruiseControlModel::timeGapControl",
+          "requirement_req_id": "ACC-04",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "AdaptiveCruiseControlModel::AdaptiveCruiseControlSystem::accController",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "AdaptiveCruiseControlModel::AccController"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "AdaptiveCruiseControlModel",
+          "source_text": "satisfy timeGapControl by adaptiveCruiseControlSystem.accController;",
+          "line": 151
+        },
+        {
+          "requirement": "AdaptiveCruiseControlModel::timeGapSelection",
+          "requirement_req_id": "ACC-05",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "AdaptiveCruiseControlModel::AdaptiveCruiseControlSystem::accHmi",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "AdaptiveCruiseControlModel::AccHmi"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "AdaptiveCruiseControlModel",
+          "source_text": "satisfy timeGapSelection by adaptiveCruiseControlSystem.accHmi;",
+          "line": 152
+        },
+        {
+          "requirement": "AdaptiveCruiseControlModel::brakeDeactivation",
+          "requirement_req_id": "ACC-06",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "AdaptiveCruiseControlModel::AdaptiveCruiseControlSystem::accController",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "AdaptiveCruiseControlModel::AccController"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "AdaptiveCruiseControlModel",
+          "source_text": "satisfy brakeDeactivation by adaptiveCruiseControlSystem.accController;",
+          "line": 153
+        },
+        {
+          "requirement": "AdaptiveCruiseControlModel::decelerationLimitWarning",
+          "requirement_req_id": "ACC-07",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "AdaptiveCruiseControlModel::AdaptiveCruiseControlSystem::accHmi",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "AdaptiveCruiseControlModel::AccHmi"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "AdaptiveCruiseControlModel",
+          "source_text": "satisfy decelerationLimitWarning by adaptiveCruiseControlSystem.accHmi;",
+          "line": 154
+        },
+        {
+          "requirement": "AdaptiveCruiseControlModel::commandedDecelerationLimit",
+          "requirement_req_id": "ACC-08",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "AdaptiveCruiseControlModel::AdaptiveCruiseControlSystem::accController",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "AdaptiveCruiseControlModel::AccController"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "AdaptiveCruiseControlModel",
+          "source_text": "satisfy commandedDecelerationLimit by adaptiveCruiseControlSystem.accController;",
+          "line": 155
+        },
+        {
+          "requirement": "AdaptiveCruiseControlModel::iso26262Compliance",
+          "requirement_req_id": "ACC-09",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "AdaptiveCruiseControlModel::AdaptiveCruiseControlSystem::accController",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "AdaptiveCruiseControlModel::AccController"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "AdaptiveCruiseControlModel",
+          "source_text": "satisfy iso26262Compliance by adaptiveCruiseControlSystem.accController;",
+          "line": 156
+        },
+        {
+          "requirement": "AdaptiveCruiseControlModel::cutInReactionTime",
+          "requirement_req_id": "ACC-10",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "AdaptiveCruiseControlModel::AdaptiveCruiseControlSystem::accController",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "AdaptiveCruiseControlModel::AccController"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "AdaptiveCruiseControlModel",
+          "source_text": "satisfy cutInReactionTime by adaptiveCruiseControlSystem.accController;",
+          "line": 157
+        }
+      ],
+      "verify": [
+        {
+          "verification_case": "AdaptiveCruiseControlModel::activationAndSetSpeedTest",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "AdaptiveCruiseControlModel::activateAndSetTargetSpeed",
+          "requirement_req_id": "ACC-01",
+          "requirement_resolved": true,
+          "source_text": "activateAndSetTargetSpeed;",
+          "line": 163
+        },
+        {
+          "verification_case": "AdaptiveCruiseControlModel::speedHoldTest",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "AdaptiveCruiseControlModel::speedHoldWithoutTarget",
+          "requirement_req_id": "ACC-02",
+          "requirement_resolved": true,
+          "source_text": "speedHoldWithoutTarget;",
+          "line": 169
+        },
+        {
+          "verification_case": "AdaptiveCruiseControlModel::detectionRangeTest",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "AdaptiveCruiseControlModel::sameLaneDetectionRange",
+          "requirement_req_id": "ACC-03",
+          "requirement_resolved": true,
+          "source_text": "sameLaneDetectionRange;",
+          "line": 175
+        },
+        {
+          "verification_case": "AdaptiveCruiseControlModel::timeGapControlTest",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "AdaptiveCruiseControlModel::timeGapControl",
+          "requirement_req_id": "ACC-04",
+          "requirement_resolved": true,
+          "source_text": "timeGapControl;",
+          "line": 181
+        },
+        {
+          "verification_case": "AdaptiveCruiseControlModel::timeGapSelectionInspection",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "AdaptiveCruiseControlModel::timeGapSelection",
+          "requirement_req_id": "ACC-05",
+          "requirement_resolved": true,
+          "source_text": "timeGapSelection;",
+          "line": 187
+        },
+        {
+          "verification_case": "AdaptiveCruiseControlModel::brakeDeactivationTest",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "AdaptiveCruiseControlModel::brakeDeactivation",
+          "requirement_req_id": "ACC-06",
+          "requirement_resolved": true,
+          "source_text": "brakeDeactivation;",
+          "line": 193
+        },
+        {
+          "verification_case": "AdaptiveCruiseControlModel::decelerationWarningTest",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "AdaptiveCruiseControlModel::decelerationLimitWarning",
+          "requirement_req_id": "ACC-07",
+          "requirement_resolved": true,
+          "source_text": "decelerationLimitWarning;",
+          "line": 199
+        },
+        {
+          "verification_case": "AdaptiveCruiseControlModel::decelerationLimitAnalysis",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "AdaptiveCruiseControlModel::commandedDecelerationLimit",
+          "requirement_req_id": "ACC-08",
+          "requirement_resolved": true,
+          "source_text": "commandedDecelerationLimit;",
+          "line": 205
+        },
+        {
+          "verification_case": "AdaptiveCruiseControlModel::iso26262ComplianceInspection",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "AdaptiveCruiseControlModel::iso26262Compliance",
+          "requirement_req_id": "ACC-09",
+          "requirement_resolved": true,
+          "source_text": "iso26262Compliance;",
+          "line": 211
+        },
+        {
+          "verification_case": "AdaptiveCruiseControlModel::cutInReactionTimingTest",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "AdaptiveCruiseControlModel::cutInReactionTime",
+          "requirement_req_id": "ACC-10",
+          "requirement_resolved": true,
+          "source_text": "cutInReactionTime;",
+          "line": 217
+        }
+      ]
+    },
+    "exception": null,
+    "elapsed_ms": 380.745322
+  },
+  "initial_validation": {
+    "validator": "sysml-v2-pilot-implementation",
+    "validator_version": "0.64.0",
+    "valid": true,
+    "syntax_ok": true,
+    "diagnostics": [
+      {
+        "severity": "warning",
+        "category": "semantic",
+        "message": "Bound features should have conforming types",
+        "line": 149,
+        "column": 36,
+        "end_line": 149,
+        "end_column": 77,
+        "code": "validateBindingConnectorTypeConformance"
+      },
+      {
+        "severity": "warning",
+        "category": "semantic",
+        "message": "Bound features should have conforming types",
+        "line": 151,
+        "column": 28,
+        "end_line": 151,
+        "end_column": 69,
+        "code": "validateBindingConnectorTypeConformance"
+      },
+      {
+        "severity": "warning",
+        "category": "semantic",
+        "message": "Bound features should have conforming types",
+        "line": 153,
+        "column": 31,
+        "end_line": 153,
+        "end_column": 72,
+        "code": "validateBindingConnectorTypeConformance"
+      },
+      {
+        "severity": "warning",
+        "category": "semantic",
+        "message": "Bound features should have conforming types",
+        "line": 154,
+        "column": 38,
+        "end_line": 154,
+        "end_column": 72,
+        "code": "validateBindingConnectorTypeConformance"
+      },
+      {
+        "severity": "warning",
+        "category": "semantic",
+        "message": "Bound features should have conforming types",
+        "line": 156,
+        "column": 32,
+        "end_line": 156,
+        "end_column": 73,
+        "code": "validateBindingConnectorTypeConformance"
+      }
+    ],
+    "model": {
+      "elements": [
+        {
+          "kind": "Package",
+          "name": "AdaptiveCruiseControlModel",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel",
+          "owner": null,
+          "types": [],
+          "line": 1
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "DriverCommand",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::DriverCommand",
+          "owner": "AdaptiveCruiseControlModel",
+          "types": [],
+          "line": 7
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "TargetVehicleData",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::TargetVehicleData",
+          "owner": "AdaptiveCruiseControlModel",
+          "types": [],
+          "line": 8
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "EgoVehicleState",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::EgoVehicleState",
+          "owner": "AdaptiveCruiseControlModel",
+          "types": [],
+          "line": 9
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "BrakePedalState",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::BrakePedalState",
+          "owner": "AdaptiveCruiseControlModel",
+          "types": [],
+          "line": 10
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "DecelerationCommand",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::DecelerationCommand",
+          "owner": "AdaptiveCruiseControlModel",
+          "types": [],
+          "line": 11
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "WarningMessage",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::WarningMessage",
+          "owner": "AdaptiveCruiseControlModel",
+          "types": [],
+          "line": 12
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "DriverCommandPort",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::DriverCommandPort",
+          "owner": "AdaptiveCruiseControlModel",
+          "types": [],
+          "line": 15
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "driverCommand",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::DriverCommandPort::driverCommand",
+          "owner": "AdaptiveCruiseControlModel::DriverCommandPort",
+          "types": [
+            "AdaptiveCruiseControlModel::DriverCommand"
+          ],
+          "line": 15
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "TargetDataPort",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::TargetDataPort",
+          "owner": "AdaptiveCruiseControlModel",
+          "types": [],
+          "line": 16
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "targetData",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::TargetDataPort::targetData",
+          "owner": "AdaptiveCruiseControlModel::TargetDataPort",
+          "types": [
+            "AdaptiveCruiseControlModel::TargetVehicleData"
+          ],
+          "line": 16
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "EgoStatePort",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::EgoStatePort",
+          "owner": "AdaptiveCruiseControlModel",
+          "types": [],
+          "line": 17
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "egoState",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::EgoStatePort::egoState",
+          "owner": "AdaptiveCruiseControlModel::EgoStatePort",
+          "types": [
+            "AdaptiveCruiseControlModel::EgoVehicleState"
+          ],
+          "line": 17
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "BrakePedalPort",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::BrakePedalPort",
+          "owner": "AdaptiveCruiseControlModel",
+          "types": [],
+          "line": 18
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "brakePedalState",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::BrakePedalPort::brakePedalState",
+          "owner": "AdaptiveCruiseControlModel::BrakePedalPort",
+          "types": [
+            "AdaptiveCruiseControlModel::BrakePedalState"
+          ],
+          "line": 18
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "DecelerationCommandPort",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::DecelerationCommandPort",
+          "owner": "AdaptiveCruiseControlModel",
+          "types": [],
+          "line": 19
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "decelCommand",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::DecelerationCommandPort::decelCommand",
+          "owner": "AdaptiveCruiseControlModel::DecelerationCommandPort",
+          "types": [
+            "AdaptiveCruiseControlModel::DecelerationCommand"
+          ],
+          "line": 19
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "WarningPort",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::WarningPort",
+          "owner": "AdaptiveCruiseControlModel",
+          "types": [],
+          "line": 20
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "warning",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::WarningPort::warning",
+          "owner": "AdaptiveCruiseControlModel::WarningPort",
+          "types": [
+            "AdaptiveCruiseControlModel::WarningMessage"
+          ],
+          "line": 20
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "AccHmi",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::AccHmi",
+          "owner": "AdaptiveCruiseControlModel",
+          "types": [],
+          "line": 23
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "setSpeedMin",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::AccHmi::setSpeedMin",
+          "owner": "AdaptiveCruiseControlModel::AccHmi",
+          "types": [
+            "ScalarValues::Real"
+          ],
+          "line": 24
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "setSpeedMax",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::AccHmi::setSpeedMax",
+          "owner": "AdaptiveCruiseControlModel::AccHmi",
+          "types": [
+            "ScalarValues::Real"
+          ],
+          "line": 25
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "timeGap1",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::AccHmi::timeGap1",
+          "owner": "AdaptiveCruiseControlModel::AccHmi",
+          "types": [
+            "ScalarValues::Real"
+          ],
+          "line": 26
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "timeGap2",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::AccHmi::timeGap2",
+          "owner": "AdaptiveCruiseControlModel::AccHmi",
+          "types": [
+            "ScalarValues::Real"
+          ],
+          "line": 27
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "timeGap3",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::AccHmi::timeGap3",
+          "owner": "AdaptiveCruiseControlModel::AccHmi",
+          "types": [
+            "ScalarValues::Real"
+          ],
+          "line": 28
+        },
+        {
+          "kind": "PortUsage",
+          "name": "driverCmdOut",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::AccHmi::driverCmdOut",
+          "owner": "AdaptiveCruiseControlModel::AccHmi",
+          "types": [
+            "AdaptiveCruiseControlModel::DriverCommandPort"
+          ],
+          "line": 30
+        },
+        {
+          "kind": "PortUsage",
+          "name": "warningIn",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::AccHmi::warningIn",
+          "owner": "AdaptiveCruiseControlModel::AccHmi",
+          "types": [
+            "AdaptiveCruiseControlModel::WarningPort::'~WarningPort'"
+          ],
+          "line": 31
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "ForwardTargetDetector",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::ForwardTargetDetector",
+          "owner": "AdaptiveCruiseControlModel",
+          "types": [],
+          "line": 34
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "detectionRangeMax",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::ForwardTargetDetector::detectionRangeMax",
+          "owner": "AdaptiveCruiseControlModel::ForwardTargetDetector",
+          "types": [
+            "ScalarValues::Real"
+          ],
+          "line": 35
+        },
+        {
+          "kind": "PortUsage",
+          "name": "targetOut",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::ForwardTargetDetector::targetOut",
+          "owner": "AdaptiveCruiseControlModel::ForwardTargetDetector",
+          "types": [
+            "AdaptiveCruiseControlModel::TargetDataPort"
+          ],
+          "line": 37
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "AccController",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::AccController",
+          "owner": "AdaptiveCruiseControlModel",
+          "types": [],
+          "line": 40
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "maxCommandedDeceleration",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::AccController::maxCommandedDeceleration",
+          "owner": "AdaptiveCruiseControlModel::AccController",
+          "types": [
+            "ScalarValues::Real"
+          ],
+          "line": 41
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "cutInReactionTimeLimit",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::AccController::cutInReactionTimeLimit",
+          "owner": "AdaptiveCruiseControlModel::AccController",
+          "types": [
+            "ScalarValues::Real"
+          ],
+          "line": 42
+        },
+        {
+          "kind": "PortUsage",
+          "name": "driverCmdIn",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::AccController::driverCmdIn",
+          "owner": "AdaptiveCruiseControlModel::AccController",
+          "types": [
+            "AdaptiveCruiseControlModel::DriverCommandPort::'~DriverCommandPort'"
+          ],
+          "line": 44
+        },
+        {
+          "kind": "PortUsage",
+          "name": "targetIn",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::AccController::targetIn",
+          "owner": "AdaptiveCruiseControlModel::AccController",
+          "types": [
+            "AdaptiveCruiseControlModel::TargetDataPort::'~TargetDataPort'"
+          ],
+          "line": 45
+        },
+        {
+          "kind": "PortUsage",
+          "name": "egoStateIn",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::AccController::egoStateIn",
+          "owner": "AdaptiveCruiseControlModel::AccController",
+          "types": [
+            "AdaptiveCruiseControlModel::EgoStatePort::'~EgoStatePort'"
+          ],
+          "line": 46
+        },
+        {
+          "kind": "PortUsage",
+          "name": "brakePedalIn",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::AccController::brakePedalIn",
+          "owner": "AdaptiveCruiseControlModel::AccController",
+          "types": [
+            "AdaptiveCruiseControlModel::BrakePedalPort::'~BrakePedalPort'"
+          ],
+          "line": 47
+        },
+        {
+          "kind": "PortUsage",
+          "name": "decelCmdOut",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::AccController::decelCmdOut",
+          "owner": "AdaptiveCruiseControlModel::AccController",
+          "types": [
+            "AdaptiveCruiseControlModel::DecelerationCommandPort"
+          ],
+          "line": 48
+        },
+        {
+          "kind": "PortUsage",
+          "name": "warningOut",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::AccController::warningOut",
+          "owner": "AdaptiveCruiseControlModel::AccController",
+          "types": [
+            "AdaptiveCruiseControlModel::WarningPort"
+          ],
+          "line": 49
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "Driver",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::Driver",
+          "owner": "AdaptiveCruiseControlModel",
+          "types": [],
+          "line": 53
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "VehicleBrakeSystem",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::VehicleBrakeSystem",
+          "owner": "AdaptiveCruiseControlModel",
+          "types": [],
+          "line": 55
+        },
+        {
+          "kind": "PortUsage",
+          "name": "decelCmdIn",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::VehicleBrakeSystem::decelCmdIn",
+          "owner": "AdaptiveCruiseControlModel::VehicleBrakeSystem",
+          "types": [
+            "AdaptiveCruiseControlModel::DecelerationCommandPort::'~DecelerationCommandPort'"
+          ],
+          "line": 56
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "BrakePedalSensor",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::BrakePedalSensor",
+          "owner": "AdaptiveCruiseControlModel",
+          "types": [],
+          "line": 59
+        },
+        {
+          "kind": "PortUsage",
+          "name": "brakePedalOut",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::BrakePedalSensor::brakePedalOut",
+          "owner": "AdaptiveCruiseControlModel::BrakePedalSensor",
+          "types": [
+            "AdaptiveCruiseControlModel::BrakePedalPort"
+          ],
+          "line": 60
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "VehicleBus",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::VehicleBus",
+          "owner": "AdaptiveCruiseControlModel",
+          "types": [],
+          "line": 63
+        },
+        {
+          "kind": "PortUsage",
+          "name": "egoStateOut",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::VehicleBus::egoStateOut",
+          "owner": "AdaptiveCruiseControlModel::VehicleBus",
+          "types": [
+            "AdaptiveCruiseControlModel::EgoStatePort"
+          ],
+          "line": 64
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "AdaptiveCruiseControlSystem",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::AdaptiveCruiseControlSystem",
+          "owner": "AdaptiveCruiseControlModel",
+          "types": [],
+          "line": 68
+        },
+        {
+          "kind": "PartUsage",
+          "name": "accHmi",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::AdaptiveCruiseControlSystem::accHmi",
+          "owner": "AdaptiveCruiseControlModel::AdaptiveCruiseControlSystem",
+          "types": [
+            "AdaptiveCruiseControlModel::AccHmi"
+          ],
+          "line": 69
+        },
+        {
+          "kind": "PartUsage",
+          "name": "forwardTargetDetector",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::AdaptiveCruiseControlSystem::forwardTargetDetector",
+          "owner": "AdaptiveCruiseControlModel::AdaptiveCruiseControlSystem",
+          "types": [
+            "AdaptiveCruiseControlModel::ForwardTargetDetector"
+          ],
+          "line": 70
+        },
+        {
+          "kind": "PartUsage",
+          "name": "accController",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::AdaptiveCruiseControlSystem::accController",
+          "owner": "AdaptiveCruiseControlModel::AdaptiveCruiseControlSystem",
+          "types": [
+            "AdaptiveCruiseControlModel::AccController"
+          ],
+          "line": 71
+        },
+        {
+          "kind": "PartUsage",
+          "name": "driver",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::AdaptiveCruiseControlSystem::driver",
+          "owner": "AdaptiveCruiseControlModel::AdaptiveCruiseControlSystem",
+          "types": [
+            "AdaptiveCruiseControlModel::Driver"
+          ],
+          "line": 73
+        },
+        {
+          "kind": "PartUsage",
+          "name": "vehicleBrakeSystem",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::AdaptiveCruiseControlSystem::vehicleBrakeSystem",
+          "owner": "AdaptiveCruiseControlModel::AdaptiveCruiseControlSystem",
+          "types": [
+            "AdaptiveCruiseControlModel::VehicleBrakeSystem"
+          ],
+          "line": 74
+        },
+        {
+          "kind": "PartUsage",
+          "name": "brakePedalSensor",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::AdaptiveCruiseControlSystem::brakePedalSensor",
+          "owner": "AdaptiveCruiseControlModel::AdaptiveCruiseControlSystem",
+          "types": [
+            "AdaptiveCruiseControlModel::BrakePedalSensor"
+          ],
+          "line": 75
+        },
+        {
+          "kind": "PartUsage",
+          "name": "vehicleBus",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::AdaptiveCruiseControlSystem::vehicleBus",
+          "owner": "AdaptiveCruiseControlModel::AdaptiveCruiseControlSystem",
+          "types": [
+            "AdaptiveCruiseControlModel::VehicleBus"
+          ],
+          "line": 76
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": "driverCommand",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::AdaptiveCruiseControlSystem::driverCommand",
+          "owner": "AdaptiveCruiseControlModel::AdaptiveCruiseControlSystem",
+          "types": [],
+          "line": 78
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": "warningToHmi",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::AdaptiveCruiseControlSystem::warningToHmi",
+          "owner": "AdaptiveCruiseControlModel::AdaptiveCruiseControlSystem",
+          "types": [],
+          "line": 79
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": "targetData",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::AdaptiveCruiseControlSystem::targetData",
+          "owner": "AdaptiveCruiseControlModel::AdaptiveCruiseControlSystem",
+          "types": [],
+          "line": 80
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": "egoState",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::AdaptiveCruiseControlSystem::egoState",
+          "owner": "AdaptiveCruiseControlModel::AdaptiveCruiseControlSystem",
+          "types": [],
+          "line": 81
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": "brakePedalState",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::AdaptiveCruiseControlSystem::brakePedalState",
+          "owner": "AdaptiveCruiseControlModel::AdaptiveCruiseControlSystem",
+          "types": [],
+          "line": 82
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": "decelCommand",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::AdaptiveCruiseControlSystem::decelCommand",
+          "owner": "AdaptiveCruiseControlModel::AdaptiveCruiseControlSystem",
+          "types": [],
+          "line": 83
+        },
+        {
+          "kind": "PartUsage",
+          "name": "adaptiveCruiseControlSystem",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::adaptiveCruiseControlSystem",
+          "owner": "AdaptiveCruiseControlModel",
+          "types": [
+            "AdaptiveCruiseControlModel::AdaptiveCruiseControlSystem"
+          ],
+          "line": 86
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "activateAndSetTargetSpeed",
+          "short_name": "ACC-01",
+          "qualified_name": "AdaptiveCruiseControlModel::activateAndSetTargetSpeed",
+          "owner": "AdaptiveCruiseControlModel",
+          "types": [],
+          "line": 89
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "targetSpeed",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::activateAndSetTargetSpeed::targetSpeed",
+          "owner": "AdaptiveCruiseControlModel::activateAndSetTargetSpeed",
+          "types": [
+            "ScalarValues::Real"
+          ],
+          "line": 92
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "AdaptiveCruiseControlModel::activateAndSetTargetSpeed",
+          "types": [],
+          "line": 93
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "speedHoldWithoutTarget",
+          "short_name": "ACC-02",
+          "qualified_name": "AdaptiveCruiseControlModel::speedHoldWithoutTarget",
+          "owner": "AdaptiveCruiseControlModel",
+          "types": [],
+          "line": 96
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "sameLaneDetectionRange",
+          "short_name": "ACC-03",
+          "qualified_name": "AdaptiveCruiseControlModel::sameLaneDetectionRange",
+          "owner": "AdaptiveCruiseControlModel",
+          "types": [],
+          "line": 101
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "detectedDistance",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::sameLaneDetectionRange::detectedDistance",
+          "owner": "AdaptiveCruiseControlModel::sameLaneDetectionRange",
+          "types": [
+            "ScalarValues::Real"
+          ],
+          "line": 104
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "AdaptiveCruiseControlModel::sameLaneDetectionRange",
+          "types": [],
+          "line": 105
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "timeGapControl",
+          "short_name": "ACC-04",
+          "qualified_name": "AdaptiveCruiseControlModel::timeGapControl",
+          "owner": "AdaptiveCruiseControlModel",
+          "types": [],
+          "line": 108
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "timeGapSelection",
+          "short_name": "ACC-05",
+          "qualified_name": "AdaptiveCruiseControlModel::timeGapSelection",
+          "owner": "AdaptiveCruiseControlModel",
+          "types": [],
+          "line": 113
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "brakeDeactivation",
+          "short_name": "ACC-06",
+          "qualified_name": "AdaptiveCruiseControlModel::brakeDeactivation",
+          "owner": "AdaptiveCruiseControlModel",
+          "types": [],
+          "line": 118
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "decelerationLimitWarning",
+          "short_name": "ACC-07",
+          "qualified_name": "AdaptiveCruiseControlModel::decelerationLimitWarning",
+          "owner": "AdaptiveCruiseControlModel",
+          "types": [],
+          "line": 123
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "commandedDecelerationLimit",
+          "short_name": "ACC-08",
+          "qualified_name": "AdaptiveCruiseControlModel::commandedDecelerationLimit",
+          "owner": "AdaptiveCruiseControlModel",
+          "types": [],
+          "line": 128
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "commandedDeceleration",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::commandedDecelerationLimit::commandedDeceleration",
+          "owner": "AdaptiveCruiseControlModel::commandedDecelerationLimit",
+          "types": [
+            "ScalarValues::Real"
+          ],
+          "line": 131
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "AdaptiveCruiseControlModel::commandedDecelerationLimit",
+          "types": [],
+          "line": 132
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "iso26262Compliance",
+          "short_name": "ACC-09",
+          "qualified_name": "AdaptiveCruiseControlModel::iso26262Compliance",
+          "owner": "AdaptiveCruiseControlModel",
+          "types": [],
+          "line": 135
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "cutInReactionTime",
+          "short_name": "ACC-10",
+          "qualified_name": "AdaptiveCruiseControlModel::cutInReactionTime",
+          "owner": "AdaptiveCruiseControlModel",
+          "types": [],
+          "line": 140
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "reactionTime",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::cutInReactionTime::reactionTime",
+          "owner": "AdaptiveCruiseControlModel::cutInReactionTime",
+          "types": [
+            "ScalarValues::Real"
+          ],
+          "line": 143
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "AdaptiveCruiseControlModel::cutInReactionTime",
+          "types": [],
+          "line": 144
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "activationAndSetSpeedTest",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::activationAndSetSpeedTest",
+          "owner": "AdaptiveCruiseControlModel",
+          "types": [],
+          "line": 160
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::activationAndSetSpeedTest::obj",
+          "owner": "AdaptiveCruiseControlModel::activationAndSetSpeedTest",
+          "types": [],
+          "line": 163
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "speedHoldTest",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::speedHoldTest",
+          "owner": "AdaptiveCruiseControlModel",
+          "types": [],
+          "line": 166
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::speedHoldTest::obj",
+          "owner": "AdaptiveCruiseControlModel::speedHoldTest",
+          "types": [],
+          "line": 169
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "detectionRangeTest",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::detectionRangeTest",
+          "owner": "AdaptiveCruiseControlModel",
+          "types": [],
+          "line": 172
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::detectionRangeTest::obj",
+          "owner": "AdaptiveCruiseControlModel::detectionRangeTest",
+          "types": [],
+          "line": 175
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "timeGapControlTest",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::timeGapControlTest",
+          "owner": "AdaptiveCruiseControlModel",
+          "types": [],
+          "line": 178
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::timeGapControlTest::obj",
+          "owner": "AdaptiveCruiseControlModel::timeGapControlTest",
+          "types": [],
+          "line": 181
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "timeGapSelectionInspection",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::timeGapSelectionInspection",
+          "owner": "AdaptiveCruiseControlModel",
+          "types": [],
+          "line": 184
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::timeGapSelectionInspection::obj",
+          "owner": "AdaptiveCruiseControlModel::timeGapSelectionInspection",
+          "types": [],
+          "line": 187
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "brakeDeactivationTest",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::brakeDeactivationTest",
+          "owner": "AdaptiveCruiseControlModel",
+          "types": [],
+          "line": 190
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::brakeDeactivationTest::obj",
+          "owner": "AdaptiveCruiseControlModel::brakeDeactivationTest",
+          "types": [],
+          "line": 193
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "decelerationWarningTest",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::decelerationWarningTest",
+          "owner": "AdaptiveCruiseControlModel",
+          "types": [],
+          "line": 196
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::decelerationWarningTest::obj",
+          "owner": "AdaptiveCruiseControlModel::decelerationWarningTest",
+          "types": [],
+          "line": 199
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "decelerationLimitAnalysis",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::decelerationLimitAnalysis",
+          "owner": "AdaptiveCruiseControlModel",
+          "types": [],
+          "line": 202
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::decelerationLimitAnalysis::obj",
+          "owner": "AdaptiveCruiseControlModel::decelerationLimitAnalysis",
+          "types": [],
+          "line": 205
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "iso26262ComplianceInspection",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::iso26262ComplianceInspection",
+          "owner": "AdaptiveCruiseControlModel",
+          "types": [],
+          "line": 208
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::iso26262ComplianceInspection::obj",
+          "owner": "AdaptiveCruiseControlModel::iso26262ComplianceInspection",
+          "types": [],
+          "line": 211
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "cutInReactionTimingTest",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::cutInReactionTimingTest",
+          "owner": "AdaptiveCruiseControlModel",
+          "types": [],
+          "line": 214
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControlModel::cutInReactionTimingTest::obj",
+          "owner": "AdaptiveCruiseControlModel::cutInReactionTimingTest",
+          "types": [],
+          "line": 217
+        }
+      ],
+      "requirements": [
+        {
+          "role": "usage",
+          "name": "activateAndSetTargetSpeed",
+          "short_name": "ACC-01",
+          "qualified_name": "AdaptiveCruiseControlModel::activateAndSetTargetSpeed",
+          "req_id": "ACC-01",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The driver shall be able to activate ACC and set a target speed between 30 and 180 km/h. "
+          ],
+          "line": 89
+        },
+        {
+          "role": "usage",
+          "name": "speedHoldWithoutTarget",
+          "short_name": "ACC-02",
+          "qualified_name": "AdaptiveCruiseControlModel::speedHoldWithoutTarget",
+          "req_id": "ACC-02",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "ACC shall maintain the set speed when no vehicle is detected ahead. "
+          ],
+          "line": 96
+        },
+        {
+          "role": "usage",
+          "name": "sameLaneDetectionRange",
+          "short_name": "ACC-03",
+          "qualified_name": "AdaptiveCruiseControlModel::sameLaneDetectionRange",
+          "req_id": "ACC-03",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "ACC shall detect a preceding vehicle in the same lane up to 150 m ahead. "
+          ],
+          "line": 101
+        },
+        {
+          "role": "usage",
+          "name": "timeGapControl",
+          "short_name": "ACC-04",
+          "qualified_name": "AdaptiveCruiseControlModel::timeGapControl",
+          "req_id": "ACC-04",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "ACC shall adjust the vehicle speed to keep the time gap selected by the driver to the preceding vehicle. "
+          ],
+          "line": 108
+        },
+        {
+          "role": "usage",
+          "name": "timeGapSelection",
+          "short_name": "ACC-05",
+          "qualified_name": "AdaptiveCruiseControlModel::timeGapSelection",
+          "req_id": "ACC-05",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The driver shall be able to select one of three time gaps: 1.0 s, 1.5 s or 2.0 s. "
+          ],
+          "line": 113
+        },
+        {
+          "role": "usage",
+          "name": "brakeDeactivation",
+          "short_name": "ACC-06",
+          "qualified_name": "AdaptiveCruiseControlModel::brakeDeactivation",
+          "req_id": "ACC-06",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "ACC shall deactivate immediately when the driver presses the brake pedal. "
+          ],
+          "line": 118
+        },
+        {
+          "role": "usage",
+          "name": "decelerationLimitWarning",
+          "short_name": "ACC-07",
+          "qualified_name": "AdaptiveCruiseControlModel::decelerationLimitWarning",
+          "req_id": "ACC-07",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "ACC shall warn the driver acoustically and visually when the required deceleration exceeds the ACC braking limit. "
+          ],
+          "line": 123
+        },
+        {
+          "role": "usage",
+          "name": "commandedDecelerationLimit",
+          "short_name": "ACC-08",
+          "qualified_name": "AdaptiveCruiseControlModel::commandedDecelerationLimit",
+          "req_id": "ACC-08",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The deceleration commanded by ACC shall not exceed 3.5 m/s². "
+          ],
+          "line": 128
+        },
+        {
+          "role": "usage",
+          "name": "iso26262Compliance",
+          "short_name": "ACC-09",
+          "qualified_name": "AdaptiveCruiseControlModel::iso26262Compliance",
+          "req_id": "ACC-09",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The ACC function shall be developed according to ISO 26262 ASIL B. "
+          ],
+          "line": 135
+        },
+        {
+          "role": "usage",
+          "name": "cutInReactionTime",
+          "short_name": "ACC-10",
+          "qualified_name": "AdaptiveCruiseControlModel::cutInReactionTime",
+          "req_id": "ACC-10",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "ACC shall react to a cut-in vehicle within 300 ms of its detection. "
+          ],
+          "line": 140
+        }
+      ],
+      "satisfy": [
+        {
+          "requirement": "AdaptiveCruiseControlModel::activateAndSetTargetSpeed",
+          "requirement_req_id": "ACC-01",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "AdaptiveCruiseControlModel::AdaptiveCruiseControlSystem::accHmi",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "AdaptiveCruiseControlModel::AccHmi"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "AdaptiveCruiseControlModel",
+          "source_text": "satisfy activateAndSetTargetSpeed by adaptiveCruiseControlSystem.accHmi;",
+          "line": 148
+        },
+        {
+          "requirement": "AdaptiveCruiseControlModel::speedHoldWithoutTarget",
+          "requirement_req_id": "ACC-02",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "AdaptiveCruiseControlModel::AdaptiveCruiseControlSystem::accController",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "AdaptiveCruiseControlModel::AccController"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "AdaptiveCruiseControlModel",
+          "source_text": "satisfy speedHoldWithoutTarget by adaptiveCruiseControlSystem.accController;",
+          "line": 149
+        },
+        {
+          "requirement": "AdaptiveCruiseControlModel::sameLaneDetectionRange",
+          "requirement_req_id": "ACC-03",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "AdaptiveCruiseControlModel::AdaptiveCruiseControlSystem::forwardTargetDetector",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "AdaptiveCruiseControlModel::ForwardTargetDetector"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "AdaptiveCruiseControlModel",
+          "source_text": "satisfy sameLaneDetectionRange by adaptiveCruiseControlSystem.forwardTargetDetector;",
+          "line": 150
+        },
+        {
+          "requirement": "AdaptiveCruiseControlModel::timeGapControl",
+          "requirement_req_id": "ACC-04",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "AdaptiveCruiseControlModel::AdaptiveCruiseControlSystem::accController",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "AdaptiveCruiseControlModel::AccController"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "AdaptiveCruiseControlModel",
+          "source_text": "satisfy timeGapControl by adaptiveCruiseControlSystem.accController;",
+          "line": 151
+        },
+        {
+          "requirement": "AdaptiveCruiseControlModel::timeGapSelection",
+          "requirement_req_id": "ACC-05",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "AdaptiveCruiseControlModel::AdaptiveCruiseControlSystem::accHmi",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "AdaptiveCruiseControlModel::AccHmi"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "AdaptiveCruiseControlModel",
+          "source_text": "satisfy timeGapSelection by adaptiveCruiseControlSystem.accHmi;",
+          "line": 152
+        },
+        {
+          "requirement": "AdaptiveCruiseControlModel::brakeDeactivation",
+          "requirement_req_id": "ACC-06",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "AdaptiveCruiseControlModel::AdaptiveCruiseControlSystem::accController",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "AdaptiveCruiseControlModel::AccController"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "AdaptiveCruiseControlModel",
+          "source_text": "satisfy brakeDeactivation by adaptiveCruiseControlSystem.accController;",
+          "line": 153
+        },
+        {
+          "requirement": "AdaptiveCruiseControlModel::decelerationLimitWarning",
+          "requirement_req_id": "ACC-07",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "AdaptiveCruiseControlModel::AdaptiveCruiseControlSystem::accHmi",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "AdaptiveCruiseControlModel::AccHmi"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "AdaptiveCruiseControlModel",
+          "source_text": "satisfy decelerationLimitWarning by adaptiveCruiseControlSystem.accHmi;",
+          "line": 154
+        },
+        {
+          "requirement": "AdaptiveCruiseControlModel::commandedDecelerationLimit",
+          "requirement_req_id": "ACC-08",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "AdaptiveCruiseControlModel::AdaptiveCruiseControlSystem::accController",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "AdaptiveCruiseControlModel::AccController"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "AdaptiveCruiseControlModel",
+          "source_text": "satisfy commandedDecelerationLimit by adaptiveCruiseControlSystem.accController;",
+          "line": 155
+        },
+        {
+          "requirement": "AdaptiveCruiseControlModel::iso26262Compliance",
+          "requirement_req_id": "ACC-09",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "AdaptiveCruiseControlModel::AdaptiveCruiseControlSystem::accController",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "AdaptiveCruiseControlModel::AccController"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "AdaptiveCruiseControlModel",
+          "source_text": "satisfy iso26262Compliance by adaptiveCruiseControlSystem.accController;",
+          "line": 156
+        },
+        {
+          "requirement": "AdaptiveCruiseControlModel::cutInReactionTime",
+          "requirement_req_id": "ACC-10",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "AdaptiveCruiseControlModel::AdaptiveCruiseControlSystem::accController",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "AdaptiveCruiseControlModel::AccController"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "AdaptiveCruiseControlModel",
+          "source_text": "satisfy cutInReactionTime by adaptiveCruiseControlSystem.accController;",
+          "line": 157
+        }
+      ],
+      "verify": [
+        {
+          "verification_case": "AdaptiveCruiseControlModel::activationAndSetSpeedTest",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "AdaptiveCruiseControlModel::activateAndSetTargetSpeed",
+          "requirement_req_id": "ACC-01",
+          "requirement_resolved": true,
+          "source_text": "activateAndSetTargetSpeed;",
+          "line": 163
+        },
+        {
+          "verification_case": "AdaptiveCruiseControlModel::speedHoldTest",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "AdaptiveCruiseControlModel::speedHoldWithoutTarget",
+          "requirement_req_id": "ACC-02",
+          "requirement_resolved": true,
+          "source_text": "speedHoldWithoutTarget;",
+          "line": 169
+        },
+        {
+          "verification_case": "AdaptiveCruiseControlModel::detectionRangeTest",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "AdaptiveCruiseControlModel::sameLaneDetectionRange",
+          "requirement_req_id": "ACC-03",
+          "requirement_resolved": true,
+          "source_text": "sameLaneDetectionRange;",
+          "line": 175
+        },
+        {
+          "verification_case": "AdaptiveCruiseControlModel::timeGapControlTest",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "AdaptiveCruiseControlModel::timeGapControl",
+          "requirement_req_id": "ACC-04",
+          "requirement_resolved": true,
+          "source_text": "timeGapControl;",
+          "line": 181
+        },
+        {
+          "verification_case": "AdaptiveCruiseControlModel::timeGapSelectionInspection",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "AdaptiveCruiseControlModel::timeGapSelection",
+          "requirement_req_id": "ACC-05",
+          "requirement_resolved": true,
+          "source_text": "timeGapSelection;",
+          "line": 187
+        },
+        {
+          "verification_case": "AdaptiveCruiseControlModel::brakeDeactivationTest",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "AdaptiveCruiseControlModel::brakeDeactivation",
+          "requirement_req_id": "ACC-06",
+          "requirement_resolved": true,
+          "source_text": "brakeDeactivation;",
+          "line": 193
+        },
+        {
+          "verification_case": "AdaptiveCruiseControlModel::decelerationWarningTest",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "AdaptiveCruiseControlModel::decelerationLimitWarning",
+          "requirement_req_id": "ACC-07",
+          "requirement_resolved": true,
+          "source_text": "decelerationLimitWarning;",
+          "line": 199
+        },
+        {
+          "verification_case": "AdaptiveCruiseControlModel::decelerationLimitAnalysis",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "AdaptiveCruiseControlModel::commandedDecelerationLimit",
+          "requirement_req_id": "ACC-08",
+          "requirement_resolved": true,
+          "source_text": "commandedDecelerationLimit;",
+          "line": 205
+        },
+        {
+          "verification_case": "AdaptiveCruiseControlModel::iso26262ComplianceInspection",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "AdaptiveCruiseControlModel::iso26262Compliance",
+          "requirement_req_id": "ACC-09",
+          "requirement_resolved": true,
+          "source_text": "iso26262Compliance;",
+          "line": 211
+        },
+        {
+          "verification_case": "AdaptiveCruiseControlModel::cutInReactionTimingTest",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "AdaptiveCruiseControlModel::cutInReactionTime",
+          "requirement_req_id": "ACC-10",
+          "requirement_resolved": true,
+          "source_text": "cutInReactionTime;",
+          "line": 217
+        }
+      ]
+    },
+    "exception": null,
+    "elapsed_ms": 380.745322
+  },
+  "repair_attempts": [
+    {
+      "iteration": 0,
+      "model_path": "results/runs/haiku-5.5-noguide/adaptive_cruise_control/rep1/agentic/models/model_v0.sysml",
+      "diagnostics_path": "results/runs/haiku-5.5-noguide/adaptive_cruise_control/rep1/agentic/models/model_v0.diagnostics.json",
+      "valid": true,
+      "error_count": 0,
+      "error_signatures": [],
+      "unchanged_from_previous": false,
+      "lost_requirement_ids": [],
+      "note": null
+    }
+  ],
+  "repair_count": 0,
+  "repair_stop_reason": "valid",
+  "traceability": {
+    "analysis_basis": "parser_semantic_model",
+    "rows": [
+      {
+        "requirement_id": "ACC-01",
+        "requirement_text": "The ACC shall allow the driver to activate ACC and set a target speed from 30 km/h to 180 km/h.",
+        "classification": "functional",
+        "model_element": "activateAndSetTargetSpeed",
+        "satisfied_by": [
+          "AdaptiveCruiseControlSystem::accHmi"
+        ],
+        "verified_by": [
+          "activationAndSetSpeedTest"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "ACC-02",
+        "requirement_text": "The ACC shall maintain the set speed when no preceding vehicle is detected ahead.",
+        "classification": "functional",
+        "model_element": "speedHoldWithoutTarget",
+        "satisfied_by": [
+          "AdaptiveCruiseControlSystem::accController"
+        ],
+        "verified_by": [
+          "speedHoldTest"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "ACC-03",
+        "requirement_text": "The ACC shall detect a preceding vehicle in the same lane at distances up to 150 m ahead.",
+        "classification": "functional",
+        "model_element": "sameLaneDetectionRange",
+        "satisfied_by": [
+          "AdaptiveCruiseControlSystem::forwardTargetDetector"
+        ],
+        "verified_by": [
+          "detectionRangeTest"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "ACC-04",
+        "requirement_text": "The ACC shall adjust the vehicle speed to maintain the driver-selected time gap to the preceding vehicle.",
+        "classification": "functional",
+        "model_element": "timeGapControl",
+        "satisfied_by": [
+          "AdaptiveCruiseControlSystem::accController"
+        ],
+        "verified_by": [
+          "timeGapControlTest"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "ACC-05",
+        "requirement_text": "The ACC shall allow the driver to select one of three time gaps: 1.0 s, 1.5 s or 2.0 s.",
+        "classification": "functional",
+        "model_element": "timeGapSelection",
+        "satisfied_by": [
+          "AdaptiveCruiseControlSystem::accHmi"
+        ],
+        "verified_by": [
+          "timeGapSelectionInspection"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "ACC-06",
+        "requirement_text": "The ACC shall deactivate when the driver presses the brake pedal.",
+        "classification": "functional",
+        "model_element": "brakeDeactivation",
+        "satisfied_by": [
+          "AdaptiveCruiseControlSystem::accController"
+        ],
+        "verified_by": [
+          "brakeDeactivationTest"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "ACC-07",
+        "requirement_text": "The ACC shall warn the driver acoustically and visually when the required deceleration exceeds the ACC braking limit.",
+        "classification": "functional",
+        "model_element": "decelerationLimitWarning",
+        "satisfied_by": [
+          "AdaptiveCruiseControlSystem::accHmi"
+        ],
+        "verified_by": [
+          "decelerationWarningTest"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "ACC-08",
+        "requirement_text": "The ACC shall command a deceleration that does not exceed 3.5 m/s².",
+        "classification": "non-functional (safety)",
+        "model_element": "commandedDecelerationLimit",
+        "satisfied_by": [
+          "AdaptiveCruiseControlSystem::accController"
+        ],
+        "verified_by": [
+          "decelerationLimitAnalysis"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "ACC-09",
+        "requirement_text": "The ACC function shall be developed according to ISO 26262 at ASIL B.",
+        "classification": "non-functional (compliance)",
+        "model_element": "iso26262Compliance",
+        "satisfied_by": [
+          "AdaptiveCruiseControlSystem::accController"
+        ],
+        "verified_by": [
+          "iso26262ComplianceInspection"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "ACC-10",
+        "requirement_text": "The ACC shall react to a cut-in vehicle within 300 ms of its detection.",
+        "classification": "non-functional (performance)",
+        "model_element": "cutInReactionTime",
+        "satisfied_by": [
+          "AdaptiveCruiseControlSystem::accController"
+        ],
+        "verified_by": [
+          "cutInReactionTimingTest"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      }
+    ],
+    "issues": [],
+    "satisfaction_coverage": 1.0,
+    "verification_coverage": 1.0,
+    "requirement_element_coverage": 1.0,
+    "n_requirements": 10,
+    "note": "Coverage measures the *existence* of well-formed, resolved links in the parsed model. It does not establish that a link is semantically correct, and a modeled verification case does not mean the real system has passed verification."
+  },
+  "llm_calls": [
+    {
+      "stage": "extract",
+      "provider": "claude-cli",
+      "model": "claude-haiku-5-5",
+      "input_tokens": 2,
+      "output_tokens": 6048,
+      "cache_read_tokens": 1876,
+      "cache_write_tokens": 585,
+      "cost_usd": 0.0031599600000000003,
+      "latency_s": 24.8,
+      "prompt_path": "results/runs/haiku-5.5-noguide/adaptive_cruise_control/rep1/agentic/llm/01_extract.prompt.md",
+      "response_path": "results/runs/haiku-5.5-noguide/adaptive_cruise_control/rep1/agentic/llm/01_extract.response.md",
+      "error": null
+    },
+    {
+      "stage": "classify",
+      "provider": "claude-cli",
+      "model": "claude-haiku-5-5",
+      "input_tokens": 2,
+      "output_tokens": 1341,
+      "cache_read_tokens": 928,
+      "cache_write_tokens": 594,
+      "cost_usd": 0.00079878,
+      "latency_s": 7.337,
+      "prompt_path": "results/runs/haiku-5.5-noguide/adaptive_cruise_control/rep1/agentic/llm/02_classify.prompt.md",
+      "response_path": "results/runs/haiku-5.5-noguide/adaptive_cruise_control/rep1/agentic/llm/02_classify.response.md",
+      "error": null
+    },
+    {
+      "stage": "architecture",
+      "provider": "claude-cli",
+      "model": "claude-haiku-5-5",
+      "input_tokens": 2,
+      "output_tokens": 10298,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 3204,
+      "cost_usd": 0.00579,
+      "latency_s": 42.244,
+      "prompt_path": "results/runs/haiku-5.5-noguide/adaptive_cruise_control/rep1/agentic/llm/03_architecture.prompt.md",
+      "response_path": "results/runs/haiku-5.5-noguide/adaptive_cruise_control/rep1/agentic/llm/03_architecture.response.md",
+      "error": null
+    },
+    {
+      "stage": "generate",
+      "provider": "claude-cli",
+      "model": "claude-haiku-5-5",
+      "input_tokens": 2,
+      "output_tokens": 13479,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 8707,
+      "cost_usd": 0.0084811,
+      "latency_s": 50.31,
+      "prompt_path": "results/runs/haiku-5.5-noguide/adaptive_cruise_control/rep1/agentic/llm/04_generate.prompt.md",
+      "response_path": "results/runs/haiku-5.5-noguide/adaptive_cruise_control/rep1/agentic/llm/04_generate.response.md",
+      "error": null
+    }
+  ],
+  "errors": [],
+  "elapsed_s": 128.485
+}

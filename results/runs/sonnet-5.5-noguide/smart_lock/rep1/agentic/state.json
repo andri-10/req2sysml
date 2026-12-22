@@ -1,0 +1,5573 @@
+{
+  "run_id": "sonnet-5.5-noguide/smart_lock/rep1/agentic",
+  "started_at": "2026-12-22T17:54:15.919014+00:00",
+  "finished_at": "2026-12-22T18:56:37+0100",
+  "strategy": "agentic",
+  "config": {
+    "llm": {
+      "provider": "claude-cli",
+      "model": "claude-sonnet-5-5",
+      "temperature": 0.0,
+      "max_tokens": 16000,
+      "timeout_s": 900.0,
+      "base_url": null,
+      "max_retries": 2,
+      "input_price_per_mtok": null,
+      "output_price_per_mtok": null
+    },
+    "pipeline": {
+      "strategy": "agentic",
+      "max_repairs": 5,
+      "separate_classification": true,
+      "repeated_error_patience": 2,
+      "max_document_chars": 60000,
+      "syntax_guide": false
+    },
+    "validator": {
+      "kind": "pilot",
+      "pilot_version": "0.64.0",
+      "pilot_release": "2026-10",
+      "home": "~/.cache/req2sysml/pilot-0.64.0",
+      "java": "java",
+      "javac": "javac",
+      "timeout_s": 120.0,
+      "jvm_args": [
+        "-Xmx2g"
+      ]
+    },
+    "output_dir": "results/runs",
+    "log_level": "INFO",
+    "llm_resolved": {
+      "provider": "claude-cli",
+      "model": "claude-sonnet-5-5",
+      "temperature": 0.0,
+      "max_tokens": 16000
+    }
+  },
+  "stage": "done",
+  "stage_history": [
+    {
+      "stage": "ingest",
+      "started": 1797962055.9191253,
+      "elapsed_s": 0.0,
+      "blocks": 9
+    },
+    {
+      "stage": "extract",
+      "started": 1797962055.9195108,
+      "elapsed_s": 16.317,
+      "requirements": 8
+    },
+    {
+      "stage": "classify",
+      "started": 1797962072.236501,
+      "elapsed_s": 6.071,
+      "separate_pass": true
+    },
+    {
+      "stage": "architect",
+      "started": 1797962078.3081539,
+      "elapsed_s": 48.79,
+      "components": 12
+    },
+    {
+      "stage": "generate",
+      "started": 1797962127.0986516,
+      "elapsed_s": 38.464,
+      "lines": 298
+    },
+    {
+      "stage": "validate",
+      "started": 1797962165.5629802,
+      "elapsed_s": 0.43,
+      "valid": false,
+      "errors": 15
+    },
+    {
+      "stage": "repair",
+      "started": 1797962165.99362,
+      "elapsed_s": 31.447,
+      "repairs": 1,
+      "stop_reason": "valid"
+    },
+    {
+      "stage": "trace",
+      "started": 1797962197.441539,
+      "elapsed_s": 0.001,
+      "satisfaction": 1.0,
+      "verification": 1.0
+    },
+    {
+      "stage": "report",
+      "started": 1797962197.443277,
+      "elapsed_s": 0.0
+    }
+  ],
+  "document": {
+    "path": "benchmarks/datasets/smart_lock/requirements.txt",
+    "name": "requirements.txt",
+    "format": "text",
+    "text": "OFFICE SMART LOCK SYSTEM - REQUIREMENTS\n\nBattery-powered smart locks control access to offices in a co-working building. Access rights are managed in the building's cloud access-control service, which is external.\n\n2 Functional requirements\n\nLK-1: The lock shall open when an authorised NFC badge is presented.\nLK-2: The lock shall open when an authorised smartphone sends an unlock command via Bluetooth Low Energy.\nLK-3: The lock shall relock automatically 5 seconds after opening.\nLK-4: The lock shall record every access attempt and upload it via the gateway.\nLK-5: Updated access rights shall be applied to the lock within 1 minute of a change in the cloud service.\n\n3 Non-functional requirements\n\nLK-6: The battery shall last for at least 40,000 openings.\nLK-7: The door shall always be openable from the inside without a credential.\nLK-8: Credentials shall be protected against cloning and replay attacks.\n",
+    "blocks": [
+      {
+        "text": "Battery-powered smart locks control access to offices in a co-working building. Access rights are managed in the building's cloud access-control service, which is external.",
+        "location": {
+          "document": "requirements.txt",
+          "page": null,
+          "section": "Office Smart Lock System - Requirements",
+          "line_start": 3,
+          "line_end": 3
+        },
+        "candidate_id": null
+      },
+      {
+        "text": "LK-1: The lock shall open when an authorised NFC badge is presented.",
+        "location": {
+          "document": "requirements.txt",
+          "page": null,
+          "section": "2 Functional requirements",
+          "line_start": 7,
+          "line_end": 7
+        },
+        "candidate_id": "LK-1"
+      },
+      {
+        "text": "LK-2: The lock shall open when an authorised smartphone sends an unlock command via Bluetooth Low Energy.",
+        "location": {
+          "document": "requirements.txt",
+          "page": null,
+          "section": "2 Functional requirements",
+          "line_start": 8,
+          "line_end": 8
+        },
+        "candidate_id": "LK-2"
+      },
+      {
+        "text": "LK-3: The lock shall relock automatically 5 seconds after opening.",
+        "location": {
+          "document": "requirements.txt",
+          "page": null,
+          "section": "2 Functional requirements",
+          "line_start": 9,
+          "line_end": 9
+        },
+        "candidate_id": "LK-3"
+      },
+      {
+        "text": "LK-4: The lock shall record every access attempt and upload it via the gateway.",
+        "location": {
+          "document": "requirements.txt",
+          "page": null,
+          "section": "2 Functional requirements",
+          "line_start": 10,
+          "line_end": 10
+        },
+        "candidate_id": "LK-4"
+      },
+      {
+        "text": "LK-5: Updated access rights shall be applied to the lock within 1 minute of a change in the cloud service.",
+        "location": {
+          "document": "requirements.txt",
+          "page": null,
+          "section": "2 Functional requirements",
+          "line_start": 11,
+          "line_end": 11
+        },
+        "candidate_id": "LK-5"
+      },
+      {
+        "text": "LK-6: The battery shall last for at least 40,000 openings.",
+        "location": {
+          "document": "requirements.txt",
+          "page": null,
+          "section": "3 Non-functional requirements",
+          "line_start": 15,
+          "line_end": 15
+        },
+        "candidate_id": "LK-6"
+      },
+      {
+        "text": "LK-7: The door shall always be openable from the inside without a credential.",
+        "location": {
+          "document": "requirements.txt",
+          "page": null,
+          "section": "3 Non-functional requirements",
+          "line_start": 16,
+          "line_end": 16
+        },
+        "candidate_id": "LK-7"
+      },
+      {
+        "text": "LK-8: Credentials shall be protected against cloning and replay attacks.",
+        "location": {
+          "document": "requirements.txt",
+          "page": null,
+          "section": "3 Non-functional requirements",
+          "line_start": 17,
+          "line_end": 17
+        },
+        "candidate_id": "LK-8"
+      }
+    ],
+    "page_count": null,
+    "sha256": "e7276d583188bfbf63729d8e4c7711a3c12ba78077008126c1c3a70800f84788"
+  },
+  "requirements": {
+    "document": "requirements.txt",
+    "requirements": [
+      {
+        "id": "LK-1",
+        "id_from_source": true,
+        "original_text": "LK-1: The lock shall open when an authorised NFC badge is presented.",
+        "normalized_text": "The lock shall open when an authorised NFC badge is presented.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": "requirements.txt",
+          "page": null,
+          "section": "2 Functional requirements",
+          "line_start": 7,
+          "line_end": 7
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [],
+        "confidence": 0.95,
+        "inferred_notes": []
+      },
+      {
+        "id": "LK-2",
+        "id_from_source": true,
+        "original_text": "LK-2: The lock shall open when an authorised smartphone sends an unlock command via Bluetooth Low Energy.",
+        "normalized_text": "The lock shall open when an authorised smartphone sends an unlock command via Bluetooth Low Energy.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": "requirements.txt",
+          "page": null,
+          "section": "2 Functional requirements",
+          "line_start": 8,
+          "line_end": 8
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [],
+        "confidence": 0.95,
+        "inferred_notes": []
+      },
+      {
+        "id": "LK-3",
+        "id_from_source": true,
+        "original_text": "LK-3: The lock shall relock automatically 5 seconds after opening.",
+        "normalized_text": "The lock shall relock automatically 5 seconds after opening.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": "requirements.txt",
+          "page": null,
+          "section": "2 Functional requirements",
+          "line_start": 9,
+          "line_end": 9
+        },
+        "constraints": [
+          {
+            "parameter": "relock delay after opening",
+            "operator": "=",
+            "value": "5",
+            "unit": "seconds",
+            "source_quote": "5 seconds after opening",
+            "verified_in_source": true
+          }
+        ],
+        "acceptance_criteria": [],
+        "ambiguity": [
+          "no tolerance given for the 5 second relock delay"
+        ],
+        "confidence": 0.9,
+        "inferred_notes": []
+      },
+      {
+        "id": "LK-4",
+        "id_from_source": true,
+        "original_text": "LK-4: The lock shall record every access attempt and upload it via the gateway.",
+        "normalized_text": "The lock shall record every access attempt and upload it via the gateway.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": "requirements.txt",
+          "page": null,
+          "section": "2 Functional requirements",
+          "line_start": 10,
+          "line_end": 10
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [
+          "'the gateway' is not defined elsewhere in the document",
+          "no upload timing or behaviour when the gateway is unavailable is stated",
+          "upload destination is not stated"
+        ],
+        "confidence": 0.85,
+        "inferred_notes": [
+          "The upload destination is presumably the external cloud access-control service, but this is not stated."
+        ]
+      },
+      {
+        "id": "LK-5",
+        "id_from_source": true,
+        "original_text": "LK-5: Updated access rights shall be applied to the lock within 1 minute of a change in the cloud service.",
+        "normalized_text": "The system shall apply updated access rights to the lock within 1 minute of a change in the cloud service.",
+        "type": "non-functional",
+        "subtype": "performance",
+        "location": {
+          "document": "requirements.txt",
+          "page": null,
+          "section": "2 Functional requirements",
+          "line_start": 11,
+          "line_end": 11
+        },
+        "constraints": [
+          {
+            "parameter": "access rights update latency",
+            "operator": "<=",
+            "value": "1",
+            "unit": "minute",
+            "source_quote": "within 1 minute of a change in the cloud service",
+            "verified_in_source": true
+          }
+        ],
+        "acceptance_criteria": [],
+        "ambiguity": [
+          "actor applying the update is not named",
+          "no percentile or condition (e.g. gateway connectivity) is given for the 1 minute limit"
+        ],
+        "confidence": 0.8,
+        "inferred_notes": [
+          "Listed under functional requirements in the source, but classified as non-functional (performance) because the main content is a timing constraint."
+        ]
+      },
+      {
+        "id": "LK-6",
+        "id_from_source": true,
+        "original_text": "LK-6: The battery shall last for at least 40,000 openings.",
+        "normalized_text": "The lock battery shall last for at least 40,000 openings.",
+        "type": "non-functional",
+        "subtype": "environmental",
+        "location": {
+          "document": "requirements.txt",
+          "page": null,
+          "section": "3 Non-functional requirements",
+          "line_start": 15,
+          "line_end": 15
+        },
+        "constraints": [
+          {
+            "parameter": "battery life",
+            "operator": ">=",
+            "value": "40,000",
+            "unit": "openings",
+            "source_quote": "at least 40,000 openings",
+            "verified_in_source": true
+          }
+        ],
+        "acceptance_criteria": [],
+        "ambiguity": [
+          "no operating conditions (e.g. temperature, BLE/NFC mix, gateway traffic) stated for the battery life"
+        ],
+        "confidence": 0.85,
+        "inferred_notes": [
+          "Subtype 'reliability' chosen as the closest fit; 'other' or 'environmental' could also apply."
+        ]
+      },
+      {
+        "id": "LK-7",
+        "id_from_source": true,
+        "original_text": "LK-7: The door shall always be openable from the inside without a credential.",
+        "normalized_text": "The door shall always be openable from the inside without a credential.",
+        "type": "non-functional",
+        "subtype": "safety",
+        "location": {
+          "document": "requirements.txt",
+          "page": null,
+          "section": "3 Non-functional requirements",
+          "line_start": 16,
+          "line_end": 16
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [
+          "'always' is not qualified (e.g. whether it includes battery depletion or power failure)"
+        ],
+        "confidence": 0.9,
+        "inferred_notes": [
+          "Presumably a life-safety/egress requirement, but the source gives no rationale."
+        ]
+      },
+      {
+        "id": "LK-8",
+        "id_from_source": true,
+        "original_text": "LK-8: Credentials shall be protected against cloning and replay attacks.",
+        "normalized_text": "The system shall protect credentials against cloning and replay attacks.",
+        "type": "non-functional",
+        "subtype": "security",
+        "location": {
+          "document": "requirements.txt",
+          "page": null,
+          "section": "3 Non-functional requirements",
+          "line_start": 17,
+          "line_end": 17
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [
+          "no measurable security level, standard or mechanism specified",
+          "'protected' is not defined",
+          "credential types in scope (NFC badge, smartphone) are not specified"
+        ],
+        "confidence": 0.9,
+        "inferred_notes": []
+      }
+    ],
+    "notes": [
+      "Block B1 is context and was not extracted as a requirement.",
+      "LK-5 appears under 'Functional requirements' in the source but was classified as non-functional (performance) due to its timing constraint.",
+      "The cloud access-control service is described as external; interface requirements to it are not specified.",
+      "No acceptance criteria are stated anywhere in the document."
+    ]
+  },
+  "architecture": {
+    "system_name": "SmartDoorLockSystem",
+    "description": "A battery-powered electronic door lock that opens for authorised NFC badges and authorised smartphones (BLE), relocks automatically after 5 seconds, and can always be released mechanically from the inside. A gateway connects the lock to a cloud service. The cloud service holds the access rights and pushes changes to the lock within 1 minute. The lock records every access attempt and uploads the records through the gateway. Credential checks use cryptographic challenge-response so that cloned or replayed credentials are rejected.",
+    "boundary": [
+      "Inside: LockUnit (NfcReader, BleInterface, AccessController, LockActuator, InsideHandle, PowerSupply), Gateway, CloudService",
+      "Outside (external actors): NfcBadge, Smartphone (authorised user's phone), Occupant (person inside the door)",
+      "Outside: the door, frame, and bolt hardware, the building network and internet, and the administration user interface used to edit access rights. Only the resulting change in the cloud service is in scope."
+    ],
+    "components": [
+      {
+        "name": "LockUnit",
+        "usage_name": "lockUnit",
+        "description": "Door-mounted assembly containing all lock-side parts. It is a composition container and has no ports of its own.",
+        "parent": null,
+        "ports": [],
+        "attributes": [],
+        "multiplicity": null,
+        "external": false
+      },
+      {
+        "name": "NfcReader",
+        "usage_name": "nfcReader",
+        "description": "Powers and reads NFC badges, runs the NFC challenge-response exchange, and passes the credential data to the AccessController.",
+        "parent": "LockUnit",
+        "ports": [
+          {
+            "name": "rfPort",
+            "port_type": "NfcRfPort",
+            "direction": "inout",
+            "items": [
+              "NfcCredentialExchange"
+            ]
+          },
+          {
+            "name": "credentialOut",
+            "port_type": "CredentialPort",
+            "direction": "out",
+            "items": [
+              "CredentialPresentation"
+            ]
+          }
+        ],
+        "attributes": [],
+        "multiplicity": null,
+        "external": false
+      },
+      {
+        "name": "BleInterface",
+        "usage_name": "bleInterface",
+        "description": "BLE radio and link-layer endpoint. It receives unlock commands from smartphones, runs the secure session setup, and passes the command to the AccessController.",
+        "parent": "LockUnit",
+        "ports": [
+          {
+            "name": "radioPort",
+            "port_type": "BleRadioPort",
+            "direction": "inout",
+            "items": [
+              "BleUnlockCommand"
+            ]
+          },
+          {
+            "name": "credentialOut",
+            "port_type": "CredentialPort",
+            "direction": "out",
+            "items": [
+              "CredentialPresentation"
+            ]
+          }
+        ],
+        "attributes": [],
+        "multiplicity": null,
+        "external": false
+      },
+      {
+        "name": "AccessController",
+        "usage_name": "accessController",
+        "description": "Lock logic. It authenticates credentials (anti-clone and anti-replay), checks them against the locally cached access rights, commands unlock and the 5 s relock, records every access attempt, uploads the log, and applies access-rights updates.",
+        "parent": "LockUnit",
+        "ports": [
+          {
+            "name": "nfcIn",
+            "port_type": "CredentialPort",
+            "direction": "in",
+            "items": [
+              "CredentialPresentation"
+            ]
+          },
+          {
+            "name": "bleIn",
+            "port_type": "CredentialPort",
+            "direction": "in",
+            "items": [
+              "CredentialPresentation"
+            ]
+          },
+          {
+            "name": "actuationOut",
+            "port_type": "ActuationPort",
+            "direction": "out",
+            "items": [
+              "UnlockCommand",
+              "LockCommand"
+            ]
+          },
+          {
+            "name": "backhaulPort",
+            "port_type": "BackhaulPort",
+            "direction": "inout",
+            "items": [
+              "AccessLogRecord",
+              "AccessRightsUpdate"
+            ]
+          },
+          {
+            "name": "powerIn",
+            "port_type": "PowerPort",
+            "direction": "in",
+            "items": [
+              "ElectricalPower"
+            ]
+          }
+        ],
+        "attributes": [
+          {
+            "name": "relockDelay",
+            "type": "DurationValue",
+            "value": "5",
+            "unit": "s",
+            "source_requirement": "LK-3"
+          }
+        ],
+        "multiplicity": null,
+        "external": false
+      },
+      {
+        "name": "LockActuator",
+        "usage_name": "lockActuator",
+        "description": "Electromechanical bolt drive that locks and unlocks the door on command. It can also be released by the inside handle without any electrical command.",
+        "parent": "LockUnit",
+        "ports": [
+          {
+            "name": "actuationIn",
+            "port_type": "ActuationPort",
+            "direction": "in",
+            "items": [
+              "UnlockCommand",
+              "LockCommand"
+            ]
+          },
+          {
+            "name": "mechIn",
+            "port_type": "MechanicalPort",
+            "direction": "in",
+            "items": [
+              "MechanicalRelease"
+            ]
+          }
+        ],
+        "attributes": [],
+        "multiplicity": null,
+        "external": false
+      },
+      {
+        "name": "InsideHandle",
+        "usage_name": "insideHandle",
+        "description": "Inside handle or thumb-turn with a purely mechanical path to the bolt. It needs no power or credential, so the door can always be opened from inside.",
+        "parent": "LockUnit",
+        "ports": [
+          {
+            "name": "handleIn",
+            "port_type": "MechanicalPort",
+            "direction": "in",
+            "items": [
+              "MechanicalRelease"
+            ]
+          },
+          {
+            "name": "mechOut",
+            "port_type": "MechanicalPort",
+            "direction": "out",
+            "items": [
+              "MechanicalRelease"
+            ]
+          }
+        ],
+        "attributes": [],
+        "multiplicity": null,
+        "external": false
+      },
+      {
+        "name": "PowerSupply",
+        "usage_name": "powerSupply",
+        "description": "Battery pack supplying the lock unit. It is sized for at least 40,000 openings.",
+        "parent": "LockUnit",
+        "ports": [
+          {
+            "name": "powerOut",
+            "port_type": "PowerPort",
+            "direction": "out",
+            "items": [
+              "ElectricalPower"
+            ]
+          }
+        ],
+        "attributes": [
+          {
+            "name": "minimumOpenings",
+            "type": "Integer",
+            "value": "40000",
+            "unit": "openings",
+            "source_requirement": "LK-6"
+          }
+        ],
+        "multiplicity": null,
+        "external": false
+      },
+      {
+        "name": "Gateway",
+        "usage_name": "gateway",
+        "description": "Relay between the lock and the cloud service. It forwards access logs upstream and access-rights updates downstream.",
+        "parent": null,
+        "ports": [
+          {
+            "name": "lockSidePort",
+            "port_type": "BackhaulPort",
+            "direction": "inout",
+            "items": [
+              "AccessLogRecord",
+              "AccessRightsUpdate"
+            ]
+          },
+          {
+            "name": "cloudSidePort",
+            "port_type": "CloudLinkPort",
+            "direction": "inout",
+            "items": [
+              "AccessLogRecord",
+              "AccessRightsUpdate"
+            ]
+          }
+        ],
+        "attributes": [],
+        "multiplicity": null,
+        "external": false
+      },
+      {
+        "name": "CloudService",
+        "usage_name": "cloudService",
+        "description": "Holds the master access rights and the uploaded access logs. When rights change, it pushes the update towards the lock.",
+        "parent": null,
+        "ports": [
+          {
+            "name": "gatewayPort",
+            "port_type": "CloudLinkPort",
+            "direction": "inout",
+            "items": [
+              "AccessLogRecord",
+              "AccessRightsUpdate"
+            ]
+          }
+        ],
+        "attributes": [
+          {
+            "name": "maxRightsPropagationTime",
+            "type": "DurationValue",
+            "value": "1",
+            "unit": "min",
+            "source_requirement": "LK-5"
+          }
+        ],
+        "multiplicity": null,
+        "external": false
+      },
+      {
+        "name": "NfcBadge",
+        "usage_name": "nfcBadge",
+        "description": "External user NFC badge.",
+        "parent": null,
+        "ports": [
+          {
+            "name": "nfcPort",
+            "port_type": "NfcRfPort",
+            "direction": "inout",
+            "items": [
+              "NfcCredentialExchange"
+            ]
+          }
+        ],
+        "attributes": [],
+        "multiplicity": null,
+        "external": true
+      },
+      {
+        "name": "Smartphone",
+        "usage_name": "smartphone",
+        "description": "External authorised user smartphone running a BLE unlock app.",
+        "parent": null,
+        "ports": [
+          {
+            "name": "blePort",
+            "port_type": "BleRadioPort",
+            "direction": "inout",
+            "items": [
+              "BleUnlockCommand"
+            ]
+          }
+        ],
+        "attributes": [],
+        "multiplicity": null,
+        "external": true
+      },
+      {
+        "name": "Occupant",
+        "usage_name": "occupant",
+        "description": "Person inside who needs to leave through the door.",
+        "parent": null,
+        "ports": [
+          {
+            "name": "handleOut",
+            "port_type": "MechanicalPort",
+            "direction": "out",
+            "items": [
+              "MechanicalRelease"
+            ]
+          }
+        ],
+        "attributes": [],
+        "multiplicity": null,
+        "external": true
+      }
+    ],
+    "port_types": [
+      "NfcRfPort",
+      "BleRadioPort",
+      "CredentialPort",
+      "ActuationPort",
+      "MechanicalPort",
+      "PowerPort",
+      "BackhaulPort",
+      "CloudLinkPort"
+    ],
+    "interfaces": [
+      "NfcRfInterface",
+      "BleRadioInterface",
+      "CredentialInterface",
+      "ActuationInterface",
+      "MechanicalInterface",
+      "PowerInterface",
+      "BackhaulInterface",
+      "CloudLinkInterface"
+    ],
+    "connections": [
+      {
+        "name": "badgeToReader",
+        "source": "nfcBadge.nfcPort",
+        "target": "nfcReader.rfPort",
+        "interface": "NfcRfInterface",
+        "description": "Badge presented to the NFC reader."
+      },
+      {
+        "name": "phoneToBle",
+        "source": "smartphone.blePort",
+        "target": "bleInterface.radioPort",
+        "interface": "BleRadioInterface",
+        "description": "Smartphone sends the unlock command over BLE."
+      },
+      {
+        "name": "readerToController",
+        "source": "nfcReader.credentialOut",
+        "target": "accessController.nfcIn",
+        "interface": "CredentialInterface",
+        "description": "NFC credential data forwarded for the access decision."
+      },
+      {
+        "name": "bleToController",
+        "source": "bleInterface.credentialOut",
+        "target": "accessController.bleIn",
+        "interface": "CredentialInterface",
+        "description": "BLE credential and unlock request forwarded for the access decision."
+      },
+      {
+        "name": "controllerToActuator",
+        "source": "accessController.actuationOut",
+        "target": "lockActuator.actuationIn",
+        "interface": "ActuationInterface",
+        "description": "Unlock and relock commands."
+      },
+      {
+        "name": "occupantToHandle",
+        "source": "occupant.handleOut",
+        "target": "insideHandle.handleIn",
+        "interface": "MechanicalInterface",
+        "description": "Occupant operates the inside handle."
+      },
+      {
+        "name": "handleToActuator",
+        "source": "insideHandle.mechOut",
+        "target": "lockActuator.mechIn",
+        "interface": "MechanicalInterface",
+        "description": "Mechanical release path that bypasses the electronics."
+      },
+      {
+        "name": "batteryToController",
+        "source": "powerSupply.powerOut",
+        "target": "accessController.powerIn",
+        "interface": "PowerInterface",
+        "description": "Battery supply to the lock electronics. Distribution to the reader, BLE and actuator is internal."
+      },
+      {
+        "name": "controllerToGateway",
+        "source": "accessController.backhaulPort",
+        "target": "gateway.lockSidePort",
+        "interface": "BackhaulInterface",
+        "description": "Access log upload and access-rights updates between lock and gateway."
+      },
+      {
+        "name": "gatewayToCloud",
+        "source": "gateway.cloudSidePort",
+        "target": "cloudService.gatewayPort",
+        "interface": "CloudLinkInterface",
+        "description": "Gateway to cloud link."
+      }
+    ],
+    "allocations": [
+      {
+        "requirement_id": "LK-1",
+        "components": [
+          "nfcReader",
+          "accessController",
+          "lockActuator"
+        ],
+        "rationale": "The reader captures the badge, the controller decides, and the actuator opens the bolt."
+      },
+      {
+        "requirement_id": "LK-2",
+        "components": [
+          "bleInterface",
+          "accessController",
+          "lockActuator"
+        ],
+        "rationale": "The BLE interface receives the command, the controller decides, and the actuator opens the bolt."
+      },
+      {
+        "requirement_id": "LK-3",
+        "components": [
+          "accessController"
+        ],
+        "rationale": "The controller owns the relock timer and issues the lock command 5 s after opening."
+      },
+      {
+        "requirement_id": "LK-4",
+        "components": [
+          "accessController",
+          "gateway"
+        ],
+        "rationale": "The controller records each attempt and the gateway relays the records to the cloud."
+      },
+      {
+        "requirement_id": "LK-5",
+        "components": [
+          "cloudService",
+          "gateway",
+          "accessController"
+        ],
+        "rationale": "The end-to-end propagation chain is cloud push, gateway relay, and application in the controller's local rights store."
+      },
+      {
+        "requirement_id": "LK-6",
+        "components": [
+          "powerSupply"
+        ],
+        "rationale": "Battery capacity determines the number of openings. The energy budget of the other lock parts is a design input."
+      },
+      {
+        "requirement_id": "LK-7",
+        "components": [
+          "insideHandle"
+        ],
+        "rationale": "The mechanical release path provides credential-free, power-independent opening from inside."
+      },
+      {
+        "requirement_id": "LK-8",
+        "components": [
+          "accessController",
+          "nfcReader",
+          "bleInterface"
+        ],
+        "rationale": "Anti-cloning and anti-replay protection spans the credential exchange on both radio interfaces and the verification in the controller."
+      }
+    ],
+    "verifications": [
+      {
+        "name": "verifyNfcOpen",
+        "requirement_ids": [
+          "LK-1"
+        ],
+        "method": "test",
+        "description": "Present authorised and unauthorised NFC badges. Check that the lock opens only for authorised ones."
+      },
+      {
+        "name": "verifyBleOpen",
+        "requirement_ids": [
+          "LK-2"
+        ],
+        "method": "test",
+        "description": "Send unlock commands from authorised and unauthorised smartphones over BLE. Check that the lock opens only for authorised ones."
+      },
+      {
+        "name": "verifyRelockDelay",
+        "requirement_ids": [
+          "LK-3"
+        ],
+        "method": "test",
+        "description": "Measure the time from opening to relock for both credential types. It must equal 5 s within the timer tolerance."
+      },
+      {
+        "name": "verifyAccessLogging",
+        "requirement_ids": [
+          "LK-4"
+        ],
+        "method": "test",
+        "description": "Perform granted and denied attempts on both interfaces. Check that every attempt appears in the cloud log through the gateway, including attempts made while the gateway is offline and uploaded later."
+      },
+      {
+        "name": "verifyRightsUpdateLatency",
+        "requirement_ids": [
+          "LK-5"
+        ],
+        "method": "test",
+        "description": "Change or revoke a right in the cloud service. Measure the time until the lock applies it, and check that it is at most 1 minute over repeated trials."
+      },
+      {
+        "name": "verifyBatteryLife",
+        "requirement_ids": [
+          "LK-6"
+        ],
+        "method": "analysis",
+        "description": "Energy budget analysis (per-opening energy, standby drain, communication overhead, battery capacity and derating), supported by measurement of per-opening current. Show at least 40,000 openings."
+      },
+      {
+        "name": "verifyInsideRelease",
+        "requirement_ids": [
+          "LK-7"
+        ],
+        "method": "demonstration",
+        "description": "With the lock locked, then with the battery removed and with the controller faulted, check that the door opens from inside using only the handle."
+      },
+      {
+        "name": "verifyCredentialSecurity",
+        "requirement_ids": [
+          "LK-8"
+        ],
+        "method": "test",
+        "description": "Security tests: attempt to open with a cloned badge or phone credential, and with replayed NFC and BLE exchanges. All must be rejected. Complement with a cryptographic design review."
+      }
+    ],
+    "assumptions": [
+      "The cloud service and gateway are inside the system boundary, because LK-4 and LK-5 constrain them. The admin UI that edits rights is outside and not modelled.",
+      "The lock keeps a local copy of the access rights and decides offline. A cloud query per attempt would not be compatible with the battery requirement.",
+      "The cloud pushes rights changes through the gateway (push rather than polling). The gateway is assumed to be connected and available. The lock-to-gateway radio technology is not specified.",
+      "Attempts made while the gateway is unreachable are stored in the lock and uploaded when the link returns. No buffer size is specified.",
+      "The 5 s relock starts when the bolt is commanded open, as 'after opening' is not further defined. The relock does not depend on the door being physically opened.",
+      "Anti-cloning and anti-replay are achieved by cryptographic challenge-response or rolling-code authentication with diversified per-credential keys. The algorithm and key management are left to detailed design.",
+      "The inside release is a purely mechanical path, independent of power and electronics, to satisfy LK-7 under battery depletion or electronic faults.",
+      "The 40,000-opening battery life covers standby, radio, logging and sync energy as well as actuation. A battery type and operating conditions are not specified.",
+      "Power distribution from PowerSupply to NfcReader, BleInterface and LockActuator is internal to LockUnit and is modelled by a single power connection to AccessController.",
+      "Authorisation checks use only credential identity and cached rights. Time-of-day schedules are not required.",
+      "One lock unit, one gateway, and one cloud service are modelled. The multiplicity of locks per gateway is not specified.",
+      "[consistency] component nfcReader has unknown parent LockUnit",
+      "[consistency] component bleInterface has unknown parent LockUnit",
+      "[consistency] component accessController has unknown parent LockUnit",
+      "[consistency] component lockActuator has unknown parent LockUnit",
+      "[consistency] component insideHandle has unknown parent LockUnit",
+      "[consistency] component powerSupply has unknown parent LockUnit",
+      "[consistency] component lockUnit satisfies no requirement (possibly unnecessary)"
+    ]
+  },
+  "current_model": "package SmartDoorLockModel {\n    private import ScalarValues::*;\n    private import ISQ::*;\n    private import SI::*;\n\n    // ---------- Items ----------\n    item def NfcCredentialExchange;\n    item def BleUnlockCommand;\n    item def CredentialPresentation;\n    item def UnlockCommand;\n    item def LockCommand;\n    item def MechanicalRelease;\n    item def ElectricalPower;\n    item def AccessLogRecord;\n    item def AccessRightsUpdate;\n\n    // ---------- Port definitions ----------\n    port def NfcRfPort {\n        inout item exchange : NfcCredentialExchange;\n    }\n    port def BleRadioPort {\n        inout item command : BleUnlockCommand;\n    }\n    port def CredentialPort {\n        out item presentation : CredentialPresentation;\n    }\n    port def ActuationPort {\n        out item unlock : UnlockCommand;\n        out item lock : LockCommand;\n    }\n    port def MechanicalPort {\n        out item release : MechanicalRelease;\n    }\n    port def PowerPort {\n        out item power : ElectricalPower;\n    }\n    port def BackhaulPort {\n        inout item logRecord : AccessLogRecord;\n        inout item rightsUpdate : AccessRightsUpdate;\n    }\n    port def CloudLinkPort {\n        inout item logRecord : AccessLogRecord;\n        inout item rightsUpdate : AccessRightsUpdate;\n    }\n\n    // ---------- Interface definitions ----------\n    interface def NfcRfInterface {\n        end badgeSide : NfcRfPort;\n        end readerSide : NfcRfPort;\n    }\n    interface def BleRadioInterface {\n        end phoneSide : BleRadioPort;\n        end lockSide : BleRadioPort;\n    }\n    interface def CredentialInterface {\n        end source : CredentialPort;\n        end sink : ~CredentialPort;\n    }\n    interface def ActuationInterface {\n        end source : ActuationPort;\n        end sink : ~ActuationPort;\n    }\n    interface def MechanicalInterface {\n        end source : MechanicalPort;\n        end sink : ~MechanicalPort;\n    }\n    interface def PowerInterface {\n        end source : PowerPort;\n        end sink : ~PowerPort;\n    }\n    interface def BackhaulInterface {\n        end lockSide : BackhaulPort;\n        end gatewaySide : BackhaulPort;\n    }\n    interface def CloudLinkInterface {\n        end gatewaySide : CloudLinkPort;\n        end cloudSide : CloudLinkPort;\n    }\n\n    // ---------- Part definitions ----------\n    part def NfcReader {\n        port rfPort : NfcRfPort;\n        port credentialOut : CredentialPort;\n    }\n    part def BleInterface {\n        port radioPort : BleRadioPort;\n        port credentialOut : CredentialPort;\n    }\n    part def AccessController {\n        port nfcIn : ~CredentialPort;\n        port bleIn : ~CredentialPort;\n        port actuationOut : ActuationPort;\n        port backhaulPort : BackhaulPort;\n        port powerIn : ~PowerPort;\n        attribute relockDelay : ISQ::DurationValue = 5 [SI::s];\n    }\n    part def LockActuator {\n        port actuationIn : ~ActuationPort;\n        port mechIn : ~MechanicalPort;\n    }\n    part def InsideHandle {\n        port handleIn : ~MechanicalPort;\n        port mechOut : MechanicalPort;\n    }\n    part def PowerSupply {\n        port powerOut : PowerPort;\n        attribute minimumOpenings : ScalarValues::Integer = 40000;\n    }\n    part def LockUnit {\n        part nfcReader : NfcReader;\n        part bleInterface : BleInterface;\n        part accessController : AccessController;\n        part lockActuator : LockActuator;\n        part insideHandle : InsideHandle;\n        part powerSupply : PowerSupply;\n    }\n    part def Gateway {\n        port lockSidePort : BackhaulPort;\n        port cloudSidePort : CloudLinkPort;\n    }\n    part def CloudService {\n        port gatewayPort : CloudLinkPort;\n        attribute maxRightsPropagationTime : ISQ::DurationValue = 60 [SI::s];\n    }\n    part def NfcBadge {\n        port nfcPort : NfcRfPort;\n    }\n    part def Smartphone {\n        port blePort : BleRadioPort;\n    }\n    part def Occupant {\n        port handleOut : MechanicalPort;\n    }\n\n    part def SmartDoorLockSystem {\n        part lockUnit : LockUnit;\n        part gateway : Gateway;\n        part cloudService : CloudService;\n\n        // external actors\n        part nfcBadge : NfcBadge;\n        part smartphone : Smartphone;\n        part occupant : Occupant;\n\n        interface badgeToReader : NfcRfInterface\n            connect badgeSide ::> nfcBadge.nfcPort to readerSide ::> lockUnit.nfcReader.rfPort;\n        interface phoneToBle : BleRadioInterface\n            connect phoneSide ::> smartphone.blePort to lockSide ::> lockUnit.bleInterface.radioPort;\n        interface readerToController : CredentialInterface\n            connect source ::> lockUnit.nfcReader.credentialOut to sink ::> lockUnit.accessController.nfcIn;\n        interface bleToController : CredentialInterface\n            connect source ::> lockUnit.bleInterface.credentialOut to sink ::> lockUnit.accessController.bleIn;\n        interface controllerToActuator : ActuationInterface\n            connect source ::> lockUnit.accessController.actuationOut to sink ::> lockUnit.lockActuator.actuationIn;\n        interface occupantToHandle : MechanicalInterface\n            connect source ::> occupant.handleOut to sink ::> lockUnit.insideHandle.handleIn;\n        interface handleToActuator : MechanicalInterface\n            connect source ::> lockUnit.insideHandle.mechOut to sink ::> lockUnit.lockActuator.mechIn;\n        interface batteryToController : PowerInterface\n            connect source ::> lockUnit.powerSupply.powerOut to sink ::> lockUnit.accessController.powerIn;\n        interface controllerToGateway : BackhaulInterface\n            connect lockSide ::> lockUnit.accessController.backhaulPort to gatewaySide ::> gateway.lockSidePort;\n        interface gatewayToCloud : CloudLinkInterface\n            connect gatewaySide ::> gateway.cloudSidePort to cloudSide ::> cloudService.gatewayPort;\n    }\n\n    part smartDoorLockSystem : SmartDoorLockSystem;\n\n    // ---------- Requirements ----------\n    requirement <'LK-1'> nfcOpen {\n        doc /* LK-1: The lock shall open when an authorised NFC badge is presented. */\n    }\n\n    requirement <'LK-2'> bleOpen {\n        doc /* LK-2: The lock shall open when an authorised smartphone sends an unlock command via Bluetooth Low Energy. */\n    }\n\n    requirement <'LK-3'> autoRelock {\n        doc /* LK-3: The lock shall relock automatically 5 seconds after opening. */\n        subject controller : AccessController;\n        require constraint { controller.relockDelay == 5 [SI::s] }\n    }\n\n    requirement <'LK-4'> accessLogging {\n        doc /* LK-4: The lock shall record every access attempt and upload it via the gateway. */\n    }\n\n    requirement <'LK-5'> rightsUpdateLatency {\n        doc /* LK-5: Updated access rights shall be applied to the lock within 1 minute of a change in the cloud service. */\n        subject cloud : CloudService;\n        require constraint { cloud.maxRightsPropagationTime <= 60 [SI::s] }\n    }\n\n    requirement <'LK-6'> batteryLife {\n        doc /* LK-6: The battery shall last for at least 40,000 openings. */\n        subject supply : PowerSupply;\n        require constraint { supply.minimumOpenings >= 40000 }\n    }\n\n    requirement <'LK-7'> insideOpenable {\n        doc /* LK-7: The door shall always be openable from the inside without a credential. */\n    }\n\n    requirement <'LK-8'> credentialProtection {\n        doc /* LK-8: Credentials shall be protected against cloning and replay attacks. */\n    }\n\n    // ---------- Allocations (satisfy) ----------\n    satisfy nfcOpen by smartDoorLockSystem.lockUnit.nfcReader;\n    satisfy nfcOpen by smartDoorLockSystem.lockUnit.accessController;\n    satisfy nfcOpen by smartDoorLockSystem.lockUnit.lockActuator;\n\n    satisfy bleOpen by smartDoorLockSystem.lockUnit.bleInterface;\n    satisfy bleOpen by smartDoorLockSystem.lockUnit.accessController;\n    satisfy bleOpen by smartDoorLockSystem.lockUnit.lockActuator;\n\n    satisfy autoRelock by smartDoorLockSystem.lockUnit.accessController;\n\n    satisfy accessLogging by smartDoorLockSystem.lockUnit.accessController;\n    satisfy accessLogging by smartDoorLockSystem.gateway;\n\n    satisfy rightsUpdateLatency by smartDoorLockSystem.cloudService;\n    satisfy rightsUpdateLatency by smartDoorLockSystem.gateway;\n    satisfy rightsUpdateLatency by smartDoorLockSystem.lockUnit.accessController;\n\n    satisfy batteryLife by smartDoorLockSystem.lockUnit.powerSupply;\n\n    satisfy insideOpenable by smartDoorLockSystem.lockUnit.insideHandle;\n\n    satisfy credentialProtection by smartDoorLockSystem.lockUnit.accessController;\n    satisfy credentialProtection by smartDoorLockSystem.lockUnit.nfcReader;\n    satisfy credentialProtection by smartDoorLockSystem.lockUnit.bleInterface;\n\n    // ---------- Verification cases ----------\n    verification def VerifyNfcOpen {\n        doc /* Method: test. Present authorised and unauthorised NFC badges; the lock must open only for authorised ones. */\n        subject sut : SmartDoorLockSystem;\n        objective {\n            verify nfcOpen;\n        }\n    }\n\n    verification def VerifyBleOpen {\n        doc /* Method: test. Send unlock commands from authorised and unauthorised smartphones over BLE; the lock must open only for authorised ones. */\n        subject sut : SmartDoorLockSystem;\n        objective {\n            verify bleOpen;\n        }\n    }\n\n    verification def VerifyRelockDelay {\n        doc /* Method: test. Measure the time from opening to relock for both credential types; it must equal 5 s within timer tolerance. */\n        subject sut : SmartDoorLockSystem;\n        objective {\n            verify autoRelock;\n        }\n    }\n\n    verification def VerifyAccessLogging {\n        doc /* Method: test. Perform granted and denied attempts on both interfaces; every attempt must appear in the cloud log via the gateway, including attempts made while the gateway is offline. */\n        subject sut : SmartDoorLockSystem;\n        objective {\n            verify accessLogging;\n        }\n    }\n\n    verification def VerifyRightsUpdateLatency {\n        doc /* Method: test. Change or revoke a right in the cloud service and measure the time until the lock applies it; it must be at most 1 minute over repeated trials. */\n        subject sut : SmartDoorLockSystem;\n        objective {\n            verify rightsUpdateLatency;\n        }\n    }\n\n    verification def VerifyBatteryLife {\n        doc /* Method: analysis. Energy budget analysis supported by per-opening current measurement; show at least 40,000 openings. */\n        subject sut : SmartDoorLockSystem;\n        objective {\n            verify batteryLife;\n        }\n    }\n\n    verification def VerifyInsideRelease {\n        doc /* Method: demonstration. With the lock locked, with the battery removed and with the controller faulted, check that the door opens from inside using only the handle. */\n        subject sut : SmartDoorLockSystem;\n        objective {\n            verify insideOpenable;\n        }\n    }\n\n    verification def VerifyCredentialSecurity {\n        doc /* Method: test. Attempt to open with cloned badge or phone credentials and with replayed NFC and BLE exchanges; all must be rejected. Complement with a cryptographic design review. */\n        subject sut : SmartDoorLockSystem;\n        objective {\n            verify credentialProtection;\n        }\n    }\n}\n",
+  "model_versions": [
+    "results/runs/sonnet-5.5-noguide/smart_lock/rep1/agentic/models/model_v0.sysml",
+    "results/runs/sonnet-5.5-noguide/smart_lock/rep1/agentic/models/model_v1.sysml"
+  ],
+  "validation": {
+    "validator": "sysml-v2-pilot-implementation",
+    "validator_version": "0.64.0",
+    "valid": true,
+    "syntax_ok": true,
+    "diagnostics": [
+      {
+        "severity": "warning",
+        "category": "semantic",
+        "message": "Bound features should have conforming types",
+        "line": 223,
+        "column": 36,
+        "end_line": 223,
+        "end_column": 63,
+        "code": "validateBindingConnectorTypeConformance"
+      },
+      {
+        "severity": "warning",
+        "category": "semantic",
+        "message": "Bound features should have conforming types",
+        "line": 224,
+        "column": 36,
+        "end_line": 224,
+        "end_column": 81,
+        "code": "validateBindingConnectorTypeConformance"
+      }
+    ],
+    "model": {
+      "elements": [
+        {
+          "kind": "Package",
+          "name": "SmartDoorLockModel",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel",
+          "owner": null,
+          "types": [],
+          "line": 1
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "NfcCredentialExchange",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::NfcCredentialExchange",
+          "owner": "SmartDoorLockModel",
+          "types": [],
+          "line": 7
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "BleUnlockCommand",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::BleUnlockCommand",
+          "owner": "SmartDoorLockModel",
+          "types": [],
+          "line": 8
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "CredentialPresentation",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::CredentialPresentation",
+          "owner": "SmartDoorLockModel",
+          "types": [],
+          "line": 9
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "UnlockCommand",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::UnlockCommand",
+          "owner": "SmartDoorLockModel",
+          "types": [],
+          "line": 10
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "LockCommand",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::LockCommand",
+          "owner": "SmartDoorLockModel",
+          "types": [],
+          "line": 11
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "MechanicalRelease",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::MechanicalRelease",
+          "owner": "SmartDoorLockModel",
+          "types": [],
+          "line": 12
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "ElectricalPower",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::ElectricalPower",
+          "owner": "SmartDoorLockModel",
+          "types": [],
+          "line": 13
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "AccessLogRecord",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::AccessLogRecord",
+          "owner": "SmartDoorLockModel",
+          "types": [],
+          "line": 14
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "AccessRightsUpdate",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::AccessRightsUpdate",
+          "owner": "SmartDoorLockModel",
+          "types": [],
+          "line": 15
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "NfcRfPort",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::NfcRfPort",
+          "owner": "SmartDoorLockModel",
+          "types": [],
+          "line": 18
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "exchange",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::NfcRfPort::exchange",
+          "owner": "SmartDoorLockModel::NfcRfPort",
+          "types": [
+            "SmartDoorLockModel::NfcCredentialExchange"
+          ],
+          "line": 19
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "BleRadioPort",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::BleRadioPort",
+          "owner": "SmartDoorLockModel",
+          "types": [],
+          "line": 21
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "command",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::BleRadioPort::command",
+          "owner": "SmartDoorLockModel::BleRadioPort",
+          "types": [
+            "SmartDoorLockModel::BleUnlockCommand"
+          ],
+          "line": 22
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "CredentialPort",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::CredentialPort",
+          "owner": "SmartDoorLockModel",
+          "types": [],
+          "line": 24
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "presentation",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::CredentialPort::presentation",
+          "owner": "SmartDoorLockModel::CredentialPort",
+          "types": [
+            "SmartDoorLockModel::CredentialPresentation"
+          ],
+          "line": 25
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "ActuationPort",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::ActuationPort",
+          "owner": "SmartDoorLockModel",
+          "types": [],
+          "line": 27
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "unlock",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::ActuationPort::unlock",
+          "owner": "SmartDoorLockModel::ActuationPort",
+          "types": [
+            "SmartDoorLockModel::UnlockCommand"
+          ],
+          "line": 28
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "lock",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::ActuationPort::lock",
+          "owner": "SmartDoorLockModel::ActuationPort",
+          "types": [
+            "SmartDoorLockModel::LockCommand"
+          ],
+          "line": 29
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "MechanicalPort",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::MechanicalPort",
+          "owner": "SmartDoorLockModel",
+          "types": [],
+          "line": 31
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "release",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::MechanicalPort::release",
+          "owner": "SmartDoorLockModel::MechanicalPort",
+          "types": [
+            "SmartDoorLockModel::MechanicalRelease"
+          ],
+          "line": 32
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "PowerPort",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::PowerPort",
+          "owner": "SmartDoorLockModel",
+          "types": [],
+          "line": 34
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "power",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::PowerPort::power",
+          "owner": "SmartDoorLockModel::PowerPort",
+          "types": [
+            "SmartDoorLockModel::ElectricalPower"
+          ],
+          "line": 35
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "BackhaulPort",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::BackhaulPort",
+          "owner": "SmartDoorLockModel",
+          "types": [],
+          "line": 37
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "logRecord",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::BackhaulPort::logRecord",
+          "owner": "SmartDoorLockModel::BackhaulPort",
+          "types": [
+            "SmartDoorLockModel::AccessLogRecord"
+          ],
+          "line": 38
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "rightsUpdate",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::BackhaulPort::rightsUpdate",
+          "owner": "SmartDoorLockModel::BackhaulPort",
+          "types": [
+            "SmartDoorLockModel::AccessRightsUpdate"
+          ],
+          "line": 39
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "CloudLinkPort",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::CloudLinkPort",
+          "owner": "SmartDoorLockModel",
+          "types": [],
+          "line": 41
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "logRecord",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::CloudLinkPort::logRecord",
+          "owner": "SmartDoorLockModel::CloudLinkPort",
+          "types": [
+            "SmartDoorLockModel::AccessLogRecord"
+          ],
+          "line": 42
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "rightsUpdate",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::CloudLinkPort::rightsUpdate",
+          "owner": "SmartDoorLockModel::CloudLinkPort",
+          "types": [
+            "SmartDoorLockModel::AccessRightsUpdate"
+          ],
+          "line": 43
+        },
+        {
+          "kind": "InterfaceDefinition",
+          "name": "NfcRfInterface",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::NfcRfInterface",
+          "owner": "SmartDoorLockModel",
+          "types": [],
+          "line": 47
+        },
+        {
+          "kind": "PortUsage",
+          "name": "badgeSide",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::NfcRfInterface::badgeSide",
+          "owner": "SmartDoorLockModel::NfcRfInterface",
+          "types": [
+            "SmartDoorLockModel::NfcRfPort"
+          ],
+          "line": 48
+        },
+        {
+          "kind": "PortUsage",
+          "name": "readerSide",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::NfcRfInterface::readerSide",
+          "owner": "SmartDoorLockModel::NfcRfInterface",
+          "types": [
+            "SmartDoorLockModel::NfcRfPort"
+          ],
+          "line": 49
+        },
+        {
+          "kind": "InterfaceDefinition",
+          "name": "BleRadioInterface",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::BleRadioInterface",
+          "owner": "SmartDoorLockModel",
+          "types": [],
+          "line": 51
+        },
+        {
+          "kind": "PortUsage",
+          "name": "phoneSide",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::BleRadioInterface::phoneSide",
+          "owner": "SmartDoorLockModel::BleRadioInterface",
+          "types": [
+            "SmartDoorLockModel::BleRadioPort"
+          ],
+          "line": 52
+        },
+        {
+          "kind": "PortUsage",
+          "name": "lockSide",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::BleRadioInterface::lockSide",
+          "owner": "SmartDoorLockModel::BleRadioInterface",
+          "types": [
+            "SmartDoorLockModel::BleRadioPort"
+          ],
+          "line": 53
+        },
+        {
+          "kind": "InterfaceDefinition",
+          "name": "CredentialInterface",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::CredentialInterface",
+          "owner": "SmartDoorLockModel",
+          "types": [],
+          "line": 55
+        },
+        {
+          "kind": "PortUsage",
+          "name": "source",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::CredentialInterface::source",
+          "owner": "SmartDoorLockModel::CredentialInterface",
+          "types": [
+            "SmartDoorLockModel::CredentialPort"
+          ],
+          "line": 56
+        },
+        {
+          "kind": "PortUsage",
+          "name": "sink",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::CredentialInterface::sink",
+          "owner": "SmartDoorLockModel::CredentialInterface",
+          "types": [
+            "SmartDoorLockModel::CredentialPort::'~CredentialPort'"
+          ],
+          "line": 57
+        },
+        {
+          "kind": "InterfaceDefinition",
+          "name": "ActuationInterface",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::ActuationInterface",
+          "owner": "SmartDoorLockModel",
+          "types": [],
+          "line": 59
+        },
+        {
+          "kind": "PortUsage",
+          "name": "source",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::ActuationInterface::source",
+          "owner": "SmartDoorLockModel::ActuationInterface",
+          "types": [
+            "SmartDoorLockModel::ActuationPort"
+          ],
+          "line": 60
+        },
+        {
+          "kind": "PortUsage",
+          "name": "sink",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::ActuationInterface::sink",
+          "owner": "SmartDoorLockModel::ActuationInterface",
+          "types": [
+            "SmartDoorLockModel::ActuationPort::'~ActuationPort'"
+          ],
+          "line": 61
+        },
+        {
+          "kind": "InterfaceDefinition",
+          "name": "MechanicalInterface",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::MechanicalInterface",
+          "owner": "SmartDoorLockModel",
+          "types": [],
+          "line": 63
+        },
+        {
+          "kind": "PortUsage",
+          "name": "source",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::MechanicalInterface::source",
+          "owner": "SmartDoorLockModel::MechanicalInterface",
+          "types": [
+            "SmartDoorLockModel::MechanicalPort"
+          ],
+          "line": 64
+        },
+        {
+          "kind": "PortUsage",
+          "name": "sink",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::MechanicalInterface::sink",
+          "owner": "SmartDoorLockModel::MechanicalInterface",
+          "types": [
+            "SmartDoorLockModel::MechanicalPort::'~MechanicalPort'"
+          ],
+          "line": 65
+        },
+        {
+          "kind": "InterfaceDefinition",
+          "name": "PowerInterface",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::PowerInterface",
+          "owner": "SmartDoorLockModel",
+          "types": [],
+          "line": 67
+        },
+        {
+          "kind": "PortUsage",
+          "name": "source",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::PowerInterface::source",
+          "owner": "SmartDoorLockModel::PowerInterface",
+          "types": [
+            "SmartDoorLockModel::PowerPort"
+          ],
+          "line": 68
+        },
+        {
+          "kind": "PortUsage",
+          "name": "sink",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::PowerInterface::sink",
+          "owner": "SmartDoorLockModel::PowerInterface",
+          "types": [
+            "SmartDoorLockModel::PowerPort::'~PowerPort'"
+          ],
+          "line": 69
+        },
+        {
+          "kind": "InterfaceDefinition",
+          "name": "BackhaulInterface",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::BackhaulInterface",
+          "owner": "SmartDoorLockModel",
+          "types": [],
+          "line": 71
+        },
+        {
+          "kind": "PortUsage",
+          "name": "lockSide",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::BackhaulInterface::lockSide",
+          "owner": "SmartDoorLockModel::BackhaulInterface",
+          "types": [
+            "SmartDoorLockModel::BackhaulPort"
+          ],
+          "line": 72
+        },
+        {
+          "kind": "PortUsage",
+          "name": "gatewaySide",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::BackhaulInterface::gatewaySide",
+          "owner": "SmartDoorLockModel::BackhaulInterface",
+          "types": [
+            "SmartDoorLockModel::BackhaulPort"
+          ],
+          "line": 73
+        },
+        {
+          "kind": "InterfaceDefinition",
+          "name": "CloudLinkInterface",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::CloudLinkInterface",
+          "owner": "SmartDoorLockModel",
+          "types": [],
+          "line": 75
+        },
+        {
+          "kind": "PortUsage",
+          "name": "gatewaySide",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::CloudLinkInterface::gatewaySide",
+          "owner": "SmartDoorLockModel::CloudLinkInterface",
+          "types": [
+            "SmartDoorLockModel::CloudLinkPort"
+          ],
+          "line": 76
+        },
+        {
+          "kind": "PortUsage",
+          "name": "cloudSide",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::CloudLinkInterface::cloudSide",
+          "owner": "SmartDoorLockModel::CloudLinkInterface",
+          "types": [
+            "SmartDoorLockModel::CloudLinkPort"
+          ],
+          "line": 77
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "NfcReader",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::NfcReader",
+          "owner": "SmartDoorLockModel",
+          "types": [],
+          "line": 81
+        },
+        {
+          "kind": "PortUsage",
+          "name": "rfPort",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::NfcReader::rfPort",
+          "owner": "SmartDoorLockModel::NfcReader",
+          "types": [
+            "SmartDoorLockModel::NfcRfPort"
+          ],
+          "line": 82
+        },
+        {
+          "kind": "PortUsage",
+          "name": "credentialOut",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::NfcReader::credentialOut",
+          "owner": "SmartDoorLockModel::NfcReader",
+          "types": [
+            "SmartDoorLockModel::CredentialPort"
+          ],
+          "line": 83
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "BleInterface",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::BleInterface",
+          "owner": "SmartDoorLockModel",
+          "types": [],
+          "line": 85
+        },
+        {
+          "kind": "PortUsage",
+          "name": "radioPort",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::BleInterface::radioPort",
+          "owner": "SmartDoorLockModel::BleInterface",
+          "types": [
+            "SmartDoorLockModel::BleRadioPort"
+          ],
+          "line": 86
+        },
+        {
+          "kind": "PortUsage",
+          "name": "credentialOut",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::BleInterface::credentialOut",
+          "owner": "SmartDoorLockModel::BleInterface",
+          "types": [
+            "SmartDoorLockModel::CredentialPort"
+          ],
+          "line": 87
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "AccessController",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::AccessController",
+          "owner": "SmartDoorLockModel",
+          "types": [],
+          "line": 89
+        },
+        {
+          "kind": "PortUsage",
+          "name": "nfcIn",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::AccessController::nfcIn",
+          "owner": "SmartDoorLockModel::AccessController",
+          "types": [
+            "SmartDoorLockModel::CredentialPort::'~CredentialPort'"
+          ],
+          "line": 90
+        },
+        {
+          "kind": "PortUsage",
+          "name": "bleIn",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::AccessController::bleIn",
+          "owner": "SmartDoorLockModel::AccessController",
+          "types": [
+            "SmartDoorLockModel::CredentialPort::'~CredentialPort'"
+          ],
+          "line": 91
+        },
+        {
+          "kind": "PortUsage",
+          "name": "actuationOut",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::AccessController::actuationOut",
+          "owner": "SmartDoorLockModel::AccessController",
+          "types": [
+            "SmartDoorLockModel::ActuationPort"
+          ],
+          "line": 92
+        },
+        {
+          "kind": "PortUsage",
+          "name": "backhaulPort",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::AccessController::backhaulPort",
+          "owner": "SmartDoorLockModel::AccessController",
+          "types": [
+            "SmartDoorLockModel::BackhaulPort"
+          ],
+          "line": 93
+        },
+        {
+          "kind": "PortUsage",
+          "name": "powerIn",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::AccessController::powerIn",
+          "owner": "SmartDoorLockModel::AccessController",
+          "types": [
+            "SmartDoorLockModel::PowerPort::'~PowerPort'"
+          ],
+          "line": 94
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "relockDelay",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::AccessController::relockDelay",
+          "owner": "SmartDoorLockModel::AccessController",
+          "types": [
+            "ISQBase::DurationValue"
+          ],
+          "line": 95
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "LockActuator",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::LockActuator",
+          "owner": "SmartDoorLockModel",
+          "types": [],
+          "line": 97
+        },
+        {
+          "kind": "PortUsage",
+          "name": "actuationIn",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::LockActuator::actuationIn",
+          "owner": "SmartDoorLockModel::LockActuator",
+          "types": [
+            "SmartDoorLockModel::ActuationPort::'~ActuationPort'"
+          ],
+          "line": 98
+        },
+        {
+          "kind": "PortUsage",
+          "name": "mechIn",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::LockActuator::mechIn",
+          "owner": "SmartDoorLockModel::LockActuator",
+          "types": [
+            "SmartDoorLockModel::MechanicalPort::'~MechanicalPort'"
+          ],
+          "line": 99
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "InsideHandle",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::InsideHandle",
+          "owner": "SmartDoorLockModel",
+          "types": [],
+          "line": 101
+        },
+        {
+          "kind": "PortUsage",
+          "name": "handleIn",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::InsideHandle::handleIn",
+          "owner": "SmartDoorLockModel::InsideHandle",
+          "types": [
+            "SmartDoorLockModel::MechanicalPort::'~MechanicalPort'"
+          ],
+          "line": 102
+        },
+        {
+          "kind": "PortUsage",
+          "name": "mechOut",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::InsideHandle::mechOut",
+          "owner": "SmartDoorLockModel::InsideHandle",
+          "types": [
+            "SmartDoorLockModel::MechanicalPort"
+          ],
+          "line": 103
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "PowerSupply",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::PowerSupply",
+          "owner": "SmartDoorLockModel",
+          "types": [],
+          "line": 105
+        },
+        {
+          "kind": "PortUsage",
+          "name": "powerOut",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::PowerSupply::powerOut",
+          "owner": "SmartDoorLockModel::PowerSupply",
+          "types": [
+            "SmartDoorLockModel::PowerPort"
+          ],
+          "line": 106
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "minimumOpenings",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::PowerSupply::minimumOpenings",
+          "owner": "SmartDoorLockModel::PowerSupply",
+          "types": [
+            "ScalarValues::Integer"
+          ],
+          "line": 107
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "LockUnit",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::LockUnit",
+          "owner": "SmartDoorLockModel",
+          "types": [],
+          "line": 109
+        },
+        {
+          "kind": "PartUsage",
+          "name": "nfcReader",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::LockUnit::nfcReader",
+          "owner": "SmartDoorLockModel::LockUnit",
+          "types": [
+            "SmartDoorLockModel::NfcReader"
+          ],
+          "line": 110
+        },
+        {
+          "kind": "PartUsage",
+          "name": "bleInterface",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::LockUnit::bleInterface",
+          "owner": "SmartDoorLockModel::LockUnit",
+          "types": [
+            "SmartDoorLockModel::BleInterface"
+          ],
+          "line": 111
+        },
+        {
+          "kind": "PartUsage",
+          "name": "accessController",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::LockUnit::accessController",
+          "owner": "SmartDoorLockModel::LockUnit",
+          "types": [
+            "SmartDoorLockModel::AccessController"
+          ],
+          "line": 112
+        },
+        {
+          "kind": "PartUsage",
+          "name": "lockActuator",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::LockUnit::lockActuator",
+          "owner": "SmartDoorLockModel::LockUnit",
+          "types": [
+            "SmartDoorLockModel::LockActuator"
+          ],
+          "line": 113
+        },
+        {
+          "kind": "PartUsage",
+          "name": "insideHandle",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::LockUnit::insideHandle",
+          "owner": "SmartDoorLockModel::LockUnit",
+          "types": [
+            "SmartDoorLockModel::InsideHandle"
+          ],
+          "line": 114
+        },
+        {
+          "kind": "PartUsage",
+          "name": "powerSupply",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::LockUnit::powerSupply",
+          "owner": "SmartDoorLockModel::LockUnit",
+          "types": [
+            "SmartDoorLockModel::PowerSupply"
+          ],
+          "line": 115
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "Gateway",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::Gateway",
+          "owner": "SmartDoorLockModel",
+          "types": [],
+          "line": 117
+        },
+        {
+          "kind": "PortUsage",
+          "name": "lockSidePort",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::Gateway::lockSidePort",
+          "owner": "SmartDoorLockModel::Gateway",
+          "types": [
+            "SmartDoorLockModel::BackhaulPort"
+          ],
+          "line": 118
+        },
+        {
+          "kind": "PortUsage",
+          "name": "cloudSidePort",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::Gateway::cloudSidePort",
+          "owner": "SmartDoorLockModel::Gateway",
+          "types": [
+            "SmartDoorLockModel::CloudLinkPort"
+          ],
+          "line": 119
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "CloudService",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::CloudService",
+          "owner": "SmartDoorLockModel",
+          "types": [],
+          "line": 121
+        },
+        {
+          "kind": "PortUsage",
+          "name": "gatewayPort",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::CloudService::gatewayPort",
+          "owner": "SmartDoorLockModel::CloudService",
+          "types": [
+            "SmartDoorLockModel::CloudLinkPort"
+          ],
+          "line": 122
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "maxRightsPropagationTime",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::CloudService::maxRightsPropagationTime",
+          "owner": "SmartDoorLockModel::CloudService",
+          "types": [
+            "ISQBase::DurationValue"
+          ],
+          "line": 123
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "NfcBadge",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::NfcBadge",
+          "owner": "SmartDoorLockModel",
+          "types": [],
+          "line": 125
+        },
+        {
+          "kind": "PortUsage",
+          "name": "nfcPort",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::NfcBadge::nfcPort",
+          "owner": "SmartDoorLockModel::NfcBadge",
+          "types": [
+            "SmartDoorLockModel::NfcRfPort"
+          ],
+          "line": 126
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "Smartphone",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::Smartphone",
+          "owner": "SmartDoorLockModel",
+          "types": [],
+          "line": 128
+        },
+        {
+          "kind": "PortUsage",
+          "name": "blePort",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::Smartphone::blePort",
+          "owner": "SmartDoorLockModel::Smartphone",
+          "types": [
+            "SmartDoorLockModel::BleRadioPort"
+          ],
+          "line": 129
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "Occupant",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::Occupant",
+          "owner": "SmartDoorLockModel",
+          "types": [],
+          "line": 131
+        },
+        {
+          "kind": "PortUsage",
+          "name": "handleOut",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::Occupant::handleOut",
+          "owner": "SmartDoorLockModel::Occupant",
+          "types": [
+            "SmartDoorLockModel::MechanicalPort"
+          ],
+          "line": 132
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "SmartDoorLockSystem",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::SmartDoorLockSystem",
+          "owner": "SmartDoorLockModel",
+          "types": [],
+          "line": 135
+        },
+        {
+          "kind": "PartUsage",
+          "name": "lockUnit",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::SmartDoorLockSystem::lockUnit",
+          "owner": "SmartDoorLockModel::SmartDoorLockSystem",
+          "types": [
+            "SmartDoorLockModel::LockUnit"
+          ],
+          "line": 136
+        },
+        {
+          "kind": "PartUsage",
+          "name": "gateway",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::SmartDoorLockSystem::gateway",
+          "owner": "SmartDoorLockModel::SmartDoorLockSystem",
+          "types": [
+            "SmartDoorLockModel::Gateway"
+          ],
+          "line": 137
+        },
+        {
+          "kind": "PartUsage",
+          "name": "cloudService",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::SmartDoorLockSystem::cloudService",
+          "owner": "SmartDoorLockModel::SmartDoorLockSystem",
+          "types": [
+            "SmartDoorLockModel::CloudService"
+          ],
+          "line": 138
+        },
+        {
+          "kind": "PartUsage",
+          "name": "nfcBadge",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::SmartDoorLockSystem::nfcBadge",
+          "owner": "SmartDoorLockModel::SmartDoorLockSystem",
+          "types": [
+            "SmartDoorLockModel::NfcBadge"
+          ],
+          "line": 141
+        },
+        {
+          "kind": "PartUsage",
+          "name": "smartphone",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::SmartDoorLockSystem::smartphone",
+          "owner": "SmartDoorLockModel::SmartDoorLockSystem",
+          "types": [
+            "SmartDoorLockModel::Smartphone"
+          ],
+          "line": 142
+        },
+        {
+          "kind": "PartUsage",
+          "name": "occupant",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::SmartDoorLockSystem::occupant",
+          "owner": "SmartDoorLockModel::SmartDoorLockSystem",
+          "types": [
+            "SmartDoorLockModel::Occupant"
+          ],
+          "line": 143
+        },
+        {
+          "kind": "InterfaceUsage",
+          "name": "badgeToReader",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::SmartDoorLockSystem::badgeToReader",
+          "owner": "SmartDoorLockModel::SmartDoorLockSystem",
+          "types": [
+            "SmartDoorLockModel::NfcRfInterface"
+          ],
+          "line": 145
+        },
+        {
+          "kind": "PortUsage",
+          "name": "badgeSide",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::SmartDoorLockSystem::badgeToReader::badgeSide",
+          "owner": "SmartDoorLockModel::SmartDoorLockSystem::badgeToReader",
+          "types": [],
+          "line": 146
+        },
+        {
+          "kind": "PortUsage",
+          "name": "readerSide",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::SmartDoorLockSystem::badgeToReader::readerSide",
+          "owner": "SmartDoorLockModel::SmartDoorLockSystem::badgeToReader",
+          "types": [],
+          "line": 146
+        },
+        {
+          "kind": "InterfaceUsage",
+          "name": "phoneToBle",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::SmartDoorLockSystem::phoneToBle",
+          "owner": "SmartDoorLockModel::SmartDoorLockSystem",
+          "types": [
+            "SmartDoorLockModel::BleRadioInterface"
+          ],
+          "line": 147
+        },
+        {
+          "kind": "PortUsage",
+          "name": "phoneSide",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::SmartDoorLockSystem::phoneToBle::phoneSide",
+          "owner": "SmartDoorLockModel::SmartDoorLockSystem::phoneToBle",
+          "types": [],
+          "line": 148
+        },
+        {
+          "kind": "PortUsage",
+          "name": "lockSide",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::SmartDoorLockSystem::phoneToBle::lockSide",
+          "owner": "SmartDoorLockModel::SmartDoorLockSystem::phoneToBle",
+          "types": [],
+          "line": 148
+        },
+        {
+          "kind": "InterfaceUsage",
+          "name": "readerToController",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::SmartDoorLockSystem::readerToController",
+          "owner": "SmartDoorLockModel::SmartDoorLockSystem",
+          "types": [
+            "SmartDoorLockModel::CredentialInterface"
+          ],
+          "line": 149
+        },
+        {
+          "kind": "PortUsage",
+          "name": "source",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::SmartDoorLockSystem::readerToController::source",
+          "owner": "SmartDoorLockModel::SmartDoorLockSystem::readerToController",
+          "types": [],
+          "line": 150
+        },
+        {
+          "kind": "PortUsage",
+          "name": "sink",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::SmartDoorLockSystem::readerToController::sink",
+          "owner": "SmartDoorLockModel::SmartDoorLockSystem::readerToController",
+          "types": [],
+          "line": 150
+        },
+        {
+          "kind": "InterfaceUsage",
+          "name": "bleToController",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::SmartDoorLockSystem::bleToController",
+          "owner": "SmartDoorLockModel::SmartDoorLockSystem",
+          "types": [
+            "SmartDoorLockModel::CredentialInterface"
+          ],
+          "line": 151
+        },
+        {
+          "kind": "PortUsage",
+          "name": "source",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::SmartDoorLockSystem::bleToController::source",
+          "owner": "SmartDoorLockModel::SmartDoorLockSystem::bleToController",
+          "types": [],
+          "line": 152
+        },
+        {
+          "kind": "PortUsage",
+          "name": "sink",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::SmartDoorLockSystem::bleToController::sink",
+          "owner": "SmartDoorLockModel::SmartDoorLockSystem::bleToController",
+          "types": [],
+          "line": 152
+        },
+        {
+          "kind": "InterfaceUsage",
+          "name": "controllerToActuator",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::SmartDoorLockSystem::controllerToActuator",
+          "owner": "SmartDoorLockModel::SmartDoorLockSystem",
+          "types": [
+            "SmartDoorLockModel::ActuationInterface"
+          ],
+          "line": 153
+        },
+        {
+          "kind": "PortUsage",
+          "name": "source",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::SmartDoorLockSystem::controllerToActuator::source",
+          "owner": "SmartDoorLockModel::SmartDoorLockSystem::controllerToActuator",
+          "types": [],
+          "line": 154
+        },
+        {
+          "kind": "PortUsage",
+          "name": "sink",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::SmartDoorLockSystem::controllerToActuator::sink",
+          "owner": "SmartDoorLockModel::SmartDoorLockSystem::controllerToActuator",
+          "types": [],
+          "line": 154
+        },
+        {
+          "kind": "InterfaceUsage",
+          "name": "occupantToHandle",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::SmartDoorLockSystem::occupantToHandle",
+          "owner": "SmartDoorLockModel::SmartDoorLockSystem",
+          "types": [
+            "SmartDoorLockModel::MechanicalInterface"
+          ],
+          "line": 155
+        },
+        {
+          "kind": "PortUsage",
+          "name": "source",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::SmartDoorLockSystem::occupantToHandle::source",
+          "owner": "SmartDoorLockModel::SmartDoorLockSystem::occupantToHandle",
+          "types": [],
+          "line": 156
+        },
+        {
+          "kind": "PortUsage",
+          "name": "sink",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::SmartDoorLockSystem::occupantToHandle::sink",
+          "owner": "SmartDoorLockModel::SmartDoorLockSystem::occupantToHandle",
+          "types": [],
+          "line": 156
+        },
+        {
+          "kind": "InterfaceUsage",
+          "name": "handleToActuator",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::SmartDoorLockSystem::handleToActuator",
+          "owner": "SmartDoorLockModel::SmartDoorLockSystem",
+          "types": [
+            "SmartDoorLockModel::MechanicalInterface"
+          ],
+          "line": 157
+        },
+        {
+          "kind": "PortUsage",
+          "name": "source",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::SmartDoorLockSystem::handleToActuator::source",
+          "owner": "SmartDoorLockModel::SmartDoorLockSystem::handleToActuator",
+          "types": [],
+          "line": 158
+        },
+        {
+          "kind": "PortUsage",
+          "name": "sink",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::SmartDoorLockSystem::handleToActuator::sink",
+          "owner": "SmartDoorLockModel::SmartDoorLockSystem::handleToActuator",
+          "types": [],
+          "line": 158
+        },
+        {
+          "kind": "InterfaceUsage",
+          "name": "batteryToController",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::SmartDoorLockSystem::batteryToController",
+          "owner": "SmartDoorLockModel::SmartDoorLockSystem",
+          "types": [
+            "SmartDoorLockModel::PowerInterface"
+          ],
+          "line": 159
+        },
+        {
+          "kind": "PortUsage",
+          "name": "source",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::SmartDoorLockSystem::batteryToController::source",
+          "owner": "SmartDoorLockModel::SmartDoorLockSystem::batteryToController",
+          "types": [],
+          "line": 160
+        },
+        {
+          "kind": "PortUsage",
+          "name": "sink",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::SmartDoorLockSystem::batteryToController::sink",
+          "owner": "SmartDoorLockModel::SmartDoorLockSystem::batteryToController",
+          "types": [],
+          "line": 160
+        },
+        {
+          "kind": "InterfaceUsage",
+          "name": "controllerToGateway",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::SmartDoorLockSystem::controllerToGateway",
+          "owner": "SmartDoorLockModel::SmartDoorLockSystem",
+          "types": [
+            "SmartDoorLockModel::BackhaulInterface"
+          ],
+          "line": 161
+        },
+        {
+          "kind": "PortUsage",
+          "name": "lockSide",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::SmartDoorLockSystem::controllerToGateway::lockSide",
+          "owner": "SmartDoorLockModel::SmartDoorLockSystem::controllerToGateway",
+          "types": [],
+          "line": 162
+        },
+        {
+          "kind": "PortUsage",
+          "name": "gatewaySide",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::SmartDoorLockSystem::controllerToGateway::gatewaySide",
+          "owner": "SmartDoorLockModel::SmartDoorLockSystem::controllerToGateway",
+          "types": [],
+          "line": 162
+        },
+        {
+          "kind": "InterfaceUsage",
+          "name": "gatewayToCloud",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::SmartDoorLockSystem::gatewayToCloud",
+          "owner": "SmartDoorLockModel::SmartDoorLockSystem",
+          "types": [
+            "SmartDoorLockModel::CloudLinkInterface"
+          ],
+          "line": 163
+        },
+        {
+          "kind": "PortUsage",
+          "name": "gatewaySide",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::SmartDoorLockSystem::gatewayToCloud::gatewaySide",
+          "owner": "SmartDoorLockModel::SmartDoorLockSystem::gatewayToCloud",
+          "types": [],
+          "line": 164
+        },
+        {
+          "kind": "PortUsage",
+          "name": "cloudSide",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::SmartDoorLockSystem::gatewayToCloud::cloudSide",
+          "owner": "SmartDoorLockModel::SmartDoorLockSystem::gatewayToCloud",
+          "types": [],
+          "line": 164
+        },
+        {
+          "kind": "PartUsage",
+          "name": "smartDoorLockSystem",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::smartDoorLockSystem",
+          "owner": "SmartDoorLockModel",
+          "types": [
+            "SmartDoorLockModel::SmartDoorLockSystem"
+          ],
+          "line": 167
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "nfcOpen",
+          "short_name": "LK-1",
+          "qualified_name": "SmartDoorLockModel::nfcOpen",
+          "owner": "SmartDoorLockModel",
+          "types": [],
+          "line": 170
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "bleOpen",
+          "short_name": "LK-2",
+          "qualified_name": "SmartDoorLockModel::bleOpen",
+          "owner": "SmartDoorLockModel",
+          "types": [],
+          "line": 174
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "autoRelock",
+          "short_name": "LK-3",
+          "qualified_name": "SmartDoorLockModel::autoRelock",
+          "owner": "SmartDoorLockModel",
+          "types": [],
+          "line": 178
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "SmartDoorLockModel::autoRelock",
+          "types": [],
+          "line": 181
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "accessLogging",
+          "short_name": "LK-4",
+          "qualified_name": "SmartDoorLockModel::accessLogging",
+          "owner": "SmartDoorLockModel",
+          "types": [],
+          "line": 184
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "rightsUpdateLatency",
+          "short_name": "LK-5",
+          "qualified_name": "SmartDoorLockModel::rightsUpdateLatency",
+          "owner": "SmartDoorLockModel",
+          "types": [],
+          "line": 188
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "SmartDoorLockModel::rightsUpdateLatency",
+          "types": [],
+          "line": 191
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "batteryLife",
+          "short_name": "LK-6",
+          "qualified_name": "SmartDoorLockModel::batteryLife",
+          "owner": "SmartDoorLockModel",
+          "types": [],
+          "line": 194
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "SmartDoorLockModel::batteryLife",
+          "types": [],
+          "line": 197
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "insideOpenable",
+          "short_name": "LK-7",
+          "qualified_name": "SmartDoorLockModel::insideOpenable",
+          "owner": "SmartDoorLockModel",
+          "types": [],
+          "line": 200
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "credentialProtection",
+          "short_name": "LK-8",
+          "qualified_name": "SmartDoorLockModel::credentialProtection",
+          "owner": "SmartDoorLockModel",
+          "types": [],
+          "line": 204
+        },
+        {
+          "kind": "VerificationCaseDefinition",
+          "name": "VerifyNfcOpen",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::VerifyNfcOpen",
+          "owner": "SmartDoorLockModel",
+          "types": [],
+          "line": 235
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::VerifyNfcOpen::obj",
+          "owner": "SmartDoorLockModel::VerifyNfcOpen",
+          "types": [],
+          "line": 238
+        },
+        {
+          "kind": "VerificationCaseDefinition",
+          "name": "VerifyBleOpen",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::VerifyBleOpen",
+          "owner": "SmartDoorLockModel",
+          "types": [],
+          "line": 243
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::VerifyBleOpen::obj",
+          "owner": "SmartDoorLockModel::VerifyBleOpen",
+          "types": [],
+          "line": 246
+        },
+        {
+          "kind": "VerificationCaseDefinition",
+          "name": "VerifyRelockDelay",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::VerifyRelockDelay",
+          "owner": "SmartDoorLockModel",
+          "types": [],
+          "line": 251
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::VerifyRelockDelay::obj",
+          "owner": "SmartDoorLockModel::VerifyRelockDelay",
+          "types": [],
+          "line": 254
+        },
+        {
+          "kind": "VerificationCaseDefinition",
+          "name": "VerifyAccessLogging",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::VerifyAccessLogging",
+          "owner": "SmartDoorLockModel",
+          "types": [],
+          "line": 259
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::VerifyAccessLogging::obj",
+          "owner": "SmartDoorLockModel::VerifyAccessLogging",
+          "types": [],
+          "line": 262
+        },
+        {
+          "kind": "VerificationCaseDefinition",
+          "name": "VerifyRightsUpdateLatency",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::VerifyRightsUpdateLatency",
+          "owner": "SmartDoorLockModel",
+          "types": [],
+          "line": 267
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::VerifyRightsUpdateLatency::obj",
+          "owner": "SmartDoorLockModel::VerifyRightsUpdateLatency",
+          "types": [],
+          "line": 270
+        },
+        {
+          "kind": "VerificationCaseDefinition",
+          "name": "VerifyBatteryLife",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::VerifyBatteryLife",
+          "owner": "SmartDoorLockModel",
+          "types": [],
+          "line": 275
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::VerifyBatteryLife::obj",
+          "owner": "SmartDoorLockModel::VerifyBatteryLife",
+          "types": [],
+          "line": 278
+        },
+        {
+          "kind": "VerificationCaseDefinition",
+          "name": "VerifyInsideRelease",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::VerifyInsideRelease",
+          "owner": "SmartDoorLockModel",
+          "types": [],
+          "line": 283
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::VerifyInsideRelease::obj",
+          "owner": "SmartDoorLockModel::VerifyInsideRelease",
+          "types": [],
+          "line": 286
+        },
+        {
+          "kind": "VerificationCaseDefinition",
+          "name": "VerifyCredentialSecurity",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::VerifyCredentialSecurity",
+          "owner": "SmartDoorLockModel",
+          "types": [],
+          "line": 291
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel::VerifyCredentialSecurity::obj",
+          "owner": "SmartDoorLockModel::VerifyCredentialSecurity",
+          "types": [],
+          "line": 294
+        }
+      ],
+      "requirements": [
+        {
+          "role": "usage",
+          "name": "nfcOpen",
+          "short_name": "LK-1",
+          "qualified_name": "SmartDoorLockModel::nfcOpen",
+          "req_id": "LK-1",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "LK-1: The lock shall open when an authorised NFC badge is presented. "
+          ],
+          "line": 170
+        },
+        {
+          "role": "usage",
+          "name": "bleOpen",
+          "short_name": "LK-2",
+          "qualified_name": "SmartDoorLockModel::bleOpen",
+          "req_id": "LK-2",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "LK-2: The lock shall open when an authorised smartphone sends an unlock command via Bluetooth Low Energy. "
+          ],
+          "line": 174
+        },
+        {
+          "role": "usage",
+          "name": "autoRelock",
+          "short_name": "LK-3",
+          "qualified_name": "SmartDoorLockModel::autoRelock",
+          "req_id": "LK-3",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "LK-3: The lock shall relock automatically 5 seconds after opening. "
+          ],
+          "line": 178
+        },
+        {
+          "role": "usage",
+          "name": "accessLogging",
+          "short_name": "LK-4",
+          "qualified_name": "SmartDoorLockModel::accessLogging",
+          "req_id": "LK-4",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "LK-4: The lock shall record every access attempt and upload it via the gateway. "
+          ],
+          "line": 184
+        },
+        {
+          "role": "usage",
+          "name": "rightsUpdateLatency",
+          "short_name": "LK-5",
+          "qualified_name": "SmartDoorLockModel::rightsUpdateLatency",
+          "req_id": "LK-5",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "LK-5: Updated access rights shall be applied to the lock within 1 minute of a change in the cloud service. "
+          ],
+          "line": 188
+        },
+        {
+          "role": "usage",
+          "name": "batteryLife",
+          "short_name": "LK-6",
+          "qualified_name": "SmartDoorLockModel::batteryLife",
+          "req_id": "LK-6",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "LK-6: The battery shall last for at least 40,000 openings. "
+          ],
+          "line": 194
+        },
+        {
+          "role": "usage",
+          "name": "insideOpenable",
+          "short_name": "LK-7",
+          "qualified_name": "SmartDoorLockModel::insideOpenable",
+          "req_id": "LK-7",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "LK-7: The door shall always be openable from the inside without a credential. "
+          ],
+          "line": 200
+        },
+        {
+          "role": "usage",
+          "name": "credentialProtection",
+          "short_name": "LK-8",
+          "qualified_name": "SmartDoorLockModel::credentialProtection",
+          "req_id": "LK-8",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "LK-8: Credentials shall be protected against cloning and replay attacks. "
+          ],
+          "line": 204
+        }
+      ],
+      "satisfy": [
+        {
+          "requirement": "SmartDoorLockModel::nfcOpen",
+          "requirement_req_id": "LK-1",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "SmartDoorLockModel::LockUnit::nfcReader",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "SmartDoorLockModel::NfcReader"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "SmartDoorLockModel",
+          "source_text": "satisfy nfcOpen by smartDoorLockSystem.lockUnit.nfcReader;",
+          "line": 209
+        },
+        {
+          "requirement": "SmartDoorLockModel::nfcOpen",
+          "requirement_req_id": "LK-1",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "SmartDoorLockModel::LockUnit::accessController",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "SmartDoorLockModel::AccessController"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "SmartDoorLockModel",
+          "source_text": "satisfy nfcOpen by smartDoorLockSystem.lockUnit.accessController;",
+          "line": 210
+        },
+        {
+          "requirement": "SmartDoorLockModel::nfcOpen",
+          "requirement_req_id": "LK-1",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "SmartDoorLockModel::LockUnit::lockActuator",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "SmartDoorLockModel::LockActuator"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "SmartDoorLockModel",
+          "source_text": "satisfy nfcOpen by smartDoorLockSystem.lockUnit.lockActuator;",
+          "line": 211
+        },
+        {
+          "requirement": "SmartDoorLockModel::bleOpen",
+          "requirement_req_id": "LK-2",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "SmartDoorLockModel::LockUnit::bleInterface",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "SmartDoorLockModel::BleInterface"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "SmartDoorLockModel",
+          "source_text": "satisfy bleOpen by smartDoorLockSystem.lockUnit.bleInterface;",
+          "line": 213
+        },
+        {
+          "requirement": "SmartDoorLockModel::bleOpen",
+          "requirement_req_id": "LK-2",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "SmartDoorLockModel::LockUnit::accessController",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "SmartDoorLockModel::AccessController"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "SmartDoorLockModel",
+          "source_text": "satisfy bleOpen by smartDoorLockSystem.lockUnit.accessController;",
+          "line": 214
+        },
+        {
+          "requirement": "SmartDoorLockModel::bleOpen",
+          "requirement_req_id": "LK-2",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "SmartDoorLockModel::LockUnit::lockActuator",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "SmartDoorLockModel::LockActuator"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "SmartDoorLockModel",
+          "source_text": "satisfy bleOpen by smartDoorLockSystem.lockUnit.lockActuator;",
+          "line": 215
+        },
+        {
+          "requirement": "SmartDoorLockModel::autoRelock",
+          "requirement_req_id": "LK-3",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "SmartDoorLockModel::LockUnit::accessController",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "SmartDoorLockModel::AccessController"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "SmartDoorLockModel",
+          "source_text": "satisfy autoRelock by smartDoorLockSystem.lockUnit.accessController;",
+          "line": 217
+        },
+        {
+          "requirement": "SmartDoorLockModel::accessLogging",
+          "requirement_req_id": "LK-4",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "SmartDoorLockModel::LockUnit::accessController",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "SmartDoorLockModel::AccessController"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "SmartDoorLockModel",
+          "source_text": "satisfy accessLogging by smartDoorLockSystem.lockUnit.accessController;",
+          "line": 219
+        },
+        {
+          "requirement": "SmartDoorLockModel::accessLogging",
+          "requirement_req_id": "LK-4",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "SmartDoorLockModel::SmartDoorLockSystem::gateway",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "SmartDoorLockModel::Gateway"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "SmartDoorLockModel",
+          "source_text": "satisfy accessLogging by smartDoorLockSystem.gateway;",
+          "line": 220
+        },
+        {
+          "requirement": "SmartDoorLockModel::rightsUpdateLatency",
+          "requirement_req_id": "LK-5",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "SmartDoorLockModel::SmartDoorLockSystem::cloudService",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "SmartDoorLockModel::CloudService"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "SmartDoorLockModel",
+          "source_text": "satisfy rightsUpdateLatency by smartDoorLockSystem.cloudService;",
+          "line": 222
+        },
+        {
+          "requirement": "SmartDoorLockModel::rightsUpdateLatency",
+          "requirement_req_id": "LK-5",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "SmartDoorLockModel::SmartDoorLockSystem::gateway",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "SmartDoorLockModel::Gateway"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "SmartDoorLockModel",
+          "source_text": "satisfy rightsUpdateLatency by smartDoorLockSystem.gateway;",
+          "line": 223
+        },
+        {
+          "requirement": "SmartDoorLockModel::rightsUpdateLatency",
+          "requirement_req_id": "LK-5",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "SmartDoorLockModel::LockUnit::accessController",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "SmartDoorLockModel::AccessController"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "SmartDoorLockModel",
+          "source_text": "satisfy rightsUpdateLatency by smartDoorLockSystem.lockUnit.accessController;",
+          "line": 224
+        },
+        {
+          "requirement": "SmartDoorLockModel::batteryLife",
+          "requirement_req_id": "LK-6",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "SmartDoorLockModel::LockUnit::powerSupply",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "SmartDoorLockModel::PowerSupply"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "SmartDoorLockModel",
+          "source_text": "satisfy batteryLife by smartDoorLockSystem.lockUnit.powerSupply;",
+          "line": 226
+        },
+        {
+          "requirement": "SmartDoorLockModel::insideOpenable",
+          "requirement_req_id": "LK-7",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "SmartDoorLockModel::LockUnit::insideHandle",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "SmartDoorLockModel::InsideHandle"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "SmartDoorLockModel",
+          "source_text": "satisfy insideOpenable by smartDoorLockSystem.lockUnit.insideHandle;",
+          "line": 228
+        },
+        {
+          "requirement": "SmartDoorLockModel::credentialProtection",
+          "requirement_req_id": "LK-8",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "SmartDoorLockModel::LockUnit::accessController",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "SmartDoorLockModel::AccessController"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "SmartDoorLockModel",
+          "source_text": "satisfy credentialProtection by smartDoorLockSystem.lockUnit.accessController;",
+          "line": 230
+        },
+        {
+          "requirement": "SmartDoorLockModel::credentialProtection",
+          "requirement_req_id": "LK-8",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "SmartDoorLockModel::LockUnit::nfcReader",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "SmartDoorLockModel::NfcReader"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "SmartDoorLockModel",
+          "source_text": "satisfy credentialProtection by smartDoorLockSystem.lockUnit.nfcReader;",
+          "line": 231
+        },
+        {
+          "requirement": "SmartDoorLockModel::credentialProtection",
+          "requirement_req_id": "LK-8",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "SmartDoorLockModel::LockUnit::bleInterface",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "SmartDoorLockModel::BleInterface"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "SmartDoorLockModel",
+          "source_text": "satisfy credentialProtection by smartDoorLockSystem.lockUnit.bleInterface;",
+          "line": 232
+        }
+      ],
+      "verify": [
+        {
+          "verification_case": "SmartDoorLockModel::VerifyNfcOpen",
+          "verification_case_kind": "VerificationCaseDefinition",
+          "requirement": "SmartDoorLockModel::nfcOpen",
+          "requirement_req_id": "LK-1",
+          "requirement_resolved": true,
+          "source_text": "nfcOpen;",
+          "line": 239
+        },
+        {
+          "verification_case": "SmartDoorLockModel::VerifyBleOpen",
+          "verification_case_kind": "VerificationCaseDefinition",
+          "requirement": "SmartDoorLockModel::bleOpen",
+          "requirement_req_id": "LK-2",
+          "requirement_resolved": true,
+          "source_text": "bleOpen;",
+          "line": 247
+        },
+        {
+          "verification_case": "SmartDoorLockModel::VerifyRelockDelay",
+          "verification_case_kind": "VerificationCaseDefinition",
+          "requirement": "SmartDoorLockModel::autoRelock",
+          "requirement_req_id": "LK-3",
+          "requirement_resolved": true,
+          "source_text": "autoRelock;",
+          "line": 255
+        },
+        {
+          "verification_case": "SmartDoorLockModel::VerifyAccessLogging",
+          "verification_case_kind": "VerificationCaseDefinition",
+          "requirement": "SmartDoorLockModel::accessLogging",
+          "requirement_req_id": "LK-4",
+          "requirement_resolved": true,
+          "source_text": "accessLogging;",
+          "line": 263
+        },
+        {
+          "verification_case": "SmartDoorLockModel::VerifyRightsUpdateLatency",
+          "verification_case_kind": "VerificationCaseDefinition",
+          "requirement": "SmartDoorLockModel::rightsUpdateLatency",
+          "requirement_req_id": "LK-5",
+          "requirement_resolved": true,
+          "source_text": "rightsUpdateLatency;",
+          "line": 271
+        },
+        {
+          "verification_case": "SmartDoorLockModel::VerifyBatteryLife",
+          "verification_case_kind": "VerificationCaseDefinition",
+          "requirement": "SmartDoorLockModel::batteryLife",
+          "requirement_req_id": "LK-6",
+          "requirement_resolved": true,
+          "source_text": "batteryLife;",
+          "line": 279
+        },
+        {
+          "verification_case": "SmartDoorLockModel::VerifyInsideRelease",
+          "verification_case_kind": "VerificationCaseDefinition",
+          "requirement": "SmartDoorLockModel::insideOpenable",
+          "requirement_req_id": "LK-7",
+          "requirement_resolved": true,
+          "source_text": "insideOpenable;",
+          "line": 287
+        },
+        {
+          "verification_case": "SmartDoorLockModel::VerifyCredentialSecurity",
+          "verification_case_kind": "VerificationCaseDefinition",
+          "requirement": "SmartDoorLockModel::credentialProtection",
+          "requirement_req_id": "LK-8",
+          "requirement_resolved": true,
+          "source_text": "credentialProtection;",
+          "line": 295
+        }
+      ]
+    },
+    "exception": null,
+    "elapsed_ms": 388.859725
+  },
+  "initial_validation": {
+    "validator": "sysml-v2-pilot-implementation",
+    "validator_version": "0.64.0",
+    "valid": false,
+    "syntax_ok": false,
+    "diagnostics": [
+      {
+        "severity": "error",
+        "category": "syntax",
+        "message": "mismatched input 'import' expecting '}'",
+        "line": 2,
+        "column": 5,
+        "end_line": 2,
+        "end_column": 11,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Syntax"
+      },
+      {
+        "severity": "error",
+        "category": "syntax",
+        "message": "no viable alternative at input '::'",
+        "line": 2,
+        "column": 24,
+        "end_line": 2,
+        "end_column": 26,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Syntax"
+      },
+      {
+        "severity": "error",
+        "category": "syntax",
+        "message": "no viable alternative at input '::'",
+        "line": 3,
+        "column": 15,
+        "end_line": 3,
+        "end_column": 17,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Syntax"
+      },
+      {
+        "severity": "error",
+        "category": "syntax",
+        "message": "no viable alternative at input '::'",
+        "line": 4,
+        "column": 14,
+        "end_line": 4,
+        "end_column": 16,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Syntax"
+      },
+      {
+        "severity": "error",
+        "category": "syntax",
+        "message": "extraneous input '}' expecting EOF",
+        "line": 298,
+        "column": 1,
+        "end_line": 298,
+        "end_column": 2,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Syntax"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Type 'DurationValue'.",
+        "line": 95,
+        "column": 33,
+        "end_line": 95,
+        "end_column": 46,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Element 's'.",
+        "line": 95,
+        "column": 52,
+        "end_line": 95,
+        "end_column": 53,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Type 'Integer'.",
+        "line": 107,
+        "column": 37,
+        "end_line": 107,
+        "end_column": 44,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Type 'DurationValue'.",
+        "line": 123,
+        "column": 46,
+        "end_line": 123,
+        "end_column": 59,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Element 'min'.",
+        "line": 123,
+        "column": 65,
+        "end_line": 123,
+        "end_column": 68,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Element 's'.",
+        "line": 181,
+        "column": 59,
+        "end_line": 181,
+        "end_column": 60,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Element 'min'.",
+        "line": 191,
+        "column": 67,
+        "end_line": 191,
+        "end_column": 70,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "An attribute must be typed by attribute definitions.",
+        "line": 95,
+        "column": 9,
+        "end_line": 95,
+        "end_column": 55,
+        "code": "validateAttributeUsageType_"
+      },
+      {
+        "severity": "warning",
+        "category": "semantic",
+        "message": "Should be a measurement reference (unit).",
+        "line": 95,
+        "column": 52,
+        "end_line": 95,
+        "end_column": 53,
+        "code": "validateOperatorExpressionQuantity"
+      },
+      {
+        "severity": "warning",
+        "category": "semantic",
+        "message": "Bound features should have conforming types",
+        "line": 95,
+        "column": 52,
+        "end_line": 95,
+        "end_column": 53,
+        "code": "validateBindingConnectorTypeConformance"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "An attribute must be typed by attribute definitions.",
+        "line": 107,
+        "column": 9,
+        "end_line": 107,
+        "end_column": 53,
+        "code": "validateAttributeUsageType_"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "An attribute must be typed by attribute definitions.",
+        "line": 123,
+        "column": 9,
+        "end_line": 123,
+        "end_column": 70,
+        "code": "validateAttributeUsageType_"
+      },
+      {
+        "severity": "warning",
+        "category": "semantic",
+        "message": "Should be a measurement reference (unit).",
+        "line": 123,
+        "column": 65,
+        "end_line": 123,
+        "end_column": 68,
+        "code": "validateOperatorExpressionQuantity"
+      },
+      {
+        "severity": "warning",
+        "category": "semantic",
+        "message": "Bound features should have conforming types",
+        "line": 123,
+        "column": 65,
+        "end_line": 123,
+        "end_column": 68,
+        "code": "validateBindingConnectorTypeConformance"
+      },
+      {
+        "severity": "warning",
+        "category": "semantic",
+        "message": "Should be a measurement reference (unit).",
+        "line": 181,
+        "column": 59,
+        "end_line": 181,
+        "end_column": 60,
+        "code": "validateOperatorExpressionQuantity"
+      },
+      {
+        "severity": "warning",
+        "category": "semantic",
+        "message": "Bound features should have conforming types",
+        "line": 181,
+        "column": 59,
+        "end_line": 181,
+        "end_column": 60,
+        "code": "validateBindingConnectorTypeConformance"
+      },
+      {
+        "severity": "warning",
+        "category": "semantic",
+        "message": "Should be a measurement reference (unit).",
+        "line": 191,
+        "column": 67,
+        "end_line": 191,
+        "end_column": 70,
+        "code": "validateOperatorExpressionQuantity"
+      },
+      {
+        "severity": "warning",
+        "category": "semantic",
+        "message": "Bound features should have conforming types",
+        "line": 191,
+        "column": 67,
+        "end_line": 191,
+        "end_column": 70,
+        "code": "validateBindingConnectorTypeConformance"
+      },
+      {
+        "severity": "warning",
+        "category": "semantic",
+        "message": "Bound features should have conforming types",
+        "line": 223,
+        "column": 36,
+        "end_line": 223,
+        "end_column": 63,
+        "code": "validateBindingConnectorTypeConformance"
+      },
+      {
+        "severity": "warning",
+        "category": "semantic",
+        "message": "Bound features should have conforming types",
+        "line": 224,
+        "column": 36,
+        "end_line": 224,
+        "end_column": 81,
+        "code": "validateBindingConnectorTypeConformance"
+      }
+    ],
+    "model": {
+      "elements": [
+        {
+          "kind": "Package",
+          "name": "SmartDoorLockModel",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockModel",
+          "owner": null,
+          "types": [],
+          "line": 1
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "NfcCredentialExchange",
+          "short_name": null,
+          "qualified_name": "NfcCredentialExchange",
+          "owner": null,
+          "types": [],
+          "line": 7
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "BleUnlockCommand",
+          "short_name": null,
+          "qualified_name": "BleUnlockCommand",
+          "owner": null,
+          "types": [],
+          "line": 8
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "CredentialPresentation",
+          "short_name": null,
+          "qualified_name": "CredentialPresentation",
+          "owner": null,
+          "types": [],
+          "line": 9
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "UnlockCommand",
+          "short_name": null,
+          "qualified_name": "UnlockCommand",
+          "owner": null,
+          "types": [],
+          "line": 10
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "LockCommand",
+          "short_name": null,
+          "qualified_name": "LockCommand",
+          "owner": null,
+          "types": [],
+          "line": 11
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "MechanicalRelease",
+          "short_name": null,
+          "qualified_name": "MechanicalRelease",
+          "owner": null,
+          "types": [],
+          "line": 12
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "ElectricalPower",
+          "short_name": null,
+          "qualified_name": "ElectricalPower",
+          "owner": null,
+          "types": [],
+          "line": 13
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "AccessLogRecord",
+          "short_name": null,
+          "qualified_name": "AccessLogRecord",
+          "owner": null,
+          "types": [],
+          "line": 14
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "AccessRightsUpdate",
+          "short_name": null,
+          "qualified_name": "AccessRightsUpdate",
+          "owner": null,
+          "types": [],
+          "line": 15
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "NfcRfPort",
+          "short_name": null,
+          "qualified_name": "NfcRfPort",
+          "owner": null,
+          "types": [],
+          "line": 18
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "exchange",
+          "short_name": null,
+          "qualified_name": "NfcRfPort::exchange",
+          "owner": "NfcRfPort",
+          "types": [
+            "NfcCredentialExchange"
+          ],
+          "line": 19
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "BleRadioPort",
+          "short_name": null,
+          "qualified_name": "BleRadioPort",
+          "owner": null,
+          "types": [],
+          "line": 21
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "command",
+          "short_name": null,
+          "qualified_name": "BleRadioPort::command",
+          "owner": "BleRadioPort",
+          "types": [
+            "BleUnlockCommand"
+          ],
+          "line": 22
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "CredentialPort",
+          "short_name": null,
+          "qualified_name": "CredentialPort",
+          "owner": null,
+          "types": [],
+          "line": 24
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "presentation",
+          "short_name": null,
+          "qualified_name": "CredentialPort::presentation",
+          "owner": "CredentialPort",
+          "types": [
+            "CredentialPresentation"
+          ],
+          "line": 25
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "ActuationPort",
+          "short_name": null,
+          "qualified_name": "ActuationPort",
+          "owner": null,
+          "types": [],
+          "line": 27
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "unlock",
+          "short_name": null,
+          "qualified_name": "ActuationPort::unlock",
+          "owner": "ActuationPort",
+          "types": [
+            "UnlockCommand"
+          ],
+          "line": 28
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "lock",
+          "short_name": null,
+          "qualified_name": "ActuationPort::lock",
+          "owner": "ActuationPort",
+          "types": [
+            "LockCommand"
+          ],
+          "line": 29
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "MechanicalPort",
+          "short_name": null,
+          "qualified_name": "MechanicalPort",
+          "owner": null,
+          "types": [],
+          "line": 31
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "release",
+          "short_name": null,
+          "qualified_name": "MechanicalPort::release",
+          "owner": "MechanicalPort",
+          "types": [
+            "MechanicalRelease"
+          ],
+          "line": 32
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "PowerPort",
+          "short_name": null,
+          "qualified_name": "PowerPort",
+          "owner": null,
+          "types": [],
+          "line": 34
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "power",
+          "short_name": null,
+          "qualified_name": "PowerPort::power",
+          "owner": "PowerPort",
+          "types": [
+            "ElectricalPower"
+          ],
+          "line": 35
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "BackhaulPort",
+          "short_name": null,
+          "qualified_name": "BackhaulPort",
+          "owner": null,
+          "types": [],
+          "line": 37
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "logRecord",
+          "short_name": null,
+          "qualified_name": "BackhaulPort::logRecord",
+          "owner": "BackhaulPort",
+          "types": [
+            "AccessLogRecord"
+          ],
+          "line": 38
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "rightsUpdate",
+          "short_name": null,
+          "qualified_name": "BackhaulPort::rightsUpdate",
+          "owner": "BackhaulPort",
+          "types": [
+            "AccessRightsUpdate"
+          ],
+          "line": 39
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "CloudLinkPort",
+          "short_name": null,
+          "qualified_name": "CloudLinkPort",
+          "owner": null,
+          "types": [],
+          "line": 41
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "logRecord",
+          "short_name": null,
+          "qualified_name": "CloudLinkPort::logRecord",
+          "owner": "CloudLinkPort",
+          "types": [
+            "AccessLogRecord"
+          ],
+          "line": 42
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "rightsUpdate",
+          "short_name": null,
+          "qualified_name": "CloudLinkPort::rightsUpdate",
+          "owner": "CloudLinkPort",
+          "types": [
+            "AccessRightsUpdate"
+          ],
+          "line": 43
+        },
+        {
+          "kind": "InterfaceDefinition",
+          "name": "NfcRfInterface",
+          "short_name": null,
+          "qualified_name": "NfcRfInterface",
+          "owner": null,
+          "types": [],
+          "line": 47
+        },
+        {
+          "kind": "PortUsage",
+          "name": "badgeSide",
+          "short_name": null,
+          "qualified_name": "NfcRfInterface::badgeSide",
+          "owner": "NfcRfInterface",
+          "types": [
+            "NfcRfPort"
+          ],
+          "line": 48
+        },
+        {
+          "kind": "PortUsage",
+          "name": "readerSide",
+          "short_name": null,
+          "qualified_name": "NfcRfInterface::readerSide",
+          "owner": "NfcRfInterface",
+          "types": [
+            "NfcRfPort"
+          ],
+          "line": 49
+        },
+        {
+          "kind": "InterfaceDefinition",
+          "name": "BleRadioInterface",
+          "short_name": null,
+          "qualified_name": "BleRadioInterface",
+          "owner": null,
+          "types": [],
+          "line": 51
+        },
+        {
+          "kind": "PortUsage",
+          "name": "phoneSide",
+          "short_name": null,
+          "qualified_name": "BleRadioInterface::phoneSide",
+          "owner": "BleRadioInterface",
+          "types": [
+            "BleRadioPort"
+          ],
+          "line": 52
+        },
+        {
+          "kind": "PortUsage",
+          "name": "lockSide",
+          "short_name": null,
+          "qualified_name": "BleRadioInterface::lockSide",
+          "owner": "BleRadioInterface",
+          "types": [
+            "BleRadioPort"
+          ],
+          "line": 53
+        },
+        {
+          "kind": "InterfaceDefinition",
+          "name": "CredentialInterface",
+          "short_name": null,
+          "qualified_name": "CredentialInterface",
+          "owner": null,
+          "types": [],
+          "line": 55
+        },
+        {
+          "kind": "PortUsage",
+          "name": "source",
+          "short_name": null,
+          "qualified_name": "CredentialInterface::source",
+          "owner": "CredentialInterface",
+          "types": [
+            "CredentialPort"
+          ],
+          "line": 56
+        },
+        {
+          "kind": "PortUsage",
+          "name": "sink",
+          "short_name": null,
+          "qualified_name": "CredentialInterface::sink",
+          "owner": "CredentialInterface",
+          "types": [
+            "CredentialPort::'~CredentialPort'"
+          ],
+          "line": 57
+        },
+        {
+          "kind": "InterfaceDefinition",
+          "name": "ActuationInterface",
+          "short_name": null,
+          "qualified_name": "ActuationInterface",
+          "owner": null,
+          "types": [],
+          "line": 59
+        },
+        {
+          "kind": "PortUsage",
+          "name": "source",
+          "short_name": null,
+          "qualified_name": "ActuationInterface::source",
+          "owner": "ActuationInterface",
+          "types": [
+            "ActuationPort"
+          ],
+          "line": 60
+        },
+        {
+          "kind": "PortUsage",
+          "name": "sink",
+          "short_name": null,
+          "qualified_name": "ActuationInterface::sink",
+          "owner": "ActuationInterface",
+          "types": [
+            "ActuationPort::'~ActuationPort'"
+          ],
+          "line": 61
+        },
+        {
+          "kind": "InterfaceDefinition",
+          "name": "MechanicalInterface",
+          "short_name": null,
+          "qualified_name": "MechanicalInterface",
+          "owner": null,
+          "types": [],
+          "line": 63
+        },
+        {
+          "kind": "PortUsage",
+          "name": "source",
+          "short_name": null,
+          "qualified_name": "MechanicalInterface::source",
+          "owner": "MechanicalInterface",
+          "types": [
+            "MechanicalPort"
+          ],
+          "line": 64
+        },
+        {
+          "kind": "PortUsage",
+          "name": "sink",
+          "short_name": null,
+          "qualified_name": "MechanicalInterface::sink",
+          "owner": "MechanicalInterface",
+          "types": [
+            "MechanicalPort::'~MechanicalPort'"
+          ],
+          "line": 65
+        },
+        {
+          "kind": "InterfaceDefinition",
+          "name": "PowerInterface",
+          "short_name": null,
+          "qualified_name": "PowerInterface",
+          "owner": null,
+          "types": [],
+          "line": 67
+        },
+        {
+          "kind": "PortUsage",
+          "name": "source",
+          "short_name": null,
+          "qualified_name": "PowerInterface::source",
+          "owner": "PowerInterface",
+          "types": [
+            "PowerPort"
+          ],
+          "line": 68
+        },
+        {
+          "kind": "PortUsage",
+          "name": "sink",
+          "short_name": null,
+          "qualified_name": "PowerInterface::sink",
+          "owner": "PowerInterface",
+          "types": [
+            "PowerPort::'~PowerPort'"
+          ],
+          "line": 69
+        },
+        {
+          "kind": "InterfaceDefinition",
+          "name": "BackhaulInterface",
+          "short_name": null,
+          "qualified_name": "BackhaulInterface",
+          "owner": null,
+          "types": [],
+          "line": 71
+        },
+        {
+          "kind": "PortUsage",
+          "name": "lockSide",
+          "short_name": null,
+          "qualified_name": "BackhaulInterface::lockSide",
+          "owner": "BackhaulInterface",
+          "types": [
+            "BackhaulPort"
+          ],
+          "line": 72
+        },
+        {
+          "kind": "PortUsage",
+          "name": "gatewaySide",
+          "short_name": null,
+          "qualified_name": "BackhaulInterface::gatewaySide",
+          "owner": "BackhaulInterface",
+          "types": [
+            "BackhaulPort"
+          ],
+          "line": 73
+        },
+        {
+          "kind": "InterfaceDefinition",
+          "name": "CloudLinkInterface",
+          "short_name": null,
+          "qualified_name": "CloudLinkInterface",
+          "owner": null,
+          "types": [],
+          "line": 75
+        },
+        {
+          "kind": "PortUsage",
+          "name": "gatewaySide",
+          "short_name": null,
+          "qualified_name": "CloudLinkInterface::gatewaySide",
+          "owner": "CloudLinkInterface",
+          "types": [
+            "CloudLinkPort"
+          ],
+          "line": 76
+        },
+        {
+          "kind": "PortUsage",
+          "name": "cloudSide",
+          "short_name": null,
+          "qualified_name": "CloudLinkInterface::cloudSide",
+          "owner": "CloudLinkInterface",
+          "types": [
+            "CloudLinkPort"
+          ],
+          "line": 77
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "NfcReader",
+          "short_name": null,
+          "qualified_name": "NfcReader",
+          "owner": null,
+          "types": [],
+          "line": 81
+        },
+        {
+          "kind": "PortUsage",
+          "name": "rfPort",
+          "short_name": null,
+          "qualified_name": "NfcReader::rfPort",
+          "owner": "NfcReader",
+          "types": [
+            "NfcRfPort"
+          ],
+          "line": 82
+        },
+        {
+          "kind": "PortUsage",
+          "name": "credentialOut",
+          "short_name": null,
+          "qualified_name": "NfcReader::credentialOut",
+          "owner": "NfcReader",
+          "types": [
+            "CredentialPort"
+          ],
+          "line": 83
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "BleInterface",
+          "short_name": null,
+          "qualified_name": "BleInterface",
+          "owner": null,
+          "types": [],
+          "line": 85
+        },
+        {
+          "kind": "PortUsage",
+          "name": "radioPort",
+          "short_name": null,
+          "qualified_name": "BleInterface::radioPort",
+          "owner": "BleInterface",
+          "types": [
+            "BleRadioPort"
+          ],
+          "line": 86
+        },
+        {
+          "kind": "PortUsage",
+          "name": "credentialOut",
+          "short_name": null,
+          "qualified_name": "BleInterface::credentialOut",
+          "owner": "BleInterface",
+          "types": [
+            "CredentialPort"
+          ],
+          "line": 87
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "AccessController",
+          "short_name": null,
+          "qualified_name": "AccessController",
+          "owner": null,
+          "types": [],
+          "line": 89
+        },
+        {
+          "kind": "PortUsage",
+          "name": "nfcIn",
+          "short_name": null,
+          "qualified_name": "AccessController::nfcIn",
+          "owner": "AccessController",
+          "types": [
+            "CredentialPort::'~CredentialPort'"
+          ],
+          "line": 90
+        },
+        {
+          "kind": "PortUsage",
+          "name": "bleIn",
+          "short_name": null,
+          "qualified_name": "AccessController::bleIn",
+          "owner": "AccessController",
+          "types": [
+            "CredentialPort::'~CredentialPort'"
+          ],
+          "line": 91
+        },
+        {
+          "kind": "PortUsage",
+          "name": "actuationOut",
+          "short_name": null,
+          "qualified_name": "AccessController::actuationOut",
+          "owner": "AccessController",
+          "types": [
+            "ActuationPort"
+          ],
+          "line": 92
+        },
+        {
+          "kind": "PortUsage",
+          "name": "backhaulPort",
+          "short_name": null,
+          "qualified_name": "AccessController::backhaulPort",
+          "owner": "AccessController",
+          "types": [
+            "BackhaulPort"
+          ],
+          "line": 93
+        },
+        {
+          "kind": "PortUsage",
+          "name": "powerIn",
+          "short_name": null,
+          "qualified_name": "AccessController::powerIn",
+          "owner": "AccessController",
+          "types": [
+            "PowerPort::'~PowerPort'"
+          ],
+          "line": 94
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "relockDelay",
+          "short_name": null,
+          "qualified_name": "AccessController::relockDelay",
+          "owner": "AccessController",
+          "types": [],
+          "line": 95
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "LockActuator",
+          "short_name": null,
+          "qualified_name": "LockActuator",
+          "owner": null,
+          "types": [],
+          "line": 97
+        },
+        {
+          "kind": "PortUsage",
+          "name": "actuationIn",
+          "short_name": null,
+          "qualified_name": "LockActuator::actuationIn",
+          "owner": "LockActuator",
+          "types": [
+            "ActuationPort::'~ActuationPort'"
+          ],
+          "line": 98
+        },
+        {
+          "kind": "PortUsage",
+          "name": "mechIn",
+          "short_name": null,
+          "qualified_name": "LockActuator::mechIn",
+          "owner": "LockActuator",
+          "types": [
+            "MechanicalPort::'~MechanicalPort'"
+          ],
+          "line": 99
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "InsideHandle",
+          "short_name": null,
+          "qualified_name": "InsideHandle",
+          "owner": null,
+          "types": [],
+          "line": 101
+        },
+        {
+          "kind": "PortUsage",
+          "name": "handleIn",
+          "short_name": null,
+          "qualified_name": "InsideHandle::handleIn",
+          "owner": "InsideHandle",
+          "types": [
+            "MechanicalPort::'~MechanicalPort'"
+          ],
+          "line": 102
+        },
+        {
+          "kind": "PortUsage",
+          "name": "mechOut",
+          "short_name": null,
+          "qualified_name": "InsideHandle::mechOut",
+          "owner": "InsideHandle",
+          "types": [
+            "MechanicalPort"
+          ],
+          "line": 103
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "PowerSupply",
+          "short_name": null,
+          "qualified_name": "PowerSupply",
+          "owner": null,
+          "types": [],
+          "line": 105
+        },
+        {
+          "kind": "PortUsage",
+          "name": "powerOut",
+          "short_name": null,
+          "qualified_name": "PowerSupply::powerOut",
+          "owner": "PowerSupply",
+          "types": [
+            "PowerPort"
+          ],
+          "line": 106
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "minimumOpenings",
+          "short_name": null,
+          "qualified_name": "PowerSupply::minimumOpenings",
+          "owner": "PowerSupply",
+          "types": [],
+          "line": 107
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "LockUnit",
+          "short_name": null,
+          "qualified_name": "LockUnit",
+          "owner": null,
+          "types": [],
+          "line": 109
+        },
+        {
+          "kind": "PartUsage",
+          "name": "nfcReader",
+          "short_name": null,
+          "qualified_name": "LockUnit::nfcReader",
+          "owner": "LockUnit",
+          "types": [
+            "NfcReader"
+          ],
+          "line": 110
+        },
+        {
+          "kind": "PartUsage",
+          "name": "bleInterface",
+          "short_name": null,
+          "qualified_name": "LockUnit::bleInterface",
+          "owner": "LockUnit",
+          "types": [
+            "BleInterface"
+          ],
+          "line": 111
+        },
+        {
+          "kind": "PartUsage",
+          "name": "accessController",
+          "short_name": null,
+          "qualified_name": "LockUnit::accessController",
+          "owner": "LockUnit",
+          "types": [
+            "AccessController"
+          ],
+          "line": 112
+        },
+        {
+          "kind": "PartUsage",
+          "name": "lockActuator",
+          "short_name": null,
+          "qualified_name": "LockUnit::lockActuator",
+          "owner": "LockUnit",
+          "types": [
+            "LockActuator"
+          ],
+          "line": 113
+        },
+        {
+          "kind": "PartUsage",
+          "name": "insideHandle",
+          "short_name": null,
+          "qualified_name": "LockUnit::insideHandle",
+          "owner": "LockUnit",
+          "types": [
+            "InsideHandle"
+          ],
+          "line": 114
+        },
+        {
+          "kind": "PartUsage",
+          "name": "powerSupply",
+          "short_name": null,
+          "qualified_name": "LockUnit::powerSupply",
+          "owner": "LockUnit",
+          "types": [
+            "PowerSupply"
+          ],
+          "line": 115
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "Gateway",
+          "short_name": null,
+          "qualified_name": "Gateway",
+          "owner": null,
+          "types": [],
+          "line": 117
+        },
+        {
+          "kind": "PortUsage",
+          "name": "lockSidePort",
+          "short_name": null,
+          "qualified_name": "Gateway::lockSidePort",
+          "owner": "Gateway",
+          "types": [
+            "BackhaulPort"
+          ],
+          "line": 118
+        },
+        {
+          "kind": "PortUsage",
+          "name": "cloudSidePort",
+          "short_name": null,
+          "qualified_name": "Gateway::cloudSidePort",
+          "owner": "Gateway",
+          "types": [
+            "CloudLinkPort"
+          ],
+          "line": 119
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "CloudService",
+          "short_name": null,
+          "qualified_name": "CloudService",
+          "owner": null,
+          "types": [],
+          "line": 121
+        },
+        {
+          "kind": "PortUsage",
+          "name": "gatewayPort",
+          "short_name": null,
+          "qualified_name": "CloudService::gatewayPort",
+          "owner": "CloudService",
+          "types": [
+            "CloudLinkPort"
+          ],
+          "line": 122
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "maxRightsPropagationTime",
+          "short_name": null,
+          "qualified_name": "CloudService::maxRightsPropagationTime",
+          "owner": "CloudService",
+          "types": [],
+          "line": 123
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "NfcBadge",
+          "short_name": null,
+          "qualified_name": "NfcBadge",
+          "owner": null,
+          "types": [],
+          "line": 125
+        },
+        {
+          "kind": "PortUsage",
+          "name": "nfcPort",
+          "short_name": null,
+          "qualified_name": "NfcBadge::nfcPort",
+          "owner": "NfcBadge",
+          "types": [
+            "NfcRfPort"
+          ],
+          "line": 126
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "Smartphone",
+          "short_name": null,
+          "qualified_name": "Smartphone",
+          "owner": null,
+          "types": [],
+          "line": 128
+        },
+        {
+          "kind": "PortUsage",
+          "name": "blePort",
+          "short_name": null,
+          "qualified_name": "Smartphone::blePort",
+          "owner": "Smartphone",
+          "types": [
+            "BleRadioPort"
+          ],
+          "line": 129
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "Occupant",
+          "short_name": null,
+          "qualified_name": "Occupant",
+          "owner": null,
+          "types": [],
+          "line": 131
+        },
+        {
+          "kind": "PortUsage",
+          "name": "handleOut",
+          "short_name": null,
+          "qualified_name": "Occupant::handleOut",
+          "owner": "Occupant",
+          "types": [
+            "MechanicalPort"
+          ],
+          "line": 132
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "SmartDoorLockSystem",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockSystem",
+          "owner": null,
+          "types": [],
+          "line": 135
+        },
+        {
+          "kind": "PartUsage",
+          "name": "lockUnit",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockSystem::lockUnit",
+          "owner": "SmartDoorLockSystem",
+          "types": [
+            "LockUnit"
+          ],
+          "line": 136
+        },
+        {
+          "kind": "PartUsage",
+          "name": "gateway",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockSystem::gateway",
+          "owner": "SmartDoorLockSystem",
+          "types": [
+            "Gateway"
+          ],
+          "line": 137
+        },
+        {
+          "kind": "PartUsage",
+          "name": "cloudService",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockSystem::cloudService",
+          "owner": "SmartDoorLockSystem",
+          "types": [
+            "CloudService"
+          ],
+          "line": 138
+        },
+        {
+          "kind": "PartUsage",
+          "name": "nfcBadge",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockSystem::nfcBadge",
+          "owner": "SmartDoorLockSystem",
+          "types": [
+            "NfcBadge"
+          ],
+          "line": 141
+        },
+        {
+          "kind": "PartUsage",
+          "name": "smartphone",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockSystem::smartphone",
+          "owner": "SmartDoorLockSystem",
+          "types": [
+            "Smartphone"
+          ],
+          "line": 142
+        },
+        {
+          "kind": "PartUsage",
+          "name": "occupant",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockSystem::occupant",
+          "owner": "SmartDoorLockSystem",
+          "types": [
+            "Occupant"
+          ],
+          "line": 143
+        },
+        {
+          "kind": "InterfaceUsage",
+          "name": "badgeToReader",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockSystem::badgeToReader",
+          "owner": "SmartDoorLockSystem",
+          "types": [
+            "NfcRfInterface"
+          ],
+          "line": 145
+        },
+        {
+          "kind": "PortUsage",
+          "name": "badgeSide",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockSystem::badgeToReader::badgeSide",
+          "owner": "SmartDoorLockSystem::badgeToReader",
+          "types": [],
+          "line": 146
+        },
+        {
+          "kind": "PortUsage",
+          "name": "readerSide",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockSystem::badgeToReader::readerSide",
+          "owner": "SmartDoorLockSystem::badgeToReader",
+          "types": [],
+          "line": 146
+        },
+        {
+          "kind": "InterfaceUsage",
+          "name": "phoneToBle",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockSystem::phoneToBle",
+          "owner": "SmartDoorLockSystem",
+          "types": [
+            "BleRadioInterface"
+          ],
+          "line": 147
+        },
+        {
+          "kind": "PortUsage",
+          "name": "phoneSide",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockSystem::phoneToBle::phoneSide",
+          "owner": "SmartDoorLockSystem::phoneToBle",
+          "types": [],
+          "line": 148
+        },
+        {
+          "kind": "PortUsage",
+          "name": "lockSide",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockSystem::phoneToBle::lockSide",
+          "owner": "SmartDoorLockSystem::phoneToBle",
+          "types": [],
+          "line": 148
+        },
+        {
+          "kind": "InterfaceUsage",
+          "name": "readerToController",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockSystem::readerToController",
+          "owner": "SmartDoorLockSystem",
+          "types": [
+            "CredentialInterface"
+          ],
+          "line": 149
+        },
+        {
+          "kind": "PortUsage",
+          "name": "source",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockSystem::readerToController::source",
+          "owner": "SmartDoorLockSystem::readerToController",
+          "types": [],
+          "line": 150
+        },
+        {
+          "kind": "PortUsage",
+          "name": "sink",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockSystem::readerToController::sink",
+          "owner": "SmartDoorLockSystem::readerToController",
+          "types": [],
+          "line": 150
+        },
+        {
+          "kind": "InterfaceUsage",
+          "name": "bleToController",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockSystem::bleToController",
+          "owner": "SmartDoorLockSystem",
+          "types": [
+            "CredentialInterface"
+          ],
+          "line": 151
+        },
+        {
+          "kind": "PortUsage",
+          "name": "source",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockSystem::bleToController::source",
+          "owner": "SmartDoorLockSystem::bleToController",
+          "types": [],
+          "line": 152
+        },
+        {
+          "kind": "PortUsage",
+          "name": "sink",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockSystem::bleToController::sink",
+          "owner": "SmartDoorLockSystem::bleToController",
+          "types": [],
+          "line": 152
+        },
+        {
+          "kind": "InterfaceUsage",
+          "name": "controllerToActuator",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockSystem::controllerToActuator",
+          "owner": "SmartDoorLockSystem",
+          "types": [
+            "ActuationInterface"
+          ],
+          "line": 153
+        },
+        {
+          "kind": "PortUsage",
+          "name": "source",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockSystem::controllerToActuator::source",
+          "owner": "SmartDoorLockSystem::controllerToActuator",
+          "types": [],
+          "line": 154
+        },
+        {
+          "kind": "PortUsage",
+          "name": "sink",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockSystem::controllerToActuator::sink",
+          "owner": "SmartDoorLockSystem::controllerToActuator",
+          "types": [],
+          "line": 154
+        },
+        {
+          "kind": "InterfaceUsage",
+          "name": "occupantToHandle",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockSystem::occupantToHandle",
+          "owner": "SmartDoorLockSystem",
+          "types": [
+            "MechanicalInterface"
+          ],
+          "line": 155
+        },
+        {
+          "kind": "PortUsage",
+          "name": "source",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockSystem::occupantToHandle::source",
+          "owner": "SmartDoorLockSystem::occupantToHandle",
+          "types": [],
+          "line": 156
+        },
+        {
+          "kind": "PortUsage",
+          "name": "sink",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockSystem::occupantToHandle::sink",
+          "owner": "SmartDoorLockSystem::occupantToHandle",
+          "types": [],
+          "line": 156
+        },
+        {
+          "kind": "InterfaceUsage",
+          "name": "handleToActuator",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockSystem::handleToActuator",
+          "owner": "SmartDoorLockSystem",
+          "types": [
+            "MechanicalInterface"
+          ],
+          "line": 157
+        },
+        {
+          "kind": "PortUsage",
+          "name": "source",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockSystem::handleToActuator::source",
+          "owner": "SmartDoorLockSystem::handleToActuator",
+          "types": [],
+          "line": 158
+        },
+        {
+          "kind": "PortUsage",
+          "name": "sink",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockSystem::handleToActuator::sink",
+          "owner": "SmartDoorLockSystem::handleToActuator",
+          "types": [],
+          "line": 158
+        },
+        {
+          "kind": "InterfaceUsage",
+          "name": "batteryToController",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockSystem::batteryToController",
+          "owner": "SmartDoorLockSystem",
+          "types": [
+            "PowerInterface"
+          ],
+          "line": 159
+        },
+        {
+          "kind": "PortUsage",
+          "name": "source",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockSystem::batteryToController::source",
+          "owner": "SmartDoorLockSystem::batteryToController",
+          "types": [],
+          "line": 160
+        },
+        {
+          "kind": "PortUsage",
+          "name": "sink",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockSystem::batteryToController::sink",
+          "owner": "SmartDoorLockSystem::batteryToController",
+          "types": [],
+          "line": 160
+        },
+        {
+          "kind": "InterfaceUsage",
+          "name": "controllerToGateway",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockSystem::controllerToGateway",
+          "owner": "SmartDoorLockSystem",
+          "types": [
+            "BackhaulInterface"
+          ],
+          "line": 161
+        },
+        {
+          "kind": "PortUsage",
+          "name": "lockSide",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockSystem::controllerToGateway::lockSide",
+          "owner": "SmartDoorLockSystem::controllerToGateway",
+          "types": [],
+          "line": 162
+        },
+        {
+          "kind": "PortUsage",
+          "name": "gatewaySide",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockSystem::controllerToGateway::gatewaySide",
+          "owner": "SmartDoorLockSystem::controllerToGateway",
+          "types": [],
+          "line": 162
+        },
+        {
+          "kind": "InterfaceUsage",
+          "name": "gatewayToCloud",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockSystem::gatewayToCloud",
+          "owner": "SmartDoorLockSystem",
+          "types": [
+            "CloudLinkInterface"
+          ],
+          "line": 163
+        },
+        {
+          "kind": "PortUsage",
+          "name": "gatewaySide",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockSystem::gatewayToCloud::gatewaySide",
+          "owner": "SmartDoorLockSystem::gatewayToCloud",
+          "types": [],
+          "line": 164
+        },
+        {
+          "kind": "PortUsage",
+          "name": "cloudSide",
+          "short_name": null,
+          "qualified_name": "SmartDoorLockSystem::gatewayToCloud::cloudSide",
+          "owner": "SmartDoorLockSystem::gatewayToCloud",
+          "types": [],
+          "line": 164
+        },
+        {
+          "kind": "PartUsage",
+          "name": "smartDoorLockSystem",
+          "short_name": null,
+          "qualified_name": "smartDoorLockSystem",
+          "owner": null,
+          "types": [
+            "SmartDoorLockSystem"
+          ],
+          "line": 167
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "nfcOpen",
+          "short_name": "LK-1",
+          "qualified_name": "nfcOpen",
+          "owner": null,
+          "types": [],
+          "line": 170
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "bleOpen",
+          "short_name": "LK-2",
+          "qualified_name": "bleOpen",
+          "owner": null,
+          "types": [],
+          "line": 174
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "autoRelock",
+          "short_name": "LK-3",
+          "qualified_name": "autoRelock",
+          "owner": null,
+          "types": [],
+          "line": 178
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "autoRelock",
+          "types": [],
+          "line": 181
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "accessLogging",
+          "short_name": "LK-4",
+          "qualified_name": "accessLogging",
+          "owner": null,
+          "types": [],
+          "line": 184
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "rightsUpdateLatency",
+          "short_name": "LK-5",
+          "qualified_name": "rightsUpdateLatency",
+          "owner": null,
+          "types": [],
+          "line": 188
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "rightsUpdateLatency",
+          "types": [],
+          "line": 191
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "batteryLife",
+          "short_name": "LK-6",
+          "qualified_name": "batteryLife",
+          "owner": null,
+          "types": [],
+          "line": 194
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "batteryLife",
+          "types": [],
+          "line": 197
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "insideOpenable",
+          "short_name": "LK-7",
+          "qualified_name": "insideOpenable",
+          "owner": null,
+          "types": [],
+          "line": 200
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "credentialProtection",
+          "short_name": "LK-8",
+          "qualified_name": "credentialProtection",
+          "owner": null,
+          "types": [],
+          "line": 204
+        },
+        {
+          "kind": "VerificationCaseDefinition",
+          "name": "VerifyNfcOpen",
+          "short_name": null,
+          "qualified_name": "VerifyNfcOpen",
+          "owner": null,
+          "types": [],
+          "line": 235
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "VerifyNfcOpen::obj",
+          "owner": "VerifyNfcOpen",
+          "types": [],
+          "line": 238
+        },
+        {
+          "kind": "VerificationCaseDefinition",
+          "name": "VerifyBleOpen",
+          "short_name": null,
+          "qualified_name": "VerifyBleOpen",
+          "owner": null,
+          "types": [],
+          "line": 243
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "VerifyBleOpen::obj",
+          "owner": "VerifyBleOpen",
+          "types": [],
+          "line": 246
+        },
+        {
+          "kind": "VerificationCaseDefinition",
+          "name": "VerifyRelockDelay",
+          "short_name": null,
+          "qualified_name": "VerifyRelockDelay",
+          "owner": null,
+          "types": [],
+          "line": 251
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "VerifyRelockDelay::obj",
+          "owner": "VerifyRelockDelay",
+          "types": [],
+          "line": 254
+        },
+        {
+          "kind": "VerificationCaseDefinition",
+          "name": "VerifyAccessLogging",
+          "short_name": null,
+          "qualified_name": "VerifyAccessLogging",
+          "owner": null,
+          "types": [],
+          "line": 259
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "VerifyAccessLogging::obj",
+          "owner": "VerifyAccessLogging",
+          "types": [],
+          "line": 262
+        },
+        {
+          "kind": "VerificationCaseDefinition",
+          "name": "VerifyRightsUpdateLatency",
+          "short_name": null,
+          "qualified_name": "VerifyRightsUpdateLatency",
+          "owner": null,
+          "types": [],
+          "line": 267
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "VerifyRightsUpdateLatency::obj",
+          "owner": "VerifyRightsUpdateLatency",
+          "types": [],
+          "line": 270
+        },
+        {
+          "kind": "VerificationCaseDefinition",
+          "name": "VerifyBatteryLife",
+          "short_name": null,
+          "qualified_name": "VerifyBatteryLife",
+          "owner": null,
+          "types": [],
+          "line": 275
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "VerifyBatteryLife::obj",
+          "owner": "VerifyBatteryLife",
+          "types": [],
+          "line": 278
+        },
+        {
+          "kind": "VerificationCaseDefinition",
+          "name": "VerifyInsideRelease",
+          "short_name": null,
+          "qualified_name": "VerifyInsideRelease",
+          "owner": null,
+          "types": [],
+          "line": 283
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "VerifyInsideRelease::obj",
+          "owner": "VerifyInsideRelease",
+          "types": [],
+          "line": 286
+        },
+        {
+          "kind": "VerificationCaseDefinition",
+          "name": "VerifyCredentialSecurity",
+          "short_name": null,
+          "qualified_name": "VerifyCredentialSecurity",
+          "owner": null,
+          "types": [],
+          "line": 291
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "VerifyCredentialSecurity::obj",
+          "owner": "VerifyCredentialSecurity",
+          "types": [],
+          "line": 294
+        }
+      ],
+      "requirements": [
+        {
+          "role": "usage",
+          "name": "nfcOpen",
+          "short_name": "LK-1",
+          "qualified_name": "nfcOpen",
+          "req_id": "LK-1",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "LK-1: The lock shall open when an authorised NFC badge is presented. "
+          ],
+          "line": 170
+        },
+        {
+          "role": "usage",
+          "name": "bleOpen",
+          "short_name": "LK-2",
+          "qualified_name": "bleOpen",
+          "req_id": "LK-2",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "LK-2: The lock shall open when an authorised smartphone sends an unlock command via Bluetooth Low Energy. "
+          ],
+          "line": 174
+        },
+        {
+          "role": "usage",
+          "name": "autoRelock",
+          "short_name": "LK-3",
+          "qualified_name": "autoRelock",
+          "req_id": "LK-3",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "LK-3: The lock shall relock automatically 5 seconds after opening. "
+          ],
+          "line": 178
+        },
+        {
+          "role": "usage",
+          "name": "accessLogging",
+          "short_name": "LK-4",
+          "qualified_name": "accessLogging",
+          "req_id": "LK-4",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "LK-4: The lock shall record every access attempt and upload it via the gateway. "
+          ],
+          "line": 184
+        },
+        {
+          "role": "usage",
+          "name": "rightsUpdateLatency",
+          "short_name": "LK-5",
+          "qualified_name": "rightsUpdateLatency",
+          "req_id": "LK-5",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "LK-5: Updated access rights shall be applied to the lock within 1 minute of a change in the cloud service. "
+          ],
+          "line": 188
+        },
+        {
+          "role": "usage",
+          "name": "batteryLife",
+          "short_name": "LK-6",
+          "qualified_name": "batteryLife",
+          "req_id": "LK-6",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "LK-6: The battery shall last for at least 40,000 openings. "
+          ],
+          "line": 194
+        },
+        {
+          "role": "usage",
+          "name": "insideOpenable",
+          "short_name": "LK-7",
+          "qualified_name": "insideOpenable",
+          "req_id": "LK-7",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "LK-7: The door shall always be openable from the inside without a credential. "
+          ],
+          "line": 200
+        },
+        {
+          "role": "usage",
+          "name": "credentialProtection",
+          "short_name": "LK-8",
+          "qualified_name": "credentialProtection",
+          "req_id": "LK-8",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "LK-8: Credentials shall be protected against cloning and replay attacks. "
+          ],
+          "line": 204
+        }
+      ],
+      "satisfy": [
+        {
+          "requirement": "nfcOpen",
+          "requirement_req_id": "LK-1",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "LockUnit::nfcReader",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "NfcReader"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": null,
+          "source_text": "satisfy nfcOpen by smartDoorLockSystem.lockUnit.nfcReader;",
+          "line": 209
+        },
+        {
+          "requirement": "nfcOpen",
+          "requirement_req_id": "LK-1",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "LockUnit::accessController",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "AccessController"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": null,
+          "source_text": "satisfy nfcOpen by smartDoorLockSystem.lockUnit.accessController;",
+          "line": 210
+        },
+        {
+          "requirement": "nfcOpen",
+          "requirement_req_id": "LK-1",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "LockUnit::lockActuator",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "LockActuator"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": null,
+          "source_text": "satisfy nfcOpen by smartDoorLockSystem.lockUnit.lockActuator;",
+          "line": 211
+        },
+        {
+          "requirement": "bleOpen",
+          "requirement_req_id": "LK-2",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "LockUnit::bleInterface",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "BleInterface"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": null,
+          "source_text": "satisfy bleOpen by smartDoorLockSystem.lockUnit.bleInterface;",
+          "line": 213
+        },
+        {
+          "requirement": "bleOpen",
+          "requirement_req_id": "LK-2",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "LockUnit::accessController",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "AccessController"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": null,
+          "source_text": "satisfy bleOpen by smartDoorLockSystem.lockUnit.accessController;",
+          "line": 214
+        },
+        {
+          "requirement": "bleOpen",
+          "requirement_req_id": "LK-2",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "LockUnit::lockActuator",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "LockActuator"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": null,
+          "source_text": "satisfy bleOpen by smartDoorLockSystem.lockUnit.lockActuator;",
+          "line": 215
+        },
+        {
+          "requirement": "autoRelock",
+          "requirement_req_id": "LK-3",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "LockUnit::accessController",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "AccessController"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": null,
+          "source_text": "satisfy autoRelock by smartDoorLockSystem.lockUnit.accessController;",
+          "line": 217
+        },
+        {
+          "requirement": "accessLogging",
+          "requirement_req_id": "LK-4",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "LockUnit::accessController",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "AccessController"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": null,
+          "source_text": "satisfy accessLogging by smartDoorLockSystem.lockUnit.accessController;",
+          "line": 219
+        },
+        {
+          "requirement": "accessLogging",
+          "requirement_req_id": "LK-4",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "SmartDoorLockSystem::gateway",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "Gateway"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": null,
+          "source_text": "satisfy accessLogging by smartDoorLockSystem.gateway;",
+          "line": 220
+        },
+        {
+          "requirement": "rightsUpdateLatency",
+          "requirement_req_id": "LK-5",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "SmartDoorLockSystem::cloudService",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "CloudService"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": null,
+          "source_text": "satisfy rightsUpdateLatency by smartDoorLockSystem.cloudService;",
+          "line": 222
+        },
+        {
+          "requirement": "rightsUpdateLatency",
+          "requirement_req_id": "LK-5",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "SmartDoorLockSystem::gateway",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "Gateway"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": null,
+          "source_text": "satisfy rightsUpdateLatency by smartDoorLockSystem.gateway;",
+          "line": 223
+        },
+        {
+          "requirement": "rightsUpdateLatency",
+          "requirement_req_id": "LK-5",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "LockUnit::accessController",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "AccessController"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": null,
+          "source_text": "satisfy rightsUpdateLatency by smartDoorLockSystem.lockUnit.accessController;",
+          "line": 224
+        },
+        {
+          "requirement": "batteryLife",
+          "requirement_req_id": "LK-6",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "LockUnit::powerSupply",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "PowerSupply"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": null,
+          "source_text": "satisfy batteryLife by smartDoorLockSystem.lockUnit.powerSupply;",
+          "line": 226
+        },
+        {
+          "requirement": "insideOpenable",
+          "requirement_req_id": "LK-7",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "LockUnit::insideHandle",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "InsideHandle"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": null,
+          "source_text": "satisfy insideOpenable by smartDoorLockSystem.lockUnit.insideHandle;",
+          "line": 228
+        },
+        {
+          "requirement": "credentialProtection",
+          "requirement_req_id": "LK-8",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "LockUnit::accessController",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "AccessController"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": null,
+          "source_text": "satisfy credentialProtection by smartDoorLockSystem.lockUnit.accessController;",
+          "line": 230
+        },
+        {
+          "requirement": "credentialProtection",
+          "requirement_req_id": "LK-8",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "LockUnit::nfcReader",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "NfcReader"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": null,
+          "source_text": "satisfy credentialProtection by smartDoorLockSystem.lockUnit.nfcReader;",
+          "line": 231
+        },
+        {
+          "requirement": "credentialProtection",
+          "requirement_req_id": "LK-8",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "LockUnit::bleInterface",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "BleInterface"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": null,
+          "source_text": "satisfy credentialProtection by smartDoorLockSystem.lockUnit.bleInterface;",
+          "line": 232
+        }
+      ],
+      "verify": [
+        {
+          "verification_case": "VerifyNfcOpen",
+          "verification_case_kind": "VerificationCaseDefinition",
+          "requirement": "nfcOpen",
+          "requirement_req_id": "LK-1",
+          "requirement_resolved": true,
+          "source_text": "nfcOpen;",
+          "line": 239
+        },
+        {
+          "verification_case": "VerifyBleOpen",
+          "verification_case_kind": "VerificationCaseDefinition",
+          "requirement": "bleOpen",
+          "requirement_req_id": "LK-2",
+          "requirement_resolved": true,
+          "source_text": "bleOpen;",
+          "line": 247
+        },
+        {
+          "verification_case": "VerifyRelockDelay",
+          "verification_case_kind": "VerificationCaseDefinition",
+          "requirement": "autoRelock",
+          "requirement_req_id": "LK-3",
+          "requirement_resolved": true,
+          "source_text": "autoRelock;",
+          "line": 255
+        },
+        {
+          "verification_case": "VerifyAccessLogging",
+          "verification_case_kind": "VerificationCaseDefinition",
+          "requirement": "accessLogging",
+          "requirement_req_id": "LK-4",
+          "requirement_resolved": true,
+          "source_text": "accessLogging;",
+          "line": 263
+        },
+        {
+          "verification_case": "VerifyRightsUpdateLatency",
+          "verification_case_kind": "VerificationCaseDefinition",
+          "requirement": "rightsUpdateLatency",
+          "requirement_req_id": "LK-5",
+          "requirement_resolved": true,
+          "source_text": "rightsUpdateLatency;",
+          "line": 271
+        },
+        {
+          "verification_case": "VerifyBatteryLife",
+          "verification_case_kind": "VerificationCaseDefinition",
+          "requirement": "batteryLife",
+          "requirement_req_id": "LK-6",
+          "requirement_resolved": true,
+          "source_text": "batteryLife;",
+          "line": 279
+        },
+        {
+          "verification_case": "VerifyInsideRelease",
+          "verification_case_kind": "VerificationCaseDefinition",
+          "requirement": "insideOpenable",
+          "requirement_req_id": "LK-7",
+          "requirement_resolved": true,
+          "source_text": "insideOpenable;",
+          "line": 287
+        },
+        {
+          "verification_case": "VerifyCredentialSecurity",
+          "verification_case_kind": "VerificationCaseDefinition",
+          "requirement": "credentialProtection",
+          "requirement_req_id": "LK-8",
+          "requirement_resolved": true,
+          "source_text": "credentialProtection;",
+          "line": 295
+        }
+      ]
+    },
+    "exception": null,
+    "elapsed_ms": 428.267576
+  },
+  "repair_attempts": [
+    {
+      "iteration": 0,
+      "model_path": "results/runs/sonnet-5.5-noguide/smart_lock/rep1/agentic/models/model_v0.sysml",
+      "diagnostics_path": "results/runs/sonnet-5.5-noguide/smart_lock/rep1/agentic/models/model_v0.diagnostics.json",
+      "valid": false,
+      "error_count": 15,
+      "error_signatures": [
+        "semantic|An attribute must be typed by attribute definitions.",
+        "syntax|extraneous input '}' expecting EOF",
+        "syntax|mismatched input 'import' expecting '}'",
+        "syntax|no viable alternative at input '::'",
+        "unresolved_reference|Couldn't resolve reference to Element 'min'.",
+        "unresolved_reference|Couldn't resolve reference to Element 's'.",
+        "unresolved_reference|Couldn't resolve reference to Type 'DurationValue'.",
+        "unresolved_reference|Couldn't resolve reference to Type 'Integer'."
+      ],
+      "unchanged_from_previous": false,
+      "lost_requirement_ids": [],
+      "note": null
+    },
+    {
+      "iteration": 1,
+      "model_path": "results/runs/sonnet-5.5-noguide/smart_lock/rep1/agentic/models/model_v1.sysml",
+      "diagnostics_path": "results/runs/sonnet-5.5-noguide/smart_lock/rep1/agentic/models/model_v1.diagnostics.json",
+      "valid": true,
+      "error_count": 0,
+      "error_signatures": [],
+      "unchanged_from_previous": false,
+      "lost_requirement_ids": [],
+      "note": null
+    }
+  ],
+  "repair_count": 1,
+  "repair_stop_reason": "valid",
+  "traceability": {
+    "analysis_basis": "parser_semantic_model",
+    "rows": [
+      {
+        "requirement_id": "LK-1",
+        "requirement_text": "The lock shall open when an authorised NFC badge is presented.",
+        "classification": "functional",
+        "model_element": "nfcOpen",
+        "satisfied_by": [
+          "LockUnit::accessController",
+          "LockUnit::lockActuator",
+          "LockUnit::nfcReader"
+        ],
+        "verified_by": [
+          "VerifyNfcOpen"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "LK-2",
+        "requirement_text": "The lock shall open when an authorised smartphone sends an unlock command via Bluetooth Low Energy.",
+        "classification": "functional",
+        "model_element": "bleOpen",
+        "satisfied_by": [
+          "LockUnit::accessController",
+          "LockUnit::bleInterface",
+          "LockUnit::lockActuator"
+        ],
+        "verified_by": [
+          "VerifyBleOpen"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "LK-3",
+        "requirement_text": "The lock shall relock automatically 5 seconds after opening.",
+        "classification": "functional",
+        "model_element": "autoRelock",
+        "satisfied_by": [
+          "LockUnit::accessController"
+        ],
+        "verified_by": [
+          "VerifyRelockDelay"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "LK-4",
+        "requirement_text": "The lock shall record every access attempt and upload it via the gateway.",
+        "classification": "functional",
+        "model_element": "accessLogging",
+        "satisfied_by": [
+          "LockUnit::accessController",
+          "SmartDoorLockSystem::gateway"
+        ],
+        "verified_by": [
+          "VerifyAccessLogging"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "LK-5",
+        "requirement_text": "The system shall apply updated access rights to the lock within 1 minute of a change in the cloud service.",
+        "classification": "non-functional (performance)",
+        "model_element": "rightsUpdateLatency",
+        "satisfied_by": [
+          "LockUnit::accessController",
+          "SmartDoorLockSystem::cloudService",
+          "SmartDoorLockSystem::gateway"
+        ],
+        "verified_by": [
+          "VerifyRightsUpdateLatency"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "LK-6",
+        "requirement_text": "The lock battery shall last for at least 40,000 openings.",
+        "classification": "non-functional (environmental)",
+        "model_element": "batteryLife",
+        "satisfied_by": [
+          "LockUnit::powerSupply"
+        ],
+        "verified_by": [
+          "VerifyBatteryLife"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "LK-7",
+        "requirement_text": "The door shall always be openable from the inside without a credential.",
+        "classification": "non-functional (safety)",
+        "model_element": "insideOpenable",
+        "satisfied_by": [
+          "LockUnit::insideHandle"
+        ],
+        "verified_by": [
+          "VerifyInsideRelease"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "LK-8",
+        "requirement_text": "The system shall protect credentials against cloning and replay attacks.",
+        "classification": "non-functional (security)",
+        "model_element": "credentialProtection",
+        "satisfied_by": [
+          "LockUnit::accessController",
+          "LockUnit::bleInterface",
+          "LockUnit::nfcReader"
+        ],
+        "verified_by": [
+          "VerifyCredentialSecurity"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      }
+    ],
+    "issues": [],
+    "satisfaction_coverage": 1.0,
+    "verification_coverage": 1.0,
+    "requirement_element_coverage": 1.0,
+    "n_requirements": 8,
+    "note": "Coverage measures the *existence* of well-formed, resolved links in the parsed model. It does not establish that a link is semantically correct, and a modeled verification case does not mean the real system has passed verification."
+  },
+  "llm_calls": [
+    {
+      "stage": "extract",
+      "provider": "claude-cli",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "output_tokens": 2280,
+      "cache_read_tokens": 1606,
+      "cache_write_tokens": 568,
+      "cost_usd": 0.0252366,
+      "latency_s": 15.593,
+      "prompt_path": "results/runs/sonnet-5.5-noguide/smart_lock/rep1/agentic/llm/01_extract.prompt.md",
+      "response_path": "results/runs/sonnet-5.5-noguide/smart_lock/rep1/agentic/llm/01_extract.response.md",
+      "error": null
+    },
+    {
+      "stage": "classify",
+      "provider": "claude-cli",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "output_tokens": 538,
+      "cache_read_tokens": 822,
+      "cache_write_tokens": 569,
+      "cost_usd": 0.007742199999999999,
+      "latency_s": 5.134,
+      "prompt_path": "results/runs/sonnet-5.5-noguide/smart_lock/rep1/agentic/llm/02_classify.prompt.md",
+      "response_path": "results/runs/sonnet-5.5-noguide/smart_lock/rep1/agentic/llm/02_classify.response.md",
+      "error": null
+    },
+    {
+      "stage": "architecture",
+      "provider": "claude-cli",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "output_tokens": 7450,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 2576,
+      "cost_usd": 0.084808,
+      "latency_s": 48.048,
+      "prompt_path": "results/runs/sonnet-5.5-noguide/smart_lock/rep1/agentic/llm/03_architecture.prompt.md",
+      "response_path": "results/runs/sonnet-5.5-noguide/smart_lock/rep1/agentic/llm/03_architecture.response.md",
+      "error": null
+    },
+    {
+      "stage": "generate",
+      "provider": "claude-cli",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "output_tokens": 6372,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 9191,
+      "cost_usd": 0.100488,
+      "latency_s": 37.728,
+      "prompt_path": "results/runs/sonnet-5.5-noguide/smart_lock/rep1/agentic/llm/04_generate.prompt.md",
+      "response_path": "results/runs/sonnet-5.5-noguide/smart_lock/rep1/agentic/llm/04_generate.response.md",
+      "error": null
+    },
+    {
+      "stage": "repair",
+      "provider": "claude-cli",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "output_tokens": 5305,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 7455,
+      "cost_usd": 0.082874,
+      "latency_s": 30.267,
+      "prompt_path": "results/runs/sonnet-5.5-noguide/smart_lock/rep1/agentic/llm/05_repair.prompt.md",
+      "response_path": "results/runs/sonnet-5.5-noguide/smart_lock/rep1/agentic/llm/05_repair.response.md",
+      "error": null
+    }
+  ],
+  "errors": [],
+  "elapsed_s": 141.531
+}

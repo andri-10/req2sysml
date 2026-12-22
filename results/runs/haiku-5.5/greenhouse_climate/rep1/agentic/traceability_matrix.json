@@ -1,0 +1,132 @@
+{
+  "analysis_basis": "parser_semantic_model",
+  "rows": [
+    {
+      "requirement_id": "R-001",
+      "requirement_text": "The system shall keep the greenhouse air temperature at the setpoint chosen by the grower for day and for night.",
+      "classification": "functional",
+      "model_element": "dayNightTemperatureSetpoint",
+      "satisfied_by": [
+        "GreenhouseClimateSystem::climateComputer::setpointStore",
+        "GreenhouseClimateSystem::climateComputer::temperatureController"
+      ],
+      "verified_by": [
+        "setpointTrackingTest"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "R-002",
+      "requirement_text": "The system shall open the roof vents when the humidity is too high.",
+      "classification": "functional",
+      "model_element": "roofVentHumidityOpening",
+      "satisfied_by": [
+        "GreenhouseClimateSystem::climateComputer::ventController"
+      ],
+      "verified_by": [
+        "humidityVentOpeningTest"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "R-003",
+      "requirement_text": "The system shall close the energy screen at night to reduce heat loss.",
+      "classification": "functional",
+      "model_element": "energyScreenNightClosure",
+      "satisfied_by": [
+        "GreenhouseClimateSystem::climateComputer::energyScreenController"
+      ],
+      "verified_by": [
+        "nightScreenClosureTest"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "CO2",
+      "requirement_text": "The system shall dose CO2 during daylight when the vents are closed.",
+      "classification": "functional",
+      "model_element": "daylightCo2Dosing",
+      "satisfied_by": [
+        "GreenhouseClimateSystem::climateComputer::co2DosingController"
+      ],
+      "verified_by": [
+        "daylightCo2DosingTest"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "CO2-2",
+      "requirement_text": "The system shall allow the grower to change setpoints from the office PC.",
+      "classification": "functional",
+      "model_element": "growerSetpointChange",
+      "satisfied_by": [
+        "GreenhouseClimateSystem::officeInterface"
+      ],
+      "verified_by": [
+        "officeSetpointDemonstration"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "CO2-3",
+      "requirement_text": "The system should minimise its energy use.",
+      "classification": "non-functional (performance)",
+      "model_element": "minimiseEnergyUse",
+      "satisfied_by": [
+        "GreenhouseClimateSystem::climateComputer"
+      ],
+      "verified_by": [
+        "energyUseAnalysis"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "R-007",
+      "requirement_text": "If the climate computer fails, the system shall move the vents to a safe position.",
+      "classification": "non-functional (safety)",
+      "model_element": "failSafeVentPosition",
+      "satisfied_by": [
+        "GreenhouseClimateSystem::failSafeWatchdog"
+      ],
+      "verified_by": [
+        "computerFailureFaultInjectionTest"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "R-008",
+      "requirement_text": "The system's software screens should be clear and not overloaded.",
+      "classification": "non-functional (usability)",
+      "model_element": "clearUnclutteredScreens",
+      "satisfied_by": [
+        "GreenhouseClimateSystem::officeInterface"
+      ],
+      "verified_by": [
+        "screenUsabilityInspection"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    }
+  ],
+  "issues": [],
+  "satisfaction_coverage": 1.0,
+  "verification_coverage": 1.0,
+  "requirement_element_coverage": 1.0,
+  "n_requirements": 8,
+  "note": "Coverage measures the *existence* of well-formed, resolved links in the parsed model. It does not establish that a link is semantically correct, and a modeled verification case does not mean the real system has passed verification."
+}

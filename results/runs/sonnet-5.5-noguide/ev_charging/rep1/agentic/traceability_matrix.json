@@ -1,0 +1,209 @@
+{
+  "analysis_basis": "parser_semantic_model",
+  "rows": [
+    {
+      "requirement_id": "EVC-001",
+      "requirement_text": "The station shall authorise a charging session by RFID card or by a remote start command from the CPO back-end.",
+      "classification": "functional",
+      "model_element": "authorisation",
+      "satisfied_by": [
+        "DcChargingStation::rfidReader",
+        "DcChargingStation::stationController"
+      ],
+      "verified_by": [
+        "AuthorisationTest"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "EVC-002",
+      "requirement_text": "The station shall negotiate charging parameters with the vehicle according to ISO 15118-2 before energy transfer starts.",
+      "classification": "functional",
+      "model_element": "parameterNegotiation",
+      "satisfied_by": [
+        "DcChargingStation::vehicleCommController"
+      ],
+      "verified_by": [
+        "Iso15118Conformance"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "EVC-003",
+      "requirement_text": "The station shall deliver DC charging power of up to 150 kW.",
+      "classification": "functional",
+      "model_element": "dcChargingPower",
+      "satisfied_by": [
+        "DcChargingStation::powerModule"
+      ],
+      "verified_by": [
+        "MaxPowerTest"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "EVC-004",
+      "requirement_text": "The station shall measure the energy delivered in each charging session.",
+      "classification": "functional",
+      "model_element": "sessionEnergyMeasurement",
+      "satisfied_by": [
+        "DcChargingStation::energyMeter"
+      ],
+      "verified_by": [
+        "SessionEnergyMeasurementTest"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "EVC-005",
+      "requirement_text": "The station display shall show the state of charge, the delivered energy and the elapsed time during charging.",
+      "classification": "functional",
+      "model_element": "displayChargingInfo",
+      "satisfied_by": [
+        "DcChargingStation::userDisplay"
+      ],
+      "verified_by": [
+        "DisplayContentDemo"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "EVC-006",
+      "requirement_text": "The station shall report session start, session stop and meter values to the CPO back-end using OCPP 2.0.1.",
+      "classification": "functional",
+      "model_element": "backendReporting",
+      "satisfied_by": [
+        "DcChargingStation::backendGateway"
+      ],
+      "verified_by": [
+        "OcppReportingTest"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "EVC-007",
+      "requirement_text": "The station shall stop energy transfer when the user presents the authorising RFID card again or presses the stop button.",
+      "classification": "functional",
+      "model_element": "sessionStop",
+      "satisfied_by": [
+        "DcChargingStation::stationController",
+        "DcChargingStation::stopButton"
+      ],
+      "verified_by": [
+        "StopTriggerTest"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "EVC-008",
+      "requirement_text": "The station shall interrupt charging within 100 ms when an insulation fault is detected.",
+      "classification": "non-functional (safety)",
+      "model_element": "insulationFaultInterruption",
+      "satisfied_by": [
+        "DcChargingStation::insulationMonitor",
+        "DcChargingStation::powerModule"
+      ],
+      "verified_by": [
+        "InsulationFaultResponseTest"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "EVC-009",
+      "requirement_text": "The energy meter shall be calibration-law compliant (MID class B).",
+      "classification": "non-functional (compliance)",
+      "model_element": "meterCompliance",
+      "satisfied_by": [
+        "DcChargingStation::energyMeter"
+      ],
+      "verified_by": [
+        "MeterCertificateInspection"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "EVC-010",
+      "requirement_text": "The station shall achieve an availability of at least 97 % per calendar year.",
+      "classification": "non-functional (availability)",
+      "model_element": "availability",
+      "satisfied_by": [
+        "DcChargingStation::stationController"
+      ],
+      "verified_by": [
+        "AvailabilityAnalysis"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "EVC-011",
+      "requirement_text": "The station shall operate at ambient temperatures from -25 \u00b0C to 45 \u00b0C.",
+      "classification": "non-functional (environmental)",
+      "model_element": "ambientTemperatureRange",
+      "satisfied_by": [
+        "DcChargingStation::enclosureThermal"
+      ],
+      "verified_by": [
+        "ClimateChamberTest"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "EVC-012",
+      "requirement_text": "The station shall use TLS with client certificates for communication with the CPO back-end.",
+      "classification": "non-functional (security)",
+      "model_element": "backendTls",
+      "satisfied_by": [
+        "DcChargingStation::backendGateway"
+      ],
+      "verified_by": [
+        "TlsSecurityTest"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "EVC-013",
+      "requirement_text": "The station display shall provide user instructions in at least English and German.",
+      "classification": "non-functional (usability)",
+      "model_element": "displayLanguages",
+      "satisfied_by": [
+        "DcChargingStation::userDisplay"
+      ],
+      "verified_by": [
+        "DisplayContentDemo"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    }
+  ],
+  "issues": [],
+  "satisfaction_coverage": 1.0,
+  "verification_coverage": 1.0,
+  "requirement_element_coverage": 1.0,
+  "n_requirements": 13,
+  "note": "Coverage measures the *existence* of well-formed, resolved links in the parsed model. It does not establish that a link is semantically correct, and a modeled verification case does not mean the real system has passed verification."
+}

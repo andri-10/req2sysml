@@ -1,0 +1,4557 @@
+{
+  "run_id": "haiku-5.5/elevator_control/rep1/agentic",
+  "started_at": "2026-12-22T17:02:35.882285+00:00",
+  "finished_at": "2026-12-22T18:04:58+0100",
+  "strategy": "agentic",
+  "config": {
+    "llm": {
+      "provider": "claude-cli",
+      "model": "claude-haiku-5-5",
+      "temperature": 0.0,
+      "max_tokens": 16000,
+      "timeout_s": 900.0,
+      "base_url": null,
+      "max_retries": 2,
+      "input_price_per_mtok": null,
+      "output_price_per_mtok": null
+    },
+    "pipeline": {
+      "strategy": "agentic",
+      "max_repairs": 5,
+      "separate_classification": true,
+      "repeated_error_patience": 2,
+      "max_document_chars": 60000,
+      "syntax_guide": true
+    },
+    "validator": {
+      "kind": "pilot",
+      "pilot_version": "0.64.0",
+      "pilot_release": "2026-10",
+      "home": "~/.cache/req2sysml/pilot-0.64.0",
+      "java": "java",
+      "javac": "javac",
+      "timeout_s": 120.0,
+      "jvm_args": [
+        "-Xmx2g"
+      ]
+    },
+    "output_dir": "results/runs",
+    "log_level": "INFO",
+    "llm_resolved": {
+      "provider": "claude-cli",
+      "model": "claude-haiku-5-5",
+      "temperature": 0.0,
+      "max_tokens": 16000
+    }
+  },
+  "stage": "done",
+  "stage_history": [
+    {
+      "stage": "ingest",
+      "started": 1797958955.8823767,
+      "elapsed_s": 0.002,
+      "blocks": 13
+    },
+    {
+      "stage": "extract",
+      "started": 1797958955.8845577,
+      "elapsed_s": 30.391,
+      "requirements": 11
+    },
+    {
+      "stage": "classify",
+      "started": 1797958986.2756567,
+      "elapsed_s": 11.0,
+      "separate_pass": true
+    },
+    {
+      "stage": "architect",
+      "started": 1797958997.2759948,
+      "elapsed_s": 43.276,
+      "components": 11
+    },
+    {
+      "stage": "generate",
+      "started": 1797959040.5518181,
+      "elapsed_s": 57.209,
+      "lines": 313
+    },
+    {
+      "stage": "validate",
+      "started": 1797959097.7615445,
+      "elapsed_s": 0.512,
+      "valid": true,
+      "errors": 0
+    },
+    {
+      "stage": "repair",
+      "started": 1797959098.274276,
+      "elapsed_s": 0.0,
+      "repairs": 0,
+      "stop_reason": "valid"
+    },
+    {
+      "stage": "trace",
+      "started": 1797959098.2752953,
+      "elapsed_s": 0.001,
+      "satisfaction": 1.0,
+      "verification": 1.0
+    },
+    {
+      "stage": "report",
+      "started": 1797959098.2837455,
+      "elapsed_s": 0.0
+    }
+  ],
+  "document": {
+    "path": "benchmarks/datasets/elevator_control/requirements.pdf",
+    "name": "requirements.pdf",
+    "format": "pdf",
+    "text": "Elevator Group Control System - Requirements\n1 Introduction\nThe control system operates a group of three passenger elevators in a ten-storey office building. The building\nfire alarm system is external and provides a fire signal. Peak traffic occurs between 08:00 and 09:00.\n2 System requirements\nEL-1.1 The group controller shall assign each hall call to the elevator with the shortest estimated arrival time.\nEL-1.2 The elevator shall serve all registered car calls in its current direction of travel before reversing.\nEL-1.3 The doors shall reopen when an obstruction is detected while closing.\nEL-1.4 The elevator shall not depart and shall indicate overload when the car load exceeds 110 % of rated\nload.\nEL-1.5 On receipt of the fire signal, all elevators shall travel to the ground floor and park with doors open.\nEL-1.6 Passengers shall be able to contact the 24-hour service centre via the emergency intercom in the car.\nEL-2.1 The average waiting time for hall calls shall not exceed 30 seconds during peak traffic.\n\nEL-2.2 The car shall stop level with the landing within ±5 mm.\nEL-2.3 Car acceleration shall not exceed 1.0 m/s² to ensure passenger comfort.\nEL-2.4 The safety gear shall engage when the car speed exceeds 115 % of rated speed.\nEL-2.5 The installation shall comply with EN 81-20.",
+    "blocks": [
+      {
+        "text": "Elevator Group Control System - Requirements",
+        "location": {
+          "document": "requirements.pdf",
+          "page": 1,
+          "section": null,
+          "line_start": 1,
+          "line_end": 1
+        },
+        "candidate_id": null
+      },
+      {
+        "text": "The control system operates a group of three passenger elevators in a ten-storey office building. The building fire alarm system is external and provides a fire signal. Peak traffic occurs between 08:00 and 09:00.",
+        "location": {
+          "document": "requirements.pdf",
+          "page": 1,
+          "section": "1 Introduction",
+          "line_start": 3,
+          "line_end": 4
+        },
+        "candidate_id": null
+      },
+      {
+        "text": "EL-1.1 The group controller shall assign each hall call to the elevator with the shortest estimated arrival time.",
+        "location": {
+          "document": "requirements.pdf",
+          "page": 1,
+          "section": "2 System requirements",
+          "line_start": 6,
+          "line_end": 6
+        },
+        "candidate_id": "EL-1.1"
+      },
+      {
+        "text": "EL-1.2 The elevator shall serve all registered car calls in its current direction of travel before reversing.",
+        "location": {
+          "document": "requirements.pdf",
+          "page": 1,
+          "section": "2 System requirements",
+          "line_start": 7,
+          "line_end": 7
+        },
+        "candidate_id": "EL-1.2"
+      },
+      {
+        "text": "EL-1.3 The doors shall reopen when an obstruction is detected while closing.",
+        "location": {
+          "document": "requirements.pdf",
+          "page": 1,
+          "section": "2 System requirements",
+          "line_start": 8,
+          "line_end": 8
+        },
+        "candidate_id": "EL-1.3"
+      },
+      {
+        "text": "EL-1.4 The elevator shall not depart and shall indicate overload when the car load exceeds 110 % of rated load.",
+        "location": {
+          "document": "requirements.pdf",
+          "page": 1,
+          "section": "2 System requirements",
+          "line_start": 9,
+          "line_end": 10
+        },
+        "candidate_id": "EL-1.4"
+      },
+      {
+        "text": "EL-1.5 On receipt of the fire signal, all elevators shall travel to the ground floor and park with doors open.",
+        "location": {
+          "document": "requirements.pdf",
+          "page": 1,
+          "section": "2 System requirements",
+          "line_start": 11,
+          "line_end": 11
+        },
+        "candidate_id": "EL-1.5"
+      },
+      {
+        "text": "EL-1.6 Passengers shall be able to contact the 24-hour service centre via the emergency intercom in the car.",
+        "location": {
+          "document": "requirements.pdf",
+          "page": 1,
+          "section": "2 System requirements",
+          "line_start": 12,
+          "line_end": 12
+        },
+        "candidate_id": "EL-1.6"
+      },
+      {
+        "text": "EL-2.1 The average waiting time for hall calls shall not exceed 30 seconds during peak traffic.",
+        "location": {
+          "document": "requirements.pdf",
+          "page": 1,
+          "section": "2 System requirements",
+          "line_start": 13,
+          "line_end": 13
+        },
+        "candidate_id": "EL-2.1"
+      },
+      {
+        "text": "EL-2.2 The car shall stop level with the landing within ±5 mm.",
+        "location": {
+          "document": "requirements.pdf",
+          "page": 2,
+          "section": "2 System requirements",
+          "line_start": 1,
+          "line_end": 1
+        },
+        "candidate_id": "EL-2.2"
+      },
+      {
+        "text": "EL-2.3 Car acceleration shall not exceed 1.0 m/s² to ensure passenger comfort.",
+        "location": {
+          "document": "requirements.pdf",
+          "page": 2,
+          "section": "2 System requirements",
+          "line_start": 2,
+          "line_end": 2
+        },
+        "candidate_id": "EL-2.3"
+      },
+      {
+        "text": "EL-2.4 The safety gear shall engage when the car speed exceeds 115 % of rated speed.",
+        "location": {
+          "document": "requirements.pdf",
+          "page": 2,
+          "section": "2 System requirements",
+          "line_start": 3,
+          "line_end": 3
+        },
+        "candidate_id": "EL-2.4"
+      },
+      {
+        "text": "EL-2.5 The installation shall comply with EN 81-20.",
+        "location": {
+          "document": "requirements.pdf",
+          "page": 2,
+          "section": "2 System requirements",
+          "line_start": 4,
+          "line_end": 4
+        },
+        "candidate_id": "EL-2.5"
+      }
+    ],
+    "page_count": 2,
+    "sha256": "a8103a72d1827fb0da4ee0ade89eee9801aced141dfe1fb9bd101e881700e402"
+  },
+  "requirements": {
+    "document": "requirements.pdf",
+    "requirements": [
+      {
+        "id": "EL-1.1",
+        "id_from_source": true,
+        "original_text": "The group controller shall assign each hall call to the elevator with the shortest estimated arrival time.",
+        "normalized_text": "The group controller shall assign each hall call to the elevator with the shortest estimated arrival time.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": "requirements.pdf",
+          "page": 1,
+          "section": "2 System requirements",
+          "line_start": 6,
+          "line_end": 6
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [
+          "'estimated arrival time' is not defined; the method for estimating it is not specified"
+        ],
+        "confidence": 0.9,
+        "inferred_notes": []
+      },
+      {
+        "id": "EL-1.2",
+        "id_from_source": true,
+        "original_text": "The elevator shall serve all registered car calls in its current direction of travel before reversing.",
+        "normalized_text": "The elevator shall serve all registered car calls in its current direction of travel before reversing.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": "requirements.pdf",
+          "page": 1,
+          "section": "2 System requirements",
+          "line_start": 7,
+          "line_end": 7
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [
+          "'registered' car calls is not defined",
+          "behaviour when no car calls remain in the current direction is not specified"
+        ],
+        "confidence": 0.9,
+        "inferred_notes": []
+      },
+      {
+        "id": "EL-1.3",
+        "id_from_source": true,
+        "original_text": "The doors shall reopen when an obstruction is detected while closing.",
+        "normalized_text": "The door system shall reopen the doors when an obstruction is detected while the doors are closing.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": "requirements.pdf",
+          "page": 1,
+          "section": "2 System requirements",
+          "line_start": 8,
+          "line_end": 8
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [
+          "the method of obstruction detection is not specified",
+          "no timing or response limit for reopening is stated"
+        ],
+        "confidence": 0.9,
+        "inferred_notes": []
+      },
+      {
+        "id": "EL-1.4",
+        "id_from_source": true,
+        "original_text": "The elevator shall not depart and shall indicate overload when the car load exceeds 110 % of rated load.",
+        "normalized_text": "The elevator shall not depart and shall indicate overload when the car load exceeds 110 % of rated load.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": "requirements.pdf",
+          "page": 1,
+          "section": "2 System requirements",
+          "line_start": 9,
+          "line_end": 10
+        },
+        "constraints": [
+          {
+            "parameter": "car load as a percentage of rated load",
+            "operator": ">",
+            "value": "110",
+            "unit": "%",
+            "source_quote": "exceeds 110 % of rated load",
+            "verified_in_source": true
+          }
+        ],
+        "acceptance_criteria": [],
+        "ambiguity": [
+          "the means of indicating overload (e.g. display, audible signal) is not specified",
+          "the tolerance and measurement method for car load are not specified"
+        ],
+        "confidence": 0.85,
+        "inferred_notes": []
+      },
+      {
+        "id": "EL-1.5",
+        "id_from_source": true,
+        "original_text": "On receipt of the fire signal, all elevators shall travel to the ground floor and park with doors open.",
+        "normalized_text": "On receipt of the fire signal, the elevator group control system shall cause all elevators to travel to the ground floor and park with doors open.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": "requirements.pdf",
+          "page": 1,
+          "section": "2 System requirements",
+          "line_start": 11,
+          "line_end": 11
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [
+          "the interface and signal format for the external fire signal are not specified",
+          "'park' is not defined",
+          "required behaviour when an elevator is already at the ground floor or is out of service is not stated"
+        ],
+        "confidence": 0.85,
+        "inferred_notes": []
+      },
+      {
+        "id": "EL-1.6",
+        "id_from_source": true,
+        "original_text": "Passengers shall be able to contact the 24-hour service centre via the emergency intercom in the car.",
+        "normalized_text": "The elevator car shall provide an emergency intercom through which passengers can contact the 24-hour service centre.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": "requirements.pdf",
+          "page": 1,
+          "section": "2 System requirements",
+          "line_start": 12,
+          "line_end": 12
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [
+          "it is not stated whether the 24-hour availability of the service centre is a system requirement",
+          "the connection and call-handling characteristics of the intercom are not specified"
+        ],
+        "confidence": 0.85,
+        "inferred_notes": []
+      },
+      {
+        "id": "EL-2.1",
+        "id_from_source": true,
+        "original_text": "The average waiting time for hall calls shall not exceed 30 seconds during peak traffic.",
+        "normalized_text": "The average waiting time for hall calls shall not exceed 30 seconds during peak traffic.",
+        "type": "non-functional",
+        "subtype": "performance",
+        "location": {
+          "document": "requirements.pdf",
+          "page": 1,
+          "section": "2 System requirements",
+          "line_start": 13,
+          "line_end": 13
+        },
+        "constraints": [
+          {
+            "parameter": "average waiting time for hall calls",
+            "operator": "<=",
+            "value": "30",
+            "unit": "s",
+            "source_quote": "shall not exceed 30 seconds during peak traffic",
+            "verified_in_source": true
+          }
+        ],
+        "acceptance_criteria": [],
+        "ambiguity": [
+          "the measurement period and method for the 'average' waiting time are not specified",
+          "'peak traffic' is not defined in this requirement (the introduction gives 08:00 to 09:00)"
+        ],
+        "confidence": 0.9,
+        "inferred_notes": []
+      },
+      {
+        "id": "EL-2.2",
+        "id_from_source": true,
+        "original_text": "The car shall stop level with the landing within ±5 mm.",
+        "normalized_text": "The car shall stop level with the landing within ±5 mm.",
+        "type": "non-functional",
+        "subtype": "performance",
+        "location": {
+          "document": "requirements.pdf",
+          "page": 2,
+          "section": "2 System requirements",
+          "line_start": 1,
+          "line_end": 1
+        },
+        "constraints": [
+          {
+            "parameter": "car stopping level deviation from landing",
+            "operator": "±",
+            "value": "5",
+            "unit": "mm",
+            "source_quote": "within ±5 mm",
+            "verified_in_source": true
+          }
+        ],
+        "acceptance_criteria": [],
+        "ambiguity": [
+          "the reference point for measuring level deviation is not specified",
+          "load conditions under which the tolerance applies are not stated"
+        ],
+        "confidence": 0.9,
+        "inferred_notes": []
+      },
+      {
+        "id": "EL-2.3",
+        "id_from_source": true,
+        "original_text": "Car acceleration shall not exceed 1.0 m/s² to ensure passenger comfort.",
+        "normalized_text": "Car acceleration shall not exceed 1.0 m/s².",
+        "type": "non-functional",
+        "subtype": "other",
+        "location": {
+          "document": "requirements.pdf",
+          "page": 2,
+          "section": "2 System requirements",
+          "line_start": 2,
+          "line_end": 2
+        },
+        "constraints": [
+          {
+            "parameter": "car acceleration",
+            "operator": "<=",
+            "value": "1.0",
+            "unit": "m/s²",
+            "source_quote": "shall not exceed 1.0 m/s²",
+            "verified_in_source": true
+          }
+        ],
+        "acceptance_criteria": [],
+        "ambiguity": [
+          "it is not stated whether the limit applies to deceleration as well as acceleration",
+          "it is not stated whether the limit applies under all operating conditions"
+        ],
+        "confidence": 0.9,
+        "inferred_notes": []
+      },
+      {
+        "id": "EL-2.4",
+        "id_from_source": true,
+        "original_text": "The safety gear shall engage when the car speed exceeds 115 % of rated speed.",
+        "normalized_text": "The safety gear shall engage when the car speed exceeds 115 % of rated speed.",
+        "type": "non-functional",
+        "subtype": "safety",
+        "location": {
+          "document": "requirements.pdf",
+          "page": 2,
+          "section": "2 System requirements",
+          "line_start": 3,
+          "line_end": 3
+        },
+        "constraints": [
+          {
+            "parameter": "car speed as a percentage of rated speed",
+            "operator": ">",
+            "value": "115",
+            "unit": "%",
+            "source_quote": "exceeds 115 % of rated speed",
+            "verified_in_source": true
+          }
+        ],
+        "acceptance_criteria": [],
+        "ambiguity": [
+          "it is not stated whether the control system or only the mechanical safety gear is responsible for the engagement",
+          "the value of rated speed is not specified",
+          "the speed measurement method and tolerance are not specified"
+        ],
+        "confidence": 0.85,
+        "inferred_notes": []
+      },
+      {
+        "id": "EL-2.5",
+        "id_from_source": true,
+        "original_text": "The installation shall comply with EN 81-20.",
+        "normalized_text": "The installation shall comply with EN 81-20.",
+        "type": "non-functional",
+        "subtype": "compliance",
+        "location": {
+          "document": "requirements.pdf",
+          "page": 2,
+          "section": "2 System requirements",
+          "line_start": 4,
+          "line_end": 4
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [
+          "the edition or version of EN 81-20 is not specified",
+          "the clauses of EN 81-20 that apply are not specified",
+          "the scope of 'installation' is not defined"
+        ],
+        "confidence": 0.85,
+        "inferred_notes": []
+      }
+    ],
+    "notes": [
+      "Blocks B1 (title) and B2 (introduction) contain context only and were not extracted as requirements.",
+      "Eleven requirements were extracted (EL-1.1 to EL-1.6 and EL-2.1 to EL-2.5), all using the source IDs and in source order.",
+      "No acceptance criteria are stated separately in the source. Measurable thresholds are recorded as constraints, and acceptance_criteria arrays are empty.",
+      "The introduction defines peak traffic as 08:00 to 09:00. This is relevant to EL-2.1, which refers to peak traffic without restating the period.",
+      "The introduction states the fire alarm system is external and provides a fire signal. No interface definition for this signal is given, which affects EL-1.5.",
+      "The source does not explain the meaning of the EL-1 and EL-2 group prefixes.",
+      "No requirement contains TBD markers. Several requirements contain vague or undefined terms, flagged in the ambiguity fields."
+    ]
+  },
+  "architecture": {
+    "system_name": "ElevatorInstallation",
+    "description": "The ElevatorInstallation is a group of one or more elevator cars serving a common set of landings, coordinated by a single group controller. The group controller assigns hall calls to cars, recalls all cars to the ground floor on a fire signal, and meets the waiting-time target under peak traffic. Each car has its own car controller, drive, door system, load monitor, overspeed safety gear, and emergency intercom. The car controller serves registered car calls in the current direction before reversing and blocks departure on overload. The drive provides levelling within the stated tolerance and limits acceleration. The door system reopens on obstruction during closing. The safety gear engages above the overspeed threshold. The intercom links passengers to a 24-hour service centre. The installation as a whole must comply with EN 81-20.",
+    "boundary": [
+      "Inside: ElevatorGroupController, ElevatorCar and its subsystems (CarController, DriveSystem, DoorSystem, LoadMonitor, SafetyGear, EmergencyIntercom)",
+      "Outside: FireAlarmSystem (external source of the fire signal), ServiceCentre (external 24-hour service centre reached by intercom), landing hall-call devices and passengers (sources of stimuli, not modelled as components)",
+      "Outside: building fire-alarm wiring, building power supply, and the service centre's staffing and operation"
+    ],
+    "components": [
+      {
+        "name": "ElevatorInstallation",
+        "usage_name": "elevatorInstallation",
+        "description": "Top-level installation of the elevator system of interest. Carries the installation-wide EN 81-20 compliance obligation.",
+        "parent": null,
+        "ports": [],
+        "attributes": [],
+        "multiplicity": null,
+        "external": false
+      },
+      {
+        "name": "ElevatorGroupController",
+        "usage_name": "elevatorGroupController",
+        "description": "Assigns each hall call to the car with the shortest estimated arrival time, handles fire recall, and manages waiting time across the group.",
+        "parent": "elevatorInstallation",
+        "ports": [
+          {
+            "name": "fireRecallPort",
+            "port_type": "FireSignalPort",
+            "direction": "in",
+            "items": [
+              "FireSignal"
+            ]
+          },
+          {
+            "name": "dispatchPort",
+            "port_type": "DispatchPort",
+            "direction": "out",
+            "items": [
+              "CarAssignment"
+            ]
+          },
+          {
+            "name": "hallCallPort",
+            "port_type": "HallCallPort",
+            "direction": "in",
+            "items": [
+              "HallCall"
+            ]
+          }
+        ],
+        "attributes": [
+          {
+            "name": "waitingTimeLimit",
+            "type": "Real",
+            "value": "30",
+            "unit": "s",
+            "source_requirement": "EL-2.1"
+          }
+        ],
+        "multiplicity": null,
+        "external": false
+      },
+      {
+        "name": "ElevatorCar",
+        "usage_name": "elevatorCar",
+        "description": "A physical elevator car. It groups the car-level subsystems that realise the car behaviour. Multiple cars are served by the group controller.",
+        "parent": "elevatorInstallation",
+        "ports": [],
+        "attributes": [],
+        "multiplicity": "1..*",
+        "external": false
+      },
+      {
+        "name": "CarController",
+        "usage_name": "carController",
+        "description": "Registers car calls, sequences stops, serves all car calls in the current direction before reversing, accepts car assignments from the group, and inhibits departure on overload.",
+        "parent": "elevatorCar",
+        "ports": [
+          {
+            "name": "dispatchPort",
+            "port_type": "DispatchPort",
+            "direction": "in",
+            "items": [
+              "CarAssignment"
+            ]
+          },
+          {
+            "name": "motionPort",
+            "port_type": "MotionPort",
+            "direction": "out",
+            "items": [
+              "MotionCommand"
+            ]
+          },
+          {
+            "name": "doorCommandPort",
+            "port_type": "DoorCommandPort",
+            "direction": "out",
+            "items": [
+              "DoorCommand"
+            ]
+          },
+          {
+            "name": "loadStatusPort",
+            "port_type": "LoadStatusPort",
+            "direction": "in",
+            "items": [
+              "LoadStatus"
+            ]
+          }
+        ],
+        "attributes": [],
+        "multiplicity": null,
+        "external": false
+      },
+      {
+        "name": "DriveSystem",
+        "usage_name": "driveSystem",
+        "description": "Drives the car, levels it at landings, and limits acceleration. Reports measured speed to the safety gear.",
+        "parent": "elevatorCar",
+        "ports": [
+          {
+            "name": "motionPort",
+            "port_type": "MotionPort",
+            "direction": "in",
+            "items": [
+              "MotionCommand"
+            ]
+          },
+          {
+            "name": "speedPort",
+            "port_type": "SpeedPort",
+            "direction": "out",
+            "items": [
+              "SpeedSignal"
+            ]
+          }
+        ],
+        "attributes": [
+          {
+            "name": "levelingTolerance",
+            "type": "Real",
+            "value": "5",
+            "unit": "mm",
+            "source_requirement": "EL-2.2"
+          },
+          {
+            "name": "maxAcceleration",
+            "type": "Real",
+            "value": "1",
+            "unit": "m/s²",
+            "source_requirement": "EL-2.3"
+          }
+        ],
+        "multiplicity": null,
+        "external": false
+      },
+      {
+        "name": "DoorSystem",
+        "usage_name": "doorSystem",
+        "description": "Operates the car doors and detects obstruction during closing. Reopens the doors when an obstruction is detected.",
+        "parent": "elevatorCar",
+        "ports": [
+          {
+            "name": "doorCommandPort",
+            "port_type": "DoorCommandPort",
+            "direction": "in",
+            "items": [
+              "DoorCommand"
+            ]
+          }
+        ],
+        "attributes": [],
+        "multiplicity": null,
+        "external": false
+      },
+      {
+        "name": "LoadMonitor",
+        "usage_name": "loadMonitor",
+        "description": "Measures car load and reports it as a percentage of rated load. Signals overload when the threshold is exceeded.",
+        "parent": "elevatorCar",
+        "ports": [
+          {
+            "name": "loadStatusPort",
+            "port_type": "LoadStatusPort",
+            "direction": "out",
+            "items": [
+              "LoadStatus"
+            ]
+          }
+        ],
+        "attributes": [
+          {
+            "name": "overloadThreshold",
+            "type": "Real",
+            "value": "110",
+            "unit": "%",
+            "source_requirement": "EL-1.4"
+          }
+        ],
+        "multiplicity": null,
+        "external": false
+      },
+      {
+        "name": "SafetyGear",
+        "usage_name": "safetyGear",
+        "description": "Monitors car speed independently of the drive and engages the safety gear when the overspeed threshold is exceeded.",
+        "parent": "elevatorCar",
+        "ports": [
+          {
+            "name": "speedPort",
+            "port_type": "SpeedPort",
+            "direction": "in",
+            "items": [
+              "SpeedSignal"
+            ]
+          }
+        ],
+        "attributes": [
+          {
+            "name": "overspeedTripThreshold",
+            "type": "Real",
+            "value": "115",
+            "unit": "%",
+            "source_requirement": "EL-2.4"
+          }
+        ],
+        "multiplicity": null,
+        "external": false
+      },
+      {
+        "name": "EmergencyIntercom",
+        "usage_name": "emergencyIntercom",
+        "description": "Provides two-way voice communication between the car passengers and the 24-hour service centre.",
+        "parent": "elevatorCar",
+        "ports": [
+          {
+            "name": "intercomPort",
+            "port_type": "IntercomPort",
+            "direction": "inout",
+            "items": [
+              "IntercomCall"
+            ]
+          }
+        ],
+        "attributes": [],
+        "multiplicity": null,
+        "external": false
+      },
+      {
+        "name": "FireAlarmSystem",
+        "usage_name": "fireAlarmSystem",
+        "description": "External building fire-alarm system that issues the fire signal to the elevator installation.",
+        "parent": null,
+        "ports": [
+          {
+            "name": "fireSignalPort",
+            "port_type": "FireSignalPort",
+            "direction": "out",
+            "items": [
+              "FireSignal"
+            ]
+          }
+        ],
+        "attributes": [],
+        "multiplicity": null,
+        "external": true
+      },
+      {
+        "name": "ServiceCentre",
+        "usage_name": "serviceCentre",
+        "description": "External 24-hour service centre that answers emergency intercom calls from the car.",
+        "parent": null,
+        "ports": [
+          {
+            "name": "intercomPort",
+            "port_type": "IntercomPort",
+            "direction": "inout",
+            "items": [
+              "IntercomCall"
+            ]
+          }
+        ],
+        "attributes": [],
+        "multiplicity": null,
+        "external": true
+      }
+    ],
+    "port_types": [
+      "FireSignalPort",
+      "DispatchPort",
+      "HallCallPort",
+      "MotionPort",
+      "DoorCommandPort",
+      "LoadStatusPort",
+      "SpeedPort",
+      "IntercomPort"
+    ],
+    "interfaces": [],
+    "connections": [
+      {
+        "name": "fireRecallLink",
+        "source": "fireAlarmSystem.fireSignalPort",
+        "target": "elevatorGroupController.fireRecallPort",
+        "interface": null,
+        "description": "Delivers the fire signal that triggers recall of all cars to the ground floor."
+      },
+      {
+        "name": "carAssignmentLink",
+        "source": "elevatorGroupController.dispatchPort",
+        "target": "carController.dispatchPort",
+        "interface": null,
+        "description": "Passes the hall-call assignment chosen by shortest estimated arrival time to the car controller."
+      },
+      {
+        "name": "motionCommandLink",
+        "source": "carController.motionPort",
+        "target": "driveSystem.motionPort",
+        "interface": null,
+        "description": "Sends motion commands (target landing and profile) from the car controller to the drive."
+      },
+      {
+        "name": "doorCommandLink",
+        "source": "carController.doorCommandPort",
+        "target": "doorSystem.doorCommandPort",
+        "interface": null,
+        "description": "Sends open and close commands from the car controller to the door system."
+      },
+      {
+        "name": "loadStatusLink",
+        "source": "loadMonitor.loadStatusPort",
+        "target": "carController.loadStatusPort",
+        "interface": null,
+        "description": "Reports car load status so the car controller can inhibit departure on overload."
+      },
+      {
+        "name": "speedSignalLink",
+        "source": "driveSystem.speedPort",
+        "target": "safetyGear.speedPort",
+        "interface": null,
+        "description": "Provides measured car speed to the safety gear overspeed monitor."
+      },
+      {
+        "name": "intercomLink",
+        "source": "emergencyIntercom.intercomPort",
+        "target": "serviceCentre.intercomPort",
+        "interface": null,
+        "description": "Carries two-way voice traffic between the car and the 24-hour service centre."
+      }
+    ],
+    "allocations": [
+      {
+        "requirement_id": "EL-1.1",
+        "components": [
+          "elevatorGroupController"
+        ],
+        "rationale": "Only the group controller sees all hall calls and all car positions, so it performs the shortest-ETA assignment."
+      },
+      {
+        "requirement_id": "EL-1.2",
+        "components": [
+          "carController"
+        ],
+        "rationale": "Car call registration, stop sequencing, and direction logic belong to the car controller."
+      },
+      {
+        "requirement_id": "EL-1.3",
+        "components": [
+          "doorSystem"
+        ],
+        "rationale": "The door system senses obstruction and commands reopening during closing."
+      },
+      {
+        "requirement_id": "EL-1.4",
+        "components": [
+          "loadMonitor"
+        ],
+        "rationale": "The load monitor measures car load and evaluates the 110 % overload threshold. The car controller uses its output to inhibit departure."
+      },
+      {
+        "requirement_id": "EL-1.5",
+        "components": [
+          "elevatorGroupController"
+        ],
+        "rationale": "The group controller receives the fire signal and recalls all cars to the ground floor with doors open."
+      },
+      {
+        "requirement_id": "EL-1.6",
+        "components": [
+          "emergencyIntercom"
+        ],
+        "rationale": "The intercom provides the passenger-to-service-centre communication path inside the car."
+      },
+      {
+        "requirement_id": "EL-2.1",
+        "components": [
+          "elevatorGroupController"
+        ],
+        "rationale": "Hall-call waiting time is determined by group-level dispatch across all cars."
+      },
+      {
+        "requirement_id": "EL-2.2",
+        "components": [
+          "driveSystem"
+        ],
+        "rationale": "The drive controls car motion and levelling at the landing."
+      },
+      {
+        "requirement_id": "EL-2.3",
+        "components": [
+          "driveSystem"
+        ],
+        "rationale": "The drive generates the car motion profile and therefore limits acceleration."
+      },
+      {
+        "requirement_id": "EL-2.4",
+        "components": [
+          "safetyGear"
+        ],
+        "rationale": "The safety gear is the protective device that engages on overspeed. It monitors speed independently of the drive."
+      },
+      {
+        "requirement_id": "EL-2.5",
+        "components": [
+          "elevatorInstallation"
+        ],
+        "rationale": "EN 81-20 compliance is a property of the whole installation, not of any single subsystem."
+      }
+    ],
+    "verifications": [
+      {
+        "name": "hallCallAssignmentTest",
+        "requirement_ids": [
+          "EL-1.1"
+        ],
+        "method": "test",
+        "description": "Inject hall calls with known car positions and verify each is assigned to the car with the minimum estimated arrival time."
+      },
+      {
+        "name": "carCallDirectionTest",
+        "requirement_ids": [
+          "EL-1.2"
+        ],
+        "method": "test",
+        "description": "Register car and hall calls in both directions and verify all car calls in the current direction are served before reversal."
+      },
+      {
+        "name": "doorObstructionTest",
+        "requirement_ids": [
+          "EL-1.3"
+        ],
+        "method": "test",
+        "description": "Place an obstruction in the door path during closing and verify the doors reopen."
+      },
+      {
+        "name": "overloadInhibitTest",
+        "requirement_ids": [
+          "EL-1.4"
+        ],
+        "method": "test",
+        "description": "Load the car at 100 %, 110 %, and 111 % of rated load and verify departure is inhibited and the overload indicator is shown above 110 %."
+      },
+      {
+        "name": "fireRecallTest",
+        "requirement_ids": [
+          "EL-1.5"
+        ],
+        "method": "demonstration",
+        "description": "Issue a fire signal with cars at various floors and verify all cars reach the ground floor and park with doors open."
+      },
+      {
+        "name": "intercomCallTest",
+        "requirement_ids": [
+          "EL-1.6"
+        ],
+        "method": "demonstration",
+        "description": "Press the car intercom and verify a voice connection is established with the 24-hour service centre."
+      },
+      {
+        "name": "peakWaitingTimeAnalysis",
+        "requirement_ids": [
+          "EL-2.1"
+        ],
+        "method": "analysis",
+        "description": "Simulate peak-traffic hall-call arrivals with the group controller algorithm and verify the mean hall-call waiting time is at most 30 s."
+      },
+      {
+        "name": "levelingAccuracyMeasurement",
+        "requirement_ids": [
+          "EL-2.2"
+        ],
+        "method": "test",
+        "description": "Measure car stopping position relative to the landing across repeated stops and verify deviation is within ±5 mm."
+      },
+      {
+        "name": "accelerationMeasurement",
+        "requirement_ids": [
+          "EL-2.3"
+        ],
+        "method": "test",
+        "description": "Instrument the car during full-speed runs and verify peak acceleration does not exceed 1.0 m/s²."
+      },
+      {
+        "name": "overspeedTripTest",
+        "requirement_ids": [
+          "EL-2.4"
+        ],
+        "method": "test",
+        "description": "Drive the car above 115 % of rated speed in a controlled test and verify the safety gear engages."
+      },
+      {
+        "name": "en81ComplianceInspection",
+        "requirement_ids": [
+          "EL-2.5"
+        ],
+        "method": "inspection",
+        "description": "Review the installation documentation and conduct site inspection against each clause of EN 81-20, with a notified-body sign-off."
+      }
+    ],
+    "assumptions": [
+      "The group controller estimates arrival time from car position, direction, and the committed stop list. The exact ETA algorithm is not specified.",
+      "Hall calls originate from landing devices. Those devices are outside the modelled boundary and no hall-call interface port is modelled.",
+      "The fire signal is a discrete recall command from an external fire-alarm system. Its signal protocol and whether it is fail-safe are not specified.",
+      "Car load is measured by a weighing or load-sensing device inside the car. Rated load is not given, so the 110 % threshold is applied to rated load as a ratio.",
+      "Rated speed is not given. The 115 % overspeed threshold is applied to rated speed, and the safety gear monitors speed independently of the drive.",
+      "Obstruction detection is a function of the door system and is not modelled as a separate sensor component.",
+      "Each car has its own car controller, drive, door system, load monitor, safety gear, and intercom. The group controller is the only shared component.",
+      "The emergency intercom is powered from a backup source so it works during a building power failure. This is not stated in the requirements.",
+      "Peak traffic is treated as a defined traffic profile for the EL-2.1 analysis. The profile itself is not given.",
+      "Acceleration limit EL-2.3 is applied to measured car acceleration in normal operation, not to emergency stops.",
+      "EN 81-20 is treated as an installation-wide obligation allocated to the top-level installation. No component-level clause mapping is specified."
+    ]
+  },
+  "current_model": "package ElevatorInstallationModel {\n    private import ScalarValues::*;\n    private import ISQ::*;\n    private import SI::*;\n\n    // ---------------- Items ----------------\n    item def FireSignal;\n    item def CarAssignment;\n    item def HallCall;\n    item def MotionCommand;\n    item def DoorCommand;\n    item def LoadStatus;\n    item def SpeedSignal;\n    item def IntercomCall;\n\n    // ---------------- Port definitions ----------------\n    port def FireSignalPort {\n        out item fireSignal : FireSignal;\n    }\n    port def DispatchPort {\n        out item carAssignment : CarAssignment;\n    }\n    port def HallCallPort {\n        out item hallCall : HallCall;\n    }\n    port def MotionPort {\n        out item motionCommand : MotionCommand;\n    }\n    port def DoorCommandPort {\n        out item doorCommand : DoorCommand;\n    }\n    port def LoadStatusPort {\n        out item loadStatus : LoadStatus;\n    }\n    port def SpeedPort {\n        out item speedSignal : SpeedSignal;\n    }\n    port def IntercomPort {\n        inout item intercomCall : IntercomCall;\n    }\n\n    // ---------------- Component definitions ----------------\n    part def ElevatorGroupController {\n        port fireRecallPort : ~FireSignalPort;\n        port dispatchPort : DispatchPort;\n        port hallCallPort : ~HallCallPort;\n\n        attribute waitingTimeLimit : DurationValue = 30 [s];\n        attribute averageWaitingTime : DurationValue;\n    }\n\n    part def CarController {\n        port dispatchPort : ~DispatchPort;\n        port motionPort : MotionPort;\n        port doorCommandPort : DoorCommandPort;\n        port loadStatusPort : ~LoadStatusPort;\n    }\n\n    part def DriveSystem {\n        port motionPort : ~MotionPort;\n        port speedPort : SpeedPort;\n\n        attribute levelingTolerance : LengthValue = 0.005 [m];\n        attribute levelingDeviation : LengthValue;\n        // Acceleration limit in m/s^2 (unit symbol not predefined; value is unitless Real)\n        attribute maxAcceleration : Real = 1.0;\n        attribute carAcceleration : Real;\n    }\n\n    part def DoorSystem {\n        port doorCommandPort : ~DoorCommandPort;\n    }\n\n    part def LoadMonitor {\n        port loadStatusPort : LoadStatusPort;\n\n        // Percentages are unitless Real values\n        attribute overloadThreshold : Real = 110;\n        attribute carLoadPercent : Real;\n        attribute overloadIndicated : Boolean;\n    }\n\n    part def SafetyGear {\n        port speedPort : ~SpeedPort;\n\n        attribute overspeedTripThreshold : Real = 115;\n        attribute carSpeedPercent : Real;\n        attribute gearEngaged : Boolean;\n    }\n\n    part def EmergencyIntercom {\n        port intercomPort : IntercomPort;\n    }\n\n    part def ElevatorCar {\n        part carController : CarController;\n        part driveSystem : DriveSystem;\n        part doorSystem : DoorSystem;\n        part loadMonitor : LoadMonitor;\n        part safetyGear : SafetyGear;\n        part emergencyIntercom : EmergencyIntercom;\n\n        connect carController.motionPort to driveSystem.motionPort;\n        connect carController.doorCommandPort to doorSystem.doorCommandPort;\n        connect loadMonitor.loadStatusPort to carController.loadStatusPort;\n        connect driveSystem.speedPort to safetyGear.speedPort;\n    }\n\n    part def ElevatorInstallation {\n        part elevatorGroupController : ElevatorGroupController;\n        // Architecture multiplicity is 1..*; a single representative car instance is modelled here\n        part elevatorCar : ElevatorCar;\n\n        connect elevatorGroupController.dispatchPort to elevatorCar.carController.dispatchPort;\n    }\n\n    part def FireAlarmSystem {\n        port fireSignalPort : FireSignalPort;\n    }\n\n    part def ServiceCentre {\n        port intercomPort : IntercomPort;\n    }\n\n    part def ElevatorSystemContext {\n        part elevatorInstallation : ElevatorInstallation;\n        part fireAlarmSystem : FireAlarmSystem;\n        part serviceCentre : ServiceCentre;\n\n        connect fireAlarmSystem.fireSignalPort to elevatorInstallation.elevatorGroupController.fireRecallPort;\n        connect elevatorInstallation.elevatorCar.emergencyIntercom.intercomPort to serviceCentre.intercomPort;\n    }\n\n    part elevatorSystem : ElevatorSystemContext;\n\n    // ---------------- Requirements ----------------\n    requirement <'EL-1.1'> hallCallAssignment {\n        doc /* The group controller shall assign each hall call to the elevator with the shortest estimated arrival time. */\n    }\n\n    requirement <'EL-1.2'> carCallDirection {\n        doc /* The elevator shall serve all registered car calls in its current direction of travel before reversing. */\n    }\n\n    requirement <'EL-1.3'> doorReopenOnObstruction {\n        doc /* The doors shall reopen when an obstruction is detected while closing. */\n    }\n\n    requirement <'EL-1.4'> overloadInhibit {\n        doc /* The elevator shall not depart and shall indicate overload when the car load exceeds 110 % of rated load. */\n        subject loadMonitor : LoadMonitor;\n        require constraint {\n            loadMonitor.carLoadPercent > loadMonitor.overloadThreshold implies loadMonitor.overloadIndicated\n        }\n    }\n\n    requirement <'EL-1.5'> fireRecall {\n        doc /* On receipt of the fire signal, all elevators shall travel to the ground floor and park with doors open. */\n    }\n\n    requirement <'EL-1.6'> emergencyIntercomAccess {\n        doc /* Passengers shall be able to contact the 24-hour service centre via the emergency intercom in the car. */\n    }\n\n    requirement <'EL-2.1'> peakHallCallWaitingTime {\n        doc /* The average waiting time for hall calls shall not exceed 30 seconds during peak traffic. */\n        subject controller : ElevatorGroupController;\n        require constraint {\n            controller.averageWaitingTime <= controller.waitingTimeLimit\n        }\n    }\n\n    requirement <'EL-2.2'> levelingAccuracy {\n        doc /* The car shall stop level with the landing within ±5 mm. */\n        subject drive : DriveSystem;\n        require constraint {\n            drive.levelingDeviation <= drive.levelingTolerance\n        }\n    }\n\n    requirement <'EL-2.3'> carAccelerationLimit {\n        doc /* Car acceleration shall not exceed 1.0 m/s² to ensure passenger comfort. */\n        subject drive : DriveSystem;\n        require constraint {\n            drive.carAcceleration <= drive.maxAcceleration\n        }\n    }\n\n    requirement <'EL-2.4'> overspeedSafetyGear {\n        doc /* The safety gear shall engage when the car speed exceeds 115 % of rated speed. */\n        subject gear : SafetyGear;\n        require constraint {\n            gear.carSpeedPercent > gear.overspeedTripThreshold implies gear.gearEngaged\n        }\n    }\n\n    requirement <'EL-2.5'> en81Compliance {\n        doc /* The installation shall comply with EN 81-20. */\n    }\n\n    // ---------------- Satisfaction ----------------\n    satisfy hallCallAssignment by elevatorSystem.elevatorInstallation.elevatorGroupController;\n    satisfy carCallDirection by elevatorSystem.elevatorInstallation.elevatorCar.carController;\n    satisfy doorReopenOnObstruction by elevatorSystem.elevatorInstallation.elevatorCar.doorSystem;\n    satisfy overloadInhibit by elevatorSystem.elevatorInstallation.elevatorCar.loadMonitor;\n    satisfy fireRecall by elevatorSystem.elevatorInstallation.elevatorGroupController;\n    satisfy emergencyIntercomAccess by elevatorSystem.elevatorInstallation.elevatorCar.emergencyIntercom;\n    satisfy peakHallCallWaitingTime by elevatorSystem.elevatorInstallation.elevatorGroupController;\n    satisfy levelingAccuracy by elevatorSystem.elevatorInstallation.elevatorCar.driveSystem;\n    satisfy carAccelerationLimit by elevatorSystem.elevatorInstallation.elevatorCar.driveSystem;\n    satisfy overspeedSafetyGear by elevatorSystem.elevatorInstallation.elevatorCar.safetyGear;\n    satisfy en81Compliance by elevatorSystem.elevatorInstallation;\n\n    // ---------------- Verification ----------------\n    // Method: test\n    verification hallCallAssignmentTest {\n        doc /* Inject hall calls with known car positions and verify each is assigned to the car with the minimum estimated arrival time. */\n        subject testSubject : ElevatorSystemContext;\n        objective {\n            verify hallCallAssignment;\n        }\n    }\n\n    // Method: test\n    verification carCallDirectionTest {\n        doc /* Register car and hall calls in both directions and verify all car calls in the current direction are served before reversal. */\n        subject testSubject : ElevatorSystemContext;\n        objective {\n            verify carCallDirection;\n        }\n    }\n\n    // Method: test\n    verification doorObstructionTest {\n        doc /* Place an obstruction in the door path during closing and verify the doors reopen. */\n        subject testSubject : ElevatorSystemContext;\n        objective {\n            verify doorReopenOnObstruction;\n        }\n    }\n\n    // Method: test\n    verification overloadInhibitTest {\n        doc /* Load the car at 100 %, 110 %, and 111 % of rated load and verify departure is inhibited and the overload indicator is shown above 110 %. */\n        subject testSubject : ElevatorSystemContext;\n        objective {\n            verify overloadInhibit;\n        }\n    }\n\n    // Method: demonstration\n    verification fireRecallTest {\n        doc /* Issue a fire signal with cars at various floors and verify all cars reach the ground floor and park with doors open. */\n        subject testSubject : ElevatorSystemContext;\n        objective {\n            verify fireRecall;\n        }\n    }\n\n    // Method: demonstration\n    verification intercomCallTest {\n        doc /* Press the car intercom and verify a voice connection is established with the 24-hour service centre. */\n        subject testSubject : ElevatorSystemContext;\n        objective {\n            verify emergencyIntercomAccess;\n        }\n    }\n\n    // Method: analysis\n    verification peakWaitingTimeAnalysis {\n        doc /* Simulate peak-traffic hall-call arrivals with the group controller algorithm and verify the mean hall-call waiting time is at most 30 s. */\n        subject testSubject : ElevatorSystemContext;\n        objective {\n            verify peakHallCallWaitingTime;\n        }\n    }\n\n    // Method: test\n    verification levelingAccuracyMeasurement {\n        doc /* Measure car stopping position relative to the landing across repeated stops and verify deviation is within ±5 mm. */\n        subject testSubject : ElevatorSystemContext;\n        objective {\n            verify levelingAccuracy;\n        }\n    }\n\n    // Method: test\n    verification accelerationMeasurement {\n        doc /* Instrument the car during full-speed runs and verify peak acceleration does not exceed 1.0 m/s². */\n        subject testSubject : ElevatorSystemContext;\n        objective {\n            verify carAccelerationLimit;\n        }\n    }\n\n    // Method: test\n    verification overspeedTripTest {\n        doc /* Drive the car above 115 % of rated speed in a controlled test and verify the safety gear engages. */\n        subject testSubject : ElevatorSystemContext;\n        objective {\n            verify overspeedSafetyGear;\n        }\n    }\n\n    // Method: inspection\n    verification en81ComplianceInspection {\n        doc /* Review the installation documentation and conduct site inspection against each clause of EN 81-20, with a notified-body sign-off. */\n        subject testSubject : ElevatorSystemContext;\n        objective {\n            verify en81Compliance;\n        }\n    }\n}\n",
+  "model_versions": [
+    "results/runs/haiku-5.5/elevator_control/rep1/agentic/models/model_v0.sysml"
+  ],
+  "validation": {
+    "validator": "sysml-v2-pilot-implementation",
+    "validator_version": "0.64.0",
+    "valid": true,
+    "syntax_ok": true,
+    "diagnostics": [],
+    "model": {
+      "elements": [
+        {
+          "kind": "Package",
+          "name": "ElevatorInstallationModel",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel",
+          "owner": null,
+          "types": [],
+          "line": 1
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "FireSignal",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::FireSignal",
+          "owner": "ElevatorInstallationModel",
+          "types": [],
+          "line": 7
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "CarAssignment",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::CarAssignment",
+          "owner": "ElevatorInstallationModel",
+          "types": [],
+          "line": 8
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "HallCall",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::HallCall",
+          "owner": "ElevatorInstallationModel",
+          "types": [],
+          "line": 9
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "MotionCommand",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::MotionCommand",
+          "owner": "ElevatorInstallationModel",
+          "types": [],
+          "line": 10
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "DoorCommand",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::DoorCommand",
+          "owner": "ElevatorInstallationModel",
+          "types": [],
+          "line": 11
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "LoadStatus",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::LoadStatus",
+          "owner": "ElevatorInstallationModel",
+          "types": [],
+          "line": 12
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "SpeedSignal",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::SpeedSignal",
+          "owner": "ElevatorInstallationModel",
+          "types": [],
+          "line": 13
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "IntercomCall",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::IntercomCall",
+          "owner": "ElevatorInstallationModel",
+          "types": [],
+          "line": 14
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "FireSignalPort",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::FireSignalPort",
+          "owner": "ElevatorInstallationModel",
+          "types": [],
+          "line": 17
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "fireSignal",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::FireSignalPort::fireSignal",
+          "owner": "ElevatorInstallationModel::FireSignalPort",
+          "types": [
+            "ElevatorInstallationModel::FireSignal"
+          ],
+          "line": 18
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "DispatchPort",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::DispatchPort",
+          "owner": "ElevatorInstallationModel",
+          "types": [],
+          "line": 20
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "carAssignment",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::DispatchPort::carAssignment",
+          "owner": "ElevatorInstallationModel::DispatchPort",
+          "types": [
+            "ElevatorInstallationModel::CarAssignment"
+          ],
+          "line": 21
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "HallCallPort",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::HallCallPort",
+          "owner": "ElevatorInstallationModel",
+          "types": [],
+          "line": 23
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "hallCall",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::HallCallPort::hallCall",
+          "owner": "ElevatorInstallationModel::HallCallPort",
+          "types": [
+            "ElevatorInstallationModel::HallCall"
+          ],
+          "line": 24
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "MotionPort",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::MotionPort",
+          "owner": "ElevatorInstallationModel",
+          "types": [],
+          "line": 26
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "motionCommand",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::MotionPort::motionCommand",
+          "owner": "ElevatorInstallationModel::MotionPort",
+          "types": [
+            "ElevatorInstallationModel::MotionCommand"
+          ],
+          "line": 27
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "DoorCommandPort",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::DoorCommandPort",
+          "owner": "ElevatorInstallationModel",
+          "types": [],
+          "line": 29
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "doorCommand",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::DoorCommandPort::doorCommand",
+          "owner": "ElevatorInstallationModel::DoorCommandPort",
+          "types": [
+            "ElevatorInstallationModel::DoorCommand"
+          ],
+          "line": 30
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "LoadStatusPort",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::LoadStatusPort",
+          "owner": "ElevatorInstallationModel",
+          "types": [],
+          "line": 32
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "loadStatus",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::LoadStatusPort::loadStatus",
+          "owner": "ElevatorInstallationModel::LoadStatusPort",
+          "types": [
+            "ElevatorInstallationModel::LoadStatus"
+          ],
+          "line": 33
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "SpeedPort",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::SpeedPort",
+          "owner": "ElevatorInstallationModel",
+          "types": [],
+          "line": 35
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "speedSignal",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::SpeedPort::speedSignal",
+          "owner": "ElevatorInstallationModel::SpeedPort",
+          "types": [
+            "ElevatorInstallationModel::SpeedSignal"
+          ],
+          "line": 36
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "IntercomPort",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::IntercomPort",
+          "owner": "ElevatorInstallationModel",
+          "types": [],
+          "line": 38
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "intercomCall",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::IntercomPort::intercomCall",
+          "owner": "ElevatorInstallationModel::IntercomPort",
+          "types": [
+            "ElevatorInstallationModel::IntercomCall"
+          ],
+          "line": 39
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "ElevatorGroupController",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::ElevatorGroupController",
+          "owner": "ElevatorInstallationModel",
+          "types": [],
+          "line": 43
+        },
+        {
+          "kind": "PortUsage",
+          "name": "fireRecallPort",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::ElevatorGroupController::fireRecallPort",
+          "owner": "ElevatorInstallationModel::ElevatorGroupController",
+          "types": [
+            "ElevatorInstallationModel::FireSignalPort::'~FireSignalPort'"
+          ],
+          "line": 44
+        },
+        {
+          "kind": "PortUsage",
+          "name": "dispatchPort",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::ElevatorGroupController::dispatchPort",
+          "owner": "ElevatorInstallationModel::ElevatorGroupController",
+          "types": [
+            "ElevatorInstallationModel::DispatchPort"
+          ],
+          "line": 45
+        },
+        {
+          "kind": "PortUsage",
+          "name": "hallCallPort",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::ElevatorGroupController::hallCallPort",
+          "owner": "ElevatorInstallationModel::ElevatorGroupController",
+          "types": [
+            "ElevatorInstallationModel::HallCallPort::'~HallCallPort'"
+          ],
+          "line": 46
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "waitingTimeLimit",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::ElevatorGroupController::waitingTimeLimit",
+          "owner": "ElevatorInstallationModel::ElevatorGroupController",
+          "types": [
+            "ISQBase::DurationValue"
+          ],
+          "line": 48
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "averageWaitingTime",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::ElevatorGroupController::averageWaitingTime",
+          "owner": "ElevatorInstallationModel::ElevatorGroupController",
+          "types": [
+            "ISQBase::DurationValue"
+          ],
+          "line": 49
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "CarController",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::CarController",
+          "owner": "ElevatorInstallationModel",
+          "types": [],
+          "line": 52
+        },
+        {
+          "kind": "PortUsage",
+          "name": "dispatchPort",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::CarController::dispatchPort",
+          "owner": "ElevatorInstallationModel::CarController",
+          "types": [
+            "ElevatorInstallationModel::DispatchPort::'~DispatchPort'"
+          ],
+          "line": 53
+        },
+        {
+          "kind": "PortUsage",
+          "name": "motionPort",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::CarController::motionPort",
+          "owner": "ElevatorInstallationModel::CarController",
+          "types": [
+            "ElevatorInstallationModel::MotionPort"
+          ],
+          "line": 54
+        },
+        {
+          "kind": "PortUsage",
+          "name": "doorCommandPort",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::CarController::doorCommandPort",
+          "owner": "ElevatorInstallationModel::CarController",
+          "types": [
+            "ElevatorInstallationModel::DoorCommandPort"
+          ],
+          "line": 55
+        },
+        {
+          "kind": "PortUsage",
+          "name": "loadStatusPort",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::CarController::loadStatusPort",
+          "owner": "ElevatorInstallationModel::CarController",
+          "types": [
+            "ElevatorInstallationModel::LoadStatusPort::'~LoadStatusPort'"
+          ],
+          "line": 56
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "DriveSystem",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::DriveSystem",
+          "owner": "ElevatorInstallationModel",
+          "types": [],
+          "line": 59
+        },
+        {
+          "kind": "PortUsage",
+          "name": "motionPort",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::DriveSystem::motionPort",
+          "owner": "ElevatorInstallationModel::DriveSystem",
+          "types": [
+            "ElevatorInstallationModel::MotionPort::'~MotionPort'"
+          ],
+          "line": 60
+        },
+        {
+          "kind": "PortUsage",
+          "name": "speedPort",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::DriveSystem::speedPort",
+          "owner": "ElevatorInstallationModel::DriveSystem",
+          "types": [
+            "ElevatorInstallationModel::SpeedPort"
+          ],
+          "line": 61
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "levelingTolerance",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::DriveSystem::levelingTolerance",
+          "owner": "ElevatorInstallationModel::DriveSystem",
+          "types": [
+            "ISQBase::LengthValue"
+          ],
+          "line": 63
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "levelingDeviation",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::DriveSystem::levelingDeviation",
+          "owner": "ElevatorInstallationModel::DriveSystem",
+          "types": [
+            "ISQBase::LengthValue"
+          ],
+          "line": 64
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "maxAcceleration",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::DriveSystem::maxAcceleration",
+          "owner": "ElevatorInstallationModel::DriveSystem",
+          "types": [
+            "ScalarValues::Real"
+          ],
+          "line": 66
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "carAcceleration",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::DriveSystem::carAcceleration",
+          "owner": "ElevatorInstallationModel::DriveSystem",
+          "types": [
+            "ScalarValues::Real"
+          ],
+          "line": 67
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "DoorSystem",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::DoorSystem",
+          "owner": "ElevatorInstallationModel",
+          "types": [],
+          "line": 70
+        },
+        {
+          "kind": "PortUsage",
+          "name": "doorCommandPort",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::DoorSystem::doorCommandPort",
+          "owner": "ElevatorInstallationModel::DoorSystem",
+          "types": [
+            "ElevatorInstallationModel::DoorCommandPort::'~DoorCommandPort'"
+          ],
+          "line": 71
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "LoadMonitor",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::LoadMonitor",
+          "owner": "ElevatorInstallationModel",
+          "types": [],
+          "line": 74
+        },
+        {
+          "kind": "PortUsage",
+          "name": "loadStatusPort",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::LoadMonitor::loadStatusPort",
+          "owner": "ElevatorInstallationModel::LoadMonitor",
+          "types": [
+            "ElevatorInstallationModel::LoadStatusPort"
+          ],
+          "line": 75
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "overloadThreshold",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::LoadMonitor::overloadThreshold",
+          "owner": "ElevatorInstallationModel::LoadMonitor",
+          "types": [
+            "ScalarValues::Real"
+          ],
+          "line": 78
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "carLoadPercent",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::LoadMonitor::carLoadPercent",
+          "owner": "ElevatorInstallationModel::LoadMonitor",
+          "types": [
+            "ScalarValues::Real"
+          ],
+          "line": 79
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "overloadIndicated",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::LoadMonitor::overloadIndicated",
+          "owner": "ElevatorInstallationModel::LoadMonitor",
+          "types": [
+            "ScalarValues::Boolean"
+          ],
+          "line": 80
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "SafetyGear",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::SafetyGear",
+          "owner": "ElevatorInstallationModel",
+          "types": [],
+          "line": 83
+        },
+        {
+          "kind": "PortUsage",
+          "name": "speedPort",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::SafetyGear::speedPort",
+          "owner": "ElevatorInstallationModel::SafetyGear",
+          "types": [
+            "ElevatorInstallationModel::SpeedPort::'~SpeedPort'"
+          ],
+          "line": 84
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "overspeedTripThreshold",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::SafetyGear::overspeedTripThreshold",
+          "owner": "ElevatorInstallationModel::SafetyGear",
+          "types": [
+            "ScalarValues::Real"
+          ],
+          "line": 86
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "carSpeedPercent",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::SafetyGear::carSpeedPercent",
+          "owner": "ElevatorInstallationModel::SafetyGear",
+          "types": [
+            "ScalarValues::Real"
+          ],
+          "line": 87
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "gearEngaged",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::SafetyGear::gearEngaged",
+          "owner": "ElevatorInstallationModel::SafetyGear",
+          "types": [
+            "ScalarValues::Boolean"
+          ],
+          "line": 88
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "EmergencyIntercom",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::EmergencyIntercom",
+          "owner": "ElevatorInstallationModel",
+          "types": [],
+          "line": 91
+        },
+        {
+          "kind": "PortUsage",
+          "name": "intercomPort",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::EmergencyIntercom::intercomPort",
+          "owner": "ElevatorInstallationModel::EmergencyIntercom",
+          "types": [
+            "ElevatorInstallationModel::IntercomPort"
+          ],
+          "line": 92
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "ElevatorCar",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::ElevatorCar",
+          "owner": "ElevatorInstallationModel",
+          "types": [],
+          "line": 95
+        },
+        {
+          "kind": "PartUsage",
+          "name": "carController",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::ElevatorCar::carController",
+          "owner": "ElevatorInstallationModel::ElevatorCar",
+          "types": [
+            "ElevatorInstallationModel::CarController"
+          ],
+          "line": 96
+        },
+        {
+          "kind": "PartUsage",
+          "name": "driveSystem",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::ElevatorCar::driveSystem",
+          "owner": "ElevatorInstallationModel::ElevatorCar",
+          "types": [
+            "ElevatorInstallationModel::DriveSystem"
+          ],
+          "line": 97
+        },
+        {
+          "kind": "PartUsage",
+          "name": "doorSystem",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::ElevatorCar::doorSystem",
+          "owner": "ElevatorInstallationModel::ElevatorCar",
+          "types": [
+            "ElevatorInstallationModel::DoorSystem"
+          ],
+          "line": 98
+        },
+        {
+          "kind": "PartUsage",
+          "name": "loadMonitor",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::ElevatorCar::loadMonitor",
+          "owner": "ElevatorInstallationModel::ElevatorCar",
+          "types": [
+            "ElevatorInstallationModel::LoadMonitor"
+          ],
+          "line": 99
+        },
+        {
+          "kind": "PartUsage",
+          "name": "safetyGear",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::ElevatorCar::safetyGear",
+          "owner": "ElevatorInstallationModel::ElevatorCar",
+          "types": [
+            "ElevatorInstallationModel::SafetyGear"
+          ],
+          "line": 100
+        },
+        {
+          "kind": "PartUsage",
+          "name": "emergencyIntercom",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::ElevatorCar::emergencyIntercom",
+          "owner": "ElevatorInstallationModel::ElevatorCar",
+          "types": [
+            "ElevatorInstallationModel::EmergencyIntercom"
+          ],
+          "line": 101
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "ElevatorInstallationModel::ElevatorCar",
+          "types": [],
+          "line": 103
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "ElevatorInstallationModel::ElevatorCar",
+          "types": [],
+          "line": 104
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "ElevatorInstallationModel::ElevatorCar",
+          "types": [],
+          "line": 105
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "ElevatorInstallationModel::ElevatorCar",
+          "types": [],
+          "line": 106
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "ElevatorInstallation",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::ElevatorInstallation",
+          "owner": "ElevatorInstallationModel",
+          "types": [],
+          "line": 109
+        },
+        {
+          "kind": "PartUsage",
+          "name": "elevatorGroupController",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::ElevatorInstallation::elevatorGroupController",
+          "owner": "ElevatorInstallationModel::ElevatorInstallation",
+          "types": [
+            "ElevatorInstallationModel::ElevatorGroupController"
+          ],
+          "line": 110
+        },
+        {
+          "kind": "PartUsage",
+          "name": "elevatorCar",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::ElevatorInstallation::elevatorCar",
+          "owner": "ElevatorInstallationModel::ElevatorInstallation",
+          "types": [
+            "ElevatorInstallationModel::ElevatorCar"
+          ],
+          "line": 112
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "ElevatorInstallationModel::ElevatorInstallation",
+          "types": [],
+          "line": 114
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "FireAlarmSystem",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::FireAlarmSystem",
+          "owner": "ElevatorInstallationModel",
+          "types": [],
+          "line": 117
+        },
+        {
+          "kind": "PortUsage",
+          "name": "fireSignalPort",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::FireAlarmSystem::fireSignalPort",
+          "owner": "ElevatorInstallationModel::FireAlarmSystem",
+          "types": [
+            "ElevatorInstallationModel::FireSignalPort"
+          ],
+          "line": 118
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "ServiceCentre",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::ServiceCentre",
+          "owner": "ElevatorInstallationModel",
+          "types": [],
+          "line": 121
+        },
+        {
+          "kind": "PortUsage",
+          "name": "intercomPort",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::ServiceCentre::intercomPort",
+          "owner": "ElevatorInstallationModel::ServiceCentre",
+          "types": [
+            "ElevatorInstallationModel::IntercomPort"
+          ],
+          "line": 122
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "ElevatorSystemContext",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::ElevatorSystemContext",
+          "owner": "ElevatorInstallationModel",
+          "types": [],
+          "line": 125
+        },
+        {
+          "kind": "PartUsage",
+          "name": "elevatorInstallation",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::ElevatorSystemContext::elevatorInstallation",
+          "owner": "ElevatorInstallationModel::ElevatorSystemContext",
+          "types": [
+            "ElevatorInstallationModel::ElevatorInstallation"
+          ],
+          "line": 126
+        },
+        {
+          "kind": "PartUsage",
+          "name": "fireAlarmSystem",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::ElevatorSystemContext::fireAlarmSystem",
+          "owner": "ElevatorInstallationModel::ElevatorSystemContext",
+          "types": [
+            "ElevatorInstallationModel::FireAlarmSystem"
+          ],
+          "line": 127
+        },
+        {
+          "kind": "PartUsage",
+          "name": "serviceCentre",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::ElevatorSystemContext::serviceCentre",
+          "owner": "ElevatorInstallationModel::ElevatorSystemContext",
+          "types": [
+            "ElevatorInstallationModel::ServiceCentre"
+          ],
+          "line": 128
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "ElevatorInstallationModel::ElevatorSystemContext",
+          "types": [],
+          "line": 130
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "ElevatorInstallationModel::ElevatorSystemContext",
+          "types": [],
+          "line": 131
+        },
+        {
+          "kind": "PartUsage",
+          "name": "elevatorSystem",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::elevatorSystem",
+          "owner": "ElevatorInstallationModel",
+          "types": [
+            "ElevatorInstallationModel::ElevatorSystemContext"
+          ],
+          "line": 134
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "hallCallAssignment",
+          "short_name": "EL-1.1",
+          "qualified_name": "ElevatorInstallationModel::hallCallAssignment",
+          "owner": "ElevatorInstallationModel",
+          "types": [],
+          "line": 137
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "carCallDirection",
+          "short_name": "EL-1.2",
+          "qualified_name": "ElevatorInstallationModel::carCallDirection",
+          "owner": "ElevatorInstallationModel",
+          "types": [],
+          "line": 141
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "doorReopenOnObstruction",
+          "short_name": "EL-1.3",
+          "qualified_name": "ElevatorInstallationModel::doorReopenOnObstruction",
+          "owner": "ElevatorInstallationModel",
+          "types": [],
+          "line": 145
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "overloadInhibit",
+          "short_name": "EL-1.4",
+          "qualified_name": "ElevatorInstallationModel::overloadInhibit",
+          "owner": "ElevatorInstallationModel",
+          "types": [],
+          "line": 149
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "ElevatorInstallationModel::overloadInhibit",
+          "types": [],
+          "line": 152
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "fireRecall",
+          "short_name": "EL-1.5",
+          "qualified_name": "ElevatorInstallationModel::fireRecall",
+          "owner": "ElevatorInstallationModel",
+          "types": [],
+          "line": 157
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "emergencyIntercomAccess",
+          "short_name": "EL-1.6",
+          "qualified_name": "ElevatorInstallationModel::emergencyIntercomAccess",
+          "owner": "ElevatorInstallationModel",
+          "types": [],
+          "line": 161
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "peakHallCallWaitingTime",
+          "short_name": "EL-2.1",
+          "qualified_name": "ElevatorInstallationModel::peakHallCallWaitingTime",
+          "owner": "ElevatorInstallationModel",
+          "types": [],
+          "line": 165
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "ElevatorInstallationModel::peakHallCallWaitingTime",
+          "types": [],
+          "line": 168
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "levelingAccuracy",
+          "short_name": "EL-2.2",
+          "qualified_name": "ElevatorInstallationModel::levelingAccuracy",
+          "owner": "ElevatorInstallationModel",
+          "types": [],
+          "line": 173
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "ElevatorInstallationModel::levelingAccuracy",
+          "types": [],
+          "line": 176
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "carAccelerationLimit",
+          "short_name": "EL-2.3",
+          "qualified_name": "ElevatorInstallationModel::carAccelerationLimit",
+          "owner": "ElevatorInstallationModel",
+          "types": [],
+          "line": 181
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "ElevatorInstallationModel::carAccelerationLimit",
+          "types": [],
+          "line": 184
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "overspeedSafetyGear",
+          "short_name": "EL-2.4",
+          "qualified_name": "ElevatorInstallationModel::overspeedSafetyGear",
+          "owner": "ElevatorInstallationModel",
+          "types": [],
+          "line": 189
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "ElevatorInstallationModel::overspeedSafetyGear",
+          "types": [],
+          "line": 192
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "en81Compliance",
+          "short_name": "EL-2.5",
+          "qualified_name": "ElevatorInstallationModel::en81Compliance",
+          "owner": "ElevatorInstallationModel",
+          "types": [],
+          "line": 197
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "hallCallAssignmentTest",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::hallCallAssignmentTest",
+          "owner": "ElevatorInstallationModel",
+          "types": [],
+          "line": 216
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::hallCallAssignmentTest::obj",
+          "owner": "ElevatorInstallationModel::hallCallAssignmentTest",
+          "types": [],
+          "line": 219
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "carCallDirectionTest",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::carCallDirectionTest",
+          "owner": "ElevatorInstallationModel",
+          "types": [],
+          "line": 225
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::carCallDirectionTest::obj",
+          "owner": "ElevatorInstallationModel::carCallDirectionTest",
+          "types": [],
+          "line": 228
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "doorObstructionTest",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::doorObstructionTest",
+          "owner": "ElevatorInstallationModel",
+          "types": [],
+          "line": 234
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::doorObstructionTest::obj",
+          "owner": "ElevatorInstallationModel::doorObstructionTest",
+          "types": [],
+          "line": 237
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "overloadInhibitTest",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::overloadInhibitTest",
+          "owner": "ElevatorInstallationModel",
+          "types": [],
+          "line": 243
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::overloadInhibitTest::obj",
+          "owner": "ElevatorInstallationModel::overloadInhibitTest",
+          "types": [],
+          "line": 246
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "fireRecallTest",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::fireRecallTest",
+          "owner": "ElevatorInstallationModel",
+          "types": [],
+          "line": 252
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::fireRecallTest::obj",
+          "owner": "ElevatorInstallationModel::fireRecallTest",
+          "types": [],
+          "line": 255
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "intercomCallTest",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::intercomCallTest",
+          "owner": "ElevatorInstallationModel",
+          "types": [],
+          "line": 261
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::intercomCallTest::obj",
+          "owner": "ElevatorInstallationModel::intercomCallTest",
+          "types": [],
+          "line": 264
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "peakWaitingTimeAnalysis",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::peakWaitingTimeAnalysis",
+          "owner": "ElevatorInstallationModel",
+          "types": [],
+          "line": 270
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::peakWaitingTimeAnalysis::obj",
+          "owner": "ElevatorInstallationModel::peakWaitingTimeAnalysis",
+          "types": [],
+          "line": 273
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "levelingAccuracyMeasurement",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::levelingAccuracyMeasurement",
+          "owner": "ElevatorInstallationModel",
+          "types": [],
+          "line": 279
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::levelingAccuracyMeasurement::obj",
+          "owner": "ElevatorInstallationModel::levelingAccuracyMeasurement",
+          "types": [],
+          "line": 282
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "accelerationMeasurement",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::accelerationMeasurement",
+          "owner": "ElevatorInstallationModel",
+          "types": [],
+          "line": 288
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::accelerationMeasurement::obj",
+          "owner": "ElevatorInstallationModel::accelerationMeasurement",
+          "types": [],
+          "line": 291
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "overspeedTripTest",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::overspeedTripTest",
+          "owner": "ElevatorInstallationModel",
+          "types": [],
+          "line": 297
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::overspeedTripTest::obj",
+          "owner": "ElevatorInstallationModel::overspeedTripTest",
+          "types": [],
+          "line": 300
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "en81ComplianceInspection",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::en81ComplianceInspection",
+          "owner": "ElevatorInstallationModel",
+          "types": [],
+          "line": 306
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::en81ComplianceInspection::obj",
+          "owner": "ElevatorInstallationModel::en81ComplianceInspection",
+          "types": [],
+          "line": 309
+        }
+      ],
+      "requirements": [
+        {
+          "role": "usage",
+          "name": "hallCallAssignment",
+          "short_name": "EL-1.1",
+          "qualified_name": "ElevatorInstallationModel::hallCallAssignment",
+          "req_id": "EL-1.1",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The group controller shall assign each hall call to the elevator with the shortest estimated arrival time. "
+          ],
+          "line": 137
+        },
+        {
+          "role": "usage",
+          "name": "carCallDirection",
+          "short_name": "EL-1.2",
+          "qualified_name": "ElevatorInstallationModel::carCallDirection",
+          "req_id": "EL-1.2",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The elevator shall serve all registered car calls in its current direction of travel before reversing. "
+          ],
+          "line": 141
+        },
+        {
+          "role": "usage",
+          "name": "doorReopenOnObstruction",
+          "short_name": "EL-1.3",
+          "qualified_name": "ElevatorInstallationModel::doorReopenOnObstruction",
+          "req_id": "EL-1.3",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The doors shall reopen when an obstruction is detected while closing. "
+          ],
+          "line": 145
+        },
+        {
+          "role": "usage",
+          "name": "overloadInhibit",
+          "short_name": "EL-1.4",
+          "qualified_name": "ElevatorInstallationModel::overloadInhibit",
+          "req_id": "EL-1.4",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The elevator shall not depart and shall indicate overload when the car load exceeds 110 % of rated load. "
+          ],
+          "line": 149
+        },
+        {
+          "role": "usage",
+          "name": "fireRecall",
+          "short_name": "EL-1.5",
+          "qualified_name": "ElevatorInstallationModel::fireRecall",
+          "req_id": "EL-1.5",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "On receipt of the fire signal, all elevators shall travel to the ground floor and park with doors open. "
+          ],
+          "line": 157
+        },
+        {
+          "role": "usage",
+          "name": "emergencyIntercomAccess",
+          "short_name": "EL-1.6",
+          "qualified_name": "ElevatorInstallationModel::emergencyIntercomAccess",
+          "req_id": "EL-1.6",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "Passengers shall be able to contact the 24-hour service centre via the emergency intercom in the car. "
+          ],
+          "line": 161
+        },
+        {
+          "role": "usage",
+          "name": "peakHallCallWaitingTime",
+          "short_name": "EL-2.1",
+          "qualified_name": "ElevatorInstallationModel::peakHallCallWaitingTime",
+          "req_id": "EL-2.1",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The average waiting time for hall calls shall not exceed 30 seconds during peak traffic. "
+          ],
+          "line": 165
+        },
+        {
+          "role": "usage",
+          "name": "levelingAccuracy",
+          "short_name": "EL-2.2",
+          "qualified_name": "ElevatorInstallationModel::levelingAccuracy",
+          "req_id": "EL-2.2",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The car shall stop level with the landing within ±5 mm. "
+          ],
+          "line": 173
+        },
+        {
+          "role": "usage",
+          "name": "carAccelerationLimit",
+          "short_name": "EL-2.3",
+          "qualified_name": "ElevatorInstallationModel::carAccelerationLimit",
+          "req_id": "EL-2.3",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "Car acceleration shall not exceed 1.0 m/s² to ensure passenger comfort. "
+          ],
+          "line": 181
+        },
+        {
+          "role": "usage",
+          "name": "overspeedSafetyGear",
+          "short_name": "EL-2.4",
+          "qualified_name": "ElevatorInstallationModel::overspeedSafetyGear",
+          "req_id": "EL-2.4",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The safety gear shall engage when the car speed exceeds 115 % of rated speed. "
+          ],
+          "line": 189
+        },
+        {
+          "role": "usage",
+          "name": "en81Compliance",
+          "short_name": "EL-2.5",
+          "qualified_name": "ElevatorInstallationModel::en81Compliance",
+          "req_id": "EL-2.5",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The installation shall comply with EN 81-20. "
+          ],
+          "line": 197
+        }
+      ],
+      "satisfy": [
+        {
+          "requirement": "ElevatorInstallationModel::hallCallAssignment",
+          "requirement_req_id": "EL-1.1",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "ElevatorInstallationModel::ElevatorInstallation::elevatorGroupController",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "ElevatorInstallationModel::ElevatorGroupController"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "ElevatorInstallationModel",
+          "source_text": "satisfy hallCallAssignment by elevatorSystem.elevatorInstallation.elevatorGroupController;",
+          "line": 202
+        },
+        {
+          "requirement": "ElevatorInstallationModel::carCallDirection",
+          "requirement_req_id": "EL-1.2",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "ElevatorInstallationModel::ElevatorCar::carController",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "ElevatorInstallationModel::CarController"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "ElevatorInstallationModel",
+          "source_text": "satisfy carCallDirection by elevatorSystem.elevatorInstallation.elevatorCar.carController;",
+          "line": 203
+        },
+        {
+          "requirement": "ElevatorInstallationModel::doorReopenOnObstruction",
+          "requirement_req_id": "EL-1.3",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "ElevatorInstallationModel::ElevatorCar::doorSystem",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "ElevatorInstallationModel::DoorSystem"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "ElevatorInstallationModel",
+          "source_text": "satisfy doorReopenOnObstruction by elevatorSystem.elevatorInstallation.elevatorCar.doorSystem;",
+          "line": 204
+        },
+        {
+          "requirement": "ElevatorInstallationModel::overloadInhibit",
+          "requirement_req_id": "EL-1.4",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "ElevatorInstallationModel::ElevatorCar::loadMonitor",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "ElevatorInstallationModel::LoadMonitor"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "ElevatorInstallationModel",
+          "source_text": "satisfy overloadInhibit by elevatorSystem.elevatorInstallation.elevatorCar.loadMonitor;",
+          "line": 205
+        },
+        {
+          "requirement": "ElevatorInstallationModel::fireRecall",
+          "requirement_req_id": "EL-1.5",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "ElevatorInstallationModel::ElevatorInstallation::elevatorGroupController",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "ElevatorInstallationModel::ElevatorGroupController"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "ElevatorInstallationModel",
+          "source_text": "satisfy fireRecall by elevatorSystem.elevatorInstallation.elevatorGroupController;",
+          "line": 206
+        },
+        {
+          "requirement": "ElevatorInstallationModel::emergencyIntercomAccess",
+          "requirement_req_id": "EL-1.6",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "ElevatorInstallationModel::ElevatorCar::emergencyIntercom",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "ElevatorInstallationModel::EmergencyIntercom"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "ElevatorInstallationModel",
+          "source_text": "satisfy emergencyIntercomAccess by elevatorSystem.elevatorInstallation.elevatorCar.emergencyIntercom;",
+          "line": 207
+        },
+        {
+          "requirement": "ElevatorInstallationModel::peakHallCallWaitingTime",
+          "requirement_req_id": "EL-2.1",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "ElevatorInstallationModel::ElevatorInstallation::elevatorGroupController",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "ElevatorInstallationModel::ElevatorGroupController"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "ElevatorInstallationModel",
+          "source_text": "satisfy peakHallCallWaitingTime by elevatorSystem.elevatorInstallation.elevatorGroupController;",
+          "line": 208
+        },
+        {
+          "requirement": "ElevatorInstallationModel::levelingAccuracy",
+          "requirement_req_id": "EL-2.2",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "ElevatorInstallationModel::ElevatorCar::driveSystem",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "ElevatorInstallationModel::DriveSystem"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "ElevatorInstallationModel",
+          "source_text": "satisfy levelingAccuracy by elevatorSystem.elevatorInstallation.elevatorCar.driveSystem;",
+          "line": 209
+        },
+        {
+          "requirement": "ElevatorInstallationModel::carAccelerationLimit",
+          "requirement_req_id": "EL-2.3",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "ElevatorInstallationModel::ElevatorCar::driveSystem",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "ElevatorInstallationModel::DriveSystem"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "ElevatorInstallationModel",
+          "source_text": "satisfy carAccelerationLimit by elevatorSystem.elevatorInstallation.elevatorCar.driveSystem;",
+          "line": 210
+        },
+        {
+          "requirement": "ElevatorInstallationModel::overspeedSafetyGear",
+          "requirement_req_id": "EL-2.4",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "ElevatorInstallationModel::ElevatorCar::safetyGear",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "ElevatorInstallationModel::SafetyGear"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "ElevatorInstallationModel",
+          "source_text": "satisfy overspeedSafetyGear by elevatorSystem.elevatorInstallation.elevatorCar.safetyGear;",
+          "line": 211
+        },
+        {
+          "requirement": "ElevatorInstallationModel::en81Compliance",
+          "requirement_req_id": "EL-2.5",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "ElevatorInstallationModel::ElevatorSystemContext::elevatorInstallation",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "ElevatorInstallationModel::ElevatorInstallation"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "ElevatorInstallationModel",
+          "source_text": "satisfy en81Compliance by elevatorSystem.elevatorInstallation;",
+          "line": 212
+        }
+      ],
+      "verify": [
+        {
+          "verification_case": "ElevatorInstallationModel::hallCallAssignmentTest",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "ElevatorInstallationModel::hallCallAssignment",
+          "requirement_req_id": "EL-1.1",
+          "requirement_resolved": true,
+          "source_text": "hallCallAssignment;",
+          "line": 220
+        },
+        {
+          "verification_case": "ElevatorInstallationModel::carCallDirectionTest",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "ElevatorInstallationModel::carCallDirection",
+          "requirement_req_id": "EL-1.2",
+          "requirement_resolved": true,
+          "source_text": "carCallDirection;",
+          "line": 229
+        },
+        {
+          "verification_case": "ElevatorInstallationModel::doorObstructionTest",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "ElevatorInstallationModel::doorReopenOnObstruction",
+          "requirement_req_id": "EL-1.3",
+          "requirement_resolved": true,
+          "source_text": "doorReopenOnObstruction;",
+          "line": 238
+        },
+        {
+          "verification_case": "ElevatorInstallationModel::overloadInhibitTest",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "ElevatorInstallationModel::overloadInhibit",
+          "requirement_req_id": "EL-1.4",
+          "requirement_resolved": true,
+          "source_text": "overloadInhibit;",
+          "line": 247
+        },
+        {
+          "verification_case": "ElevatorInstallationModel::fireRecallTest",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "ElevatorInstallationModel::fireRecall",
+          "requirement_req_id": "EL-1.5",
+          "requirement_resolved": true,
+          "source_text": "fireRecall;",
+          "line": 256
+        },
+        {
+          "verification_case": "ElevatorInstallationModel::intercomCallTest",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "ElevatorInstallationModel::emergencyIntercomAccess",
+          "requirement_req_id": "EL-1.6",
+          "requirement_resolved": true,
+          "source_text": "emergencyIntercomAccess;",
+          "line": 265
+        },
+        {
+          "verification_case": "ElevatorInstallationModel::peakWaitingTimeAnalysis",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "ElevatorInstallationModel::peakHallCallWaitingTime",
+          "requirement_req_id": "EL-2.1",
+          "requirement_resolved": true,
+          "source_text": "peakHallCallWaitingTime;",
+          "line": 274
+        },
+        {
+          "verification_case": "ElevatorInstallationModel::levelingAccuracyMeasurement",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "ElevatorInstallationModel::levelingAccuracy",
+          "requirement_req_id": "EL-2.2",
+          "requirement_resolved": true,
+          "source_text": "levelingAccuracy;",
+          "line": 283
+        },
+        {
+          "verification_case": "ElevatorInstallationModel::accelerationMeasurement",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "ElevatorInstallationModel::carAccelerationLimit",
+          "requirement_req_id": "EL-2.3",
+          "requirement_resolved": true,
+          "source_text": "carAccelerationLimit;",
+          "line": 292
+        },
+        {
+          "verification_case": "ElevatorInstallationModel::overspeedTripTest",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "ElevatorInstallationModel::overspeedSafetyGear",
+          "requirement_req_id": "EL-2.4",
+          "requirement_resolved": true,
+          "source_text": "overspeedSafetyGear;",
+          "line": 301
+        },
+        {
+          "verification_case": "ElevatorInstallationModel::en81ComplianceInspection",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "ElevatorInstallationModel::en81Compliance",
+          "requirement_req_id": "EL-2.5",
+          "requirement_resolved": true,
+          "source_text": "en81Compliance;",
+          "line": 310
+        }
+      ]
+    },
+    "exception": null,
+    "elapsed_ms": 510.164739
+  },
+  "initial_validation": {
+    "validator": "sysml-v2-pilot-implementation",
+    "validator_version": "0.64.0",
+    "valid": true,
+    "syntax_ok": true,
+    "diagnostics": [],
+    "model": {
+      "elements": [
+        {
+          "kind": "Package",
+          "name": "ElevatorInstallationModel",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel",
+          "owner": null,
+          "types": [],
+          "line": 1
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "FireSignal",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::FireSignal",
+          "owner": "ElevatorInstallationModel",
+          "types": [],
+          "line": 7
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "CarAssignment",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::CarAssignment",
+          "owner": "ElevatorInstallationModel",
+          "types": [],
+          "line": 8
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "HallCall",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::HallCall",
+          "owner": "ElevatorInstallationModel",
+          "types": [],
+          "line": 9
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "MotionCommand",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::MotionCommand",
+          "owner": "ElevatorInstallationModel",
+          "types": [],
+          "line": 10
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "DoorCommand",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::DoorCommand",
+          "owner": "ElevatorInstallationModel",
+          "types": [],
+          "line": 11
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "LoadStatus",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::LoadStatus",
+          "owner": "ElevatorInstallationModel",
+          "types": [],
+          "line": 12
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "SpeedSignal",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::SpeedSignal",
+          "owner": "ElevatorInstallationModel",
+          "types": [],
+          "line": 13
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "IntercomCall",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::IntercomCall",
+          "owner": "ElevatorInstallationModel",
+          "types": [],
+          "line": 14
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "FireSignalPort",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::FireSignalPort",
+          "owner": "ElevatorInstallationModel",
+          "types": [],
+          "line": 17
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "fireSignal",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::FireSignalPort::fireSignal",
+          "owner": "ElevatorInstallationModel::FireSignalPort",
+          "types": [
+            "ElevatorInstallationModel::FireSignal"
+          ],
+          "line": 18
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "DispatchPort",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::DispatchPort",
+          "owner": "ElevatorInstallationModel",
+          "types": [],
+          "line": 20
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "carAssignment",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::DispatchPort::carAssignment",
+          "owner": "ElevatorInstallationModel::DispatchPort",
+          "types": [
+            "ElevatorInstallationModel::CarAssignment"
+          ],
+          "line": 21
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "HallCallPort",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::HallCallPort",
+          "owner": "ElevatorInstallationModel",
+          "types": [],
+          "line": 23
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "hallCall",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::HallCallPort::hallCall",
+          "owner": "ElevatorInstallationModel::HallCallPort",
+          "types": [
+            "ElevatorInstallationModel::HallCall"
+          ],
+          "line": 24
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "MotionPort",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::MotionPort",
+          "owner": "ElevatorInstallationModel",
+          "types": [],
+          "line": 26
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "motionCommand",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::MotionPort::motionCommand",
+          "owner": "ElevatorInstallationModel::MotionPort",
+          "types": [
+            "ElevatorInstallationModel::MotionCommand"
+          ],
+          "line": 27
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "DoorCommandPort",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::DoorCommandPort",
+          "owner": "ElevatorInstallationModel",
+          "types": [],
+          "line": 29
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "doorCommand",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::DoorCommandPort::doorCommand",
+          "owner": "ElevatorInstallationModel::DoorCommandPort",
+          "types": [
+            "ElevatorInstallationModel::DoorCommand"
+          ],
+          "line": 30
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "LoadStatusPort",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::LoadStatusPort",
+          "owner": "ElevatorInstallationModel",
+          "types": [],
+          "line": 32
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "loadStatus",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::LoadStatusPort::loadStatus",
+          "owner": "ElevatorInstallationModel::LoadStatusPort",
+          "types": [
+            "ElevatorInstallationModel::LoadStatus"
+          ],
+          "line": 33
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "SpeedPort",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::SpeedPort",
+          "owner": "ElevatorInstallationModel",
+          "types": [],
+          "line": 35
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "speedSignal",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::SpeedPort::speedSignal",
+          "owner": "ElevatorInstallationModel::SpeedPort",
+          "types": [
+            "ElevatorInstallationModel::SpeedSignal"
+          ],
+          "line": 36
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "IntercomPort",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::IntercomPort",
+          "owner": "ElevatorInstallationModel",
+          "types": [],
+          "line": 38
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "intercomCall",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::IntercomPort::intercomCall",
+          "owner": "ElevatorInstallationModel::IntercomPort",
+          "types": [
+            "ElevatorInstallationModel::IntercomCall"
+          ],
+          "line": 39
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "ElevatorGroupController",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::ElevatorGroupController",
+          "owner": "ElevatorInstallationModel",
+          "types": [],
+          "line": 43
+        },
+        {
+          "kind": "PortUsage",
+          "name": "fireRecallPort",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::ElevatorGroupController::fireRecallPort",
+          "owner": "ElevatorInstallationModel::ElevatorGroupController",
+          "types": [
+            "ElevatorInstallationModel::FireSignalPort::'~FireSignalPort'"
+          ],
+          "line": 44
+        },
+        {
+          "kind": "PortUsage",
+          "name": "dispatchPort",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::ElevatorGroupController::dispatchPort",
+          "owner": "ElevatorInstallationModel::ElevatorGroupController",
+          "types": [
+            "ElevatorInstallationModel::DispatchPort"
+          ],
+          "line": 45
+        },
+        {
+          "kind": "PortUsage",
+          "name": "hallCallPort",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::ElevatorGroupController::hallCallPort",
+          "owner": "ElevatorInstallationModel::ElevatorGroupController",
+          "types": [
+            "ElevatorInstallationModel::HallCallPort::'~HallCallPort'"
+          ],
+          "line": 46
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "waitingTimeLimit",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::ElevatorGroupController::waitingTimeLimit",
+          "owner": "ElevatorInstallationModel::ElevatorGroupController",
+          "types": [
+            "ISQBase::DurationValue"
+          ],
+          "line": 48
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "averageWaitingTime",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::ElevatorGroupController::averageWaitingTime",
+          "owner": "ElevatorInstallationModel::ElevatorGroupController",
+          "types": [
+            "ISQBase::DurationValue"
+          ],
+          "line": 49
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "CarController",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::CarController",
+          "owner": "ElevatorInstallationModel",
+          "types": [],
+          "line": 52
+        },
+        {
+          "kind": "PortUsage",
+          "name": "dispatchPort",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::CarController::dispatchPort",
+          "owner": "ElevatorInstallationModel::CarController",
+          "types": [
+            "ElevatorInstallationModel::DispatchPort::'~DispatchPort'"
+          ],
+          "line": 53
+        },
+        {
+          "kind": "PortUsage",
+          "name": "motionPort",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::CarController::motionPort",
+          "owner": "ElevatorInstallationModel::CarController",
+          "types": [
+            "ElevatorInstallationModel::MotionPort"
+          ],
+          "line": 54
+        },
+        {
+          "kind": "PortUsage",
+          "name": "doorCommandPort",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::CarController::doorCommandPort",
+          "owner": "ElevatorInstallationModel::CarController",
+          "types": [
+            "ElevatorInstallationModel::DoorCommandPort"
+          ],
+          "line": 55
+        },
+        {
+          "kind": "PortUsage",
+          "name": "loadStatusPort",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::CarController::loadStatusPort",
+          "owner": "ElevatorInstallationModel::CarController",
+          "types": [
+            "ElevatorInstallationModel::LoadStatusPort::'~LoadStatusPort'"
+          ],
+          "line": 56
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "DriveSystem",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::DriveSystem",
+          "owner": "ElevatorInstallationModel",
+          "types": [],
+          "line": 59
+        },
+        {
+          "kind": "PortUsage",
+          "name": "motionPort",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::DriveSystem::motionPort",
+          "owner": "ElevatorInstallationModel::DriveSystem",
+          "types": [
+            "ElevatorInstallationModel::MotionPort::'~MotionPort'"
+          ],
+          "line": 60
+        },
+        {
+          "kind": "PortUsage",
+          "name": "speedPort",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::DriveSystem::speedPort",
+          "owner": "ElevatorInstallationModel::DriveSystem",
+          "types": [
+            "ElevatorInstallationModel::SpeedPort"
+          ],
+          "line": 61
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "levelingTolerance",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::DriveSystem::levelingTolerance",
+          "owner": "ElevatorInstallationModel::DriveSystem",
+          "types": [
+            "ISQBase::LengthValue"
+          ],
+          "line": 63
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "levelingDeviation",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::DriveSystem::levelingDeviation",
+          "owner": "ElevatorInstallationModel::DriveSystem",
+          "types": [
+            "ISQBase::LengthValue"
+          ],
+          "line": 64
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "maxAcceleration",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::DriveSystem::maxAcceleration",
+          "owner": "ElevatorInstallationModel::DriveSystem",
+          "types": [
+            "ScalarValues::Real"
+          ],
+          "line": 66
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "carAcceleration",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::DriveSystem::carAcceleration",
+          "owner": "ElevatorInstallationModel::DriveSystem",
+          "types": [
+            "ScalarValues::Real"
+          ],
+          "line": 67
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "DoorSystem",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::DoorSystem",
+          "owner": "ElevatorInstallationModel",
+          "types": [],
+          "line": 70
+        },
+        {
+          "kind": "PortUsage",
+          "name": "doorCommandPort",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::DoorSystem::doorCommandPort",
+          "owner": "ElevatorInstallationModel::DoorSystem",
+          "types": [
+            "ElevatorInstallationModel::DoorCommandPort::'~DoorCommandPort'"
+          ],
+          "line": 71
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "LoadMonitor",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::LoadMonitor",
+          "owner": "ElevatorInstallationModel",
+          "types": [],
+          "line": 74
+        },
+        {
+          "kind": "PortUsage",
+          "name": "loadStatusPort",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::LoadMonitor::loadStatusPort",
+          "owner": "ElevatorInstallationModel::LoadMonitor",
+          "types": [
+            "ElevatorInstallationModel::LoadStatusPort"
+          ],
+          "line": 75
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "overloadThreshold",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::LoadMonitor::overloadThreshold",
+          "owner": "ElevatorInstallationModel::LoadMonitor",
+          "types": [
+            "ScalarValues::Real"
+          ],
+          "line": 78
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "carLoadPercent",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::LoadMonitor::carLoadPercent",
+          "owner": "ElevatorInstallationModel::LoadMonitor",
+          "types": [
+            "ScalarValues::Real"
+          ],
+          "line": 79
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "overloadIndicated",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::LoadMonitor::overloadIndicated",
+          "owner": "ElevatorInstallationModel::LoadMonitor",
+          "types": [
+            "ScalarValues::Boolean"
+          ],
+          "line": 80
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "SafetyGear",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::SafetyGear",
+          "owner": "ElevatorInstallationModel",
+          "types": [],
+          "line": 83
+        },
+        {
+          "kind": "PortUsage",
+          "name": "speedPort",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::SafetyGear::speedPort",
+          "owner": "ElevatorInstallationModel::SafetyGear",
+          "types": [
+            "ElevatorInstallationModel::SpeedPort::'~SpeedPort'"
+          ],
+          "line": 84
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "overspeedTripThreshold",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::SafetyGear::overspeedTripThreshold",
+          "owner": "ElevatorInstallationModel::SafetyGear",
+          "types": [
+            "ScalarValues::Real"
+          ],
+          "line": 86
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "carSpeedPercent",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::SafetyGear::carSpeedPercent",
+          "owner": "ElevatorInstallationModel::SafetyGear",
+          "types": [
+            "ScalarValues::Real"
+          ],
+          "line": 87
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "gearEngaged",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::SafetyGear::gearEngaged",
+          "owner": "ElevatorInstallationModel::SafetyGear",
+          "types": [
+            "ScalarValues::Boolean"
+          ],
+          "line": 88
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "EmergencyIntercom",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::EmergencyIntercom",
+          "owner": "ElevatorInstallationModel",
+          "types": [],
+          "line": 91
+        },
+        {
+          "kind": "PortUsage",
+          "name": "intercomPort",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::EmergencyIntercom::intercomPort",
+          "owner": "ElevatorInstallationModel::EmergencyIntercom",
+          "types": [
+            "ElevatorInstallationModel::IntercomPort"
+          ],
+          "line": 92
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "ElevatorCar",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::ElevatorCar",
+          "owner": "ElevatorInstallationModel",
+          "types": [],
+          "line": 95
+        },
+        {
+          "kind": "PartUsage",
+          "name": "carController",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::ElevatorCar::carController",
+          "owner": "ElevatorInstallationModel::ElevatorCar",
+          "types": [
+            "ElevatorInstallationModel::CarController"
+          ],
+          "line": 96
+        },
+        {
+          "kind": "PartUsage",
+          "name": "driveSystem",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::ElevatorCar::driveSystem",
+          "owner": "ElevatorInstallationModel::ElevatorCar",
+          "types": [
+            "ElevatorInstallationModel::DriveSystem"
+          ],
+          "line": 97
+        },
+        {
+          "kind": "PartUsage",
+          "name": "doorSystem",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::ElevatorCar::doorSystem",
+          "owner": "ElevatorInstallationModel::ElevatorCar",
+          "types": [
+            "ElevatorInstallationModel::DoorSystem"
+          ],
+          "line": 98
+        },
+        {
+          "kind": "PartUsage",
+          "name": "loadMonitor",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::ElevatorCar::loadMonitor",
+          "owner": "ElevatorInstallationModel::ElevatorCar",
+          "types": [
+            "ElevatorInstallationModel::LoadMonitor"
+          ],
+          "line": 99
+        },
+        {
+          "kind": "PartUsage",
+          "name": "safetyGear",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::ElevatorCar::safetyGear",
+          "owner": "ElevatorInstallationModel::ElevatorCar",
+          "types": [
+            "ElevatorInstallationModel::SafetyGear"
+          ],
+          "line": 100
+        },
+        {
+          "kind": "PartUsage",
+          "name": "emergencyIntercom",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::ElevatorCar::emergencyIntercom",
+          "owner": "ElevatorInstallationModel::ElevatorCar",
+          "types": [
+            "ElevatorInstallationModel::EmergencyIntercom"
+          ],
+          "line": 101
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "ElevatorInstallationModel::ElevatorCar",
+          "types": [],
+          "line": 103
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "ElevatorInstallationModel::ElevatorCar",
+          "types": [],
+          "line": 104
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "ElevatorInstallationModel::ElevatorCar",
+          "types": [],
+          "line": 105
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "ElevatorInstallationModel::ElevatorCar",
+          "types": [],
+          "line": 106
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "ElevatorInstallation",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::ElevatorInstallation",
+          "owner": "ElevatorInstallationModel",
+          "types": [],
+          "line": 109
+        },
+        {
+          "kind": "PartUsage",
+          "name": "elevatorGroupController",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::ElevatorInstallation::elevatorGroupController",
+          "owner": "ElevatorInstallationModel::ElevatorInstallation",
+          "types": [
+            "ElevatorInstallationModel::ElevatorGroupController"
+          ],
+          "line": 110
+        },
+        {
+          "kind": "PartUsage",
+          "name": "elevatorCar",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::ElevatorInstallation::elevatorCar",
+          "owner": "ElevatorInstallationModel::ElevatorInstallation",
+          "types": [
+            "ElevatorInstallationModel::ElevatorCar"
+          ],
+          "line": 112
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "ElevatorInstallationModel::ElevatorInstallation",
+          "types": [],
+          "line": 114
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "FireAlarmSystem",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::FireAlarmSystem",
+          "owner": "ElevatorInstallationModel",
+          "types": [],
+          "line": 117
+        },
+        {
+          "kind": "PortUsage",
+          "name": "fireSignalPort",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::FireAlarmSystem::fireSignalPort",
+          "owner": "ElevatorInstallationModel::FireAlarmSystem",
+          "types": [
+            "ElevatorInstallationModel::FireSignalPort"
+          ],
+          "line": 118
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "ServiceCentre",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::ServiceCentre",
+          "owner": "ElevatorInstallationModel",
+          "types": [],
+          "line": 121
+        },
+        {
+          "kind": "PortUsage",
+          "name": "intercomPort",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::ServiceCentre::intercomPort",
+          "owner": "ElevatorInstallationModel::ServiceCentre",
+          "types": [
+            "ElevatorInstallationModel::IntercomPort"
+          ],
+          "line": 122
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "ElevatorSystemContext",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::ElevatorSystemContext",
+          "owner": "ElevatorInstallationModel",
+          "types": [],
+          "line": 125
+        },
+        {
+          "kind": "PartUsage",
+          "name": "elevatorInstallation",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::ElevatorSystemContext::elevatorInstallation",
+          "owner": "ElevatorInstallationModel::ElevatorSystemContext",
+          "types": [
+            "ElevatorInstallationModel::ElevatorInstallation"
+          ],
+          "line": 126
+        },
+        {
+          "kind": "PartUsage",
+          "name": "fireAlarmSystem",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::ElevatorSystemContext::fireAlarmSystem",
+          "owner": "ElevatorInstallationModel::ElevatorSystemContext",
+          "types": [
+            "ElevatorInstallationModel::FireAlarmSystem"
+          ],
+          "line": 127
+        },
+        {
+          "kind": "PartUsage",
+          "name": "serviceCentre",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::ElevatorSystemContext::serviceCentre",
+          "owner": "ElevatorInstallationModel::ElevatorSystemContext",
+          "types": [
+            "ElevatorInstallationModel::ServiceCentre"
+          ],
+          "line": 128
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "ElevatorInstallationModel::ElevatorSystemContext",
+          "types": [],
+          "line": 130
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "ElevatorInstallationModel::ElevatorSystemContext",
+          "types": [],
+          "line": 131
+        },
+        {
+          "kind": "PartUsage",
+          "name": "elevatorSystem",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::elevatorSystem",
+          "owner": "ElevatorInstallationModel",
+          "types": [
+            "ElevatorInstallationModel::ElevatorSystemContext"
+          ],
+          "line": 134
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "hallCallAssignment",
+          "short_name": "EL-1.1",
+          "qualified_name": "ElevatorInstallationModel::hallCallAssignment",
+          "owner": "ElevatorInstallationModel",
+          "types": [],
+          "line": 137
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "carCallDirection",
+          "short_name": "EL-1.2",
+          "qualified_name": "ElevatorInstallationModel::carCallDirection",
+          "owner": "ElevatorInstallationModel",
+          "types": [],
+          "line": 141
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "doorReopenOnObstruction",
+          "short_name": "EL-1.3",
+          "qualified_name": "ElevatorInstallationModel::doorReopenOnObstruction",
+          "owner": "ElevatorInstallationModel",
+          "types": [],
+          "line": 145
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "overloadInhibit",
+          "short_name": "EL-1.4",
+          "qualified_name": "ElevatorInstallationModel::overloadInhibit",
+          "owner": "ElevatorInstallationModel",
+          "types": [],
+          "line": 149
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "ElevatorInstallationModel::overloadInhibit",
+          "types": [],
+          "line": 152
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "fireRecall",
+          "short_name": "EL-1.5",
+          "qualified_name": "ElevatorInstallationModel::fireRecall",
+          "owner": "ElevatorInstallationModel",
+          "types": [],
+          "line": 157
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "emergencyIntercomAccess",
+          "short_name": "EL-1.6",
+          "qualified_name": "ElevatorInstallationModel::emergencyIntercomAccess",
+          "owner": "ElevatorInstallationModel",
+          "types": [],
+          "line": 161
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "peakHallCallWaitingTime",
+          "short_name": "EL-2.1",
+          "qualified_name": "ElevatorInstallationModel::peakHallCallWaitingTime",
+          "owner": "ElevatorInstallationModel",
+          "types": [],
+          "line": 165
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "ElevatorInstallationModel::peakHallCallWaitingTime",
+          "types": [],
+          "line": 168
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "levelingAccuracy",
+          "short_name": "EL-2.2",
+          "qualified_name": "ElevatorInstallationModel::levelingAccuracy",
+          "owner": "ElevatorInstallationModel",
+          "types": [],
+          "line": 173
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "ElevatorInstallationModel::levelingAccuracy",
+          "types": [],
+          "line": 176
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "carAccelerationLimit",
+          "short_name": "EL-2.3",
+          "qualified_name": "ElevatorInstallationModel::carAccelerationLimit",
+          "owner": "ElevatorInstallationModel",
+          "types": [],
+          "line": 181
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "ElevatorInstallationModel::carAccelerationLimit",
+          "types": [],
+          "line": 184
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "overspeedSafetyGear",
+          "short_name": "EL-2.4",
+          "qualified_name": "ElevatorInstallationModel::overspeedSafetyGear",
+          "owner": "ElevatorInstallationModel",
+          "types": [],
+          "line": 189
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "ElevatorInstallationModel::overspeedSafetyGear",
+          "types": [],
+          "line": 192
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "en81Compliance",
+          "short_name": "EL-2.5",
+          "qualified_name": "ElevatorInstallationModel::en81Compliance",
+          "owner": "ElevatorInstallationModel",
+          "types": [],
+          "line": 197
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "hallCallAssignmentTest",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::hallCallAssignmentTest",
+          "owner": "ElevatorInstallationModel",
+          "types": [],
+          "line": 216
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::hallCallAssignmentTest::obj",
+          "owner": "ElevatorInstallationModel::hallCallAssignmentTest",
+          "types": [],
+          "line": 219
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "carCallDirectionTest",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::carCallDirectionTest",
+          "owner": "ElevatorInstallationModel",
+          "types": [],
+          "line": 225
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::carCallDirectionTest::obj",
+          "owner": "ElevatorInstallationModel::carCallDirectionTest",
+          "types": [],
+          "line": 228
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "doorObstructionTest",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::doorObstructionTest",
+          "owner": "ElevatorInstallationModel",
+          "types": [],
+          "line": 234
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::doorObstructionTest::obj",
+          "owner": "ElevatorInstallationModel::doorObstructionTest",
+          "types": [],
+          "line": 237
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "overloadInhibitTest",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::overloadInhibitTest",
+          "owner": "ElevatorInstallationModel",
+          "types": [],
+          "line": 243
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::overloadInhibitTest::obj",
+          "owner": "ElevatorInstallationModel::overloadInhibitTest",
+          "types": [],
+          "line": 246
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "fireRecallTest",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::fireRecallTest",
+          "owner": "ElevatorInstallationModel",
+          "types": [],
+          "line": 252
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::fireRecallTest::obj",
+          "owner": "ElevatorInstallationModel::fireRecallTest",
+          "types": [],
+          "line": 255
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "intercomCallTest",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::intercomCallTest",
+          "owner": "ElevatorInstallationModel",
+          "types": [],
+          "line": 261
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::intercomCallTest::obj",
+          "owner": "ElevatorInstallationModel::intercomCallTest",
+          "types": [],
+          "line": 264
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "peakWaitingTimeAnalysis",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::peakWaitingTimeAnalysis",
+          "owner": "ElevatorInstallationModel",
+          "types": [],
+          "line": 270
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::peakWaitingTimeAnalysis::obj",
+          "owner": "ElevatorInstallationModel::peakWaitingTimeAnalysis",
+          "types": [],
+          "line": 273
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "levelingAccuracyMeasurement",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::levelingAccuracyMeasurement",
+          "owner": "ElevatorInstallationModel",
+          "types": [],
+          "line": 279
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::levelingAccuracyMeasurement::obj",
+          "owner": "ElevatorInstallationModel::levelingAccuracyMeasurement",
+          "types": [],
+          "line": 282
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "accelerationMeasurement",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::accelerationMeasurement",
+          "owner": "ElevatorInstallationModel",
+          "types": [],
+          "line": 288
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::accelerationMeasurement::obj",
+          "owner": "ElevatorInstallationModel::accelerationMeasurement",
+          "types": [],
+          "line": 291
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "overspeedTripTest",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::overspeedTripTest",
+          "owner": "ElevatorInstallationModel",
+          "types": [],
+          "line": 297
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::overspeedTripTest::obj",
+          "owner": "ElevatorInstallationModel::overspeedTripTest",
+          "types": [],
+          "line": 300
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "en81ComplianceInspection",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::en81ComplianceInspection",
+          "owner": "ElevatorInstallationModel",
+          "types": [],
+          "line": 306
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "ElevatorInstallationModel::en81ComplianceInspection::obj",
+          "owner": "ElevatorInstallationModel::en81ComplianceInspection",
+          "types": [],
+          "line": 309
+        }
+      ],
+      "requirements": [
+        {
+          "role": "usage",
+          "name": "hallCallAssignment",
+          "short_name": "EL-1.1",
+          "qualified_name": "ElevatorInstallationModel::hallCallAssignment",
+          "req_id": "EL-1.1",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The group controller shall assign each hall call to the elevator with the shortest estimated arrival time. "
+          ],
+          "line": 137
+        },
+        {
+          "role": "usage",
+          "name": "carCallDirection",
+          "short_name": "EL-1.2",
+          "qualified_name": "ElevatorInstallationModel::carCallDirection",
+          "req_id": "EL-1.2",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The elevator shall serve all registered car calls in its current direction of travel before reversing. "
+          ],
+          "line": 141
+        },
+        {
+          "role": "usage",
+          "name": "doorReopenOnObstruction",
+          "short_name": "EL-1.3",
+          "qualified_name": "ElevatorInstallationModel::doorReopenOnObstruction",
+          "req_id": "EL-1.3",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The doors shall reopen when an obstruction is detected while closing. "
+          ],
+          "line": 145
+        },
+        {
+          "role": "usage",
+          "name": "overloadInhibit",
+          "short_name": "EL-1.4",
+          "qualified_name": "ElevatorInstallationModel::overloadInhibit",
+          "req_id": "EL-1.4",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The elevator shall not depart and shall indicate overload when the car load exceeds 110 % of rated load. "
+          ],
+          "line": 149
+        },
+        {
+          "role": "usage",
+          "name": "fireRecall",
+          "short_name": "EL-1.5",
+          "qualified_name": "ElevatorInstallationModel::fireRecall",
+          "req_id": "EL-1.5",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "On receipt of the fire signal, all elevators shall travel to the ground floor and park with doors open. "
+          ],
+          "line": 157
+        },
+        {
+          "role": "usage",
+          "name": "emergencyIntercomAccess",
+          "short_name": "EL-1.6",
+          "qualified_name": "ElevatorInstallationModel::emergencyIntercomAccess",
+          "req_id": "EL-1.6",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "Passengers shall be able to contact the 24-hour service centre via the emergency intercom in the car. "
+          ],
+          "line": 161
+        },
+        {
+          "role": "usage",
+          "name": "peakHallCallWaitingTime",
+          "short_name": "EL-2.1",
+          "qualified_name": "ElevatorInstallationModel::peakHallCallWaitingTime",
+          "req_id": "EL-2.1",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The average waiting time for hall calls shall not exceed 30 seconds during peak traffic. "
+          ],
+          "line": 165
+        },
+        {
+          "role": "usage",
+          "name": "levelingAccuracy",
+          "short_name": "EL-2.2",
+          "qualified_name": "ElevatorInstallationModel::levelingAccuracy",
+          "req_id": "EL-2.2",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The car shall stop level with the landing within ±5 mm. "
+          ],
+          "line": 173
+        },
+        {
+          "role": "usage",
+          "name": "carAccelerationLimit",
+          "short_name": "EL-2.3",
+          "qualified_name": "ElevatorInstallationModel::carAccelerationLimit",
+          "req_id": "EL-2.3",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "Car acceleration shall not exceed 1.0 m/s² to ensure passenger comfort. "
+          ],
+          "line": 181
+        },
+        {
+          "role": "usage",
+          "name": "overspeedSafetyGear",
+          "short_name": "EL-2.4",
+          "qualified_name": "ElevatorInstallationModel::overspeedSafetyGear",
+          "req_id": "EL-2.4",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The safety gear shall engage when the car speed exceeds 115 % of rated speed. "
+          ],
+          "line": 189
+        },
+        {
+          "role": "usage",
+          "name": "en81Compliance",
+          "short_name": "EL-2.5",
+          "qualified_name": "ElevatorInstallationModel::en81Compliance",
+          "req_id": "EL-2.5",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The installation shall comply with EN 81-20. "
+          ],
+          "line": 197
+        }
+      ],
+      "satisfy": [
+        {
+          "requirement": "ElevatorInstallationModel::hallCallAssignment",
+          "requirement_req_id": "EL-1.1",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "ElevatorInstallationModel::ElevatorInstallation::elevatorGroupController",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "ElevatorInstallationModel::ElevatorGroupController"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "ElevatorInstallationModel",
+          "source_text": "satisfy hallCallAssignment by elevatorSystem.elevatorInstallation.elevatorGroupController;",
+          "line": 202
+        },
+        {
+          "requirement": "ElevatorInstallationModel::carCallDirection",
+          "requirement_req_id": "EL-1.2",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "ElevatorInstallationModel::ElevatorCar::carController",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "ElevatorInstallationModel::CarController"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "ElevatorInstallationModel",
+          "source_text": "satisfy carCallDirection by elevatorSystem.elevatorInstallation.elevatorCar.carController;",
+          "line": 203
+        },
+        {
+          "requirement": "ElevatorInstallationModel::doorReopenOnObstruction",
+          "requirement_req_id": "EL-1.3",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "ElevatorInstallationModel::ElevatorCar::doorSystem",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "ElevatorInstallationModel::DoorSystem"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "ElevatorInstallationModel",
+          "source_text": "satisfy doorReopenOnObstruction by elevatorSystem.elevatorInstallation.elevatorCar.doorSystem;",
+          "line": 204
+        },
+        {
+          "requirement": "ElevatorInstallationModel::overloadInhibit",
+          "requirement_req_id": "EL-1.4",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "ElevatorInstallationModel::ElevatorCar::loadMonitor",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "ElevatorInstallationModel::LoadMonitor"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "ElevatorInstallationModel",
+          "source_text": "satisfy overloadInhibit by elevatorSystem.elevatorInstallation.elevatorCar.loadMonitor;",
+          "line": 205
+        },
+        {
+          "requirement": "ElevatorInstallationModel::fireRecall",
+          "requirement_req_id": "EL-1.5",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "ElevatorInstallationModel::ElevatorInstallation::elevatorGroupController",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "ElevatorInstallationModel::ElevatorGroupController"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "ElevatorInstallationModel",
+          "source_text": "satisfy fireRecall by elevatorSystem.elevatorInstallation.elevatorGroupController;",
+          "line": 206
+        },
+        {
+          "requirement": "ElevatorInstallationModel::emergencyIntercomAccess",
+          "requirement_req_id": "EL-1.6",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "ElevatorInstallationModel::ElevatorCar::emergencyIntercom",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "ElevatorInstallationModel::EmergencyIntercom"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "ElevatorInstallationModel",
+          "source_text": "satisfy emergencyIntercomAccess by elevatorSystem.elevatorInstallation.elevatorCar.emergencyIntercom;",
+          "line": 207
+        },
+        {
+          "requirement": "ElevatorInstallationModel::peakHallCallWaitingTime",
+          "requirement_req_id": "EL-2.1",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "ElevatorInstallationModel::ElevatorInstallation::elevatorGroupController",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "ElevatorInstallationModel::ElevatorGroupController"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "ElevatorInstallationModel",
+          "source_text": "satisfy peakHallCallWaitingTime by elevatorSystem.elevatorInstallation.elevatorGroupController;",
+          "line": 208
+        },
+        {
+          "requirement": "ElevatorInstallationModel::levelingAccuracy",
+          "requirement_req_id": "EL-2.2",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "ElevatorInstallationModel::ElevatorCar::driveSystem",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "ElevatorInstallationModel::DriveSystem"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "ElevatorInstallationModel",
+          "source_text": "satisfy levelingAccuracy by elevatorSystem.elevatorInstallation.elevatorCar.driveSystem;",
+          "line": 209
+        },
+        {
+          "requirement": "ElevatorInstallationModel::carAccelerationLimit",
+          "requirement_req_id": "EL-2.3",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "ElevatorInstallationModel::ElevatorCar::driveSystem",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "ElevatorInstallationModel::DriveSystem"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "ElevatorInstallationModel",
+          "source_text": "satisfy carAccelerationLimit by elevatorSystem.elevatorInstallation.elevatorCar.driveSystem;",
+          "line": 210
+        },
+        {
+          "requirement": "ElevatorInstallationModel::overspeedSafetyGear",
+          "requirement_req_id": "EL-2.4",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "ElevatorInstallationModel::ElevatorCar::safetyGear",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "ElevatorInstallationModel::SafetyGear"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "ElevatorInstallationModel",
+          "source_text": "satisfy overspeedSafetyGear by elevatorSystem.elevatorInstallation.elevatorCar.safetyGear;",
+          "line": 211
+        },
+        {
+          "requirement": "ElevatorInstallationModel::en81Compliance",
+          "requirement_req_id": "EL-2.5",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "ElevatorInstallationModel::ElevatorSystemContext::elevatorInstallation",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "ElevatorInstallationModel::ElevatorInstallation"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "ElevatorInstallationModel",
+          "source_text": "satisfy en81Compliance by elevatorSystem.elevatorInstallation;",
+          "line": 212
+        }
+      ],
+      "verify": [
+        {
+          "verification_case": "ElevatorInstallationModel::hallCallAssignmentTest",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "ElevatorInstallationModel::hallCallAssignment",
+          "requirement_req_id": "EL-1.1",
+          "requirement_resolved": true,
+          "source_text": "hallCallAssignment;",
+          "line": 220
+        },
+        {
+          "verification_case": "ElevatorInstallationModel::carCallDirectionTest",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "ElevatorInstallationModel::carCallDirection",
+          "requirement_req_id": "EL-1.2",
+          "requirement_resolved": true,
+          "source_text": "carCallDirection;",
+          "line": 229
+        },
+        {
+          "verification_case": "ElevatorInstallationModel::doorObstructionTest",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "ElevatorInstallationModel::doorReopenOnObstruction",
+          "requirement_req_id": "EL-1.3",
+          "requirement_resolved": true,
+          "source_text": "doorReopenOnObstruction;",
+          "line": 238
+        },
+        {
+          "verification_case": "ElevatorInstallationModel::overloadInhibitTest",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "ElevatorInstallationModel::overloadInhibit",
+          "requirement_req_id": "EL-1.4",
+          "requirement_resolved": true,
+          "source_text": "overloadInhibit;",
+          "line": 247
+        },
+        {
+          "verification_case": "ElevatorInstallationModel::fireRecallTest",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "ElevatorInstallationModel::fireRecall",
+          "requirement_req_id": "EL-1.5",
+          "requirement_resolved": true,
+          "source_text": "fireRecall;",
+          "line": 256
+        },
+        {
+          "verification_case": "ElevatorInstallationModel::intercomCallTest",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "ElevatorInstallationModel::emergencyIntercomAccess",
+          "requirement_req_id": "EL-1.6",
+          "requirement_resolved": true,
+          "source_text": "emergencyIntercomAccess;",
+          "line": 265
+        },
+        {
+          "verification_case": "ElevatorInstallationModel::peakWaitingTimeAnalysis",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "ElevatorInstallationModel::peakHallCallWaitingTime",
+          "requirement_req_id": "EL-2.1",
+          "requirement_resolved": true,
+          "source_text": "peakHallCallWaitingTime;",
+          "line": 274
+        },
+        {
+          "verification_case": "ElevatorInstallationModel::levelingAccuracyMeasurement",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "ElevatorInstallationModel::levelingAccuracy",
+          "requirement_req_id": "EL-2.2",
+          "requirement_resolved": true,
+          "source_text": "levelingAccuracy;",
+          "line": 283
+        },
+        {
+          "verification_case": "ElevatorInstallationModel::accelerationMeasurement",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "ElevatorInstallationModel::carAccelerationLimit",
+          "requirement_req_id": "EL-2.3",
+          "requirement_resolved": true,
+          "source_text": "carAccelerationLimit;",
+          "line": 292
+        },
+        {
+          "verification_case": "ElevatorInstallationModel::overspeedTripTest",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "ElevatorInstallationModel::overspeedSafetyGear",
+          "requirement_req_id": "EL-2.4",
+          "requirement_resolved": true,
+          "source_text": "overspeedSafetyGear;",
+          "line": 301
+        },
+        {
+          "verification_case": "ElevatorInstallationModel::en81ComplianceInspection",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "ElevatorInstallationModel::en81Compliance",
+          "requirement_req_id": "EL-2.5",
+          "requirement_resolved": true,
+          "source_text": "en81Compliance;",
+          "line": 310
+        }
+      ]
+    },
+    "exception": null,
+    "elapsed_ms": 510.164739
+  },
+  "repair_attempts": [
+    {
+      "iteration": 0,
+      "model_path": "results/runs/haiku-5.5/elevator_control/rep1/agentic/models/model_v0.sysml",
+      "diagnostics_path": "results/runs/haiku-5.5/elevator_control/rep1/agentic/models/model_v0.diagnostics.json",
+      "valid": true,
+      "error_count": 0,
+      "error_signatures": [],
+      "unchanged_from_previous": false,
+      "lost_requirement_ids": [],
+      "note": null
+    }
+  ],
+  "repair_count": 0,
+  "repair_stop_reason": "valid",
+  "traceability": {
+    "analysis_basis": "parser_semantic_model",
+    "rows": [
+      {
+        "requirement_id": "EL-1.1",
+        "requirement_text": "The group controller shall assign each hall call to the elevator with the shortest estimated arrival time.",
+        "classification": "functional",
+        "model_element": "hallCallAssignment",
+        "satisfied_by": [
+          "ElevatorInstallation::elevatorGroupController"
+        ],
+        "verified_by": [
+          "hallCallAssignmentTest"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "EL-1.2",
+        "requirement_text": "The elevator shall serve all registered car calls in its current direction of travel before reversing.",
+        "classification": "functional",
+        "model_element": "carCallDirection",
+        "satisfied_by": [
+          "ElevatorCar::carController"
+        ],
+        "verified_by": [
+          "carCallDirectionTest"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "EL-1.3",
+        "requirement_text": "The door system shall reopen the doors when an obstruction is detected while the doors are closing.",
+        "classification": "functional",
+        "model_element": "doorReopenOnObstruction",
+        "satisfied_by": [
+          "ElevatorCar::doorSystem"
+        ],
+        "verified_by": [
+          "doorObstructionTest"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "EL-1.4",
+        "requirement_text": "The elevator shall not depart and shall indicate overload when the car load exceeds 110 % of rated load.",
+        "classification": "functional",
+        "model_element": "overloadInhibit",
+        "satisfied_by": [
+          "ElevatorCar::loadMonitor"
+        ],
+        "verified_by": [
+          "overloadInhibitTest"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "EL-1.5",
+        "requirement_text": "On receipt of the fire signal, the elevator group control system shall cause all elevators to travel to the ground floor and park with doors open.",
+        "classification": "functional",
+        "model_element": "fireRecall",
+        "satisfied_by": [
+          "ElevatorInstallation::elevatorGroupController"
+        ],
+        "verified_by": [
+          "fireRecallTest"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "EL-1.6",
+        "requirement_text": "The elevator car shall provide an emergency intercom through which passengers can contact the 24-hour service centre.",
+        "classification": "functional",
+        "model_element": "emergencyIntercomAccess",
+        "satisfied_by": [
+          "ElevatorCar::emergencyIntercom"
+        ],
+        "verified_by": [
+          "intercomCallTest"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "EL-2.1",
+        "requirement_text": "The average waiting time for hall calls shall not exceed 30 seconds during peak traffic.",
+        "classification": "non-functional (performance)",
+        "model_element": "peakHallCallWaitingTime",
+        "satisfied_by": [
+          "ElevatorInstallation::elevatorGroupController"
+        ],
+        "verified_by": [
+          "peakWaitingTimeAnalysis"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "EL-2.2",
+        "requirement_text": "The car shall stop level with the landing within ±5 mm.",
+        "classification": "non-functional (performance)",
+        "model_element": "levelingAccuracy",
+        "satisfied_by": [
+          "ElevatorCar::driveSystem"
+        ],
+        "verified_by": [
+          "levelingAccuracyMeasurement"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "EL-2.3",
+        "requirement_text": "Car acceleration shall not exceed 1.0 m/s².",
+        "classification": "non-functional (other)",
+        "model_element": "carAccelerationLimit",
+        "satisfied_by": [
+          "ElevatorCar::driveSystem"
+        ],
+        "verified_by": [
+          "accelerationMeasurement"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "EL-2.4",
+        "requirement_text": "The safety gear shall engage when the car speed exceeds 115 % of rated speed.",
+        "classification": "non-functional (safety)",
+        "model_element": "overspeedSafetyGear",
+        "satisfied_by": [
+          "ElevatorCar::safetyGear"
+        ],
+        "verified_by": [
+          "overspeedTripTest"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "EL-2.5",
+        "requirement_text": "The installation shall comply with EN 81-20.",
+        "classification": "non-functional (compliance)",
+        "model_element": "en81Compliance",
+        "satisfied_by": [
+          "ElevatorSystemContext::elevatorInstallation"
+        ],
+        "verified_by": [
+          "en81ComplianceInspection"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      }
+    ],
+    "issues": [],
+    "satisfaction_coverage": 1.0,
+    "verification_coverage": 1.0,
+    "requirement_element_coverage": 1.0,
+    "n_requirements": 11,
+    "note": "Coverage measures the *existence* of well-formed, resolved links in the parsed model. It does not establish that a link is semantically correct, and a modeled verification case does not mean the real system has passed verification."
+  },
+  "llm_calls": [
+    {
+      "stage": "extract",
+      "provider": "claude-cli",
+      "model": "claude-haiku-5-5",
+      "input_tokens": 2,
+      "output_tokens": 6987,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 2472,
+      "cost_usd": 0.0039881000000000005,
+      "latency_s": 29.438,
+      "prompt_path": "results/runs/haiku-5.5/elevator_control/rep1/agentic/llm/01_extract.prompt.md",
+      "response_path": "results/runs/haiku-5.5/elevator_control/rep1/agentic/llm/01_extract.response.md",
+      "error": null
+    },
+    {
+      "stage": "classify",
+      "provider": "claude-cli",
+      "model": "claude-haiku-5-5",
+      "input_tokens": 2,
+      "output_tokens": 1936,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 1531,
+      "cost_usd": 0.0012744,
+      "latency_s": 10.043,
+      "prompt_path": "results/runs/haiku-5.5/elevator_control/rep1/agentic/llm/02_classify.prompt.md",
+      "response_path": "results/runs/haiku-5.5/elevator_control/rep1/agentic/llm/02_classify.response.md",
+      "error": null
+    },
+    {
+      "stage": "architecture",
+      "provider": "claude-cli",
+      "model": "claude-haiku-5-5",
+      "input_tokens": 2,
+      "output_tokens": 10575,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 3115,
+      "cost_usd": 0.0059107,
+      "latency_s": 42.473,
+      "prompt_path": "results/runs/haiku-5.5/elevator_control/rep1/agentic/llm/03_architecture.prompt.md",
+      "response_path": "results/runs/haiku-5.5/elevator_control/rep1/agentic/llm/03_architecture.response.md",
+      "error": null
+    },
+    {
+      "stage": "generate",
+      "provider": "claude-cli",
+      "model": "claude-haiku-5-5",
+      "input_tokens": 2,
+      "output_tokens": 15088,
+      "cache_read_tokens": 3080,
+      "cache_write_tokens": 9230,
+      "cost_usd": 0.009421,
+      "latency_s": 56.416,
+      "prompt_path": "results/runs/haiku-5.5/elevator_control/rep1/agentic/llm/04_generate.prompt.md",
+      "response_path": "results/runs/haiku-5.5/elevator_control/rep1/agentic/llm/04_generate.response.md",
+      "error": null
+    }
+  ],
+  "errors": [],
+  "elapsed_s": 142.402
+}

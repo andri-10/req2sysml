@@ -1,0 +1,4262 @@
+{
+  "run_id": "haiku-5.5/fleet_telematics/rep1/agentic",
+  "started_at": "2026-12-22T17:04:56.554696+00:00",
+  "finished_at": "2026-12-22T18:07:03+0100",
+  "strategy": "agentic",
+  "config": {
+    "llm": {
+      "provider": "claude-cli",
+      "model": "claude-haiku-5-5",
+      "temperature": 0.0,
+      "max_tokens": 16000,
+      "timeout_s": 900.0,
+      "base_url": null,
+      "max_retries": 2,
+      "input_price_per_mtok": null,
+      "output_price_per_mtok": null
+    },
+    "pipeline": {
+      "strategy": "agentic",
+      "max_repairs": 5,
+      "separate_classification": true,
+      "repeated_error_patience": 2,
+      "max_document_chars": 60000,
+      "syntax_guide": true
+    },
+    "validator": {
+      "kind": "pilot",
+      "pilot_version": "0.64.0",
+      "pilot_release": "2026-10",
+      "home": "~/.cache/req2sysml/pilot-0.64.0",
+      "java": "java",
+      "javac": "javac",
+      "timeout_s": 120.0,
+      "jvm_args": [
+        "-Xmx2g"
+      ]
+    },
+    "output_dir": "results/runs",
+    "log_level": "INFO",
+    "llm_resolved": {
+      "provider": "claude-cli",
+      "model": "claude-haiku-5-5",
+      "temperature": 0.0,
+      "max_tokens": 16000
+    }
+  },
+  "stage": "done",
+  "stage_history": [
+    {
+      "stage": "ingest",
+      "started": 1797959096.5548155,
+      "elapsed_s": 0.0,
+      "blocks": 5
+    },
+    {
+      "stage": "extract",
+      "started": 1797959096.555179,
+      "elapsed_s": 23.011,
+      "requirements": 10
+    },
+    {
+      "stage": "classify",
+      "started": 1797959119.5661325,
+      "elapsed_s": 8.155,
+      "separate_pass": true
+    },
+    {
+      "stage": "architect",
+      "started": 1797959127.7217884,
+      "elapsed_s": 53.524,
+      "components": 11
+    },
+    {
+      "stage": "generate",
+      "started": 1797959181.245528,
+      "elapsed_s": 41.499,
+      "lines": 275
+    },
+    {
+      "stage": "validate",
+      "started": 1797959222.744348,
+      "elapsed_s": 0.39,
+      "valid": true,
+      "errors": 0
+    },
+    {
+      "stage": "repair",
+      "started": 1797959223.1348424,
+      "elapsed_s": 0.0,
+      "repairs": 0,
+      "stop_reason": "valid"
+    },
+    {
+      "stage": "trace",
+      "started": 1797959223.1357734,
+      "elapsed_s": 0.001,
+      "satisfaction": 1.0,
+      "verification": 1.0
+    },
+    {
+      "stage": "report",
+      "started": 1797959223.1439912,
+      "elapsed_s": 0.0
+    }
+  ],
+  "document": {
+    "path": "benchmarks/datasets/fleet_telematics/requirements.md",
+    "name": "requirements.md",
+    "format": "markdown",
+    "text": "# Truck Fleet Telematics System - Requirements\n\nThe telematics system tracks a fleet of 200 refrigerated trucks and supports dispatchers and drivers. The customer's transport management system (TMS) is external.\n\n## 1. Description of the required behaviour\n\nEach truck shall report its position to the fleet backend every 60 seconds while the ignition is on (FT-01). Trucks operate across the EU. The system shall log the cargo temperature every 2 minutes (FT-02). The system shall alert the dispatcher when the cargo temperature leaves the range set for the shipment (FT-03).\n\nDispatchers shall see all trucks on a live map (FT-04). Drivers shall receive new transport orders on the in-cab tablet (FT-05). The system shall download driving and rest times from the digital tachograph (FT-06).\n\nDelivery confirmations shall be forwarded to the customer TMS (FT-07). The telematics unit shall store up to 30 days of data while out of network coverage (FT-08). Driver location data outside working hours shall not be visible to dispatchers (FT-09).\n\nThe backend shall provide a REST API for integration with third-party TMS products (FT-10).\n",
+    "blocks": [
+      {
+        "text": "The telematics system tracks a fleet of 200 refrigerated trucks and supports dispatchers and drivers. The customer's transport management system (TMS) is external.",
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "Truck Fleet Telematics System - Requirements",
+          "line_start": 3,
+          "line_end": 3
+        },
+        "candidate_id": null
+      },
+      {
+        "text": "Each truck shall report its position to the fleet backend every 60 seconds while the ignition is on (FT-01). Trucks operate across the EU. The system shall log the cargo temperature every 2 minutes (FT-02). The system shall alert the dispatcher when the cargo temperature leaves the range set for the shipment (FT-03).",
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "1. Description of the required behaviour",
+          "line_start": 7,
+          "line_end": 7
+        },
+        "candidate_id": null
+      },
+      {
+        "text": "Dispatchers shall see all trucks on a live map (FT-04). Drivers shall receive new transport orders on the in-cab tablet (FT-05). The system shall download driving and rest times from the digital tachograph (FT-06).",
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "1. Description of the required behaviour",
+          "line_start": 9,
+          "line_end": 9
+        },
+        "candidate_id": null
+      },
+      {
+        "text": "Delivery confirmations shall be forwarded to the customer TMS (FT-07). The telematics unit shall store up to 30 days of data while out of network coverage (FT-08). Driver location data outside working hours shall not be visible to dispatchers (FT-09).",
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "1. Description of the required behaviour",
+          "line_start": 11,
+          "line_end": 11
+        },
+        "candidate_id": null
+      },
+      {
+        "text": "The backend shall provide a REST API for integration with third-party TMS products (FT-10).",
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "1. Description of the required behaviour",
+          "line_start": 13,
+          "line_end": 13
+        },
+        "candidate_id": null
+      }
+    ],
+    "page_count": null,
+    "sha256": "5d9b4efcc615a6e0941dc444dba7fbb362edd8c489d368fa076590b82865ad5f"
+  },
+  "requirements": {
+    "document": "requirements.md",
+    "requirements": [
+      {
+        "id": "FT-01",
+        "id_from_source": true,
+        "original_text": "Each truck shall report its position to the fleet backend every 60 seconds while the ignition is on (FT-01).",
+        "normalized_text": "The truck telematics unit shall report its position to the fleet backend every 60 seconds while the ignition is on.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "1. Description of the required behaviour",
+          "line_start": 7,
+          "line_end": 7
+        },
+        "constraints": [
+          {
+            "parameter": "position reporting interval",
+            "operator": "=",
+            "value": "60",
+            "unit": "seconds",
+            "source_quote": "every 60 seconds while the ignition is on",
+            "verified_in_source": true
+          }
+        ],
+        "acceptance_criteria": [
+          "Position is reported every 60 seconds while the ignition is on"
+        ],
+        "ambiguity": [
+          "'fleet backend' is not defined",
+          "accuracy and content of the position report are not specified",
+          "behaviour when the ignition is off or when there is no network coverage is not stated (see FT-08)"
+        ],
+        "confidence": 0.9,
+        "inferred_notes": []
+      },
+      {
+        "id": "FT-02",
+        "id_from_source": true,
+        "original_text": "The system shall log the cargo temperature every 2 minutes (FT-02).",
+        "normalized_text": "The telematics system shall log the cargo temperature every 2 minutes.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "1. Description of the required behaviour",
+          "line_start": 7,
+          "line_end": 7
+        },
+        "constraints": [
+          {
+            "parameter": "cargo temperature logging interval",
+            "operator": "=",
+            "value": "2",
+            "unit": "minutes",
+            "source_quote": "log the cargo temperature every 2 minutes",
+            "verified_in_source": true
+          }
+        ],
+        "acceptance_criteria": [
+          "Cargo temperature is logged every 2 minutes"
+        ],
+        "ambiguity": [
+          "'the system' is not specified (truck unit, backend, or both)",
+          "temperature measurement accuracy and sensor source are not specified",
+          "log storage location and retention are not specified"
+        ],
+        "confidence": 0.9,
+        "inferred_notes": []
+      },
+      {
+        "id": "FT-03",
+        "id_from_source": true,
+        "original_text": "The system shall alert the dispatcher when the cargo temperature leaves the range set for the shipment (FT-03).",
+        "normalized_text": "The telematics system shall alert the dispatcher when the cargo temperature leaves the range set for the shipment.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "1. Description of the required behaviour",
+          "line_start": 7,
+          "line_end": 7
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [
+          "'the system' is not specified",
+          "the temperature range is not defined in the document and no values or units are given",
+          "'set for the shipment' - source and mechanism for setting the range are not specified",
+          "alert channel and maximum alert latency are not specified",
+          "'leaves the range' - tolerance or hysteresis is not defined"
+        ],
+        "confidence": 0.8,
+        "inferred_notes": []
+      },
+      {
+        "id": "FT-04",
+        "id_from_source": true,
+        "original_text": "Dispatchers shall see all trucks on a live map (FT-04).",
+        "normalized_text": "The dispatcher interface shall display all trucks on a live map.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "1. Description of the required behaviour",
+          "line_start": 9,
+          "line_end": 9
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [
+          "'live' is not defined; no refresh rate or maximum display latency is given",
+          "'all trucks' - scope of the fleet (200 trucks per context) is not explicitly tied to this requirement",
+          "map provider and position data source are not specified"
+        ],
+        "confidence": 0.85,
+        "inferred_notes": []
+      },
+      {
+        "id": "FT-05",
+        "id_from_source": true,
+        "original_text": "Drivers shall receive new transport orders on the in-cab tablet (FT-05).",
+        "normalized_text": "The system shall deliver new transport orders to drivers on the in-cab tablet.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "1. Description of the required behaviour",
+          "line_start": 9,
+          "line_end": 9
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [
+          "'the system' is not specified as the actor that delivers the orders",
+          "source of transport orders (customer TMS or dispatcher) is not stated",
+          "delivery latency and acknowledgement behaviour are not specified"
+        ],
+        "confidence": 0.85,
+        "inferred_notes": []
+      },
+      {
+        "id": "FT-06",
+        "id_from_source": true,
+        "original_text": "The system shall download driving and rest times from the digital tachograph (FT-06).",
+        "normalized_text": "The telematics system shall download driving and rest times from the digital tachograph.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "1. Description of the required behaviour",
+          "line_start": 9,
+          "line_end": 9
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [
+          "'the system' is not specified",
+          "download frequency or trigger is not specified",
+          "interface and protocol to the digital tachograph are not specified",
+          "data format and retention are not specified"
+        ],
+        "confidence": 0.85,
+        "inferred_notes": []
+      },
+      {
+        "id": "FT-07",
+        "id_from_source": true,
+        "original_text": "Delivery confirmations shall be forwarded to the customer TMS (FT-07).",
+        "normalized_text": "The telematics system shall forward delivery confirmations to the customer TMS.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "1. Description of the required behaviour",
+          "line_start": 11,
+          "line_end": 11
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [
+          "'the system' (actor forwarding the confirmations) is not specified",
+          "forwarding timing, format, and failure handling are not specified",
+          "the interface to the external customer TMS is not specified",
+          "source of delivery confirmations (driver action or other) is not stated"
+        ],
+        "confidence": 0.85,
+        "inferred_notes": []
+      },
+      {
+        "id": "FT-08",
+        "id_from_source": true,
+        "original_text": "The telematics unit shall store up to 30 days of data while out of network coverage (FT-08).",
+        "normalized_text": "The telematics unit shall store up to 30 days of data while out of network coverage.",
+        "type": "non-functional",
+        "subtype": "reliability",
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "1. Description of the required behaviour",
+          "line_start": 11,
+          "line_end": 11
+        },
+        "constraints": [
+          {
+            "parameter": "offline data storage duration",
+            "operator": "<=",
+            "value": "30",
+            "unit": "days",
+            "source_quote": "store up to 30 days of data while out of network coverage",
+            "verified_in_source": true
+          }
+        ],
+        "acceptance_criteria": [],
+        "ambiguity": [
+          "'data' is not defined (which data types are stored)",
+          "behaviour after 30 days or when storage is full is not specified",
+          "storage capacity and data sync on reconnection are not specified"
+        ],
+        "confidence": 0.85,
+        "inferred_notes": [
+          "Classified as functional (data handling). It could alternatively be read as a reliability or availability property; the classification should be confirmed."
+        ]
+      },
+      {
+        "id": "FT-09",
+        "id_from_source": true,
+        "original_text": "Driver location data outside working hours shall not be visible to dispatchers (FT-09).",
+        "normalized_text": "The system shall not make driver location data outside working hours visible to dispatchers.",
+        "type": "non-functional",
+        "subtype": "privacy",
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "1. Description of the required behaviour",
+          "line_start": 11,
+          "line_end": 11
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [
+          "'working hours' is not defined (per driver, per shift, or per company schedule)",
+          "'the system' is not specified as the enforcing actor",
+          "'visible' is not defined (map, history, API access)",
+          "the mechanism for determining working hours is not specified"
+        ],
+        "confidence": 0.8,
+        "inferred_notes": [
+          "Classified as non-functional (privacy). It is also expressible as a functional access-control behaviour; the classification should be confirmed."
+        ]
+      },
+      {
+        "id": "FT-10",
+        "id_from_source": true,
+        "original_text": "The backend shall provide a REST API for integration with third-party TMS products (FT-10).",
+        "normalized_text": "The fleet backend shall provide a REST API for integration with third-party TMS products.",
+        "type": "non-functional",
+        "subtype": "interoperability",
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "1. Description of the required behaviour",
+          "line_start": 13,
+          "line_end": 13
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [
+          "API endpoints, data model, and versioning are not specified",
+          "authentication and authorisation for API consumers are not specified",
+          "'third-party TMS products' is inconsistent with 'customer TMS' used in FT-07 and in the introduction (external TMS)",
+          "performance and availability expectations for the API are not specified"
+        ],
+        "confidence": 0.85,
+        "inferred_notes": []
+      }
+    ],
+    "notes": [
+      "The document contains 10 requirements (FT-01 to FT-10), found in blocks B2 to B5. FT-01, FT-02 and FT-03 are split because the source lists them as separate requirements with their own IDs.",
+      "B1 and the descriptive sentences 'Trucks operate across the EU' and 'The customer's transport management system (TMS) is external' are context, not requirements. The fleet size of 200 trucks is also context and was not treated as a constraint.",
+      "No 'TBD' markers were found in the document.",
+      "No acceptance criteria are stated in the source beyond the timing statements in FT-01 and FT-02. Most requirements have no measurable criteria.",
+      "Several requirements are missing a named actor for the 'system' (FT-02, FT-03, FT-05, FT-06, FT-07, FT-09). Only the truck, dispatcher, driver and backend are named elsewhere.",
+      "The temperature range in FT-03 has no values or units anywhere in the document, so it cannot be captured as a constraint.",
+      "The document uses both 'customer TMS' (FT-07) and 'third-party TMS products' (FT-10). These may refer to the same external system, which should be confirmed.",
+      "Units are kept as written in the source ('seconds', 'minutes', 'days'). The source writes FT-01 as '60 seconds' and FT-02 as '2 minutes'."
+    ]
+  },
+  "architecture": {
+    "system_name": "FleetTelematicsSystem",
+    "description": "The fleet telematics system tracks trucks and cargo, and supports dispatch and customer integration. An in-vehicle telematics unit reports position, logs cargo temperature, buffers data during network outages, and downloads driving and rest times from the digital tachograph. A fleet backend ingests this data, raises dispatcher alerts when cargo temperature leaves the shipment range, enforces working-hours visibility limits on driver location, and pushes transport orders to the driver tablet. A dispatcher interface shows all trucks on a live map. Delivery confirmations are forwarded to the customer TMS, and a REST API lets third-party TMS products integrate with the backend.",
+    "boundary": [
+      "Inside: telematicsUnit (in-vehicle telematics unit with position, temperature, offline storage, and tachograph download functions)",
+      "Inside: fleetTrackingService (backend position ingestion, live truck position data, working-hours location filtering)",
+      "Inside: cargoAlertService (backend evaluation of cargo temperature against shipment range and dispatcher alerting)",
+      "Inside: orderDispatchService (backend transport order delivery to drivers)",
+      "Inside: tmsIntegrationAdapter (outbound delivery confirmation forwarding to the customer TMS)",
+      "Inside: fleetApiGateway (REST API exposed to third-party TMS products)",
+      "Inside: dispatcherInterface (dispatcher user interface with live map and alerts)",
+      "Outside: driverTablet (in-cab tablet, receives orders and emits delivery confirmations)",
+      "Outside: digitalTachograph (vehicle-mounted tachograph, data source)",
+      "Outside: customerTms (customer transport management system, receives confirmations)",
+      "Outside: thirdPartyTms (third-party TMS products, API consumers)",
+      "Outside: mobile network coverage and cellular carrier infrastructure"
+    ],
+    "components": [
+      {
+        "name": "TelematicsUnit",
+        "usage_name": "telematicsUnit",
+        "description": "In-vehicle telematics unit. Reports position every 60 s while ignition is on, logs cargo temperature every 2 minutes, stores up to 30 days of data during network outages, and downloads driving and rest times from the digital tachograph.",
+        "parent": null,
+        "ports": [
+          {
+            "name": "positionOut",
+            "port_type": "PositionReportPort",
+            "direction": "out",
+            "items": [
+              "PositionReport"
+            ]
+          },
+          {
+            "name": "temperatureOut",
+            "port_type": "TemperaturePort",
+            "direction": "out",
+            "items": [
+              "TemperatureSample"
+            ]
+          },
+          {
+            "name": "tachographIn",
+            "port_type": "TachographPort",
+            "direction": "in",
+            "items": [
+              "DrivingRestRecord"
+            ]
+          }
+        ],
+        "attributes": [
+          {
+            "name": "positionReportingInterval",
+            "type": "DurationValue",
+            "value": "60",
+            "unit": "seconds",
+            "source_requirement": "FT-01"
+          },
+          {
+            "name": "cargoLoggingInterval",
+            "type": "DurationValue",
+            "value": "2",
+            "unit": "minutes",
+            "source_requirement": "FT-02"
+          },
+          {
+            "name": "offlineStorageLimit",
+            "type": "DurationValue",
+            "value": "30",
+            "unit": "days",
+            "source_requirement": "FT-08"
+          }
+        ],
+        "multiplicity": null,
+        "external": false
+      },
+      {
+        "name": "FleetTrackingService",
+        "usage_name": "fleetTrackingService",
+        "description": "Backend service that ingests truck position reports, maintains current truck positions, and serves position data to the dispatcher interface. Applies the working-hours visibility rule to driver location data.",
+        "parent": null,
+        "ports": [
+          {
+            "name": "positionIn",
+            "port_type": "PositionReportPort",
+            "direction": "in",
+            "items": [
+              "PositionReport"
+            ]
+          },
+          {
+            "name": "truckPositionOut",
+            "port_type": "TruckPositionPort",
+            "direction": "out",
+            "items": [
+              "TruckPosition"
+            ]
+          }
+        ],
+        "attributes": [],
+        "multiplicity": null,
+        "external": false
+      },
+      {
+        "name": "CargoAlertService",
+        "usage_name": "cargoAlertService",
+        "description": "Backend service that compares received cargo temperature samples with the temperature range set for each shipment and raises an alert to the dispatcher when the range is exceeded.",
+        "parent": null,
+        "ports": [
+          {
+            "name": "temperatureIn",
+            "port_type": "TemperaturePort",
+            "direction": "in",
+            "items": [
+              "TemperatureSample"
+            ]
+          },
+          {
+            "name": "alertOut",
+            "port_type": "AlertPort",
+            "direction": "out",
+            "items": [
+              "DispatcherAlert"
+            ]
+          }
+        ],
+        "attributes": [],
+        "multiplicity": null,
+        "external": false
+      },
+      {
+        "name": "OrderDispatchService",
+        "usage_name": "orderDispatchService",
+        "description": "Backend service that delivers new transport orders to the driver tablet of the assigned truck.",
+        "parent": null,
+        "ports": [
+          {
+            "name": "orderOut",
+            "port_type": "OrderPort",
+            "direction": "out",
+            "items": [
+              "TransportOrder"
+            ]
+          }
+        ],
+        "attributes": [],
+        "multiplicity": null,
+        "external": false
+      },
+      {
+        "name": "TmsIntegrationAdapter",
+        "usage_name": "tmsIntegrationAdapter",
+        "description": "Backend adapter that receives delivery confirmations from the driver tablet and forwards them to the customer TMS.",
+        "parent": null,
+        "ports": [
+          {
+            "name": "confirmationIn",
+            "port_type": "DeliveryConfirmationPort",
+            "direction": "in",
+            "items": [
+              "DeliveryConfirmation"
+            ]
+          },
+          {
+            "name": "tmsOut",
+            "port_type": "DeliveryConfirmationPort",
+            "direction": "out",
+            "items": [
+              "DeliveryConfirmation"
+            ]
+          }
+        ],
+        "attributes": [],
+        "multiplicity": null,
+        "external": false
+      },
+      {
+        "name": "FleetApiGateway",
+        "usage_name": "fleetApiGateway",
+        "description": "Backend REST API gateway that exposes fleet data and services to third-party TMS products.",
+        "parent": null,
+        "ports": [
+          {
+            "name": "apiIn",
+            "port_type": "ApiPort",
+            "direction": "in",
+            "items": [
+              "ApiRequest"
+            ]
+          }
+        ],
+        "attributes": [],
+        "multiplicity": null,
+        "external": false
+      },
+      {
+        "name": "DispatcherInterface",
+        "usage_name": "dispatcherInterface",
+        "description": "User interface for dispatchers. Displays all trucks on a live map and shows cargo temperature alerts.",
+        "parent": null,
+        "ports": [
+          {
+            "name": "alertIn",
+            "port_type": "AlertPort",
+            "direction": "in",
+            "items": [
+              "DispatcherAlert"
+            ]
+          },
+          {
+            "name": "mapIn",
+            "port_type": "TruckPositionPort",
+            "direction": "in",
+            "items": [
+              "TruckPosition"
+            ]
+          }
+        ],
+        "attributes": [],
+        "multiplicity": null,
+        "external": false
+      },
+      {
+        "name": "DriverTablet",
+        "usage_name": "driverTablet",
+        "description": "In-cab tablet used by the driver. Receives transport orders and submits delivery confirmations. Outside the system boundary.",
+        "parent": null,
+        "ports": [
+          {
+            "name": "orderIn",
+            "port_type": "OrderPort",
+            "direction": "in",
+            "items": [
+              "TransportOrder"
+            ]
+          },
+          {
+            "name": "confirmationOut",
+            "port_type": "DeliveryConfirmationPort",
+            "direction": "out",
+            "items": [
+              "DeliveryConfirmation"
+            ]
+          }
+        ],
+        "attributes": [],
+        "multiplicity": null,
+        "external": true
+      },
+      {
+        "name": "DigitalTachograph",
+        "usage_name": "digitalTachograph",
+        "description": "Vehicle-mounted digital tachograph that holds driving and rest time records. Outside the system boundary.",
+        "parent": null,
+        "ports": [
+          {
+            "name": "tachoOut",
+            "port_type": "TachographPort",
+            "direction": "out",
+            "items": [
+              "DrivingRestRecord"
+            ]
+          }
+        ],
+        "attributes": [],
+        "multiplicity": null,
+        "external": true
+      },
+      {
+        "name": "CustomerTms",
+        "usage_name": "customerTms",
+        "description": "Customer transport management system that receives delivery confirmations. Outside the system boundary.",
+        "parent": null,
+        "ports": [
+          {
+            "name": "confirmationIn",
+            "port_type": "DeliveryConfirmationPort",
+            "direction": "in",
+            "items": [
+              "DeliveryConfirmation"
+            ]
+          }
+        ],
+        "attributes": [],
+        "multiplicity": null,
+        "external": true
+      },
+      {
+        "name": "ThirdPartyTms",
+        "usage_name": "thirdPartyTms",
+        "description": "Third-party TMS products that integrate with the fleet backend through its REST API. Outside the system boundary.",
+        "parent": null,
+        "ports": [
+          {
+            "name": "apiOut",
+            "port_type": "ApiPort",
+            "direction": "out",
+            "items": [
+              "ApiRequest"
+            ]
+          }
+        ],
+        "attributes": [],
+        "multiplicity": null,
+        "external": true
+      }
+    ],
+    "port_types": [
+      "PositionReportPort",
+      "TemperaturePort",
+      "TachographPort",
+      "TruckPositionPort",
+      "AlertPort",
+      "OrderPort",
+      "DeliveryConfirmationPort",
+      "ApiPort"
+    ],
+    "interfaces": [],
+    "connections": [
+      {
+        "name": "positionReportLink",
+        "source": "telematicsUnit.positionOut",
+        "target": "fleetTrackingService.positionIn",
+        "interface": null,
+        "description": "Periodic truck position reports sent over the network while ignition is on."
+      },
+      {
+        "name": "temperatureLink",
+        "source": "telematicsUnit.temperatureOut",
+        "target": "cargoAlertService.temperatureIn",
+        "interface": null,
+        "description": "Cargo temperature samples sent to the backend for range evaluation."
+      },
+      {
+        "name": "tachographLink",
+        "source": "digitalTachograph.tachoOut",
+        "target": "telematicsUnit.tachographIn",
+        "interface": null,
+        "description": "Driving and rest time records downloaded from the digital tachograph."
+      },
+      {
+        "name": "orderLink",
+        "source": "orderDispatchService.orderOut",
+        "target": "driverTablet.orderIn",
+        "interface": null,
+        "description": "New transport orders pushed to the driver tablet."
+      },
+      {
+        "name": "confirmationUplink",
+        "source": "driverTablet.confirmationOut",
+        "target": "tmsIntegrationAdapter.confirmationIn",
+        "interface": null,
+        "description": "Delivery confirmations submitted from the driver tablet to the backend."
+      },
+      {
+        "name": "customerConfirmationLink",
+        "source": "tmsIntegrationAdapter.tmsOut",
+        "target": "customerTms.confirmationIn",
+        "interface": null,
+        "description": "Delivery confirmations forwarded to the customer TMS."
+      },
+      {
+        "name": "alertLink",
+        "source": "cargoAlertService.alertOut",
+        "target": "dispatcherInterface.alertIn",
+        "interface": null,
+        "description": "Temperature excursion alerts shown to the dispatcher."
+      },
+      {
+        "name": "mapLink",
+        "source": "fleetTrackingService.truckPositionOut",
+        "target": "dispatcherInterface.mapIn",
+        "interface": null,
+        "description": "Truck positions for the live map, filtered by working-hours rules."
+      },
+      {
+        "name": "thirdPartyApiLink",
+        "source": "thirdPartyTms.apiOut",
+        "target": "fleetApiGateway.apiIn",
+        "interface": null,
+        "description": "REST requests from third-party TMS products to the fleet backend."
+      }
+    ],
+    "allocations": [
+      {
+        "requirement_id": "FT-01",
+        "components": [
+          "telematicsUnit"
+        ],
+        "rationale": "Position is acquired and reported by the in-vehicle unit at the 60 s interval while ignition is on."
+      },
+      {
+        "requirement_id": "FT-02",
+        "components": [
+          "telematicsUnit"
+        ],
+        "rationale": "Cargo temperature is sampled and logged by the in-vehicle unit every 2 minutes."
+      },
+      {
+        "requirement_id": "FT-03",
+        "components": [
+          "cargoAlertService"
+        ],
+        "rationale": "The backend holds the shipment temperature range and performs the comparison and dispatcher alerting."
+      },
+      {
+        "requirement_id": "FT-04",
+        "components": [
+          "dispatcherInterface"
+        ],
+        "rationale": "The live map is a presentation function of the dispatcher interface."
+      },
+      {
+        "requirement_id": "FT-05",
+        "components": [
+          "orderDispatchService"
+        ],
+        "rationale": "Delivery of transport orders to the driver tablet is a backend dispatch function."
+      },
+      {
+        "requirement_id": "FT-06",
+        "components": [
+          "telematicsUnit"
+        ],
+        "rationale": "The unit is the vehicle-side data acquirer that reads driving and rest times from the digital tachograph."
+      },
+      {
+        "requirement_id": "FT-07",
+        "components": [
+          "tmsIntegrationAdapter"
+        ],
+        "rationale": "Forwarding of delivery confirmations to customer TMS systems is performed by the integration adapter."
+      },
+      {
+        "requirement_id": "FT-08",
+        "components": [
+          "telematicsUnit"
+        ],
+        "rationale": "Offline buffering of data on the unit is needed because the unit is the component that loses network coverage."
+      },
+      {
+        "requirement_id": "FT-09",
+        "components": [
+          "fleetTrackingService"
+        ],
+        "rationale": "The visibility restriction must be enforced where location data is served, before it reaches the dispatcher interface."
+      },
+      {
+        "requirement_id": "FT-10",
+        "components": [
+          "fleetApiGateway"
+        ],
+        "rationale": "The REST API for third-party TMS integration is provided by the API gateway."
+      }
+    ],
+    "verifications": [
+      {
+        "name": "verifyPositionReportingInterval",
+        "requirement_ids": [
+          "FT-01"
+        ],
+        "method": "test",
+        "description": "Run the unit with ignition on for at least 30 minutes against a backend stub and check that position reports arrive at 60 s intervals within tolerance. Confirm no reports are sent with ignition off."
+      },
+      {
+        "name": "verifyTemperatureLoggingInterval",
+        "requirement_ids": [
+          "FT-02"
+        ],
+        "method": "test",
+        "description": "Run the unit with a temperature sensor simulator for at least one hour and confirm log entries are created every 2 minutes."
+      },
+      {
+        "name": "verifyTemperatureExcursionAlert",
+        "requirement_ids": [
+          "FT-03"
+        ],
+        "method": "test",
+        "description": "Inject temperature samples inside and outside a shipment range and confirm that an alert reaches the dispatcher interface only when the range is left."
+      },
+      {
+        "name": "verifyDispatcherLiveMap",
+        "requirement_ids": [
+          "FT-04"
+        ],
+        "method": "demonstration",
+        "description": "With a fleet of simulated trucks reporting, show that the dispatcher map displays every active truck."
+      },
+      {
+        "name": "verifyTransportOrderDelivery",
+        "requirement_ids": [
+          "FT-05"
+        ],
+        "method": "test",
+        "description": "Create a transport order for a truck and confirm it appears on the driver tablet and is acknowledged by the backend."
+      },
+      {
+        "name": "verifyTachographDownload",
+        "requirement_ids": [
+          "FT-06"
+        ],
+        "method": "test",
+        "description": "Connect the unit to a tachograph simulator with known driving and rest records and confirm the downloaded data matches the source."
+      },
+      {
+        "name": "verifyDeliveryConfirmationForwarding",
+        "requirement_ids": [
+          "FT-07"
+        ],
+        "method": "test",
+        "description": "Submit a delivery confirmation from the driver tablet and confirm it arrives at the customer TMS stub with the correct content."
+      },
+      {
+        "name": "verifyOfflineDataStorage",
+        "requirement_ids": [
+          "FT-08"
+        ],
+        "method": "test",
+        "description": "Disable network coverage on the unit for 30 days of simulated time at the configured logging rates, then restore it and confirm all buffered data is delivered without loss."
+      },
+      {
+        "name": "verifyWorkingHoursLocationPrivacy",
+        "requirement_ids": [
+          "FT-09"
+        ],
+        "method": "test",
+        "description": "Generate position data outside configured working hours and confirm that dispatcher-facing interfaces and API responses do not expose it."
+      },
+      {
+        "name": "verifyThirdPartyRestApi",
+        "requirement_ids": [
+          "FT-10"
+        ],
+        "method": "test",
+        "description": "Execute the documented REST endpoints from a sample third-party TMS client and check responses against the published API specification."
+      }
+    ],
+    "assumptions": [
+      "Temperature range for each shipment is held by the backend and supplied to CargoAlertService; the unit forwards raw samples rather than evaluating the range locally.",
+      "Cargo temperature alerts raised during network outage are delayed until connectivity returns; real-time alerting is not required during outage.",
+      "The driver tablet connects to the backend directly over the network and is not routed through the telematics unit.",
+      "Delivery confirmations originate on the driver tablet and are sent to the backend, which then forwards them to the customer TMS.",
+      "Working hours are defined per driver and are known to the backend; the definition is not given in the requirements.",
+      "FT-08 is treated as a maximum retention limit of 30 days, consistent with the source constraint operator <=.",
+      "Position reporting and temperature logging intervals are fixed configuration values on the unit.",
+      "The connection between the telematics unit and the digital tachograph is wired and its protocol is not specified.",
+      "Tachograph download occurs on a schedule defined by the unit; the frequency is not specified in the requirements.",
+      "Authentication, authorisation, and transport encryption for the REST API are not specified and are not modelled as separate components.",
+      "The fleet backend is modelled as a set of logical services; their deployment topology (single or multiple servers) is not specified.",
+      "Dispatcher user roles and access rights beyond the working-hours visibility rule are not specified."
+    ]
+  },
+  "current_model": "package FleetTelematicsSystemModel {\n    private import ScalarValues::*;\n    private import ISQ::*;\n    private import SI::*;\n\n    // ---------------- Items ----------------\n    item def PositionReport;\n    item def TemperatureSample;\n    item def DrivingRestRecord;\n    item def TruckPosition;\n    item def DispatcherAlert;\n    item def TransportOrder;\n    item def DeliveryConfirmation;\n    item def ApiRequest;\n\n    // ---------------- Ports ----------------\n    port def PositionReportPort {\n        out item position : PositionReport;\n    }\n    port def TemperaturePort {\n        out item sample : TemperatureSample;\n    }\n    port def TachographPort {\n        out item record : DrivingRestRecord;\n    }\n    port def TruckPositionPort {\n        out item truckPosition : TruckPosition;\n    }\n    port def AlertPort {\n        out item alert : DispatcherAlert;\n    }\n    port def OrderPort {\n        out item transportOrder : TransportOrder;\n    }\n    port def DeliveryConfirmationPort {\n        out item confirmation : DeliveryConfirmation;\n    }\n    port def ApiPort {\n        out item request : ApiRequest;\n    }\n\n    // ---------------- Component part definitions ----------------\n    part def TelematicsUnit {\n        port positionOut : PositionReportPort;\n        port temperatureOut : TemperaturePort;\n        port tachographIn : ~TachographPort;\n\n        // FT-01: 60 s position reporting interval\n        attribute positionReportingInterval : DurationValue = 60 [s];\n        // FT-02: 2 minute cargo temperature logging interval\n        attribute cargoLoggingInterval : DurationValue = 2 [min];\n        // FT-08: 30 days expressed as 720 h (day unit not predefined)\n        attribute offlineStorageLimit : DurationValue = 720 [h];\n    }\n\n    part def FleetTrackingService {\n        port positionIn : ~PositionReportPort;\n        port truckPositionOut : TruckPositionPort;\n    }\n\n    part def CargoAlertService {\n        port temperatureIn : ~TemperaturePort;\n        port alertOut : AlertPort;\n    }\n\n    part def OrderDispatchService {\n        port orderOut : OrderPort;\n    }\n\n    part def TmsIntegrationAdapter {\n        port confirmationIn : ~DeliveryConfirmationPort;\n        port tmsOut : DeliveryConfirmationPort;\n    }\n\n    part def FleetApiGateway {\n        port apiIn : ~ApiPort;\n    }\n\n    part def DispatcherInterface {\n        port alertIn : ~AlertPort;\n        port mapIn : ~TruckPositionPort;\n    }\n\n    // ---------------- External part definitions ----------------\n    part def DriverTablet {\n        port orderIn : ~OrderPort;\n        port confirmationOut : DeliveryConfirmationPort;\n    }\n\n    part def DigitalTachograph {\n        port tachoOut : TachographPort;\n    }\n\n    part def CustomerTms {\n        port confirmationIn : ~DeliveryConfirmationPort;\n    }\n\n    part def ThirdPartyTms {\n        port apiOut : ApiPort;\n    }\n\n    // ---------------- System structure ----------------\n    part def FleetTelematicsSystem {\n        // Internal components\n        part telematicsUnit : TelematicsUnit;\n        part fleetTrackingService : FleetTrackingService;\n        part cargoAlertService : CargoAlertService;\n        part orderDispatchService : OrderDispatchService;\n        part tmsIntegrationAdapter : TmsIntegrationAdapter;\n        part fleetApiGateway : FleetApiGateway;\n        part dispatcherInterface : DispatcherInterface;\n\n        // External components (outside system boundary)\n        part driverTablet : DriverTablet;\n        part digitalTachograph : DigitalTachograph;\n        part customerTms : CustomerTms;\n        part thirdPartyTms : ThirdPartyTms;\n\n        // Connections\n        connect telematicsUnit.positionOut to fleetTrackingService.positionIn;\n        connect telematicsUnit.temperatureOut to cargoAlertService.temperatureIn;\n        connect digitalTachograph.tachoOut to telematicsUnit.tachographIn;\n        connect orderDispatchService.orderOut to driverTablet.orderIn;\n        connect driverTablet.confirmationOut to tmsIntegrationAdapter.confirmationIn;\n        connect tmsIntegrationAdapter.tmsOut to customerTms.confirmationIn;\n        connect cargoAlertService.alertOut to dispatcherInterface.alertIn;\n        connect fleetTrackingService.truckPositionOut to dispatcherInterface.mapIn;\n        connect thirdPartyTms.apiOut to fleetApiGateway.apiIn;\n    }\n\n    part fleetTelematicsSystem : FleetTelematicsSystem;\n\n    // ---------------- Requirements ----------------\n    requirement <'FT-01'> positionReporting {\n        doc /* Each truck shall report its position to the fleet backend every 60 seconds while the ignition is on (FT-01). */\n        subject unit : TelematicsUnit;\n        attribute reportingInterval : DurationValue = 60 [s];\n        require constraint { unit.positionReportingInterval == reportingInterval }\n    }\n\n    requirement <'FT-02'> cargoTemperatureLogging {\n        doc /* The system shall log the cargo temperature every 2 minutes (FT-02). */\n        subject unit : TelematicsUnit;\n        attribute loggingInterval : DurationValue = 2 [min];\n        require constraint { unit.cargoLoggingInterval == loggingInterval }\n    }\n\n    requirement <'FT-03'> cargoTemperatureAlert {\n        doc /* The system shall alert the dispatcher when the cargo temperature leaves the range set for the shipment (FT-03). */\n    }\n\n    requirement <'FT-04'> dispatcherLiveMap {\n        doc /* Dispatchers shall see all trucks on a live map (FT-04). */\n    }\n\n    requirement <'FT-05'> transportOrderDelivery {\n        doc /* Drivers shall receive new transport orders on the in-cab tablet (FT-05). */\n    }\n\n    requirement <'FT-06'> tachographDownload {\n        doc /* The system shall download driving and rest times from the digital tachograph (FT-06). */\n    }\n\n    requirement <'FT-07'> deliveryConfirmationForwarding {\n        doc /* Delivery confirmations shall be forwarded to the customer TMS (FT-07). */\n    }\n\n    requirement <'FT-08'> offlineDataStorage {\n        doc /* The telematics unit shall store up to 30 days of data while out of network coverage (FT-08). */\n        subject unit : TelematicsUnit;\n        attribute maxRetention : DurationValue = 720 [h];\n        require constraint { unit.offlineStorageLimit <= maxRetention }\n    }\n\n    requirement <'FT-09'> workingHoursLocationPrivacy {\n        doc /* Driver location data outside working hours shall not be visible to dispatchers (FT-09). */\n    }\n\n    requirement <'FT-10'> thirdPartyRestApi {\n        doc /* The backend shall provide a REST API for integration with third-party TMS products (FT-10). */\n    }\n\n    // ---------------- Satisfaction ----------------\n    satisfy positionReporting by fleetTelematicsSystem.telematicsUnit;\n    satisfy cargoTemperatureLogging by fleetTelematicsSystem.telematicsUnit;\n    satisfy cargoTemperatureAlert by fleetTelematicsSystem.cargoAlertService;\n    satisfy dispatcherLiveMap by fleetTelematicsSystem.dispatcherInterface;\n    satisfy transportOrderDelivery by fleetTelematicsSystem.orderDispatchService;\n    satisfy tachographDownload by fleetTelematicsSystem.telematicsUnit;\n    satisfy deliveryConfirmationForwarding by fleetTelematicsSystem.tmsIntegrationAdapter;\n    satisfy offlineDataStorage by fleetTelematicsSystem.telematicsUnit;\n    satisfy workingHoursLocationPrivacy by fleetTelematicsSystem.fleetTrackingService;\n    satisfy thirdPartyRestApi by fleetTelematicsSystem.fleetApiGateway;\n\n    // ---------------- Verification ----------------\n    verification verifyPositionReportingInterval {\n        doc /* Run the unit with ignition on for at least 30 minutes against a backend stub and check 60 s intervals. Confirm no reports with ignition off. */\n        subject testSubject : FleetTelematicsSystem;\n        objective {\n            verify positionReporting;\n        }\n    }\n\n    verification verifyTemperatureLoggingInterval {\n        doc /* Run the unit with a temperature sensor simulator for at least one hour and confirm log entries every 2 minutes. */\n        subject testSubject : FleetTelematicsSystem;\n        objective {\n            verify cargoTemperatureLogging;\n        }\n    }\n\n    verification verifyTemperatureExcursionAlert {\n        doc /* Inject temperature samples inside and outside a shipment range and confirm alerts reach the dispatcher only when the range is left. */\n        subject testSubject : FleetTelematicsSystem;\n        objective {\n            verify cargoTemperatureAlert;\n        }\n    }\n\n    verification verifyDispatcherLiveMap {\n        doc /* With simulated trucks reporting, show that the dispatcher map displays every active truck. */\n        subject testSubject : FleetTelematicsSystem;\n        objective {\n            verify dispatcherLiveMap;\n        }\n    }\n\n    verification verifyTransportOrderDelivery {\n        doc /* Create a transport order for a truck and confirm it appears on the driver tablet and is acknowledged by the backend. */\n        subject testSubject : FleetTelematicsSystem;\n        objective {\n            verify transportOrderDelivery;\n        }\n    }\n\n    verification verifyTachographDownload {\n        doc /* Connect the unit to a tachograph simulator with known records and confirm the downloaded data matches the source. */\n        subject testSubject : FleetTelematicsSystem;\n        objective {\n            verify tachographDownload;\n        }\n    }\n\n    verification verifyDeliveryConfirmationForwarding {\n        doc /* Submit a delivery confirmation from the driver tablet and confirm it arrives at the customer TMS stub with correct content. */\n        subject testSubject : FleetTelematicsSystem;\n        objective {\n            verify deliveryConfirmationForwarding;\n        }\n    }\n\n    verification verifyOfflineDataStorage {\n        doc /* Disable network coverage on the unit for 30 days of simulated time, restore it, and confirm all buffered data is delivered without loss. */\n        subject testSubject : FleetTelematicsSystem;\n        objective {\n            verify offlineDataStorage;\n        }\n    }\n\n    verification verifyWorkingHoursLocationPrivacy {\n        doc /* Generate position data outside configured working hours and confirm dispatcher-facing interfaces and API responses do not expose it. */\n        subject testSubject : FleetTelematicsSystem;\n        objective {\n            verify workingHoursLocationPrivacy;\n        }\n    }\n\n    verification verifyThirdPartyRestApi {\n        doc /* Execute the documented REST endpoints from a sample third-party TMS client and check responses against the published API specification. */\n        subject testSubject : FleetTelematicsSystem;\n        objective {\n            verify thirdPartyRestApi;\n        }\n    }\n}\n",
+  "model_versions": [
+    "results/runs/haiku-5.5/fleet_telematics/rep1/agentic/models/model_v0.sysml"
+  ],
+  "validation": {
+    "validator": "sysml-v2-pilot-implementation",
+    "validator_version": "0.64.0",
+    "valid": true,
+    "syntax_ok": true,
+    "diagnostics": [],
+    "model": {
+      "elements": [
+        {
+          "kind": "Package",
+          "name": "FleetTelematicsSystemModel",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel",
+          "owner": null,
+          "types": [],
+          "line": 1
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "PositionReport",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::PositionReport",
+          "owner": "FleetTelematicsSystemModel",
+          "types": [],
+          "line": 7
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "TemperatureSample",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::TemperatureSample",
+          "owner": "FleetTelematicsSystemModel",
+          "types": [],
+          "line": 8
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "DrivingRestRecord",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::DrivingRestRecord",
+          "owner": "FleetTelematicsSystemModel",
+          "types": [],
+          "line": 9
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "TruckPosition",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::TruckPosition",
+          "owner": "FleetTelematicsSystemModel",
+          "types": [],
+          "line": 10
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "DispatcherAlert",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::DispatcherAlert",
+          "owner": "FleetTelematicsSystemModel",
+          "types": [],
+          "line": 11
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "TransportOrder",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::TransportOrder",
+          "owner": "FleetTelematicsSystemModel",
+          "types": [],
+          "line": 12
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "DeliveryConfirmation",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::DeliveryConfirmation",
+          "owner": "FleetTelematicsSystemModel",
+          "types": [],
+          "line": 13
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "ApiRequest",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::ApiRequest",
+          "owner": "FleetTelematicsSystemModel",
+          "types": [],
+          "line": 14
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "PositionReportPort",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::PositionReportPort",
+          "owner": "FleetTelematicsSystemModel",
+          "types": [],
+          "line": 17
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "position",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::PositionReportPort::position",
+          "owner": "FleetTelematicsSystemModel::PositionReportPort",
+          "types": [
+            "FleetTelematicsSystemModel::PositionReport"
+          ],
+          "line": 18
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "TemperaturePort",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::TemperaturePort",
+          "owner": "FleetTelematicsSystemModel",
+          "types": [],
+          "line": 20
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "sample",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::TemperaturePort::sample",
+          "owner": "FleetTelematicsSystemModel::TemperaturePort",
+          "types": [
+            "FleetTelematicsSystemModel::TemperatureSample"
+          ],
+          "line": 21
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "TachographPort",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::TachographPort",
+          "owner": "FleetTelematicsSystemModel",
+          "types": [],
+          "line": 23
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "record",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::TachographPort::record",
+          "owner": "FleetTelematicsSystemModel::TachographPort",
+          "types": [
+            "FleetTelematicsSystemModel::DrivingRestRecord"
+          ],
+          "line": 24
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "TruckPositionPort",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::TruckPositionPort",
+          "owner": "FleetTelematicsSystemModel",
+          "types": [],
+          "line": 26
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "truckPosition",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::TruckPositionPort::truckPosition",
+          "owner": "FleetTelematicsSystemModel::TruckPositionPort",
+          "types": [
+            "FleetTelematicsSystemModel::TruckPosition"
+          ],
+          "line": 27
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "AlertPort",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::AlertPort",
+          "owner": "FleetTelematicsSystemModel",
+          "types": [],
+          "line": 29
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "alert",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::AlertPort::alert",
+          "owner": "FleetTelematicsSystemModel::AlertPort",
+          "types": [
+            "FleetTelematicsSystemModel::DispatcherAlert"
+          ],
+          "line": 30
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "OrderPort",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::OrderPort",
+          "owner": "FleetTelematicsSystemModel",
+          "types": [],
+          "line": 32
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "transportOrder",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::OrderPort::transportOrder",
+          "owner": "FleetTelematicsSystemModel::OrderPort",
+          "types": [
+            "FleetTelematicsSystemModel::TransportOrder"
+          ],
+          "line": 33
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "DeliveryConfirmationPort",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::DeliveryConfirmationPort",
+          "owner": "FleetTelematicsSystemModel",
+          "types": [],
+          "line": 35
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "confirmation",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::DeliveryConfirmationPort::confirmation",
+          "owner": "FleetTelematicsSystemModel::DeliveryConfirmationPort",
+          "types": [
+            "FleetTelematicsSystemModel::DeliveryConfirmation"
+          ],
+          "line": 36
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "ApiPort",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::ApiPort",
+          "owner": "FleetTelematicsSystemModel",
+          "types": [],
+          "line": 38
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "request",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::ApiPort::request",
+          "owner": "FleetTelematicsSystemModel::ApiPort",
+          "types": [
+            "FleetTelematicsSystemModel::ApiRequest"
+          ],
+          "line": 39
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "TelematicsUnit",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::TelematicsUnit",
+          "owner": "FleetTelematicsSystemModel",
+          "types": [],
+          "line": 43
+        },
+        {
+          "kind": "PortUsage",
+          "name": "positionOut",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::TelematicsUnit::positionOut",
+          "owner": "FleetTelematicsSystemModel::TelematicsUnit",
+          "types": [
+            "FleetTelematicsSystemModel::PositionReportPort"
+          ],
+          "line": 44
+        },
+        {
+          "kind": "PortUsage",
+          "name": "temperatureOut",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::TelematicsUnit::temperatureOut",
+          "owner": "FleetTelematicsSystemModel::TelematicsUnit",
+          "types": [
+            "FleetTelematicsSystemModel::TemperaturePort"
+          ],
+          "line": 45
+        },
+        {
+          "kind": "PortUsage",
+          "name": "tachographIn",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::TelematicsUnit::tachographIn",
+          "owner": "FleetTelematicsSystemModel::TelematicsUnit",
+          "types": [
+            "FleetTelematicsSystemModel::TachographPort::'~TachographPort'"
+          ],
+          "line": 46
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "positionReportingInterval",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::TelematicsUnit::positionReportingInterval",
+          "owner": "FleetTelematicsSystemModel::TelematicsUnit",
+          "types": [
+            "ISQBase::DurationValue"
+          ],
+          "line": 49
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "cargoLoggingInterval",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::TelematicsUnit::cargoLoggingInterval",
+          "owner": "FleetTelematicsSystemModel::TelematicsUnit",
+          "types": [
+            "ISQBase::DurationValue"
+          ],
+          "line": 51
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "offlineStorageLimit",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::TelematicsUnit::offlineStorageLimit",
+          "owner": "FleetTelematicsSystemModel::TelematicsUnit",
+          "types": [
+            "ISQBase::DurationValue"
+          ],
+          "line": 53
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "FleetTrackingService",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::FleetTrackingService",
+          "owner": "FleetTelematicsSystemModel",
+          "types": [],
+          "line": 56
+        },
+        {
+          "kind": "PortUsage",
+          "name": "positionIn",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::FleetTrackingService::positionIn",
+          "owner": "FleetTelematicsSystemModel::FleetTrackingService",
+          "types": [
+            "FleetTelematicsSystemModel::PositionReportPort::'~PositionReportPort'"
+          ],
+          "line": 57
+        },
+        {
+          "kind": "PortUsage",
+          "name": "truckPositionOut",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::FleetTrackingService::truckPositionOut",
+          "owner": "FleetTelematicsSystemModel::FleetTrackingService",
+          "types": [
+            "FleetTelematicsSystemModel::TruckPositionPort"
+          ],
+          "line": 58
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "CargoAlertService",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::CargoAlertService",
+          "owner": "FleetTelematicsSystemModel",
+          "types": [],
+          "line": 61
+        },
+        {
+          "kind": "PortUsage",
+          "name": "temperatureIn",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::CargoAlertService::temperatureIn",
+          "owner": "FleetTelematicsSystemModel::CargoAlertService",
+          "types": [
+            "FleetTelematicsSystemModel::TemperaturePort::'~TemperaturePort'"
+          ],
+          "line": 62
+        },
+        {
+          "kind": "PortUsage",
+          "name": "alertOut",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::CargoAlertService::alertOut",
+          "owner": "FleetTelematicsSystemModel::CargoAlertService",
+          "types": [
+            "FleetTelematicsSystemModel::AlertPort"
+          ],
+          "line": 63
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "OrderDispatchService",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::OrderDispatchService",
+          "owner": "FleetTelematicsSystemModel",
+          "types": [],
+          "line": 66
+        },
+        {
+          "kind": "PortUsage",
+          "name": "orderOut",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::OrderDispatchService::orderOut",
+          "owner": "FleetTelematicsSystemModel::OrderDispatchService",
+          "types": [
+            "FleetTelematicsSystemModel::OrderPort"
+          ],
+          "line": 67
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "TmsIntegrationAdapter",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::TmsIntegrationAdapter",
+          "owner": "FleetTelematicsSystemModel",
+          "types": [],
+          "line": 70
+        },
+        {
+          "kind": "PortUsage",
+          "name": "confirmationIn",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::TmsIntegrationAdapter::confirmationIn",
+          "owner": "FleetTelematicsSystemModel::TmsIntegrationAdapter",
+          "types": [
+            "FleetTelematicsSystemModel::DeliveryConfirmationPort::'~DeliveryConfirmationPort'"
+          ],
+          "line": 71
+        },
+        {
+          "kind": "PortUsage",
+          "name": "tmsOut",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::TmsIntegrationAdapter::tmsOut",
+          "owner": "FleetTelematicsSystemModel::TmsIntegrationAdapter",
+          "types": [
+            "FleetTelematicsSystemModel::DeliveryConfirmationPort"
+          ],
+          "line": 72
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "FleetApiGateway",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::FleetApiGateway",
+          "owner": "FleetTelematicsSystemModel",
+          "types": [],
+          "line": 75
+        },
+        {
+          "kind": "PortUsage",
+          "name": "apiIn",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::FleetApiGateway::apiIn",
+          "owner": "FleetTelematicsSystemModel::FleetApiGateway",
+          "types": [
+            "FleetTelematicsSystemModel::ApiPort::'~ApiPort'"
+          ],
+          "line": 76
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "DispatcherInterface",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::DispatcherInterface",
+          "owner": "FleetTelematicsSystemModel",
+          "types": [],
+          "line": 79
+        },
+        {
+          "kind": "PortUsage",
+          "name": "alertIn",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::DispatcherInterface::alertIn",
+          "owner": "FleetTelematicsSystemModel::DispatcherInterface",
+          "types": [
+            "FleetTelematicsSystemModel::AlertPort::'~AlertPort'"
+          ],
+          "line": 80
+        },
+        {
+          "kind": "PortUsage",
+          "name": "mapIn",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::DispatcherInterface::mapIn",
+          "owner": "FleetTelematicsSystemModel::DispatcherInterface",
+          "types": [
+            "FleetTelematicsSystemModel::TruckPositionPort::'~TruckPositionPort'"
+          ],
+          "line": 81
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "DriverTablet",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::DriverTablet",
+          "owner": "FleetTelematicsSystemModel",
+          "types": [],
+          "line": 85
+        },
+        {
+          "kind": "PortUsage",
+          "name": "orderIn",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::DriverTablet::orderIn",
+          "owner": "FleetTelematicsSystemModel::DriverTablet",
+          "types": [
+            "FleetTelematicsSystemModel::OrderPort::'~OrderPort'"
+          ],
+          "line": 86
+        },
+        {
+          "kind": "PortUsage",
+          "name": "confirmationOut",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::DriverTablet::confirmationOut",
+          "owner": "FleetTelematicsSystemModel::DriverTablet",
+          "types": [
+            "FleetTelematicsSystemModel::DeliveryConfirmationPort"
+          ],
+          "line": 87
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "DigitalTachograph",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::DigitalTachograph",
+          "owner": "FleetTelematicsSystemModel",
+          "types": [],
+          "line": 90
+        },
+        {
+          "kind": "PortUsage",
+          "name": "tachoOut",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::DigitalTachograph::tachoOut",
+          "owner": "FleetTelematicsSystemModel::DigitalTachograph",
+          "types": [
+            "FleetTelematicsSystemModel::TachographPort"
+          ],
+          "line": 91
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "CustomerTms",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::CustomerTms",
+          "owner": "FleetTelematicsSystemModel",
+          "types": [],
+          "line": 94
+        },
+        {
+          "kind": "PortUsage",
+          "name": "confirmationIn",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::CustomerTms::confirmationIn",
+          "owner": "FleetTelematicsSystemModel::CustomerTms",
+          "types": [
+            "FleetTelematicsSystemModel::DeliveryConfirmationPort::'~DeliveryConfirmationPort'"
+          ],
+          "line": 95
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "ThirdPartyTms",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::ThirdPartyTms",
+          "owner": "FleetTelematicsSystemModel",
+          "types": [],
+          "line": 98
+        },
+        {
+          "kind": "PortUsage",
+          "name": "apiOut",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::ThirdPartyTms::apiOut",
+          "owner": "FleetTelematicsSystemModel::ThirdPartyTms",
+          "types": [
+            "FleetTelematicsSystemModel::ApiPort"
+          ],
+          "line": 99
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "FleetTelematicsSystem",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::FleetTelematicsSystem",
+          "owner": "FleetTelematicsSystemModel",
+          "types": [],
+          "line": 103
+        },
+        {
+          "kind": "PartUsage",
+          "name": "telematicsUnit",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::FleetTelematicsSystem::telematicsUnit",
+          "owner": "FleetTelematicsSystemModel::FleetTelematicsSystem",
+          "types": [
+            "FleetTelematicsSystemModel::TelematicsUnit"
+          ],
+          "line": 105
+        },
+        {
+          "kind": "PartUsage",
+          "name": "fleetTrackingService",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::FleetTelematicsSystem::fleetTrackingService",
+          "owner": "FleetTelematicsSystemModel::FleetTelematicsSystem",
+          "types": [
+            "FleetTelematicsSystemModel::FleetTrackingService"
+          ],
+          "line": 106
+        },
+        {
+          "kind": "PartUsage",
+          "name": "cargoAlertService",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::FleetTelematicsSystem::cargoAlertService",
+          "owner": "FleetTelematicsSystemModel::FleetTelematicsSystem",
+          "types": [
+            "FleetTelematicsSystemModel::CargoAlertService"
+          ],
+          "line": 107
+        },
+        {
+          "kind": "PartUsage",
+          "name": "orderDispatchService",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::FleetTelematicsSystem::orderDispatchService",
+          "owner": "FleetTelematicsSystemModel::FleetTelematicsSystem",
+          "types": [
+            "FleetTelematicsSystemModel::OrderDispatchService"
+          ],
+          "line": 108
+        },
+        {
+          "kind": "PartUsage",
+          "name": "tmsIntegrationAdapter",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::FleetTelematicsSystem::tmsIntegrationAdapter",
+          "owner": "FleetTelematicsSystemModel::FleetTelematicsSystem",
+          "types": [
+            "FleetTelematicsSystemModel::TmsIntegrationAdapter"
+          ],
+          "line": 109
+        },
+        {
+          "kind": "PartUsage",
+          "name": "fleetApiGateway",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::FleetTelematicsSystem::fleetApiGateway",
+          "owner": "FleetTelematicsSystemModel::FleetTelematicsSystem",
+          "types": [
+            "FleetTelematicsSystemModel::FleetApiGateway"
+          ],
+          "line": 110
+        },
+        {
+          "kind": "PartUsage",
+          "name": "dispatcherInterface",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::FleetTelematicsSystem::dispatcherInterface",
+          "owner": "FleetTelematicsSystemModel::FleetTelematicsSystem",
+          "types": [
+            "FleetTelematicsSystemModel::DispatcherInterface"
+          ],
+          "line": 111
+        },
+        {
+          "kind": "PartUsage",
+          "name": "driverTablet",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::FleetTelematicsSystem::driverTablet",
+          "owner": "FleetTelematicsSystemModel::FleetTelematicsSystem",
+          "types": [
+            "FleetTelematicsSystemModel::DriverTablet"
+          ],
+          "line": 114
+        },
+        {
+          "kind": "PartUsage",
+          "name": "digitalTachograph",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::FleetTelematicsSystem::digitalTachograph",
+          "owner": "FleetTelematicsSystemModel::FleetTelematicsSystem",
+          "types": [
+            "FleetTelematicsSystemModel::DigitalTachograph"
+          ],
+          "line": 115
+        },
+        {
+          "kind": "PartUsage",
+          "name": "customerTms",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::FleetTelematicsSystem::customerTms",
+          "owner": "FleetTelematicsSystemModel::FleetTelematicsSystem",
+          "types": [
+            "FleetTelematicsSystemModel::CustomerTms"
+          ],
+          "line": 116
+        },
+        {
+          "kind": "PartUsage",
+          "name": "thirdPartyTms",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::FleetTelematicsSystem::thirdPartyTms",
+          "owner": "FleetTelematicsSystemModel::FleetTelematicsSystem",
+          "types": [
+            "FleetTelematicsSystemModel::ThirdPartyTms"
+          ],
+          "line": 117
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "FleetTelematicsSystemModel::FleetTelematicsSystem",
+          "types": [],
+          "line": 120
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "FleetTelematicsSystemModel::FleetTelematicsSystem",
+          "types": [],
+          "line": 121
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "FleetTelematicsSystemModel::FleetTelematicsSystem",
+          "types": [],
+          "line": 122
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "FleetTelematicsSystemModel::FleetTelematicsSystem",
+          "types": [],
+          "line": 123
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "FleetTelematicsSystemModel::FleetTelematicsSystem",
+          "types": [],
+          "line": 124
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "FleetTelematicsSystemModel::FleetTelematicsSystem",
+          "types": [],
+          "line": 125
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "FleetTelematicsSystemModel::FleetTelematicsSystem",
+          "types": [],
+          "line": 126
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "FleetTelematicsSystemModel::FleetTelematicsSystem",
+          "types": [],
+          "line": 127
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "FleetTelematicsSystemModel::FleetTelematicsSystem",
+          "types": [],
+          "line": 128
+        },
+        {
+          "kind": "PartUsage",
+          "name": "fleetTelematicsSystem",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::fleetTelematicsSystem",
+          "owner": "FleetTelematicsSystemModel",
+          "types": [
+            "FleetTelematicsSystemModel::FleetTelematicsSystem"
+          ],
+          "line": 131
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "positionReporting",
+          "short_name": "FT-01",
+          "qualified_name": "FleetTelematicsSystemModel::positionReporting",
+          "owner": "FleetTelematicsSystemModel",
+          "types": [],
+          "line": 134
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "reportingInterval",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::positionReporting::reportingInterval",
+          "owner": "FleetTelematicsSystemModel::positionReporting",
+          "types": [
+            "ISQBase::DurationValue"
+          ],
+          "line": 137
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "FleetTelematicsSystemModel::positionReporting",
+          "types": [],
+          "line": 138
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "cargoTemperatureLogging",
+          "short_name": "FT-02",
+          "qualified_name": "FleetTelematicsSystemModel::cargoTemperatureLogging",
+          "owner": "FleetTelematicsSystemModel",
+          "types": [],
+          "line": 141
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "loggingInterval",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::cargoTemperatureLogging::loggingInterval",
+          "owner": "FleetTelematicsSystemModel::cargoTemperatureLogging",
+          "types": [
+            "ISQBase::DurationValue"
+          ],
+          "line": 144
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "FleetTelematicsSystemModel::cargoTemperatureLogging",
+          "types": [],
+          "line": 145
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "cargoTemperatureAlert",
+          "short_name": "FT-03",
+          "qualified_name": "FleetTelematicsSystemModel::cargoTemperatureAlert",
+          "owner": "FleetTelematicsSystemModel",
+          "types": [],
+          "line": 148
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "dispatcherLiveMap",
+          "short_name": "FT-04",
+          "qualified_name": "FleetTelematicsSystemModel::dispatcherLiveMap",
+          "owner": "FleetTelematicsSystemModel",
+          "types": [],
+          "line": 152
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "transportOrderDelivery",
+          "short_name": "FT-05",
+          "qualified_name": "FleetTelematicsSystemModel::transportOrderDelivery",
+          "owner": "FleetTelematicsSystemModel",
+          "types": [],
+          "line": 156
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "tachographDownload",
+          "short_name": "FT-06",
+          "qualified_name": "FleetTelematicsSystemModel::tachographDownload",
+          "owner": "FleetTelematicsSystemModel",
+          "types": [],
+          "line": 160
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "deliveryConfirmationForwarding",
+          "short_name": "FT-07",
+          "qualified_name": "FleetTelematicsSystemModel::deliveryConfirmationForwarding",
+          "owner": "FleetTelematicsSystemModel",
+          "types": [],
+          "line": 164
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "offlineDataStorage",
+          "short_name": "FT-08",
+          "qualified_name": "FleetTelematicsSystemModel::offlineDataStorage",
+          "owner": "FleetTelematicsSystemModel",
+          "types": [],
+          "line": 168
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "maxRetention",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::offlineDataStorage::maxRetention",
+          "owner": "FleetTelematicsSystemModel::offlineDataStorage",
+          "types": [
+            "ISQBase::DurationValue"
+          ],
+          "line": 171
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "FleetTelematicsSystemModel::offlineDataStorage",
+          "types": [],
+          "line": 172
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "workingHoursLocationPrivacy",
+          "short_name": "FT-09",
+          "qualified_name": "FleetTelematicsSystemModel::workingHoursLocationPrivacy",
+          "owner": "FleetTelematicsSystemModel",
+          "types": [],
+          "line": 175
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "thirdPartyRestApi",
+          "short_name": "FT-10",
+          "qualified_name": "FleetTelematicsSystemModel::thirdPartyRestApi",
+          "owner": "FleetTelematicsSystemModel",
+          "types": [],
+          "line": 179
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifyPositionReportingInterval",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::verifyPositionReportingInterval",
+          "owner": "FleetTelematicsSystemModel",
+          "types": [],
+          "line": 196
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::verifyPositionReportingInterval::obj",
+          "owner": "FleetTelematicsSystemModel::verifyPositionReportingInterval",
+          "types": [],
+          "line": 199
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifyTemperatureLoggingInterval",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::verifyTemperatureLoggingInterval",
+          "owner": "FleetTelematicsSystemModel",
+          "types": [],
+          "line": 204
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::verifyTemperatureLoggingInterval::obj",
+          "owner": "FleetTelematicsSystemModel::verifyTemperatureLoggingInterval",
+          "types": [],
+          "line": 207
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifyTemperatureExcursionAlert",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::verifyTemperatureExcursionAlert",
+          "owner": "FleetTelematicsSystemModel",
+          "types": [],
+          "line": 212
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::verifyTemperatureExcursionAlert::obj",
+          "owner": "FleetTelematicsSystemModel::verifyTemperatureExcursionAlert",
+          "types": [],
+          "line": 215
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifyDispatcherLiveMap",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::verifyDispatcherLiveMap",
+          "owner": "FleetTelematicsSystemModel",
+          "types": [],
+          "line": 220
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::verifyDispatcherLiveMap::obj",
+          "owner": "FleetTelematicsSystemModel::verifyDispatcherLiveMap",
+          "types": [],
+          "line": 223
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifyTransportOrderDelivery",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::verifyTransportOrderDelivery",
+          "owner": "FleetTelematicsSystemModel",
+          "types": [],
+          "line": 228
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::verifyTransportOrderDelivery::obj",
+          "owner": "FleetTelematicsSystemModel::verifyTransportOrderDelivery",
+          "types": [],
+          "line": 231
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifyTachographDownload",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::verifyTachographDownload",
+          "owner": "FleetTelematicsSystemModel",
+          "types": [],
+          "line": 236
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::verifyTachographDownload::obj",
+          "owner": "FleetTelematicsSystemModel::verifyTachographDownload",
+          "types": [],
+          "line": 239
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifyDeliveryConfirmationForwarding",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::verifyDeliveryConfirmationForwarding",
+          "owner": "FleetTelematicsSystemModel",
+          "types": [],
+          "line": 244
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::verifyDeliveryConfirmationForwarding::obj",
+          "owner": "FleetTelematicsSystemModel::verifyDeliveryConfirmationForwarding",
+          "types": [],
+          "line": 247
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifyOfflineDataStorage",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::verifyOfflineDataStorage",
+          "owner": "FleetTelematicsSystemModel",
+          "types": [],
+          "line": 252
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::verifyOfflineDataStorage::obj",
+          "owner": "FleetTelematicsSystemModel::verifyOfflineDataStorage",
+          "types": [],
+          "line": 255
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifyWorkingHoursLocationPrivacy",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::verifyWorkingHoursLocationPrivacy",
+          "owner": "FleetTelematicsSystemModel",
+          "types": [],
+          "line": 260
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::verifyWorkingHoursLocationPrivacy::obj",
+          "owner": "FleetTelematicsSystemModel::verifyWorkingHoursLocationPrivacy",
+          "types": [],
+          "line": 263
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifyThirdPartyRestApi",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::verifyThirdPartyRestApi",
+          "owner": "FleetTelematicsSystemModel",
+          "types": [],
+          "line": 268
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::verifyThirdPartyRestApi::obj",
+          "owner": "FleetTelematicsSystemModel::verifyThirdPartyRestApi",
+          "types": [],
+          "line": 271
+        }
+      ],
+      "requirements": [
+        {
+          "role": "usage",
+          "name": "positionReporting",
+          "short_name": "FT-01",
+          "qualified_name": "FleetTelematicsSystemModel::positionReporting",
+          "req_id": "FT-01",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "Each truck shall report its position to the fleet backend every 60 seconds while the ignition is on (FT-01). "
+          ],
+          "line": 134
+        },
+        {
+          "role": "usage",
+          "name": "cargoTemperatureLogging",
+          "short_name": "FT-02",
+          "qualified_name": "FleetTelematicsSystemModel::cargoTemperatureLogging",
+          "req_id": "FT-02",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The system shall log the cargo temperature every 2 minutes (FT-02). "
+          ],
+          "line": 141
+        },
+        {
+          "role": "usage",
+          "name": "cargoTemperatureAlert",
+          "short_name": "FT-03",
+          "qualified_name": "FleetTelematicsSystemModel::cargoTemperatureAlert",
+          "req_id": "FT-03",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The system shall alert the dispatcher when the cargo temperature leaves the range set for the shipment (FT-03). "
+          ],
+          "line": 148
+        },
+        {
+          "role": "usage",
+          "name": "dispatcherLiveMap",
+          "short_name": "FT-04",
+          "qualified_name": "FleetTelematicsSystemModel::dispatcherLiveMap",
+          "req_id": "FT-04",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "Dispatchers shall see all trucks on a live map (FT-04). "
+          ],
+          "line": 152
+        },
+        {
+          "role": "usage",
+          "name": "transportOrderDelivery",
+          "short_name": "FT-05",
+          "qualified_name": "FleetTelematicsSystemModel::transportOrderDelivery",
+          "req_id": "FT-05",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "Drivers shall receive new transport orders on the in-cab tablet (FT-05). "
+          ],
+          "line": 156
+        },
+        {
+          "role": "usage",
+          "name": "tachographDownload",
+          "short_name": "FT-06",
+          "qualified_name": "FleetTelematicsSystemModel::tachographDownload",
+          "req_id": "FT-06",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The system shall download driving and rest times from the digital tachograph (FT-06). "
+          ],
+          "line": 160
+        },
+        {
+          "role": "usage",
+          "name": "deliveryConfirmationForwarding",
+          "short_name": "FT-07",
+          "qualified_name": "FleetTelematicsSystemModel::deliveryConfirmationForwarding",
+          "req_id": "FT-07",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "Delivery confirmations shall be forwarded to the customer TMS (FT-07). "
+          ],
+          "line": 164
+        },
+        {
+          "role": "usage",
+          "name": "offlineDataStorage",
+          "short_name": "FT-08",
+          "qualified_name": "FleetTelematicsSystemModel::offlineDataStorage",
+          "req_id": "FT-08",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The telematics unit shall store up to 30 days of data while out of network coverage (FT-08). "
+          ],
+          "line": 168
+        },
+        {
+          "role": "usage",
+          "name": "workingHoursLocationPrivacy",
+          "short_name": "FT-09",
+          "qualified_name": "FleetTelematicsSystemModel::workingHoursLocationPrivacy",
+          "req_id": "FT-09",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "Driver location data outside working hours shall not be visible to dispatchers (FT-09). "
+          ],
+          "line": 175
+        },
+        {
+          "role": "usage",
+          "name": "thirdPartyRestApi",
+          "short_name": "FT-10",
+          "qualified_name": "FleetTelematicsSystemModel::thirdPartyRestApi",
+          "req_id": "FT-10",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The backend shall provide a REST API for integration with third-party TMS products (FT-10). "
+          ],
+          "line": 179
+        }
+      ],
+      "satisfy": [
+        {
+          "requirement": "FleetTelematicsSystemModel::positionReporting",
+          "requirement_req_id": "FT-01",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "FleetTelematicsSystemModel::FleetTelematicsSystem::telematicsUnit",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "FleetTelematicsSystemModel::TelematicsUnit"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "FleetTelematicsSystemModel",
+          "source_text": "satisfy positionReporting by fleetTelematicsSystem.telematicsUnit;",
+          "line": 184
+        },
+        {
+          "requirement": "FleetTelematicsSystemModel::cargoTemperatureLogging",
+          "requirement_req_id": "FT-02",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "FleetTelematicsSystemModel::FleetTelematicsSystem::telematicsUnit",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "FleetTelematicsSystemModel::TelematicsUnit"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "FleetTelematicsSystemModel",
+          "source_text": "satisfy cargoTemperatureLogging by fleetTelematicsSystem.telematicsUnit;",
+          "line": 185
+        },
+        {
+          "requirement": "FleetTelematicsSystemModel::cargoTemperatureAlert",
+          "requirement_req_id": "FT-03",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "FleetTelematicsSystemModel::FleetTelematicsSystem::cargoAlertService",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "FleetTelematicsSystemModel::CargoAlertService"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "FleetTelematicsSystemModel",
+          "source_text": "satisfy cargoTemperatureAlert by fleetTelematicsSystem.cargoAlertService;",
+          "line": 186
+        },
+        {
+          "requirement": "FleetTelematicsSystemModel::dispatcherLiveMap",
+          "requirement_req_id": "FT-04",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "FleetTelematicsSystemModel::FleetTelematicsSystem::dispatcherInterface",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "FleetTelematicsSystemModel::DispatcherInterface"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "FleetTelematicsSystemModel",
+          "source_text": "satisfy dispatcherLiveMap by fleetTelematicsSystem.dispatcherInterface;",
+          "line": 187
+        },
+        {
+          "requirement": "FleetTelematicsSystemModel::transportOrderDelivery",
+          "requirement_req_id": "FT-05",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "FleetTelematicsSystemModel::FleetTelematicsSystem::orderDispatchService",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "FleetTelematicsSystemModel::OrderDispatchService"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "FleetTelematicsSystemModel",
+          "source_text": "satisfy transportOrderDelivery by fleetTelematicsSystem.orderDispatchService;",
+          "line": 188
+        },
+        {
+          "requirement": "FleetTelematicsSystemModel::tachographDownload",
+          "requirement_req_id": "FT-06",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "FleetTelematicsSystemModel::FleetTelematicsSystem::telematicsUnit",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "FleetTelematicsSystemModel::TelematicsUnit"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "FleetTelematicsSystemModel",
+          "source_text": "satisfy tachographDownload by fleetTelematicsSystem.telematicsUnit;",
+          "line": 189
+        },
+        {
+          "requirement": "FleetTelematicsSystemModel::deliveryConfirmationForwarding",
+          "requirement_req_id": "FT-07",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "FleetTelematicsSystemModel::FleetTelematicsSystem::tmsIntegrationAdapter",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "FleetTelematicsSystemModel::TmsIntegrationAdapter"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "FleetTelematicsSystemModel",
+          "source_text": "satisfy deliveryConfirmationForwarding by fleetTelematicsSystem.tmsIntegrationAdapter;",
+          "line": 190
+        },
+        {
+          "requirement": "FleetTelematicsSystemModel::offlineDataStorage",
+          "requirement_req_id": "FT-08",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "FleetTelematicsSystemModel::FleetTelematicsSystem::telematicsUnit",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "FleetTelematicsSystemModel::TelematicsUnit"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "FleetTelematicsSystemModel",
+          "source_text": "satisfy offlineDataStorage by fleetTelematicsSystem.telematicsUnit;",
+          "line": 191
+        },
+        {
+          "requirement": "FleetTelematicsSystemModel::workingHoursLocationPrivacy",
+          "requirement_req_id": "FT-09",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "FleetTelematicsSystemModel::FleetTelematicsSystem::fleetTrackingService",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "FleetTelematicsSystemModel::FleetTrackingService"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "FleetTelematicsSystemModel",
+          "source_text": "satisfy workingHoursLocationPrivacy by fleetTelematicsSystem.fleetTrackingService;",
+          "line": 192
+        },
+        {
+          "requirement": "FleetTelematicsSystemModel::thirdPartyRestApi",
+          "requirement_req_id": "FT-10",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "FleetTelematicsSystemModel::FleetTelematicsSystem::fleetApiGateway",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "FleetTelematicsSystemModel::FleetApiGateway"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "FleetTelematicsSystemModel",
+          "source_text": "satisfy thirdPartyRestApi by fleetTelematicsSystem.fleetApiGateway;",
+          "line": 193
+        }
+      ],
+      "verify": [
+        {
+          "verification_case": "FleetTelematicsSystemModel::verifyPositionReportingInterval",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "FleetTelematicsSystemModel::positionReporting",
+          "requirement_req_id": "FT-01",
+          "requirement_resolved": true,
+          "source_text": "positionReporting;",
+          "line": 200
+        },
+        {
+          "verification_case": "FleetTelematicsSystemModel::verifyTemperatureLoggingInterval",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "FleetTelematicsSystemModel::cargoTemperatureLogging",
+          "requirement_req_id": "FT-02",
+          "requirement_resolved": true,
+          "source_text": "cargoTemperatureLogging;",
+          "line": 208
+        },
+        {
+          "verification_case": "FleetTelematicsSystemModel::verifyTemperatureExcursionAlert",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "FleetTelematicsSystemModel::cargoTemperatureAlert",
+          "requirement_req_id": "FT-03",
+          "requirement_resolved": true,
+          "source_text": "cargoTemperatureAlert;",
+          "line": 216
+        },
+        {
+          "verification_case": "FleetTelematicsSystemModel::verifyDispatcherLiveMap",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "FleetTelematicsSystemModel::dispatcherLiveMap",
+          "requirement_req_id": "FT-04",
+          "requirement_resolved": true,
+          "source_text": "dispatcherLiveMap;",
+          "line": 224
+        },
+        {
+          "verification_case": "FleetTelematicsSystemModel::verifyTransportOrderDelivery",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "FleetTelematicsSystemModel::transportOrderDelivery",
+          "requirement_req_id": "FT-05",
+          "requirement_resolved": true,
+          "source_text": "transportOrderDelivery;",
+          "line": 232
+        },
+        {
+          "verification_case": "FleetTelematicsSystemModel::verifyTachographDownload",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "FleetTelematicsSystemModel::tachographDownload",
+          "requirement_req_id": "FT-06",
+          "requirement_resolved": true,
+          "source_text": "tachographDownload;",
+          "line": 240
+        },
+        {
+          "verification_case": "FleetTelematicsSystemModel::verifyDeliveryConfirmationForwarding",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "FleetTelematicsSystemModel::deliveryConfirmationForwarding",
+          "requirement_req_id": "FT-07",
+          "requirement_resolved": true,
+          "source_text": "deliveryConfirmationForwarding;",
+          "line": 248
+        },
+        {
+          "verification_case": "FleetTelematicsSystemModel::verifyOfflineDataStorage",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "FleetTelematicsSystemModel::offlineDataStorage",
+          "requirement_req_id": "FT-08",
+          "requirement_resolved": true,
+          "source_text": "offlineDataStorage;",
+          "line": 256
+        },
+        {
+          "verification_case": "FleetTelematicsSystemModel::verifyWorkingHoursLocationPrivacy",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "FleetTelematicsSystemModel::workingHoursLocationPrivacy",
+          "requirement_req_id": "FT-09",
+          "requirement_resolved": true,
+          "source_text": "workingHoursLocationPrivacy;",
+          "line": 264
+        },
+        {
+          "verification_case": "FleetTelematicsSystemModel::verifyThirdPartyRestApi",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "FleetTelematicsSystemModel::thirdPartyRestApi",
+          "requirement_req_id": "FT-10",
+          "requirement_resolved": true,
+          "source_text": "thirdPartyRestApi;",
+          "line": 272
+        }
+      ]
+    },
+    "exception": null,
+    "elapsed_ms": 388.459489
+  },
+  "initial_validation": {
+    "validator": "sysml-v2-pilot-implementation",
+    "validator_version": "0.64.0",
+    "valid": true,
+    "syntax_ok": true,
+    "diagnostics": [],
+    "model": {
+      "elements": [
+        {
+          "kind": "Package",
+          "name": "FleetTelematicsSystemModel",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel",
+          "owner": null,
+          "types": [],
+          "line": 1
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "PositionReport",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::PositionReport",
+          "owner": "FleetTelematicsSystemModel",
+          "types": [],
+          "line": 7
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "TemperatureSample",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::TemperatureSample",
+          "owner": "FleetTelematicsSystemModel",
+          "types": [],
+          "line": 8
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "DrivingRestRecord",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::DrivingRestRecord",
+          "owner": "FleetTelematicsSystemModel",
+          "types": [],
+          "line": 9
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "TruckPosition",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::TruckPosition",
+          "owner": "FleetTelematicsSystemModel",
+          "types": [],
+          "line": 10
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "DispatcherAlert",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::DispatcherAlert",
+          "owner": "FleetTelematicsSystemModel",
+          "types": [],
+          "line": 11
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "TransportOrder",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::TransportOrder",
+          "owner": "FleetTelematicsSystemModel",
+          "types": [],
+          "line": 12
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "DeliveryConfirmation",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::DeliveryConfirmation",
+          "owner": "FleetTelematicsSystemModel",
+          "types": [],
+          "line": 13
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "ApiRequest",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::ApiRequest",
+          "owner": "FleetTelematicsSystemModel",
+          "types": [],
+          "line": 14
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "PositionReportPort",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::PositionReportPort",
+          "owner": "FleetTelematicsSystemModel",
+          "types": [],
+          "line": 17
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "position",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::PositionReportPort::position",
+          "owner": "FleetTelematicsSystemModel::PositionReportPort",
+          "types": [
+            "FleetTelematicsSystemModel::PositionReport"
+          ],
+          "line": 18
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "TemperaturePort",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::TemperaturePort",
+          "owner": "FleetTelematicsSystemModel",
+          "types": [],
+          "line": 20
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "sample",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::TemperaturePort::sample",
+          "owner": "FleetTelematicsSystemModel::TemperaturePort",
+          "types": [
+            "FleetTelematicsSystemModel::TemperatureSample"
+          ],
+          "line": 21
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "TachographPort",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::TachographPort",
+          "owner": "FleetTelematicsSystemModel",
+          "types": [],
+          "line": 23
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "record",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::TachographPort::record",
+          "owner": "FleetTelematicsSystemModel::TachographPort",
+          "types": [
+            "FleetTelematicsSystemModel::DrivingRestRecord"
+          ],
+          "line": 24
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "TruckPositionPort",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::TruckPositionPort",
+          "owner": "FleetTelematicsSystemModel",
+          "types": [],
+          "line": 26
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "truckPosition",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::TruckPositionPort::truckPosition",
+          "owner": "FleetTelematicsSystemModel::TruckPositionPort",
+          "types": [
+            "FleetTelematicsSystemModel::TruckPosition"
+          ],
+          "line": 27
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "AlertPort",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::AlertPort",
+          "owner": "FleetTelematicsSystemModel",
+          "types": [],
+          "line": 29
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "alert",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::AlertPort::alert",
+          "owner": "FleetTelematicsSystemModel::AlertPort",
+          "types": [
+            "FleetTelematicsSystemModel::DispatcherAlert"
+          ],
+          "line": 30
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "OrderPort",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::OrderPort",
+          "owner": "FleetTelematicsSystemModel",
+          "types": [],
+          "line": 32
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "transportOrder",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::OrderPort::transportOrder",
+          "owner": "FleetTelematicsSystemModel::OrderPort",
+          "types": [
+            "FleetTelematicsSystemModel::TransportOrder"
+          ],
+          "line": 33
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "DeliveryConfirmationPort",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::DeliveryConfirmationPort",
+          "owner": "FleetTelematicsSystemModel",
+          "types": [],
+          "line": 35
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "confirmation",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::DeliveryConfirmationPort::confirmation",
+          "owner": "FleetTelematicsSystemModel::DeliveryConfirmationPort",
+          "types": [
+            "FleetTelematicsSystemModel::DeliveryConfirmation"
+          ],
+          "line": 36
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "ApiPort",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::ApiPort",
+          "owner": "FleetTelematicsSystemModel",
+          "types": [],
+          "line": 38
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "request",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::ApiPort::request",
+          "owner": "FleetTelematicsSystemModel::ApiPort",
+          "types": [
+            "FleetTelematicsSystemModel::ApiRequest"
+          ],
+          "line": 39
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "TelematicsUnit",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::TelematicsUnit",
+          "owner": "FleetTelematicsSystemModel",
+          "types": [],
+          "line": 43
+        },
+        {
+          "kind": "PortUsage",
+          "name": "positionOut",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::TelematicsUnit::positionOut",
+          "owner": "FleetTelematicsSystemModel::TelematicsUnit",
+          "types": [
+            "FleetTelematicsSystemModel::PositionReportPort"
+          ],
+          "line": 44
+        },
+        {
+          "kind": "PortUsage",
+          "name": "temperatureOut",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::TelematicsUnit::temperatureOut",
+          "owner": "FleetTelematicsSystemModel::TelematicsUnit",
+          "types": [
+            "FleetTelematicsSystemModel::TemperaturePort"
+          ],
+          "line": 45
+        },
+        {
+          "kind": "PortUsage",
+          "name": "tachographIn",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::TelematicsUnit::tachographIn",
+          "owner": "FleetTelematicsSystemModel::TelematicsUnit",
+          "types": [
+            "FleetTelematicsSystemModel::TachographPort::'~TachographPort'"
+          ],
+          "line": 46
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "positionReportingInterval",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::TelematicsUnit::positionReportingInterval",
+          "owner": "FleetTelematicsSystemModel::TelematicsUnit",
+          "types": [
+            "ISQBase::DurationValue"
+          ],
+          "line": 49
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "cargoLoggingInterval",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::TelematicsUnit::cargoLoggingInterval",
+          "owner": "FleetTelematicsSystemModel::TelematicsUnit",
+          "types": [
+            "ISQBase::DurationValue"
+          ],
+          "line": 51
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "offlineStorageLimit",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::TelematicsUnit::offlineStorageLimit",
+          "owner": "FleetTelematicsSystemModel::TelematicsUnit",
+          "types": [
+            "ISQBase::DurationValue"
+          ],
+          "line": 53
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "FleetTrackingService",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::FleetTrackingService",
+          "owner": "FleetTelematicsSystemModel",
+          "types": [],
+          "line": 56
+        },
+        {
+          "kind": "PortUsage",
+          "name": "positionIn",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::FleetTrackingService::positionIn",
+          "owner": "FleetTelematicsSystemModel::FleetTrackingService",
+          "types": [
+            "FleetTelematicsSystemModel::PositionReportPort::'~PositionReportPort'"
+          ],
+          "line": 57
+        },
+        {
+          "kind": "PortUsage",
+          "name": "truckPositionOut",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::FleetTrackingService::truckPositionOut",
+          "owner": "FleetTelematicsSystemModel::FleetTrackingService",
+          "types": [
+            "FleetTelematicsSystemModel::TruckPositionPort"
+          ],
+          "line": 58
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "CargoAlertService",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::CargoAlertService",
+          "owner": "FleetTelematicsSystemModel",
+          "types": [],
+          "line": 61
+        },
+        {
+          "kind": "PortUsage",
+          "name": "temperatureIn",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::CargoAlertService::temperatureIn",
+          "owner": "FleetTelematicsSystemModel::CargoAlertService",
+          "types": [
+            "FleetTelematicsSystemModel::TemperaturePort::'~TemperaturePort'"
+          ],
+          "line": 62
+        },
+        {
+          "kind": "PortUsage",
+          "name": "alertOut",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::CargoAlertService::alertOut",
+          "owner": "FleetTelematicsSystemModel::CargoAlertService",
+          "types": [
+            "FleetTelematicsSystemModel::AlertPort"
+          ],
+          "line": 63
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "OrderDispatchService",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::OrderDispatchService",
+          "owner": "FleetTelematicsSystemModel",
+          "types": [],
+          "line": 66
+        },
+        {
+          "kind": "PortUsage",
+          "name": "orderOut",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::OrderDispatchService::orderOut",
+          "owner": "FleetTelematicsSystemModel::OrderDispatchService",
+          "types": [
+            "FleetTelematicsSystemModel::OrderPort"
+          ],
+          "line": 67
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "TmsIntegrationAdapter",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::TmsIntegrationAdapter",
+          "owner": "FleetTelematicsSystemModel",
+          "types": [],
+          "line": 70
+        },
+        {
+          "kind": "PortUsage",
+          "name": "confirmationIn",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::TmsIntegrationAdapter::confirmationIn",
+          "owner": "FleetTelematicsSystemModel::TmsIntegrationAdapter",
+          "types": [
+            "FleetTelematicsSystemModel::DeliveryConfirmationPort::'~DeliveryConfirmationPort'"
+          ],
+          "line": 71
+        },
+        {
+          "kind": "PortUsage",
+          "name": "tmsOut",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::TmsIntegrationAdapter::tmsOut",
+          "owner": "FleetTelematicsSystemModel::TmsIntegrationAdapter",
+          "types": [
+            "FleetTelematicsSystemModel::DeliveryConfirmationPort"
+          ],
+          "line": 72
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "FleetApiGateway",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::FleetApiGateway",
+          "owner": "FleetTelematicsSystemModel",
+          "types": [],
+          "line": 75
+        },
+        {
+          "kind": "PortUsage",
+          "name": "apiIn",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::FleetApiGateway::apiIn",
+          "owner": "FleetTelematicsSystemModel::FleetApiGateway",
+          "types": [
+            "FleetTelematicsSystemModel::ApiPort::'~ApiPort'"
+          ],
+          "line": 76
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "DispatcherInterface",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::DispatcherInterface",
+          "owner": "FleetTelematicsSystemModel",
+          "types": [],
+          "line": 79
+        },
+        {
+          "kind": "PortUsage",
+          "name": "alertIn",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::DispatcherInterface::alertIn",
+          "owner": "FleetTelematicsSystemModel::DispatcherInterface",
+          "types": [
+            "FleetTelematicsSystemModel::AlertPort::'~AlertPort'"
+          ],
+          "line": 80
+        },
+        {
+          "kind": "PortUsage",
+          "name": "mapIn",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::DispatcherInterface::mapIn",
+          "owner": "FleetTelematicsSystemModel::DispatcherInterface",
+          "types": [
+            "FleetTelematicsSystemModel::TruckPositionPort::'~TruckPositionPort'"
+          ],
+          "line": 81
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "DriverTablet",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::DriverTablet",
+          "owner": "FleetTelematicsSystemModel",
+          "types": [],
+          "line": 85
+        },
+        {
+          "kind": "PortUsage",
+          "name": "orderIn",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::DriverTablet::orderIn",
+          "owner": "FleetTelematicsSystemModel::DriverTablet",
+          "types": [
+            "FleetTelematicsSystemModel::OrderPort::'~OrderPort'"
+          ],
+          "line": 86
+        },
+        {
+          "kind": "PortUsage",
+          "name": "confirmationOut",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::DriverTablet::confirmationOut",
+          "owner": "FleetTelematicsSystemModel::DriverTablet",
+          "types": [
+            "FleetTelematicsSystemModel::DeliveryConfirmationPort"
+          ],
+          "line": 87
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "DigitalTachograph",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::DigitalTachograph",
+          "owner": "FleetTelematicsSystemModel",
+          "types": [],
+          "line": 90
+        },
+        {
+          "kind": "PortUsage",
+          "name": "tachoOut",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::DigitalTachograph::tachoOut",
+          "owner": "FleetTelematicsSystemModel::DigitalTachograph",
+          "types": [
+            "FleetTelematicsSystemModel::TachographPort"
+          ],
+          "line": 91
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "CustomerTms",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::CustomerTms",
+          "owner": "FleetTelematicsSystemModel",
+          "types": [],
+          "line": 94
+        },
+        {
+          "kind": "PortUsage",
+          "name": "confirmationIn",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::CustomerTms::confirmationIn",
+          "owner": "FleetTelematicsSystemModel::CustomerTms",
+          "types": [
+            "FleetTelematicsSystemModel::DeliveryConfirmationPort::'~DeliveryConfirmationPort'"
+          ],
+          "line": 95
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "ThirdPartyTms",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::ThirdPartyTms",
+          "owner": "FleetTelematicsSystemModel",
+          "types": [],
+          "line": 98
+        },
+        {
+          "kind": "PortUsage",
+          "name": "apiOut",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::ThirdPartyTms::apiOut",
+          "owner": "FleetTelematicsSystemModel::ThirdPartyTms",
+          "types": [
+            "FleetTelematicsSystemModel::ApiPort"
+          ],
+          "line": 99
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "FleetTelematicsSystem",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::FleetTelematicsSystem",
+          "owner": "FleetTelematicsSystemModel",
+          "types": [],
+          "line": 103
+        },
+        {
+          "kind": "PartUsage",
+          "name": "telematicsUnit",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::FleetTelematicsSystem::telematicsUnit",
+          "owner": "FleetTelematicsSystemModel::FleetTelematicsSystem",
+          "types": [
+            "FleetTelematicsSystemModel::TelematicsUnit"
+          ],
+          "line": 105
+        },
+        {
+          "kind": "PartUsage",
+          "name": "fleetTrackingService",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::FleetTelematicsSystem::fleetTrackingService",
+          "owner": "FleetTelematicsSystemModel::FleetTelematicsSystem",
+          "types": [
+            "FleetTelematicsSystemModel::FleetTrackingService"
+          ],
+          "line": 106
+        },
+        {
+          "kind": "PartUsage",
+          "name": "cargoAlertService",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::FleetTelematicsSystem::cargoAlertService",
+          "owner": "FleetTelematicsSystemModel::FleetTelematicsSystem",
+          "types": [
+            "FleetTelematicsSystemModel::CargoAlertService"
+          ],
+          "line": 107
+        },
+        {
+          "kind": "PartUsage",
+          "name": "orderDispatchService",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::FleetTelematicsSystem::orderDispatchService",
+          "owner": "FleetTelematicsSystemModel::FleetTelematicsSystem",
+          "types": [
+            "FleetTelematicsSystemModel::OrderDispatchService"
+          ],
+          "line": 108
+        },
+        {
+          "kind": "PartUsage",
+          "name": "tmsIntegrationAdapter",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::FleetTelematicsSystem::tmsIntegrationAdapter",
+          "owner": "FleetTelematicsSystemModel::FleetTelematicsSystem",
+          "types": [
+            "FleetTelematicsSystemModel::TmsIntegrationAdapter"
+          ],
+          "line": 109
+        },
+        {
+          "kind": "PartUsage",
+          "name": "fleetApiGateway",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::FleetTelematicsSystem::fleetApiGateway",
+          "owner": "FleetTelematicsSystemModel::FleetTelematicsSystem",
+          "types": [
+            "FleetTelematicsSystemModel::FleetApiGateway"
+          ],
+          "line": 110
+        },
+        {
+          "kind": "PartUsage",
+          "name": "dispatcherInterface",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::FleetTelematicsSystem::dispatcherInterface",
+          "owner": "FleetTelematicsSystemModel::FleetTelematicsSystem",
+          "types": [
+            "FleetTelematicsSystemModel::DispatcherInterface"
+          ],
+          "line": 111
+        },
+        {
+          "kind": "PartUsage",
+          "name": "driverTablet",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::FleetTelematicsSystem::driverTablet",
+          "owner": "FleetTelematicsSystemModel::FleetTelematicsSystem",
+          "types": [
+            "FleetTelematicsSystemModel::DriverTablet"
+          ],
+          "line": 114
+        },
+        {
+          "kind": "PartUsage",
+          "name": "digitalTachograph",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::FleetTelematicsSystem::digitalTachograph",
+          "owner": "FleetTelematicsSystemModel::FleetTelematicsSystem",
+          "types": [
+            "FleetTelematicsSystemModel::DigitalTachograph"
+          ],
+          "line": 115
+        },
+        {
+          "kind": "PartUsage",
+          "name": "customerTms",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::FleetTelematicsSystem::customerTms",
+          "owner": "FleetTelematicsSystemModel::FleetTelematicsSystem",
+          "types": [
+            "FleetTelematicsSystemModel::CustomerTms"
+          ],
+          "line": 116
+        },
+        {
+          "kind": "PartUsage",
+          "name": "thirdPartyTms",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::FleetTelematicsSystem::thirdPartyTms",
+          "owner": "FleetTelematicsSystemModel::FleetTelematicsSystem",
+          "types": [
+            "FleetTelematicsSystemModel::ThirdPartyTms"
+          ],
+          "line": 117
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "FleetTelematicsSystemModel::FleetTelematicsSystem",
+          "types": [],
+          "line": 120
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "FleetTelematicsSystemModel::FleetTelematicsSystem",
+          "types": [],
+          "line": 121
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "FleetTelematicsSystemModel::FleetTelematicsSystem",
+          "types": [],
+          "line": 122
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "FleetTelematicsSystemModel::FleetTelematicsSystem",
+          "types": [],
+          "line": 123
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "FleetTelematicsSystemModel::FleetTelematicsSystem",
+          "types": [],
+          "line": 124
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "FleetTelematicsSystemModel::FleetTelematicsSystem",
+          "types": [],
+          "line": 125
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "FleetTelematicsSystemModel::FleetTelematicsSystem",
+          "types": [],
+          "line": 126
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "FleetTelematicsSystemModel::FleetTelematicsSystem",
+          "types": [],
+          "line": 127
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "FleetTelematicsSystemModel::FleetTelematicsSystem",
+          "types": [],
+          "line": 128
+        },
+        {
+          "kind": "PartUsage",
+          "name": "fleetTelematicsSystem",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::fleetTelematicsSystem",
+          "owner": "FleetTelematicsSystemModel",
+          "types": [
+            "FleetTelematicsSystemModel::FleetTelematicsSystem"
+          ],
+          "line": 131
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "positionReporting",
+          "short_name": "FT-01",
+          "qualified_name": "FleetTelematicsSystemModel::positionReporting",
+          "owner": "FleetTelematicsSystemModel",
+          "types": [],
+          "line": 134
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "reportingInterval",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::positionReporting::reportingInterval",
+          "owner": "FleetTelematicsSystemModel::positionReporting",
+          "types": [
+            "ISQBase::DurationValue"
+          ],
+          "line": 137
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "FleetTelematicsSystemModel::positionReporting",
+          "types": [],
+          "line": 138
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "cargoTemperatureLogging",
+          "short_name": "FT-02",
+          "qualified_name": "FleetTelematicsSystemModel::cargoTemperatureLogging",
+          "owner": "FleetTelematicsSystemModel",
+          "types": [],
+          "line": 141
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "loggingInterval",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::cargoTemperatureLogging::loggingInterval",
+          "owner": "FleetTelematicsSystemModel::cargoTemperatureLogging",
+          "types": [
+            "ISQBase::DurationValue"
+          ],
+          "line": 144
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "FleetTelematicsSystemModel::cargoTemperatureLogging",
+          "types": [],
+          "line": 145
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "cargoTemperatureAlert",
+          "short_name": "FT-03",
+          "qualified_name": "FleetTelematicsSystemModel::cargoTemperatureAlert",
+          "owner": "FleetTelematicsSystemModel",
+          "types": [],
+          "line": 148
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "dispatcherLiveMap",
+          "short_name": "FT-04",
+          "qualified_name": "FleetTelematicsSystemModel::dispatcherLiveMap",
+          "owner": "FleetTelematicsSystemModel",
+          "types": [],
+          "line": 152
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "transportOrderDelivery",
+          "short_name": "FT-05",
+          "qualified_name": "FleetTelematicsSystemModel::transportOrderDelivery",
+          "owner": "FleetTelematicsSystemModel",
+          "types": [],
+          "line": 156
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "tachographDownload",
+          "short_name": "FT-06",
+          "qualified_name": "FleetTelematicsSystemModel::tachographDownload",
+          "owner": "FleetTelematicsSystemModel",
+          "types": [],
+          "line": 160
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "deliveryConfirmationForwarding",
+          "short_name": "FT-07",
+          "qualified_name": "FleetTelematicsSystemModel::deliveryConfirmationForwarding",
+          "owner": "FleetTelematicsSystemModel",
+          "types": [],
+          "line": 164
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "offlineDataStorage",
+          "short_name": "FT-08",
+          "qualified_name": "FleetTelematicsSystemModel::offlineDataStorage",
+          "owner": "FleetTelematicsSystemModel",
+          "types": [],
+          "line": 168
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "maxRetention",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::offlineDataStorage::maxRetention",
+          "owner": "FleetTelematicsSystemModel::offlineDataStorage",
+          "types": [
+            "ISQBase::DurationValue"
+          ],
+          "line": 171
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "FleetTelematicsSystemModel::offlineDataStorage",
+          "types": [],
+          "line": 172
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "workingHoursLocationPrivacy",
+          "short_name": "FT-09",
+          "qualified_name": "FleetTelematicsSystemModel::workingHoursLocationPrivacy",
+          "owner": "FleetTelematicsSystemModel",
+          "types": [],
+          "line": 175
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "thirdPartyRestApi",
+          "short_name": "FT-10",
+          "qualified_name": "FleetTelematicsSystemModel::thirdPartyRestApi",
+          "owner": "FleetTelematicsSystemModel",
+          "types": [],
+          "line": 179
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifyPositionReportingInterval",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::verifyPositionReportingInterval",
+          "owner": "FleetTelematicsSystemModel",
+          "types": [],
+          "line": 196
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::verifyPositionReportingInterval::obj",
+          "owner": "FleetTelematicsSystemModel::verifyPositionReportingInterval",
+          "types": [],
+          "line": 199
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifyTemperatureLoggingInterval",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::verifyTemperatureLoggingInterval",
+          "owner": "FleetTelematicsSystemModel",
+          "types": [],
+          "line": 204
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::verifyTemperatureLoggingInterval::obj",
+          "owner": "FleetTelematicsSystemModel::verifyTemperatureLoggingInterval",
+          "types": [],
+          "line": 207
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifyTemperatureExcursionAlert",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::verifyTemperatureExcursionAlert",
+          "owner": "FleetTelematicsSystemModel",
+          "types": [],
+          "line": 212
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::verifyTemperatureExcursionAlert::obj",
+          "owner": "FleetTelematicsSystemModel::verifyTemperatureExcursionAlert",
+          "types": [],
+          "line": 215
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifyDispatcherLiveMap",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::verifyDispatcherLiveMap",
+          "owner": "FleetTelematicsSystemModel",
+          "types": [],
+          "line": 220
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::verifyDispatcherLiveMap::obj",
+          "owner": "FleetTelematicsSystemModel::verifyDispatcherLiveMap",
+          "types": [],
+          "line": 223
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifyTransportOrderDelivery",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::verifyTransportOrderDelivery",
+          "owner": "FleetTelematicsSystemModel",
+          "types": [],
+          "line": 228
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::verifyTransportOrderDelivery::obj",
+          "owner": "FleetTelematicsSystemModel::verifyTransportOrderDelivery",
+          "types": [],
+          "line": 231
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifyTachographDownload",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::verifyTachographDownload",
+          "owner": "FleetTelematicsSystemModel",
+          "types": [],
+          "line": 236
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::verifyTachographDownload::obj",
+          "owner": "FleetTelematicsSystemModel::verifyTachographDownload",
+          "types": [],
+          "line": 239
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifyDeliveryConfirmationForwarding",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::verifyDeliveryConfirmationForwarding",
+          "owner": "FleetTelematicsSystemModel",
+          "types": [],
+          "line": 244
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::verifyDeliveryConfirmationForwarding::obj",
+          "owner": "FleetTelematicsSystemModel::verifyDeliveryConfirmationForwarding",
+          "types": [],
+          "line": 247
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifyOfflineDataStorage",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::verifyOfflineDataStorage",
+          "owner": "FleetTelematicsSystemModel",
+          "types": [],
+          "line": 252
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::verifyOfflineDataStorage::obj",
+          "owner": "FleetTelematicsSystemModel::verifyOfflineDataStorage",
+          "types": [],
+          "line": 255
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifyWorkingHoursLocationPrivacy",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::verifyWorkingHoursLocationPrivacy",
+          "owner": "FleetTelematicsSystemModel",
+          "types": [],
+          "line": 260
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::verifyWorkingHoursLocationPrivacy::obj",
+          "owner": "FleetTelematicsSystemModel::verifyWorkingHoursLocationPrivacy",
+          "types": [],
+          "line": 263
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifyThirdPartyRestApi",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::verifyThirdPartyRestApi",
+          "owner": "FleetTelematicsSystemModel",
+          "types": [],
+          "line": 268
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystemModel::verifyThirdPartyRestApi::obj",
+          "owner": "FleetTelematicsSystemModel::verifyThirdPartyRestApi",
+          "types": [],
+          "line": 271
+        }
+      ],
+      "requirements": [
+        {
+          "role": "usage",
+          "name": "positionReporting",
+          "short_name": "FT-01",
+          "qualified_name": "FleetTelematicsSystemModel::positionReporting",
+          "req_id": "FT-01",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "Each truck shall report its position to the fleet backend every 60 seconds while the ignition is on (FT-01). "
+          ],
+          "line": 134
+        },
+        {
+          "role": "usage",
+          "name": "cargoTemperatureLogging",
+          "short_name": "FT-02",
+          "qualified_name": "FleetTelematicsSystemModel::cargoTemperatureLogging",
+          "req_id": "FT-02",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The system shall log the cargo temperature every 2 minutes (FT-02). "
+          ],
+          "line": 141
+        },
+        {
+          "role": "usage",
+          "name": "cargoTemperatureAlert",
+          "short_name": "FT-03",
+          "qualified_name": "FleetTelematicsSystemModel::cargoTemperatureAlert",
+          "req_id": "FT-03",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The system shall alert the dispatcher when the cargo temperature leaves the range set for the shipment (FT-03). "
+          ],
+          "line": 148
+        },
+        {
+          "role": "usage",
+          "name": "dispatcherLiveMap",
+          "short_name": "FT-04",
+          "qualified_name": "FleetTelematicsSystemModel::dispatcherLiveMap",
+          "req_id": "FT-04",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "Dispatchers shall see all trucks on a live map (FT-04). "
+          ],
+          "line": 152
+        },
+        {
+          "role": "usage",
+          "name": "transportOrderDelivery",
+          "short_name": "FT-05",
+          "qualified_name": "FleetTelematicsSystemModel::transportOrderDelivery",
+          "req_id": "FT-05",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "Drivers shall receive new transport orders on the in-cab tablet (FT-05). "
+          ],
+          "line": 156
+        },
+        {
+          "role": "usage",
+          "name": "tachographDownload",
+          "short_name": "FT-06",
+          "qualified_name": "FleetTelematicsSystemModel::tachographDownload",
+          "req_id": "FT-06",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The system shall download driving and rest times from the digital tachograph (FT-06). "
+          ],
+          "line": 160
+        },
+        {
+          "role": "usage",
+          "name": "deliveryConfirmationForwarding",
+          "short_name": "FT-07",
+          "qualified_name": "FleetTelematicsSystemModel::deliveryConfirmationForwarding",
+          "req_id": "FT-07",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "Delivery confirmations shall be forwarded to the customer TMS (FT-07). "
+          ],
+          "line": 164
+        },
+        {
+          "role": "usage",
+          "name": "offlineDataStorage",
+          "short_name": "FT-08",
+          "qualified_name": "FleetTelematicsSystemModel::offlineDataStorage",
+          "req_id": "FT-08",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The telematics unit shall store up to 30 days of data while out of network coverage (FT-08). "
+          ],
+          "line": 168
+        },
+        {
+          "role": "usage",
+          "name": "workingHoursLocationPrivacy",
+          "short_name": "FT-09",
+          "qualified_name": "FleetTelematicsSystemModel::workingHoursLocationPrivacy",
+          "req_id": "FT-09",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "Driver location data outside working hours shall not be visible to dispatchers (FT-09). "
+          ],
+          "line": 175
+        },
+        {
+          "role": "usage",
+          "name": "thirdPartyRestApi",
+          "short_name": "FT-10",
+          "qualified_name": "FleetTelematicsSystemModel::thirdPartyRestApi",
+          "req_id": "FT-10",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The backend shall provide a REST API for integration with third-party TMS products (FT-10). "
+          ],
+          "line": 179
+        }
+      ],
+      "satisfy": [
+        {
+          "requirement": "FleetTelematicsSystemModel::positionReporting",
+          "requirement_req_id": "FT-01",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "FleetTelematicsSystemModel::FleetTelematicsSystem::telematicsUnit",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "FleetTelematicsSystemModel::TelematicsUnit"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "FleetTelematicsSystemModel",
+          "source_text": "satisfy positionReporting by fleetTelematicsSystem.telematicsUnit;",
+          "line": 184
+        },
+        {
+          "requirement": "FleetTelematicsSystemModel::cargoTemperatureLogging",
+          "requirement_req_id": "FT-02",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "FleetTelematicsSystemModel::FleetTelematicsSystem::telematicsUnit",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "FleetTelematicsSystemModel::TelematicsUnit"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "FleetTelematicsSystemModel",
+          "source_text": "satisfy cargoTemperatureLogging by fleetTelematicsSystem.telematicsUnit;",
+          "line": 185
+        },
+        {
+          "requirement": "FleetTelematicsSystemModel::cargoTemperatureAlert",
+          "requirement_req_id": "FT-03",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "FleetTelematicsSystemModel::FleetTelematicsSystem::cargoAlertService",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "FleetTelematicsSystemModel::CargoAlertService"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "FleetTelematicsSystemModel",
+          "source_text": "satisfy cargoTemperatureAlert by fleetTelematicsSystem.cargoAlertService;",
+          "line": 186
+        },
+        {
+          "requirement": "FleetTelematicsSystemModel::dispatcherLiveMap",
+          "requirement_req_id": "FT-04",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "FleetTelematicsSystemModel::FleetTelematicsSystem::dispatcherInterface",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "FleetTelematicsSystemModel::DispatcherInterface"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "FleetTelematicsSystemModel",
+          "source_text": "satisfy dispatcherLiveMap by fleetTelematicsSystem.dispatcherInterface;",
+          "line": 187
+        },
+        {
+          "requirement": "FleetTelematicsSystemModel::transportOrderDelivery",
+          "requirement_req_id": "FT-05",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "FleetTelematicsSystemModel::FleetTelematicsSystem::orderDispatchService",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "FleetTelematicsSystemModel::OrderDispatchService"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "FleetTelematicsSystemModel",
+          "source_text": "satisfy transportOrderDelivery by fleetTelematicsSystem.orderDispatchService;",
+          "line": 188
+        },
+        {
+          "requirement": "FleetTelematicsSystemModel::tachographDownload",
+          "requirement_req_id": "FT-06",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "FleetTelematicsSystemModel::FleetTelematicsSystem::telematicsUnit",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "FleetTelematicsSystemModel::TelematicsUnit"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "FleetTelematicsSystemModel",
+          "source_text": "satisfy tachographDownload by fleetTelematicsSystem.telematicsUnit;",
+          "line": 189
+        },
+        {
+          "requirement": "FleetTelematicsSystemModel::deliveryConfirmationForwarding",
+          "requirement_req_id": "FT-07",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "FleetTelematicsSystemModel::FleetTelematicsSystem::tmsIntegrationAdapter",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "FleetTelematicsSystemModel::TmsIntegrationAdapter"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "FleetTelematicsSystemModel",
+          "source_text": "satisfy deliveryConfirmationForwarding by fleetTelematicsSystem.tmsIntegrationAdapter;",
+          "line": 190
+        },
+        {
+          "requirement": "FleetTelematicsSystemModel::offlineDataStorage",
+          "requirement_req_id": "FT-08",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "FleetTelematicsSystemModel::FleetTelematicsSystem::telematicsUnit",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "FleetTelematicsSystemModel::TelematicsUnit"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "FleetTelematicsSystemModel",
+          "source_text": "satisfy offlineDataStorage by fleetTelematicsSystem.telematicsUnit;",
+          "line": 191
+        },
+        {
+          "requirement": "FleetTelematicsSystemModel::workingHoursLocationPrivacy",
+          "requirement_req_id": "FT-09",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "FleetTelematicsSystemModel::FleetTelematicsSystem::fleetTrackingService",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "FleetTelematicsSystemModel::FleetTrackingService"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "FleetTelematicsSystemModel",
+          "source_text": "satisfy workingHoursLocationPrivacy by fleetTelematicsSystem.fleetTrackingService;",
+          "line": 192
+        },
+        {
+          "requirement": "FleetTelematicsSystemModel::thirdPartyRestApi",
+          "requirement_req_id": "FT-10",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "FleetTelematicsSystemModel::FleetTelematicsSystem::fleetApiGateway",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "FleetTelematicsSystemModel::FleetApiGateway"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "FleetTelematicsSystemModel",
+          "source_text": "satisfy thirdPartyRestApi by fleetTelematicsSystem.fleetApiGateway;",
+          "line": 193
+        }
+      ],
+      "verify": [
+        {
+          "verification_case": "FleetTelematicsSystemModel::verifyPositionReportingInterval",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "FleetTelematicsSystemModel::positionReporting",
+          "requirement_req_id": "FT-01",
+          "requirement_resolved": true,
+          "source_text": "positionReporting;",
+          "line": 200
+        },
+        {
+          "verification_case": "FleetTelematicsSystemModel::verifyTemperatureLoggingInterval",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "FleetTelematicsSystemModel::cargoTemperatureLogging",
+          "requirement_req_id": "FT-02",
+          "requirement_resolved": true,
+          "source_text": "cargoTemperatureLogging;",
+          "line": 208
+        },
+        {
+          "verification_case": "FleetTelematicsSystemModel::verifyTemperatureExcursionAlert",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "FleetTelematicsSystemModel::cargoTemperatureAlert",
+          "requirement_req_id": "FT-03",
+          "requirement_resolved": true,
+          "source_text": "cargoTemperatureAlert;",
+          "line": 216
+        },
+        {
+          "verification_case": "FleetTelematicsSystemModel::verifyDispatcherLiveMap",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "FleetTelematicsSystemModel::dispatcherLiveMap",
+          "requirement_req_id": "FT-04",
+          "requirement_resolved": true,
+          "source_text": "dispatcherLiveMap;",
+          "line": 224
+        },
+        {
+          "verification_case": "FleetTelematicsSystemModel::verifyTransportOrderDelivery",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "FleetTelematicsSystemModel::transportOrderDelivery",
+          "requirement_req_id": "FT-05",
+          "requirement_resolved": true,
+          "source_text": "transportOrderDelivery;",
+          "line": 232
+        },
+        {
+          "verification_case": "FleetTelematicsSystemModel::verifyTachographDownload",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "FleetTelematicsSystemModel::tachographDownload",
+          "requirement_req_id": "FT-06",
+          "requirement_resolved": true,
+          "source_text": "tachographDownload;",
+          "line": 240
+        },
+        {
+          "verification_case": "FleetTelematicsSystemModel::verifyDeliveryConfirmationForwarding",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "FleetTelematicsSystemModel::deliveryConfirmationForwarding",
+          "requirement_req_id": "FT-07",
+          "requirement_resolved": true,
+          "source_text": "deliveryConfirmationForwarding;",
+          "line": 248
+        },
+        {
+          "verification_case": "FleetTelematicsSystemModel::verifyOfflineDataStorage",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "FleetTelematicsSystemModel::offlineDataStorage",
+          "requirement_req_id": "FT-08",
+          "requirement_resolved": true,
+          "source_text": "offlineDataStorage;",
+          "line": 256
+        },
+        {
+          "verification_case": "FleetTelematicsSystemModel::verifyWorkingHoursLocationPrivacy",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "FleetTelematicsSystemModel::workingHoursLocationPrivacy",
+          "requirement_req_id": "FT-09",
+          "requirement_resolved": true,
+          "source_text": "workingHoursLocationPrivacy;",
+          "line": 264
+        },
+        {
+          "verification_case": "FleetTelematicsSystemModel::verifyThirdPartyRestApi",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "FleetTelematicsSystemModel::thirdPartyRestApi",
+          "requirement_req_id": "FT-10",
+          "requirement_resolved": true,
+          "source_text": "thirdPartyRestApi;",
+          "line": 272
+        }
+      ]
+    },
+    "exception": null,
+    "elapsed_ms": 388.459489
+  },
+  "repair_attempts": [
+    {
+      "iteration": 0,
+      "model_path": "results/runs/haiku-5.5/fleet_telematics/rep1/agentic/models/model_v0.sysml",
+      "diagnostics_path": "results/runs/haiku-5.5/fleet_telematics/rep1/agentic/models/model_v0.diagnostics.json",
+      "valid": true,
+      "error_count": 0,
+      "error_signatures": [],
+      "unchanged_from_previous": false,
+      "lost_requirement_ids": [],
+      "note": null
+    }
+  ],
+  "repair_count": 0,
+  "repair_stop_reason": "valid",
+  "traceability": {
+    "analysis_basis": "parser_semantic_model",
+    "rows": [
+      {
+        "requirement_id": "FT-01",
+        "requirement_text": "The truck telematics unit shall report its position to the fleet backend every 60 seconds while the ignition is on.",
+        "classification": "functional",
+        "model_element": "positionReporting",
+        "satisfied_by": [
+          "FleetTelematicsSystem::telematicsUnit"
+        ],
+        "verified_by": [
+          "verifyPositionReportingInterval"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "FT-02",
+        "requirement_text": "The telematics system shall log the cargo temperature every 2 minutes.",
+        "classification": "functional",
+        "model_element": "cargoTemperatureLogging",
+        "satisfied_by": [
+          "FleetTelematicsSystem::telematicsUnit"
+        ],
+        "verified_by": [
+          "verifyTemperatureLoggingInterval"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "FT-03",
+        "requirement_text": "The telematics system shall alert the dispatcher when the cargo temperature leaves the range set for the shipment.",
+        "classification": "functional",
+        "model_element": "cargoTemperatureAlert",
+        "satisfied_by": [
+          "FleetTelematicsSystem::cargoAlertService"
+        ],
+        "verified_by": [
+          "verifyTemperatureExcursionAlert"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "FT-04",
+        "requirement_text": "The dispatcher interface shall display all trucks on a live map.",
+        "classification": "functional",
+        "model_element": "dispatcherLiveMap",
+        "satisfied_by": [
+          "FleetTelematicsSystem::dispatcherInterface"
+        ],
+        "verified_by": [
+          "verifyDispatcherLiveMap"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "FT-05",
+        "requirement_text": "The system shall deliver new transport orders to drivers on the in-cab tablet.",
+        "classification": "functional",
+        "model_element": "transportOrderDelivery",
+        "satisfied_by": [
+          "FleetTelematicsSystem::orderDispatchService"
+        ],
+        "verified_by": [
+          "verifyTransportOrderDelivery"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "FT-06",
+        "requirement_text": "The telematics system shall download driving and rest times from the digital tachograph.",
+        "classification": "functional",
+        "model_element": "tachographDownload",
+        "satisfied_by": [
+          "FleetTelematicsSystem::telematicsUnit"
+        ],
+        "verified_by": [
+          "verifyTachographDownload"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "FT-07",
+        "requirement_text": "The telematics system shall forward delivery confirmations to the customer TMS.",
+        "classification": "functional",
+        "model_element": "deliveryConfirmationForwarding",
+        "satisfied_by": [
+          "FleetTelematicsSystem::tmsIntegrationAdapter"
+        ],
+        "verified_by": [
+          "verifyDeliveryConfirmationForwarding"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "FT-08",
+        "requirement_text": "The telematics unit shall store up to 30 days of data while out of network coverage.",
+        "classification": "non-functional (reliability)",
+        "model_element": "offlineDataStorage",
+        "satisfied_by": [
+          "FleetTelematicsSystem::telematicsUnit"
+        ],
+        "verified_by": [
+          "verifyOfflineDataStorage"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "FT-09",
+        "requirement_text": "The system shall not make driver location data outside working hours visible to dispatchers.",
+        "classification": "non-functional (privacy)",
+        "model_element": "workingHoursLocationPrivacy",
+        "satisfied_by": [
+          "FleetTelematicsSystem::fleetTrackingService"
+        ],
+        "verified_by": [
+          "verifyWorkingHoursLocationPrivacy"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "FT-10",
+        "requirement_text": "The fleet backend shall provide a REST API for integration with third-party TMS products.",
+        "classification": "non-functional (interoperability)",
+        "model_element": "thirdPartyRestApi",
+        "satisfied_by": [
+          "FleetTelematicsSystem::fleetApiGateway"
+        ],
+        "verified_by": [
+          "verifyThirdPartyRestApi"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      }
+    ],
+    "issues": [],
+    "satisfaction_coverage": 1.0,
+    "verification_coverage": 1.0,
+    "requirement_element_coverage": 1.0,
+    "n_requirements": 10,
+    "note": "Coverage measures the *existence* of well-formed, resolved links in the parsed model. It does not establish that a link is semantically correct, and a modeled verification case does not mean the real system has passed verification."
+  },
+  "llm_calls": [
+    {
+      "stage": "extract",
+      "provider": "claude-cli",
+      "model": "claude-haiku-5-5",
+      "input_tokens": 2,
+      "output_tokens": 5360,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 2206,
+      "cost_usd": 0.0031214000000000003,
+      "latency_s": 22.208,
+      "prompt_path": "results/runs/haiku-5.5/fleet_telematics/rep1/agentic/llm/01_extract.prompt.md",
+      "response_path": "results/runs/haiku-5.5/fleet_telematics/rep1/agentic/llm/01_extract.response.md",
+      "error": null
+    },
+    {
+      "stage": "classify",
+      "provider": "claude-cli",
+      "model": "claude-haiku-5-5",
+      "input_tokens": 2,
+      "output_tokens": 1385,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 1493,
+      "cost_usd": 0.0009913,
+      "latency_s": 7.184,
+      "prompt_path": "results/runs/haiku-5.5/fleet_telematics/rep1/agentic/llm/02_classify.prompt.md",
+      "response_path": "results/runs/haiku-5.5/fleet_telematics/rep1/agentic/llm/02_classify.response.md",
+      "error": null
+    },
+    {
+      "stage": "architecture",
+      "provider": "claude-cli",
+      "model": "claude-haiku-5-5",
+      "input_tokens": 2,
+      "output_tokens": 13489,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 2795,
+      "cost_usd": 0.0073037,
+      "latency_s": 52.751,
+      "prompt_path": "results/runs/haiku-5.5/fleet_telematics/rep1/agentic/llm/03_architecture.prompt.md",
+      "response_path": "results/runs/haiku-5.5/fleet_telematics/rep1/agentic/llm/03_architecture.response.md",
+      "error": null
+    },
+    {
+      "stage": "generate",
+      "provider": "claude-cli",
+      "model": "claude-haiku-5-5",
+      "input_tokens": 2,
+      "output_tokens": 11330,
+      "cache_read_tokens": 3080,
+      "cache_write_tokens": 9154,
+      "cost_usd": 0.0075268,
+      "latency_s": 40.755,
+      "prompt_path": "results/runs/haiku-5.5/fleet_telematics/rep1/agentic/llm/04_generate.prompt.md",
+      "response_path": "results/runs/haiku-5.5/fleet_telematics/rep1/agentic/llm/04_generate.response.md",
+      "error": null
+    }
+  ],
+  "errors": [],
+  "elapsed_s": 126.59
+}

@@ -1,0 +1,161 @@
+{
+  "analysis_basis": "parser_semantic_model",
+  "rows": [
+    {
+      "requirement_id": "TS-01",
+      "requirement_text": "The controller shall adapt green times to the traffic volumes measured by the vehicle detectors.",
+      "classification": "functional",
+      "model_element": "adaptGreenTimes",
+      "satisfied_by": [
+        "SignalController::phaseController"
+      ],
+      "verified_by": [
+        "adaptiveGreenTimeTest"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "TS-02",
+      "requirement_text": "The controller shall serve a pedestrian request in the next signal cycle after the push button is pressed.",
+      "classification": "functional",
+      "model_element": "servePedestrianRequest",
+      "satisfied_by": [
+        "SignalController::phaseController"
+      ],
+      "verified_by": [
+        "pedestrianServiceTest"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "TS-03",
+      "requirement_text": "The controller shall give approaching trams priority by extending or advancing their green phase.",
+      "classification": "functional",
+      "model_element": "tramPriority",
+      "satisfied_by": [
+        "SignalController::tramPriorityHandler"
+      ],
+      "verified_by": [
+        "tramPriorityTest"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "TS-04",
+      "requirement_text": "The controller shall send its signal plan status and detector counts to the TMC every minute.",
+      "classification": "functional",
+      "model_element": "reportToTmc",
+      "satisfied_by": [
+        "SignalController::tmcCommsUnit"
+      ],
+      "verified_by": [
+        "tmcReportingTest"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "TS-05",
+      "requirement_text": "The controller shall allow the TMC to switch it remotely to a predefined fixed-time plan.",
+      "classification": "functional",
+      "model_element": "remoteFixedTimeSwitch",
+      "satisfied_by": [
+        "SignalController::signalPlanManager"
+      ],
+      "verified_by": [
+        "remoteFixedTimeSwitchTest"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "TS-06",
+      "requirement_text": "The system shall switch all signals to flashing amber within 300 ms if conflicting green signals are detected.",
+      "classification": "non-functional (safety)",
+      "model_element": "flashingAmberOnConflict",
+      "satisfied_by": [
+        "SignalController::conflictMonitor"
+      ],
+      "verified_by": [
+        "conflictMonitorResponseTest"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "TS-07",
+      "requirement_text": "The controller shall set pedestrian green times long enough to cross at a walking speed of 1.2 m/s.",
+      "classification": "non-functional (safety)",
+      "model_element": "pedestrianGreenDuration",
+      "satisfied_by": [
+        "SignalController::phaseController"
+      ],
+      "verified_by": [
+        "pedestrianClearanceAnalysis"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "TS-08",
+      "requirement_text": "If all detectors fail, the controller shall fall back to the fixed-time plan.",
+      "classification": "non-functional (reliability)",
+      "model_element": "detectorFailureFallback",
+      "satisfied_by": [
+        "SignalController::signalPlanManager"
+      ],
+      "verified_by": [
+        "detectorFailureFallbackTest"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "TS-09",
+      "requirement_text": "The equipment shall operate between -25 \u00b0C and 60 \u00b0C.",
+      "classification": "non-functional (environmental)",
+      "model_element": "operatingTemperatureRange",
+      "satisfied_by": [
+        "TrafficSignalControlSystem::signalController"
+      ],
+      "verified_by": [
+        "environmentalChamberTest"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "TS-10",
+      "requirement_text": "The controller shall comply with EN 12675 for functional safety of traffic signal controllers.",
+      "classification": "non-functional (compliance)",
+      "model_element": "en12675Compliance",
+      "satisfied_by": [
+        "TrafficSignalControlSystem::signalController"
+      ],
+      "verified_by": [
+        "en12675ComplianceReview"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    }
+  ],
+  "issues": [],
+  "satisfaction_coverage": 1.0,
+  "verification_coverage": 1.0,
+  "requirement_element_coverage": 1.0,
+  "n_requirements": 10,
+  "note": "Coverage measures the *existence* of well-formed, resolved links in the parsed model. It does not establish that a link is semantically correct, and a modeled verification case does not mean the real system has passed verification."
+}

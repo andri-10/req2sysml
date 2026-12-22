@@ -1,0 +1,3645 @@
+{
+  "run_id": "sonnet-5.5/hospital_scheduling/rep1/single-shot",
+  "started_at": "2026-12-22T17:19:03.955842+00:00",
+  "finished_at": "2026-12-22T18:19:31+0100",
+  "strategy": "single-shot",
+  "config": {
+    "llm": {
+      "provider": "claude-cli",
+      "model": "claude-sonnet-5-5",
+      "temperature": 0.0,
+      "max_tokens": 16000,
+      "timeout_s": 900.0,
+      "base_url": null,
+      "max_retries": 2,
+      "input_price_per_mtok": null,
+      "output_price_per_mtok": null
+    },
+    "pipeline": {
+      "strategy": "single-shot",
+      "max_repairs": 5,
+      "separate_classification": true,
+      "repeated_error_patience": 2,
+      "max_document_chars": 60000,
+      "syntax_guide": true
+    },
+    "validator": {
+      "kind": "pilot",
+      "pilot_version": "0.64.0",
+      "pilot_release": "2026-10",
+      "home": "~/.cache/req2sysml/pilot-0.64.0",
+      "java": "java",
+      "javac": "javac",
+      "timeout_s": 120.0,
+      "jvm_args": [
+        "-Xmx2g"
+      ]
+    },
+    "output_dir": "results/runs",
+    "log_level": "INFO",
+    "llm_resolved": {
+      "provider": "claude-cli",
+      "model": "claude-sonnet-5-5",
+      "temperature": 0.0,
+      "max_tokens": 16000
+    }
+  },
+  "stage": "done",
+  "stage_history": [
+    {
+      "stage": "ingest",
+      "started": 1797959943.9559326,
+      "elapsed_s": 0.0,
+      "blocks": 5
+    },
+    {
+      "stage": "generate_single_shot",
+      "started": 1797959943.956321,
+      "elapsed_s": 26.577,
+      "lines": 244
+    },
+    {
+      "stage": "validate",
+      "started": 1797959970.5337753,
+      "elapsed_s": 0.772,
+      "valid": true,
+      "errors": 0
+    },
+    {
+      "stage": "trace",
+      "started": 1797959971.306588,
+      "elapsed_s": 0.001,
+      "satisfaction": 1.0,
+      "verification": 1.0
+    },
+    {
+      "stage": "report",
+      "started": 1797959971.30855,
+      "elapsed_s": 0.0
+    }
+  ],
+  "document": {
+    "path": "benchmarks/datasets/hospital_scheduling/requirements.md",
+    "name": "requirements.md",
+    "format": "markdown",
+    "text": "# Outpatient Appointment Scheduling System - Requirements\n\nThe scheduling system manages outpatient appointments for a regional hospital with 14 clinics. The hospital information system (HIS) holds patient records and is external.\n\n## 1. Description of the required behaviour\n\nPatients shall be able to book, reschedule and cancel appointments online. Some clinics currently book appointments by telephone only. The system shall only offer time slots in which the required clinician and examination room are both available. The system shall send an SMS reminder 48 hours before each appointment.\n\nClinic staff shall be able to block time slots for holidays and training. The hospital wants to reduce no-shows. Confirmed appointments shall be transferred to the hospital information system. When an appointment is cancelled, the system shall offer the freed slot to patients on the waiting list.\n\nThe booking pages should load quickly even at peak times. Patient data shall be processed in accordance with the GDPR. Staff users shall log in with two-factor authentication.\n\nThe system should be highly available.\n",
+    "blocks": [
+      {
+        "text": "The scheduling system manages outpatient appointments for a regional hospital with 14 clinics. The hospital information system (HIS) holds patient records and is external.",
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "Outpatient Appointment Scheduling System - Requirements",
+          "line_start": 3,
+          "line_end": 3
+        },
+        "candidate_id": null
+      },
+      {
+        "text": "Patients shall be able to book, reschedule and cancel appointments online. Some clinics currently book appointments by telephone only. The system shall only offer time slots in which the required clinician and examination room are both available. The system shall send an SMS reminder 48 hours before each appointment.",
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "1. Description of the required behaviour",
+          "line_start": 7,
+          "line_end": 7
+        },
+        "candidate_id": null
+      },
+      {
+        "text": "Clinic staff shall be able to block time slots for holidays and training. The hospital wants to reduce no-shows. Confirmed appointments shall be transferred to the hospital information system. When an appointment is cancelled, the system shall offer the freed slot to patients on the waiting list.",
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "1. Description of the required behaviour",
+          "line_start": 9,
+          "line_end": 9
+        },
+        "candidate_id": null
+      },
+      {
+        "text": "The booking pages should load quickly even at peak times. Patient data shall be processed in accordance with the GDPR. Staff users shall log in with two-factor authentication.",
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "1. Description of the required behaviour",
+          "line_start": 11,
+          "line_end": 11
+        },
+        "candidate_id": null
+      },
+      {
+        "text": "The system should be highly available.",
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "1. Description of the required behaviour",
+          "line_start": 13,
+          "line_end": 13
+        },
+        "candidate_id": null
+      }
+    ],
+    "page_count": null,
+    "sha256": "77365daa9f7cfd006c32fa5988436fa25a232bb2ead1d2868385001ece8b8f0a"
+  },
+  "requirements": {
+    "document": "requirements.md",
+    "requirements": [
+      {
+        "id": "R-001",
+        "id_from_source": false,
+        "original_text": "Patients shall be able to book, reschedule and cancel appointments online.",
+        "normalized_text": "Patients shall be able to book, reschedule and cancel appointments online.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": null,
+          "page": null,
+          "section": null,
+          "line_start": null,
+          "line_end": null
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [],
+        "confidence": null,
+        "inferred_notes": [
+          "recovered from the generated model (single-shot); type not classified"
+        ]
+      },
+      {
+        "id": "R-002",
+        "id_from_source": false,
+        "original_text": "The system shall only offer time slots in which the required clinician and examination room are both available.",
+        "normalized_text": "The system shall only offer time slots in which the required clinician and examination room are both available.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": null,
+          "page": null,
+          "section": null,
+          "line_start": null,
+          "line_end": null
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [],
+        "confidence": null,
+        "inferred_notes": [
+          "recovered from the generated model (single-shot); type not classified"
+        ]
+      },
+      {
+        "id": "R-003",
+        "id_from_source": false,
+        "original_text": "The system shall send an SMS reminder 48 hours before each appointment.",
+        "normalized_text": "The system shall send an SMS reminder 48 hours before each appointment.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": null,
+          "page": null,
+          "section": null,
+          "line_start": null,
+          "line_end": null
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [],
+        "confidence": null,
+        "inferred_notes": [
+          "recovered from the generated model (single-shot); type not classified"
+        ]
+      },
+      {
+        "id": "R-004",
+        "id_from_source": false,
+        "original_text": "Clinic staff shall be able to block time slots for holidays and training.",
+        "normalized_text": "Clinic staff shall be able to block time slots for holidays and training.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": null,
+          "page": null,
+          "section": null,
+          "line_start": null,
+          "line_end": null
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [],
+        "confidence": null,
+        "inferred_notes": [
+          "recovered from the generated model (single-shot); type not classified"
+        ]
+      },
+      {
+        "id": "R-005",
+        "id_from_source": false,
+        "original_text": "Confirmed appointments shall be transferred to the hospital information system.",
+        "normalized_text": "Confirmed appointments shall be transferred to the hospital information system.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": null,
+          "page": null,
+          "section": null,
+          "line_start": null,
+          "line_end": null
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [],
+        "confidence": null,
+        "inferred_notes": [
+          "recovered from the generated model (single-shot); type not classified"
+        ]
+      },
+      {
+        "id": "R-006",
+        "id_from_source": false,
+        "original_text": "When an appointment is cancelled, the system shall offer the freed slot to patients on the waiting list.",
+        "normalized_text": "When an appointment is cancelled, the system shall offer the freed slot to patients on the waiting list.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": null,
+          "page": null,
+          "section": null,
+          "line_start": null,
+          "line_end": null
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [],
+        "confidence": null,
+        "inferred_notes": [
+          "recovered from the generated model (single-shot); type not classified"
+        ]
+      },
+      {
+        "id": "R-007",
+        "id_from_source": false,
+        "original_text": "The booking pages should load quickly even at peak times.",
+        "normalized_text": "The booking pages should load quickly even at peak times.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": null,
+          "page": null,
+          "section": null,
+          "line_start": null,
+          "line_end": null
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [],
+        "confidence": null,
+        "inferred_notes": [
+          "recovered from the generated model (single-shot); type not classified"
+        ]
+      },
+      {
+        "id": "R-008",
+        "id_from_source": false,
+        "original_text": "Patient data shall be processed in accordance with the GDPR.",
+        "normalized_text": "Patient data shall be processed in accordance with the GDPR.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": null,
+          "page": null,
+          "section": null,
+          "line_start": null,
+          "line_end": null
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [],
+        "confidence": null,
+        "inferred_notes": [
+          "recovered from the generated model (single-shot); type not classified"
+        ]
+      },
+      {
+        "id": "R-009",
+        "id_from_source": false,
+        "original_text": "Staff users shall log in with two-factor authentication.",
+        "normalized_text": "Staff users shall log in with two-factor authentication.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": null,
+          "page": null,
+          "section": null,
+          "line_start": null,
+          "line_end": null
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [],
+        "confidence": null,
+        "inferred_notes": [
+          "recovered from the generated model (single-shot); type not classified"
+        ]
+      },
+      {
+        "id": "R-010",
+        "id_from_source": false,
+        "original_text": "The system should be highly available.",
+        "normalized_text": "The system should be highly available.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": null,
+          "page": null,
+          "section": null,
+          "line_start": null,
+          "line_end": null
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [],
+        "confidence": null,
+        "inferred_notes": [
+          "recovered from the generated model (single-shot); type not classified"
+        ]
+      }
+    ],
+    "notes": [
+      "requirements recovered from the parsed single-shot model"
+    ]
+  },
+  "architecture": null,
+  "current_model": "package OutpatientSchedulingModel {\n    private import ScalarValues::*;\n    private import ISQ::*;\n    private import SI::*;\n\n    // ---------------- Items and interfaces ----------------\n    item def BookingRequest;\n    item def AppointmentRecord;\n    item def SlotBlock;\n    item def ReminderSms;\n    item def SlotOffer;\n\n    port def BookingPort {\n        out item request : BookingRequest;\n    }\n    port def AppointmentPort {\n        out item appointment : AppointmentRecord;\n    }\n    port def BlockPort {\n        out item slotBlock : SlotBlock;\n    }\n    port def ReminderPort {\n        out item sms : ReminderSms;\n    }\n    port def OfferPort {\n        out item offer : SlotOffer;\n    }\n\n    // ---------------- Structure ----------------\n    part def BookingPortal {\n        port bookingOut : BookingPort;\n        port offerIn : ~OfferPort;\n        attribute pageLoadTime : DurationValue;\n    }\n    part def SchedulingEngine {\n        port bookingIn : ~BookingPort;\n        port blockIn : ~BlockPort;\n        port appointmentOut : AppointmentPort;\n        port reminderOut : ReminderPort;\n        port offerOut : OfferPort;\n        attribute offersOnlyAvailableSlots : Boolean;\n    }\n    part def StaffConsole {\n        port blockOut : BlockPort;\n        attribute supportsSlotBlocking : Boolean;\n    }\n    part def ReminderService {\n        port reminderIn : ~ReminderPort;\n        attribute reminderLeadTime : DurationValue;\n    }\n    part def WaitingListManager {\n        attribute offersFreedSlots : Boolean;\n    }\n    part def HisConnector {\n        port appointmentIn : ~AppointmentPort;\n        attribute transfersConfirmedAppointments : Boolean;\n    }\n    part def AuthenticationService {\n        attribute twoFactorEnabled : Boolean;\n    }\n    part def DataProtectionModule {\n        attribute gdprCompliant : Boolean;\n    }\n    part def HostingPlatform {\n        attribute availability : Real;\n    }\n    part def OnlineAppointmentManager {\n        attribute supportsBooking : Boolean;\n        attribute supportsRescheduling : Boolean;\n        attribute supportsCancellation : Boolean;\n    }\n\n    part def OutpatientSchedulingSystem {\n        part portal : BookingPortal;\n        part appointmentManager : OnlineAppointmentManager;\n        part engine : SchedulingEngine;\n        part staffConsole : StaffConsole;\n        part reminderService : ReminderService;\n        part waitingList : WaitingListManager;\n        part hisConnector : HisConnector;\n        part authentication : AuthenticationService;\n        part dataProtection : DataProtectionModule;\n        part platform : HostingPlatform;\n\n        connect portal.bookingOut to engine.bookingIn;\n        connect staffConsole.blockOut to engine.blockIn;\n        connect engine.reminderOut to reminderService.reminderIn;\n        connect engine.appointmentOut to hisConnector.appointmentIn;\n        connect engine.offerOut to portal.offerIn;\n    }\n\n    part outpatientSchedulingSystem : OutpatientSchedulingSystem;\n\n    // ---------------- Requirements ----------------\n    requirement <'R-001'> onlineAppointmentHandling {\n        doc /* Patients shall be able to book, reschedule and cancel appointments online. */\n        subject manager : OnlineAppointmentManager;\n        require constraint { manager.supportsBooking and manager.supportsRescheduling and manager.supportsCancellation }\n    }\n\n    requirement <'R-002'> offerOnlyAvailableSlots {\n        doc /* The system shall only offer time slots in which the required clinician and examination room are both available. */\n        subject engine : SchedulingEngine;\n        require constraint { engine.offersOnlyAvailableSlots }\n    }\n\n    requirement <'R-003'> smsReminder {\n        doc /* The system shall send an SMS reminder 48 hours before each appointment. */\n        subject reminderService : ReminderService;\n        attribute requiredLeadTime : DurationValue = 48 [h];\n        require constraint { reminderService.reminderLeadTime == requiredLeadTime }\n    }\n\n    requirement <'R-004'> blockTimeSlots {\n        doc /* Clinic staff shall be able to block time slots for holidays and training. */\n        subject console : StaffConsole;\n        require constraint { console.supportsSlotBlocking }\n    }\n\n    requirement <'R-005'> transferToHis {\n        doc /* Confirmed appointments shall be transferred to the hospital information system. */\n        subject connector : HisConnector;\n        require constraint { connector.transfersConfirmedAppointments }\n    }\n\n    requirement <'R-006'> offerFreedSlot {\n        doc /* When an appointment is cancelled, the system shall offer the freed slot to patients on the waiting list. */\n        subject waitingList : WaitingListManager;\n        require constraint { waitingList.offersFreedSlots }\n    }\n\n    requirement <'R-007'> fastPageLoad {\n        doc /* The booking pages should load quickly even at peak times. */\n        subject portal : BookingPortal;\n        attribute maxPageLoadTime : DurationValue = 2 [s];\n        require constraint { portal.pageLoadTime <= maxPageLoadTime }\n    }\n\n    requirement <'R-008'> gdprCompliance {\n        doc /* Patient data shall be processed in accordance with the GDPR. */\n        subject protection : DataProtectionModule;\n        require constraint { protection.gdprCompliant }\n    }\n\n    requirement <'R-009'> staffTwoFactorLogin {\n        doc /* Staff users shall log in with two-factor authentication. */\n        subject authentication : AuthenticationService;\n        require constraint { authentication.twoFactorEnabled }\n    }\n\n    requirement <'R-010'> highAvailability {\n        doc /* The system should be highly available. */\n        subject platform : HostingPlatform;\n        attribute minAvailability : Real = 99.9;\n        require constraint { platform.availability >= minAvailability }\n    }\n\n    // ---------------- Satisfaction ----------------\n    satisfy onlineAppointmentHandling by outpatientSchedulingSystem.appointmentManager;\n    satisfy onlineAppointmentHandling by outpatientSchedulingSystem.portal;\n    satisfy offerOnlyAvailableSlots by outpatientSchedulingSystem.engine;\n    satisfy smsReminder by outpatientSchedulingSystem.reminderService;\n    satisfy smsReminder by outpatientSchedulingSystem.engine;\n    satisfy blockTimeSlots by outpatientSchedulingSystem.staffConsole;\n    satisfy blockTimeSlots by outpatientSchedulingSystem.engine;\n    satisfy transferToHis by outpatientSchedulingSystem.hisConnector;\n    satisfy offerFreedSlot by outpatientSchedulingSystem.waitingList;\n    satisfy fastPageLoad by outpatientSchedulingSystem.portal;\n    satisfy fastPageLoad by outpatientSchedulingSystem.platform;\n    satisfy gdprCompliance by outpatientSchedulingSystem.dataProtection;\n    satisfy staffTwoFactorLogin by outpatientSchedulingSystem.authentication;\n    satisfy highAvailability by outpatientSchedulingSystem.platform;\n\n    // ---------------- Verification ----------------\n    verification onlineAppointmentHandlingTest {\n        subject testSubject : OutpatientSchedulingSystem;\n        objective {\n            verify onlineAppointmentHandling;\n        }\n    }\n\n    verification availableSlotsTest {\n        subject testSubject : OutpatientSchedulingSystem;\n        objective {\n            verify offerOnlyAvailableSlots;\n        }\n    }\n\n    verification smsReminderTest {\n        subject testSubject : OutpatientSchedulingSystem;\n        objective {\n            verify smsReminder;\n        }\n    }\n\n    verification blockTimeSlotsTest {\n        subject testSubject : OutpatientSchedulingSystem;\n        objective {\n            verify blockTimeSlots;\n        }\n    }\n\n    verification hisTransferTest {\n        subject testSubject : OutpatientSchedulingSystem;\n        objective {\n            verify transferToHis;\n        }\n    }\n\n    verification waitingListOfferTest {\n        subject testSubject : OutpatientSchedulingSystem;\n        objective {\n            verify offerFreedSlot;\n        }\n    }\n\n    verification pageLoadPerformanceTest {\n        subject testSubject : OutpatientSchedulingSystem;\n        objective {\n            verify fastPageLoad;\n        }\n    }\n\n    verification gdprAuditTest {\n        subject testSubject : OutpatientSchedulingSystem;\n        objective {\n            verify gdprCompliance;\n        }\n    }\n\n    verification twoFactorLoginTest {\n        subject testSubject : OutpatientSchedulingSystem;\n        objective {\n            verify staffTwoFactorLogin;\n        }\n    }\n\n    verification availabilityTest {\n        subject testSubject : OutpatientSchedulingSystem;\n        objective {\n            verify highAvailability;\n        }\n    }\n}\n",
+  "model_versions": [
+    "results/runs/sonnet-5.5/hospital_scheduling/rep1/single-shot/models/model_v0.sysml"
+  ],
+  "validation": {
+    "validator": "sysml-v2-pilot-implementation",
+    "validator_version": "0.64.0",
+    "valid": true,
+    "syntax_ok": true,
+    "diagnostics": [
+      {
+        "severity": "warning",
+        "category": "semantic",
+        "message": "Bound features should have conforming types",
+        "line": 160,
+        "column": 42,
+        "end_line": 160,
+        "end_column": 75,
+        "code": "validateBindingConnectorTypeConformance"
+      },
+      {
+        "severity": "warning",
+        "category": "semantic",
+        "message": "Bound features should have conforming types",
+        "line": 163,
+        "column": 28,
+        "end_line": 163,
+        "end_column": 61,
+        "code": "validateBindingConnectorTypeConformance"
+      },
+      {
+        "severity": "warning",
+        "category": "semantic",
+        "message": "Bound features should have conforming types",
+        "line": 165,
+        "column": 31,
+        "end_line": 165,
+        "end_column": 64,
+        "code": "validateBindingConnectorTypeConformance"
+      },
+      {
+        "severity": "warning",
+        "category": "semantic",
+        "message": "Bound features should have conforming types",
+        "line": 169,
+        "column": 29,
+        "end_line": 169,
+        "end_column": 64,
+        "code": "validateBindingConnectorTypeConformance"
+      }
+    ],
+    "model": {
+      "elements": [
+        {
+          "kind": "Package",
+          "name": "OutpatientSchedulingModel",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel",
+          "owner": null,
+          "types": [],
+          "line": 1
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "BookingRequest",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::BookingRequest",
+          "owner": "OutpatientSchedulingModel",
+          "types": [],
+          "line": 7
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "AppointmentRecord",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::AppointmentRecord",
+          "owner": "OutpatientSchedulingModel",
+          "types": [],
+          "line": 8
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "SlotBlock",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::SlotBlock",
+          "owner": "OutpatientSchedulingModel",
+          "types": [],
+          "line": 9
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "ReminderSms",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::ReminderSms",
+          "owner": "OutpatientSchedulingModel",
+          "types": [],
+          "line": 10
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "SlotOffer",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::SlotOffer",
+          "owner": "OutpatientSchedulingModel",
+          "types": [],
+          "line": 11
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "BookingPort",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::BookingPort",
+          "owner": "OutpatientSchedulingModel",
+          "types": [],
+          "line": 13
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "request",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::BookingPort::request",
+          "owner": "OutpatientSchedulingModel::BookingPort",
+          "types": [
+            "OutpatientSchedulingModel::BookingRequest"
+          ],
+          "line": 14
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "AppointmentPort",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::AppointmentPort",
+          "owner": "OutpatientSchedulingModel",
+          "types": [],
+          "line": 16
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "appointment",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::AppointmentPort::appointment",
+          "owner": "OutpatientSchedulingModel::AppointmentPort",
+          "types": [
+            "OutpatientSchedulingModel::AppointmentRecord"
+          ],
+          "line": 17
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "BlockPort",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::BlockPort",
+          "owner": "OutpatientSchedulingModel",
+          "types": [],
+          "line": 19
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "slotBlock",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::BlockPort::slotBlock",
+          "owner": "OutpatientSchedulingModel::BlockPort",
+          "types": [
+            "OutpatientSchedulingModel::SlotBlock"
+          ],
+          "line": 20
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "ReminderPort",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::ReminderPort",
+          "owner": "OutpatientSchedulingModel",
+          "types": [],
+          "line": 22
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "sms",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::ReminderPort::sms",
+          "owner": "OutpatientSchedulingModel::ReminderPort",
+          "types": [
+            "OutpatientSchedulingModel::ReminderSms"
+          ],
+          "line": 23
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "OfferPort",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::OfferPort",
+          "owner": "OutpatientSchedulingModel",
+          "types": [],
+          "line": 25
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "offer",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::OfferPort::offer",
+          "owner": "OutpatientSchedulingModel::OfferPort",
+          "types": [
+            "OutpatientSchedulingModel::SlotOffer"
+          ],
+          "line": 26
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "BookingPortal",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::BookingPortal",
+          "owner": "OutpatientSchedulingModel",
+          "types": [],
+          "line": 30
+        },
+        {
+          "kind": "PortUsage",
+          "name": "bookingOut",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::BookingPortal::bookingOut",
+          "owner": "OutpatientSchedulingModel::BookingPortal",
+          "types": [
+            "OutpatientSchedulingModel::BookingPort"
+          ],
+          "line": 31
+        },
+        {
+          "kind": "PortUsage",
+          "name": "offerIn",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::BookingPortal::offerIn",
+          "owner": "OutpatientSchedulingModel::BookingPortal",
+          "types": [
+            "OutpatientSchedulingModel::OfferPort::'~OfferPort'"
+          ],
+          "line": 32
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "pageLoadTime",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::BookingPortal::pageLoadTime",
+          "owner": "OutpatientSchedulingModel::BookingPortal",
+          "types": [
+            "ISQBase::DurationValue"
+          ],
+          "line": 33
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "SchedulingEngine",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::SchedulingEngine",
+          "owner": "OutpatientSchedulingModel",
+          "types": [],
+          "line": 35
+        },
+        {
+          "kind": "PortUsage",
+          "name": "bookingIn",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::SchedulingEngine::bookingIn",
+          "owner": "OutpatientSchedulingModel::SchedulingEngine",
+          "types": [
+            "OutpatientSchedulingModel::BookingPort::'~BookingPort'"
+          ],
+          "line": 36
+        },
+        {
+          "kind": "PortUsage",
+          "name": "blockIn",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::SchedulingEngine::blockIn",
+          "owner": "OutpatientSchedulingModel::SchedulingEngine",
+          "types": [
+            "OutpatientSchedulingModel::BlockPort::'~BlockPort'"
+          ],
+          "line": 37
+        },
+        {
+          "kind": "PortUsage",
+          "name": "appointmentOut",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::SchedulingEngine::appointmentOut",
+          "owner": "OutpatientSchedulingModel::SchedulingEngine",
+          "types": [
+            "OutpatientSchedulingModel::AppointmentPort"
+          ],
+          "line": 38
+        },
+        {
+          "kind": "PortUsage",
+          "name": "reminderOut",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::SchedulingEngine::reminderOut",
+          "owner": "OutpatientSchedulingModel::SchedulingEngine",
+          "types": [
+            "OutpatientSchedulingModel::ReminderPort"
+          ],
+          "line": 39
+        },
+        {
+          "kind": "PortUsage",
+          "name": "offerOut",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::SchedulingEngine::offerOut",
+          "owner": "OutpatientSchedulingModel::SchedulingEngine",
+          "types": [
+            "OutpatientSchedulingModel::OfferPort"
+          ],
+          "line": 40
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "offersOnlyAvailableSlots",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::SchedulingEngine::offersOnlyAvailableSlots",
+          "owner": "OutpatientSchedulingModel::SchedulingEngine",
+          "types": [
+            "ScalarValues::Boolean"
+          ],
+          "line": 41
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "StaffConsole",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::StaffConsole",
+          "owner": "OutpatientSchedulingModel",
+          "types": [],
+          "line": 43
+        },
+        {
+          "kind": "PortUsage",
+          "name": "blockOut",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::StaffConsole::blockOut",
+          "owner": "OutpatientSchedulingModel::StaffConsole",
+          "types": [
+            "OutpatientSchedulingModel::BlockPort"
+          ],
+          "line": 44
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "supportsSlotBlocking",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::StaffConsole::supportsSlotBlocking",
+          "owner": "OutpatientSchedulingModel::StaffConsole",
+          "types": [
+            "ScalarValues::Boolean"
+          ],
+          "line": 45
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "ReminderService",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::ReminderService",
+          "owner": "OutpatientSchedulingModel",
+          "types": [],
+          "line": 47
+        },
+        {
+          "kind": "PortUsage",
+          "name": "reminderIn",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::ReminderService::reminderIn",
+          "owner": "OutpatientSchedulingModel::ReminderService",
+          "types": [
+            "OutpatientSchedulingModel::ReminderPort::'~ReminderPort'"
+          ],
+          "line": 48
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "reminderLeadTime",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::ReminderService::reminderLeadTime",
+          "owner": "OutpatientSchedulingModel::ReminderService",
+          "types": [
+            "ISQBase::DurationValue"
+          ],
+          "line": 49
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "WaitingListManager",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::WaitingListManager",
+          "owner": "OutpatientSchedulingModel",
+          "types": [],
+          "line": 51
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "offersFreedSlots",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::WaitingListManager::offersFreedSlots",
+          "owner": "OutpatientSchedulingModel::WaitingListManager",
+          "types": [
+            "ScalarValues::Boolean"
+          ],
+          "line": 52
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "HisConnector",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::HisConnector",
+          "owner": "OutpatientSchedulingModel",
+          "types": [],
+          "line": 54
+        },
+        {
+          "kind": "PortUsage",
+          "name": "appointmentIn",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::HisConnector::appointmentIn",
+          "owner": "OutpatientSchedulingModel::HisConnector",
+          "types": [
+            "OutpatientSchedulingModel::AppointmentPort::'~AppointmentPort'"
+          ],
+          "line": 55
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "transfersConfirmedAppointments",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::HisConnector::transfersConfirmedAppointments",
+          "owner": "OutpatientSchedulingModel::HisConnector",
+          "types": [
+            "ScalarValues::Boolean"
+          ],
+          "line": 56
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "AuthenticationService",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::AuthenticationService",
+          "owner": "OutpatientSchedulingModel",
+          "types": [],
+          "line": 58
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "twoFactorEnabled",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::AuthenticationService::twoFactorEnabled",
+          "owner": "OutpatientSchedulingModel::AuthenticationService",
+          "types": [
+            "ScalarValues::Boolean"
+          ],
+          "line": 59
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "DataProtectionModule",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::DataProtectionModule",
+          "owner": "OutpatientSchedulingModel",
+          "types": [],
+          "line": 61
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "gdprCompliant",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::DataProtectionModule::gdprCompliant",
+          "owner": "OutpatientSchedulingModel::DataProtectionModule",
+          "types": [
+            "ScalarValues::Boolean"
+          ],
+          "line": 62
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "HostingPlatform",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::HostingPlatform",
+          "owner": "OutpatientSchedulingModel",
+          "types": [],
+          "line": 64
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "availability",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::HostingPlatform::availability",
+          "owner": "OutpatientSchedulingModel::HostingPlatform",
+          "types": [
+            "ScalarValues::Real"
+          ],
+          "line": 65
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "OnlineAppointmentManager",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::OnlineAppointmentManager",
+          "owner": "OutpatientSchedulingModel",
+          "types": [],
+          "line": 67
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "supportsBooking",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::OnlineAppointmentManager::supportsBooking",
+          "owner": "OutpatientSchedulingModel::OnlineAppointmentManager",
+          "types": [
+            "ScalarValues::Boolean"
+          ],
+          "line": 68
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "supportsRescheduling",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::OnlineAppointmentManager::supportsRescheduling",
+          "owner": "OutpatientSchedulingModel::OnlineAppointmentManager",
+          "types": [
+            "ScalarValues::Boolean"
+          ],
+          "line": 69
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "supportsCancellation",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::OnlineAppointmentManager::supportsCancellation",
+          "owner": "OutpatientSchedulingModel::OnlineAppointmentManager",
+          "types": [
+            "ScalarValues::Boolean"
+          ],
+          "line": 70
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "OutpatientSchedulingSystem",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::OutpatientSchedulingSystem",
+          "owner": "OutpatientSchedulingModel",
+          "types": [],
+          "line": 73
+        },
+        {
+          "kind": "PartUsage",
+          "name": "portal",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::OutpatientSchedulingSystem::portal",
+          "owner": "OutpatientSchedulingModel::OutpatientSchedulingSystem",
+          "types": [
+            "OutpatientSchedulingModel::BookingPortal"
+          ],
+          "line": 74
+        },
+        {
+          "kind": "PartUsage",
+          "name": "appointmentManager",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::OutpatientSchedulingSystem::appointmentManager",
+          "owner": "OutpatientSchedulingModel::OutpatientSchedulingSystem",
+          "types": [
+            "OutpatientSchedulingModel::OnlineAppointmentManager"
+          ],
+          "line": 75
+        },
+        {
+          "kind": "PartUsage",
+          "name": "engine",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::OutpatientSchedulingSystem::engine",
+          "owner": "OutpatientSchedulingModel::OutpatientSchedulingSystem",
+          "types": [
+            "OutpatientSchedulingModel::SchedulingEngine"
+          ],
+          "line": 76
+        },
+        {
+          "kind": "PartUsage",
+          "name": "staffConsole",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::OutpatientSchedulingSystem::staffConsole",
+          "owner": "OutpatientSchedulingModel::OutpatientSchedulingSystem",
+          "types": [
+            "OutpatientSchedulingModel::StaffConsole"
+          ],
+          "line": 77
+        },
+        {
+          "kind": "PartUsage",
+          "name": "reminderService",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::OutpatientSchedulingSystem::reminderService",
+          "owner": "OutpatientSchedulingModel::OutpatientSchedulingSystem",
+          "types": [
+            "OutpatientSchedulingModel::ReminderService"
+          ],
+          "line": 78
+        },
+        {
+          "kind": "PartUsage",
+          "name": "waitingList",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::OutpatientSchedulingSystem::waitingList",
+          "owner": "OutpatientSchedulingModel::OutpatientSchedulingSystem",
+          "types": [
+            "OutpatientSchedulingModel::WaitingListManager"
+          ],
+          "line": 79
+        },
+        {
+          "kind": "PartUsage",
+          "name": "hisConnector",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::OutpatientSchedulingSystem::hisConnector",
+          "owner": "OutpatientSchedulingModel::OutpatientSchedulingSystem",
+          "types": [
+            "OutpatientSchedulingModel::HisConnector"
+          ],
+          "line": 80
+        },
+        {
+          "kind": "PartUsage",
+          "name": "authentication",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::OutpatientSchedulingSystem::authentication",
+          "owner": "OutpatientSchedulingModel::OutpatientSchedulingSystem",
+          "types": [
+            "OutpatientSchedulingModel::AuthenticationService"
+          ],
+          "line": 81
+        },
+        {
+          "kind": "PartUsage",
+          "name": "dataProtection",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::OutpatientSchedulingSystem::dataProtection",
+          "owner": "OutpatientSchedulingModel::OutpatientSchedulingSystem",
+          "types": [
+            "OutpatientSchedulingModel::DataProtectionModule"
+          ],
+          "line": 82
+        },
+        {
+          "kind": "PartUsage",
+          "name": "platform",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::OutpatientSchedulingSystem::platform",
+          "owner": "OutpatientSchedulingModel::OutpatientSchedulingSystem",
+          "types": [
+            "OutpatientSchedulingModel::HostingPlatform"
+          ],
+          "line": 83
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "OutpatientSchedulingModel::OutpatientSchedulingSystem",
+          "types": [],
+          "line": 85
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "OutpatientSchedulingModel::OutpatientSchedulingSystem",
+          "types": [],
+          "line": 86
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "OutpatientSchedulingModel::OutpatientSchedulingSystem",
+          "types": [],
+          "line": 87
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "OutpatientSchedulingModel::OutpatientSchedulingSystem",
+          "types": [],
+          "line": 88
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "OutpatientSchedulingModel::OutpatientSchedulingSystem",
+          "types": [],
+          "line": 89
+        },
+        {
+          "kind": "PartUsage",
+          "name": "outpatientSchedulingSystem",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::outpatientSchedulingSystem",
+          "owner": "OutpatientSchedulingModel",
+          "types": [
+            "OutpatientSchedulingModel::OutpatientSchedulingSystem"
+          ],
+          "line": 92
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "onlineAppointmentHandling",
+          "short_name": "R-001",
+          "qualified_name": "OutpatientSchedulingModel::onlineAppointmentHandling",
+          "owner": "OutpatientSchedulingModel",
+          "types": [],
+          "line": 95
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "OutpatientSchedulingModel::onlineAppointmentHandling",
+          "types": [],
+          "line": 98
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "offerOnlyAvailableSlots",
+          "short_name": "R-002",
+          "qualified_name": "OutpatientSchedulingModel::offerOnlyAvailableSlots",
+          "owner": "OutpatientSchedulingModel",
+          "types": [],
+          "line": 101
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "OutpatientSchedulingModel::offerOnlyAvailableSlots",
+          "types": [],
+          "line": 104
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "smsReminder",
+          "short_name": "R-003",
+          "qualified_name": "OutpatientSchedulingModel::smsReminder",
+          "owner": "OutpatientSchedulingModel",
+          "types": [],
+          "line": 107
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "requiredLeadTime",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::smsReminder::requiredLeadTime",
+          "owner": "OutpatientSchedulingModel::smsReminder",
+          "types": [
+            "ISQBase::DurationValue"
+          ],
+          "line": 110
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "OutpatientSchedulingModel::smsReminder",
+          "types": [],
+          "line": 111
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "blockTimeSlots",
+          "short_name": "R-004",
+          "qualified_name": "OutpatientSchedulingModel::blockTimeSlots",
+          "owner": "OutpatientSchedulingModel",
+          "types": [],
+          "line": 114
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "OutpatientSchedulingModel::blockTimeSlots",
+          "types": [],
+          "line": 117
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "transferToHis",
+          "short_name": "R-005",
+          "qualified_name": "OutpatientSchedulingModel::transferToHis",
+          "owner": "OutpatientSchedulingModel",
+          "types": [],
+          "line": 120
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "OutpatientSchedulingModel::transferToHis",
+          "types": [],
+          "line": 123
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "offerFreedSlot",
+          "short_name": "R-006",
+          "qualified_name": "OutpatientSchedulingModel::offerFreedSlot",
+          "owner": "OutpatientSchedulingModel",
+          "types": [],
+          "line": 126
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "OutpatientSchedulingModel::offerFreedSlot",
+          "types": [],
+          "line": 129
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "fastPageLoad",
+          "short_name": "R-007",
+          "qualified_name": "OutpatientSchedulingModel::fastPageLoad",
+          "owner": "OutpatientSchedulingModel",
+          "types": [],
+          "line": 132
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "maxPageLoadTime",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::fastPageLoad::maxPageLoadTime",
+          "owner": "OutpatientSchedulingModel::fastPageLoad",
+          "types": [
+            "ISQBase::DurationValue"
+          ],
+          "line": 135
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "OutpatientSchedulingModel::fastPageLoad",
+          "types": [],
+          "line": 136
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "gdprCompliance",
+          "short_name": "R-008",
+          "qualified_name": "OutpatientSchedulingModel::gdprCompliance",
+          "owner": "OutpatientSchedulingModel",
+          "types": [],
+          "line": 139
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "OutpatientSchedulingModel::gdprCompliance",
+          "types": [],
+          "line": 142
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "staffTwoFactorLogin",
+          "short_name": "R-009",
+          "qualified_name": "OutpatientSchedulingModel::staffTwoFactorLogin",
+          "owner": "OutpatientSchedulingModel",
+          "types": [],
+          "line": 145
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "OutpatientSchedulingModel::staffTwoFactorLogin",
+          "types": [],
+          "line": 148
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "highAvailability",
+          "short_name": "R-010",
+          "qualified_name": "OutpatientSchedulingModel::highAvailability",
+          "owner": "OutpatientSchedulingModel",
+          "types": [],
+          "line": 151
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "minAvailability",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::highAvailability::minAvailability",
+          "owner": "OutpatientSchedulingModel::highAvailability",
+          "types": [
+            "ScalarValues::Real"
+          ],
+          "line": 154
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "OutpatientSchedulingModel::highAvailability",
+          "types": [],
+          "line": 155
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "onlineAppointmentHandlingTest",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::onlineAppointmentHandlingTest",
+          "owner": "OutpatientSchedulingModel",
+          "types": [],
+          "line": 175
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::onlineAppointmentHandlingTest::obj",
+          "owner": "OutpatientSchedulingModel::onlineAppointmentHandlingTest",
+          "types": [],
+          "line": 177
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "availableSlotsTest",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::availableSlotsTest",
+          "owner": "OutpatientSchedulingModel",
+          "types": [],
+          "line": 182
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::availableSlotsTest::obj",
+          "owner": "OutpatientSchedulingModel::availableSlotsTest",
+          "types": [],
+          "line": 184
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "smsReminderTest",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::smsReminderTest",
+          "owner": "OutpatientSchedulingModel",
+          "types": [],
+          "line": 189
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::smsReminderTest::obj",
+          "owner": "OutpatientSchedulingModel::smsReminderTest",
+          "types": [],
+          "line": 191
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "blockTimeSlotsTest",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::blockTimeSlotsTest",
+          "owner": "OutpatientSchedulingModel",
+          "types": [],
+          "line": 196
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::blockTimeSlotsTest::obj",
+          "owner": "OutpatientSchedulingModel::blockTimeSlotsTest",
+          "types": [],
+          "line": 198
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "hisTransferTest",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::hisTransferTest",
+          "owner": "OutpatientSchedulingModel",
+          "types": [],
+          "line": 203
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::hisTransferTest::obj",
+          "owner": "OutpatientSchedulingModel::hisTransferTest",
+          "types": [],
+          "line": 205
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "waitingListOfferTest",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::waitingListOfferTest",
+          "owner": "OutpatientSchedulingModel",
+          "types": [],
+          "line": 210
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::waitingListOfferTest::obj",
+          "owner": "OutpatientSchedulingModel::waitingListOfferTest",
+          "types": [],
+          "line": 212
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "pageLoadPerformanceTest",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::pageLoadPerformanceTest",
+          "owner": "OutpatientSchedulingModel",
+          "types": [],
+          "line": 217
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::pageLoadPerformanceTest::obj",
+          "owner": "OutpatientSchedulingModel::pageLoadPerformanceTest",
+          "types": [],
+          "line": 219
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "gdprAuditTest",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::gdprAuditTest",
+          "owner": "OutpatientSchedulingModel",
+          "types": [],
+          "line": 224
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::gdprAuditTest::obj",
+          "owner": "OutpatientSchedulingModel::gdprAuditTest",
+          "types": [],
+          "line": 226
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "twoFactorLoginTest",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::twoFactorLoginTest",
+          "owner": "OutpatientSchedulingModel",
+          "types": [],
+          "line": 231
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::twoFactorLoginTest::obj",
+          "owner": "OutpatientSchedulingModel::twoFactorLoginTest",
+          "types": [],
+          "line": 233
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "availabilityTest",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::availabilityTest",
+          "owner": "OutpatientSchedulingModel",
+          "types": [],
+          "line": 238
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::availabilityTest::obj",
+          "owner": "OutpatientSchedulingModel::availabilityTest",
+          "types": [],
+          "line": 240
+        }
+      ],
+      "requirements": [
+        {
+          "role": "usage",
+          "name": "onlineAppointmentHandling",
+          "short_name": "R-001",
+          "qualified_name": "OutpatientSchedulingModel::onlineAppointmentHandling",
+          "req_id": "R-001",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "Patients shall be able to book, reschedule and cancel appointments online. "
+          ],
+          "line": 95
+        },
+        {
+          "role": "usage",
+          "name": "offerOnlyAvailableSlots",
+          "short_name": "R-002",
+          "qualified_name": "OutpatientSchedulingModel::offerOnlyAvailableSlots",
+          "req_id": "R-002",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The system shall only offer time slots in which the required clinician and examination room are both available. "
+          ],
+          "line": 101
+        },
+        {
+          "role": "usage",
+          "name": "smsReminder",
+          "short_name": "R-003",
+          "qualified_name": "OutpatientSchedulingModel::smsReminder",
+          "req_id": "R-003",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The system shall send an SMS reminder 48 hours before each appointment. "
+          ],
+          "line": 107
+        },
+        {
+          "role": "usage",
+          "name": "blockTimeSlots",
+          "short_name": "R-004",
+          "qualified_name": "OutpatientSchedulingModel::blockTimeSlots",
+          "req_id": "R-004",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "Clinic staff shall be able to block time slots for holidays and training. "
+          ],
+          "line": 114
+        },
+        {
+          "role": "usage",
+          "name": "transferToHis",
+          "short_name": "R-005",
+          "qualified_name": "OutpatientSchedulingModel::transferToHis",
+          "req_id": "R-005",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "Confirmed appointments shall be transferred to the hospital information system. "
+          ],
+          "line": 120
+        },
+        {
+          "role": "usage",
+          "name": "offerFreedSlot",
+          "short_name": "R-006",
+          "qualified_name": "OutpatientSchedulingModel::offerFreedSlot",
+          "req_id": "R-006",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "When an appointment is cancelled, the system shall offer the freed slot to patients on the waiting list. "
+          ],
+          "line": 126
+        },
+        {
+          "role": "usage",
+          "name": "fastPageLoad",
+          "short_name": "R-007",
+          "qualified_name": "OutpatientSchedulingModel::fastPageLoad",
+          "req_id": "R-007",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The booking pages should load quickly even at peak times. "
+          ],
+          "line": 132
+        },
+        {
+          "role": "usage",
+          "name": "gdprCompliance",
+          "short_name": "R-008",
+          "qualified_name": "OutpatientSchedulingModel::gdprCompliance",
+          "req_id": "R-008",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "Patient data shall be processed in accordance with the GDPR. "
+          ],
+          "line": 139
+        },
+        {
+          "role": "usage",
+          "name": "staffTwoFactorLogin",
+          "short_name": "R-009",
+          "qualified_name": "OutpatientSchedulingModel::staffTwoFactorLogin",
+          "req_id": "R-009",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "Staff users shall log in with two-factor authentication. "
+          ],
+          "line": 145
+        },
+        {
+          "role": "usage",
+          "name": "highAvailability",
+          "short_name": "R-010",
+          "qualified_name": "OutpatientSchedulingModel::highAvailability",
+          "req_id": "R-010",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The system should be highly available. "
+          ],
+          "line": 151
+        }
+      ],
+      "satisfy": [
+        {
+          "requirement": "OutpatientSchedulingModel::onlineAppointmentHandling",
+          "requirement_req_id": "R-001",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "OutpatientSchedulingModel::OutpatientSchedulingSystem::appointmentManager",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "OutpatientSchedulingModel::OnlineAppointmentManager"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "OutpatientSchedulingModel",
+          "source_text": "satisfy onlineAppointmentHandling by outpatientSchedulingSystem.appointmentManager;",
+          "line": 159
+        },
+        {
+          "requirement": "OutpatientSchedulingModel::onlineAppointmentHandling",
+          "requirement_req_id": "R-001",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "OutpatientSchedulingModel::OutpatientSchedulingSystem::portal",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "OutpatientSchedulingModel::BookingPortal"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "OutpatientSchedulingModel",
+          "source_text": "satisfy onlineAppointmentHandling by outpatientSchedulingSystem.portal;",
+          "line": 160
+        },
+        {
+          "requirement": "OutpatientSchedulingModel::offerOnlyAvailableSlots",
+          "requirement_req_id": "R-002",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "OutpatientSchedulingModel::OutpatientSchedulingSystem::engine",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "OutpatientSchedulingModel::SchedulingEngine"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "OutpatientSchedulingModel",
+          "source_text": "satisfy offerOnlyAvailableSlots by outpatientSchedulingSystem.engine;",
+          "line": 161
+        },
+        {
+          "requirement": "OutpatientSchedulingModel::smsReminder",
+          "requirement_req_id": "R-003",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "OutpatientSchedulingModel::OutpatientSchedulingSystem::reminderService",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "OutpatientSchedulingModel::ReminderService"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "OutpatientSchedulingModel",
+          "source_text": "satisfy smsReminder by outpatientSchedulingSystem.reminderService;",
+          "line": 162
+        },
+        {
+          "requirement": "OutpatientSchedulingModel::smsReminder",
+          "requirement_req_id": "R-003",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "OutpatientSchedulingModel::OutpatientSchedulingSystem::engine",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "OutpatientSchedulingModel::SchedulingEngine"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "OutpatientSchedulingModel",
+          "source_text": "satisfy smsReminder by outpatientSchedulingSystem.engine;",
+          "line": 163
+        },
+        {
+          "requirement": "OutpatientSchedulingModel::blockTimeSlots",
+          "requirement_req_id": "R-004",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "OutpatientSchedulingModel::OutpatientSchedulingSystem::staffConsole",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "OutpatientSchedulingModel::StaffConsole"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "OutpatientSchedulingModel",
+          "source_text": "satisfy blockTimeSlots by outpatientSchedulingSystem.staffConsole;",
+          "line": 164
+        },
+        {
+          "requirement": "OutpatientSchedulingModel::blockTimeSlots",
+          "requirement_req_id": "R-004",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "OutpatientSchedulingModel::OutpatientSchedulingSystem::engine",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "OutpatientSchedulingModel::SchedulingEngine"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "OutpatientSchedulingModel",
+          "source_text": "satisfy blockTimeSlots by outpatientSchedulingSystem.engine;",
+          "line": 165
+        },
+        {
+          "requirement": "OutpatientSchedulingModel::transferToHis",
+          "requirement_req_id": "R-005",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "OutpatientSchedulingModel::OutpatientSchedulingSystem::hisConnector",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "OutpatientSchedulingModel::HisConnector"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "OutpatientSchedulingModel",
+          "source_text": "satisfy transferToHis by outpatientSchedulingSystem.hisConnector;",
+          "line": 166
+        },
+        {
+          "requirement": "OutpatientSchedulingModel::offerFreedSlot",
+          "requirement_req_id": "R-006",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "OutpatientSchedulingModel::OutpatientSchedulingSystem::waitingList",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "OutpatientSchedulingModel::WaitingListManager"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "OutpatientSchedulingModel",
+          "source_text": "satisfy offerFreedSlot by outpatientSchedulingSystem.waitingList;",
+          "line": 167
+        },
+        {
+          "requirement": "OutpatientSchedulingModel::fastPageLoad",
+          "requirement_req_id": "R-007",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "OutpatientSchedulingModel::OutpatientSchedulingSystem::portal",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "OutpatientSchedulingModel::BookingPortal"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "OutpatientSchedulingModel",
+          "source_text": "satisfy fastPageLoad by outpatientSchedulingSystem.portal;",
+          "line": 168
+        },
+        {
+          "requirement": "OutpatientSchedulingModel::fastPageLoad",
+          "requirement_req_id": "R-007",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "OutpatientSchedulingModel::OutpatientSchedulingSystem::platform",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "OutpatientSchedulingModel::HostingPlatform"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "OutpatientSchedulingModel",
+          "source_text": "satisfy fastPageLoad by outpatientSchedulingSystem.platform;",
+          "line": 169
+        },
+        {
+          "requirement": "OutpatientSchedulingModel::gdprCompliance",
+          "requirement_req_id": "R-008",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "OutpatientSchedulingModel::OutpatientSchedulingSystem::dataProtection",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "OutpatientSchedulingModel::DataProtectionModule"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "OutpatientSchedulingModel",
+          "source_text": "satisfy gdprCompliance by outpatientSchedulingSystem.dataProtection;",
+          "line": 170
+        },
+        {
+          "requirement": "OutpatientSchedulingModel::staffTwoFactorLogin",
+          "requirement_req_id": "R-009",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "OutpatientSchedulingModel::OutpatientSchedulingSystem::authentication",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "OutpatientSchedulingModel::AuthenticationService"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "OutpatientSchedulingModel",
+          "source_text": "satisfy staffTwoFactorLogin by outpatientSchedulingSystem.authentication;",
+          "line": 171
+        },
+        {
+          "requirement": "OutpatientSchedulingModel::highAvailability",
+          "requirement_req_id": "R-010",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "OutpatientSchedulingModel::OutpatientSchedulingSystem::platform",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "OutpatientSchedulingModel::HostingPlatform"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "OutpatientSchedulingModel",
+          "source_text": "satisfy highAvailability by outpatientSchedulingSystem.platform;",
+          "line": 172
+        }
+      ],
+      "verify": [
+        {
+          "verification_case": "OutpatientSchedulingModel::onlineAppointmentHandlingTest",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "OutpatientSchedulingModel::onlineAppointmentHandling",
+          "requirement_req_id": "R-001",
+          "requirement_resolved": true,
+          "source_text": "onlineAppointmentHandling;",
+          "line": 178
+        },
+        {
+          "verification_case": "OutpatientSchedulingModel::availableSlotsTest",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "OutpatientSchedulingModel::offerOnlyAvailableSlots",
+          "requirement_req_id": "R-002",
+          "requirement_resolved": true,
+          "source_text": "offerOnlyAvailableSlots;",
+          "line": 185
+        },
+        {
+          "verification_case": "OutpatientSchedulingModel::smsReminderTest",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "OutpatientSchedulingModel::smsReminder",
+          "requirement_req_id": "R-003",
+          "requirement_resolved": true,
+          "source_text": "smsReminder;",
+          "line": 192
+        },
+        {
+          "verification_case": "OutpatientSchedulingModel::blockTimeSlotsTest",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "OutpatientSchedulingModel::blockTimeSlots",
+          "requirement_req_id": "R-004",
+          "requirement_resolved": true,
+          "source_text": "blockTimeSlots;",
+          "line": 199
+        },
+        {
+          "verification_case": "OutpatientSchedulingModel::hisTransferTest",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "OutpatientSchedulingModel::transferToHis",
+          "requirement_req_id": "R-005",
+          "requirement_resolved": true,
+          "source_text": "transferToHis;",
+          "line": 206
+        },
+        {
+          "verification_case": "OutpatientSchedulingModel::waitingListOfferTest",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "OutpatientSchedulingModel::offerFreedSlot",
+          "requirement_req_id": "R-006",
+          "requirement_resolved": true,
+          "source_text": "offerFreedSlot;",
+          "line": 213
+        },
+        {
+          "verification_case": "OutpatientSchedulingModel::pageLoadPerformanceTest",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "OutpatientSchedulingModel::fastPageLoad",
+          "requirement_req_id": "R-007",
+          "requirement_resolved": true,
+          "source_text": "fastPageLoad;",
+          "line": 220
+        },
+        {
+          "verification_case": "OutpatientSchedulingModel::gdprAuditTest",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "OutpatientSchedulingModel::gdprCompliance",
+          "requirement_req_id": "R-008",
+          "requirement_resolved": true,
+          "source_text": "gdprCompliance;",
+          "line": 227
+        },
+        {
+          "verification_case": "OutpatientSchedulingModel::twoFactorLoginTest",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "OutpatientSchedulingModel::staffTwoFactorLogin",
+          "requirement_req_id": "R-009",
+          "requirement_resolved": true,
+          "source_text": "staffTwoFactorLogin;",
+          "line": 234
+        },
+        {
+          "verification_case": "OutpatientSchedulingModel::availabilityTest",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "OutpatientSchedulingModel::highAvailability",
+          "requirement_req_id": "R-010",
+          "requirement_resolved": true,
+          "source_text": "highAvailability;",
+          "line": 241
+        }
+      ]
+    },
+    "exception": null,
+    "elapsed_ms": 770.034631
+  },
+  "initial_validation": {
+    "validator": "sysml-v2-pilot-implementation",
+    "validator_version": "0.64.0",
+    "valid": true,
+    "syntax_ok": true,
+    "diagnostics": [
+      {
+        "severity": "warning",
+        "category": "semantic",
+        "message": "Bound features should have conforming types",
+        "line": 160,
+        "column": 42,
+        "end_line": 160,
+        "end_column": 75,
+        "code": "validateBindingConnectorTypeConformance"
+      },
+      {
+        "severity": "warning",
+        "category": "semantic",
+        "message": "Bound features should have conforming types",
+        "line": 163,
+        "column": 28,
+        "end_line": 163,
+        "end_column": 61,
+        "code": "validateBindingConnectorTypeConformance"
+      },
+      {
+        "severity": "warning",
+        "category": "semantic",
+        "message": "Bound features should have conforming types",
+        "line": 165,
+        "column": 31,
+        "end_line": 165,
+        "end_column": 64,
+        "code": "validateBindingConnectorTypeConformance"
+      },
+      {
+        "severity": "warning",
+        "category": "semantic",
+        "message": "Bound features should have conforming types",
+        "line": 169,
+        "column": 29,
+        "end_line": 169,
+        "end_column": 64,
+        "code": "validateBindingConnectorTypeConformance"
+      }
+    ],
+    "model": {
+      "elements": [
+        {
+          "kind": "Package",
+          "name": "OutpatientSchedulingModel",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel",
+          "owner": null,
+          "types": [],
+          "line": 1
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "BookingRequest",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::BookingRequest",
+          "owner": "OutpatientSchedulingModel",
+          "types": [],
+          "line": 7
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "AppointmentRecord",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::AppointmentRecord",
+          "owner": "OutpatientSchedulingModel",
+          "types": [],
+          "line": 8
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "SlotBlock",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::SlotBlock",
+          "owner": "OutpatientSchedulingModel",
+          "types": [],
+          "line": 9
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "ReminderSms",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::ReminderSms",
+          "owner": "OutpatientSchedulingModel",
+          "types": [],
+          "line": 10
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "SlotOffer",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::SlotOffer",
+          "owner": "OutpatientSchedulingModel",
+          "types": [],
+          "line": 11
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "BookingPort",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::BookingPort",
+          "owner": "OutpatientSchedulingModel",
+          "types": [],
+          "line": 13
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "request",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::BookingPort::request",
+          "owner": "OutpatientSchedulingModel::BookingPort",
+          "types": [
+            "OutpatientSchedulingModel::BookingRequest"
+          ],
+          "line": 14
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "AppointmentPort",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::AppointmentPort",
+          "owner": "OutpatientSchedulingModel",
+          "types": [],
+          "line": 16
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "appointment",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::AppointmentPort::appointment",
+          "owner": "OutpatientSchedulingModel::AppointmentPort",
+          "types": [
+            "OutpatientSchedulingModel::AppointmentRecord"
+          ],
+          "line": 17
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "BlockPort",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::BlockPort",
+          "owner": "OutpatientSchedulingModel",
+          "types": [],
+          "line": 19
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "slotBlock",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::BlockPort::slotBlock",
+          "owner": "OutpatientSchedulingModel::BlockPort",
+          "types": [
+            "OutpatientSchedulingModel::SlotBlock"
+          ],
+          "line": 20
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "ReminderPort",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::ReminderPort",
+          "owner": "OutpatientSchedulingModel",
+          "types": [],
+          "line": 22
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "sms",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::ReminderPort::sms",
+          "owner": "OutpatientSchedulingModel::ReminderPort",
+          "types": [
+            "OutpatientSchedulingModel::ReminderSms"
+          ],
+          "line": 23
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "OfferPort",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::OfferPort",
+          "owner": "OutpatientSchedulingModel",
+          "types": [],
+          "line": 25
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "offer",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::OfferPort::offer",
+          "owner": "OutpatientSchedulingModel::OfferPort",
+          "types": [
+            "OutpatientSchedulingModel::SlotOffer"
+          ],
+          "line": 26
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "BookingPortal",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::BookingPortal",
+          "owner": "OutpatientSchedulingModel",
+          "types": [],
+          "line": 30
+        },
+        {
+          "kind": "PortUsage",
+          "name": "bookingOut",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::BookingPortal::bookingOut",
+          "owner": "OutpatientSchedulingModel::BookingPortal",
+          "types": [
+            "OutpatientSchedulingModel::BookingPort"
+          ],
+          "line": 31
+        },
+        {
+          "kind": "PortUsage",
+          "name": "offerIn",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::BookingPortal::offerIn",
+          "owner": "OutpatientSchedulingModel::BookingPortal",
+          "types": [
+            "OutpatientSchedulingModel::OfferPort::'~OfferPort'"
+          ],
+          "line": 32
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "pageLoadTime",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::BookingPortal::pageLoadTime",
+          "owner": "OutpatientSchedulingModel::BookingPortal",
+          "types": [
+            "ISQBase::DurationValue"
+          ],
+          "line": 33
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "SchedulingEngine",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::SchedulingEngine",
+          "owner": "OutpatientSchedulingModel",
+          "types": [],
+          "line": 35
+        },
+        {
+          "kind": "PortUsage",
+          "name": "bookingIn",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::SchedulingEngine::bookingIn",
+          "owner": "OutpatientSchedulingModel::SchedulingEngine",
+          "types": [
+            "OutpatientSchedulingModel::BookingPort::'~BookingPort'"
+          ],
+          "line": 36
+        },
+        {
+          "kind": "PortUsage",
+          "name": "blockIn",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::SchedulingEngine::blockIn",
+          "owner": "OutpatientSchedulingModel::SchedulingEngine",
+          "types": [
+            "OutpatientSchedulingModel::BlockPort::'~BlockPort'"
+          ],
+          "line": 37
+        },
+        {
+          "kind": "PortUsage",
+          "name": "appointmentOut",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::SchedulingEngine::appointmentOut",
+          "owner": "OutpatientSchedulingModel::SchedulingEngine",
+          "types": [
+            "OutpatientSchedulingModel::AppointmentPort"
+          ],
+          "line": 38
+        },
+        {
+          "kind": "PortUsage",
+          "name": "reminderOut",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::SchedulingEngine::reminderOut",
+          "owner": "OutpatientSchedulingModel::SchedulingEngine",
+          "types": [
+            "OutpatientSchedulingModel::ReminderPort"
+          ],
+          "line": 39
+        },
+        {
+          "kind": "PortUsage",
+          "name": "offerOut",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::SchedulingEngine::offerOut",
+          "owner": "OutpatientSchedulingModel::SchedulingEngine",
+          "types": [
+            "OutpatientSchedulingModel::OfferPort"
+          ],
+          "line": 40
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "offersOnlyAvailableSlots",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::SchedulingEngine::offersOnlyAvailableSlots",
+          "owner": "OutpatientSchedulingModel::SchedulingEngine",
+          "types": [
+            "ScalarValues::Boolean"
+          ],
+          "line": 41
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "StaffConsole",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::StaffConsole",
+          "owner": "OutpatientSchedulingModel",
+          "types": [],
+          "line": 43
+        },
+        {
+          "kind": "PortUsage",
+          "name": "blockOut",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::StaffConsole::blockOut",
+          "owner": "OutpatientSchedulingModel::StaffConsole",
+          "types": [
+            "OutpatientSchedulingModel::BlockPort"
+          ],
+          "line": 44
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "supportsSlotBlocking",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::StaffConsole::supportsSlotBlocking",
+          "owner": "OutpatientSchedulingModel::StaffConsole",
+          "types": [
+            "ScalarValues::Boolean"
+          ],
+          "line": 45
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "ReminderService",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::ReminderService",
+          "owner": "OutpatientSchedulingModel",
+          "types": [],
+          "line": 47
+        },
+        {
+          "kind": "PortUsage",
+          "name": "reminderIn",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::ReminderService::reminderIn",
+          "owner": "OutpatientSchedulingModel::ReminderService",
+          "types": [
+            "OutpatientSchedulingModel::ReminderPort::'~ReminderPort'"
+          ],
+          "line": 48
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "reminderLeadTime",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::ReminderService::reminderLeadTime",
+          "owner": "OutpatientSchedulingModel::ReminderService",
+          "types": [
+            "ISQBase::DurationValue"
+          ],
+          "line": 49
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "WaitingListManager",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::WaitingListManager",
+          "owner": "OutpatientSchedulingModel",
+          "types": [],
+          "line": 51
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "offersFreedSlots",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::WaitingListManager::offersFreedSlots",
+          "owner": "OutpatientSchedulingModel::WaitingListManager",
+          "types": [
+            "ScalarValues::Boolean"
+          ],
+          "line": 52
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "HisConnector",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::HisConnector",
+          "owner": "OutpatientSchedulingModel",
+          "types": [],
+          "line": 54
+        },
+        {
+          "kind": "PortUsage",
+          "name": "appointmentIn",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::HisConnector::appointmentIn",
+          "owner": "OutpatientSchedulingModel::HisConnector",
+          "types": [
+            "OutpatientSchedulingModel::AppointmentPort::'~AppointmentPort'"
+          ],
+          "line": 55
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "transfersConfirmedAppointments",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::HisConnector::transfersConfirmedAppointments",
+          "owner": "OutpatientSchedulingModel::HisConnector",
+          "types": [
+            "ScalarValues::Boolean"
+          ],
+          "line": 56
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "AuthenticationService",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::AuthenticationService",
+          "owner": "OutpatientSchedulingModel",
+          "types": [],
+          "line": 58
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "twoFactorEnabled",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::AuthenticationService::twoFactorEnabled",
+          "owner": "OutpatientSchedulingModel::AuthenticationService",
+          "types": [
+            "ScalarValues::Boolean"
+          ],
+          "line": 59
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "DataProtectionModule",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::DataProtectionModule",
+          "owner": "OutpatientSchedulingModel",
+          "types": [],
+          "line": 61
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "gdprCompliant",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::DataProtectionModule::gdprCompliant",
+          "owner": "OutpatientSchedulingModel::DataProtectionModule",
+          "types": [
+            "ScalarValues::Boolean"
+          ],
+          "line": 62
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "HostingPlatform",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::HostingPlatform",
+          "owner": "OutpatientSchedulingModel",
+          "types": [],
+          "line": 64
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "availability",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::HostingPlatform::availability",
+          "owner": "OutpatientSchedulingModel::HostingPlatform",
+          "types": [
+            "ScalarValues::Real"
+          ],
+          "line": 65
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "OnlineAppointmentManager",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::OnlineAppointmentManager",
+          "owner": "OutpatientSchedulingModel",
+          "types": [],
+          "line": 67
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "supportsBooking",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::OnlineAppointmentManager::supportsBooking",
+          "owner": "OutpatientSchedulingModel::OnlineAppointmentManager",
+          "types": [
+            "ScalarValues::Boolean"
+          ],
+          "line": 68
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "supportsRescheduling",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::OnlineAppointmentManager::supportsRescheduling",
+          "owner": "OutpatientSchedulingModel::OnlineAppointmentManager",
+          "types": [
+            "ScalarValues::Boolean"
+          ],
+          "line": 69
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "supportsCancellation",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::OnlineAppointmentManager::supportsCancellation",
+          "owner": "OutpatientSchedulingModel::OnlineAppointmentManager",
+          "types": [
+            "ScalarValues::Boolean"
+          ],
+          "line": 70
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "OutpatientSchedulingSystem",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::OutpatientSchedulingSystem",
+          "owner": "OutpatientSchedulingModel",
+          "types": [],
+          "line": 73
+        },
+        {
+          "kind": "PartUsage",
+          "name": "portal",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::OutpatientSchedulingSystem::portal",
+          "owner": "OutpatientSchedulingModel::OutpatientSchedulingSystem",
+          "types": [
+            "OutpatientSchedulingModel::BookingPortal"
+          ],
+          "line": 74
+        },
+        {
+          "kind": "PartUsage",
+          "name": "appointmentManager",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::OutpatientSchedulingSystem::appointmentManager",
+          "owner": "OutpatientSchedulingModel::OutpatientSchedulingSystem",
+          "types": [
+            "OutpatientSchedulingModel::OnlineAppointmentManager"
+          ],
+          "line": 75
+        },
+        {
+          "kind": "PartUsage",
+          "name": "engine",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::OutpatientSchedulingSystem::engine",
+          "owner": "OutpatientSchedulingModel::OutpatientSchedulingSystem",
+          "types": [
+            "OutpatientSchedulingModel::SchedulingEngine"
+          ],
+          "line": 76
+        },
+        {
+          "kind": "PartUsage",
+          "name": "staffConsole",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::OutpatientSchedulingSystem::staffConsole",
+          "owner": "OutpatientSchedulingModel::OutpatientSchedulingSystem",
+          "types": [
+            "OutpatientSchedulingModel::StaffConsole"
+          ],
+          "line": 77
+        },
+        {
+          "kind": "PartUsage",
+          "name": "reminderService",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::OutpatientSchedulingSystem::reminderService",
+          "owner": "OutpatientSchedulingModel::OutpatientSchedulingSystem",
+          "types": [
+            "OutpatientSchedulingModel::ReminderService"
+          ],
+          "line": 78
+        },
+        {
+          "kind": "PartUsage",
+          "name": "waitingList",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::OutpatientSchedulingSystem::waitingList",
+          "owner": "OutpatientSchedulingModel::OutpatientSchedulingSystem",
+          "types": [
+            "OutpatientSchedulingModel::WaitingListManager"
+          ],
+          "line": 79
+        },
+        {
+          "kind": "PartUsage",
+          "name": "hisConnector",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::OutpatientSchedulingSystem::hisConnector",
+          "owner": "OutpatientSchedulingModel::OutpatientSchedulingSystem",
+          "types": [
+            "OutpatientSchedulingModel::HisConnector"
+          ],
+          "line": 80
+        },
+        {
+          "kind": "PartUsage",
+          "name": "authentication",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::OutpatientSchedulingSystem::authentication",
+          "owner": "OutpatientSchedulingModel::OutpatientSchedulingSystem",
+          "types": [
+            "OutpatientSchedulingModel::AuthenticationService"
+          ],
+          "line": 81
+        },
+        {
+          "kind": "PartUsage",
+          "name": "dataProtection",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::OutpatientSchedulingSystem::dataProtection",
+          "owner": "OutpatientSchedulingModel::OutpatientSchedulingSystem",
+          "types": [
+            "OutpatientSchedulingModel::DataProtectionModule"
+          ],
+          "line": 82
+        },
+        {
+          "kind": "PartUsage",
+          "name": "platform",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::OutpatientSchedulingSystem::platform",
+          "owner": "OutpatientSchedulingModel::OutpatientSchedulingSystem",
+          "types": [
+            "OutpatientSchedulingModel::HostingPlatform"
+          ],
+          "line": 83
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "OutpatientSchedulingModel::OutpatientSchedulingSystem",
+          "types": [],
+          "line": 85
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "OutpatientSchedulingModel::OutpatientSchedulingSystem",
+          "types": [],
+          "line": 86
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "OutpatientSchedulingModel::OutpatientSchedulingSystem",
+          "types": [],
+          "line": 87
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "OutpatientSchedulingModel::OutpatientSchedulingSystem",
+          "types": [],
+          "line": 88
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "OutpatientSchedulingModel::OutpatientSchedulingSystem",
+          "types": [],
+          "line": 89
+        },
+        {
+          "kind": "PartUsage",
+          "name": "outpatientSchedulingSystem",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::outpatientSchedulingSystem",
+          "owner": "OutpatientSchedulingModel",
+          "types": [
+            "OutpatientSchedulingModel::OutpatientSchedulingSystem"
+          ],
+          "line": 92
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "onlineAppointmentHandling",
+          "short_name": "R-001",
+          "qualified_name": "OutpatientSchedulingModel::onlineAppointmentHandling",
+          "owner": "OutpatientSchedulingModel",
+          "types": [],
+          "line": 95
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "OutpatientSchedulingModel::onlineAppointmentHandling",
+          "types": [],
+          "line": 98
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "offerOnlyAvailableSlots",
+          "short_name": "R-002",
+          "qualified_name": "OutpatientSchedulingModel::offerOnlyAvailableSlots",
+          "owner": "OutpatientSchedulingModel",
+          "types": [],
+          "line": 101
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "OutpatientSchedulingModel::offerOnlyAvailableSlots",
+          "types": [],
+          "line": 104
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "smsReminder",
+          "short_name": "R-003",
+          "qualified_name": "OutpatientSchedulingModel::smsReminder",
+          "owner": "OutpatientSchedulingModel",
+          "types": [],
+          "line": 107
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "requiredLeadTime",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::smsReminder::requiredLeadTime",
+          "owner": "OutpatientSchedulingModel::smsReminder",
+          "types": [
+            "ISQBase::DurationValue"
+          ],
+          "line": 110
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "OutpatientSchedulingModel::smsReminder",
+          "types": [],
+          "line": 111
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "blockTimeSlots",
+          "short_name": "R-004",
+          "qualified_name": "OutpatientSchedulingModel::blockTimeSlots",
+          "owner": "OutpatientSchedulingModel",
+          "types": [],
+          "line": 114
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "OutpatientSchedulingModel::blockTimeSlots",
+          "types": [],
+          "line": 117
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "transferToHis",
+          "short_name": "R-005",
+          "qualified_name": "OutpatientSchedulingModel::transferToHis",
+          "owner": "OutpatientSchedulingModel",
+          "types": [],
+          "line": 120
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "OutpatientSchedulingModel::transferToHis",
+          "types": [],
+          "line": 123
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "offerFreedSlot",
+          "short_name": "R-006",
+          "qualified_name": "OutpatientSchedulingModel::offerFreedSlot",
+          "owner": "OutpatientSchedulingModel",
+          "types": [],
+          "line": 126
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "OutpatientSchedulingModel::offerFreedSlot",
+          "types": [],
+          "line": 129
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "fastPageLoad",
+          "short_name": "R-007",
+          "qualified_name": "OutpatientSchedulingModel::fastPageLoad",
+          "owner": "OutpatientSchedulingModel",
+          "types": [],
+          "line": 132
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "maxPageLoadTime",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::fastPageLoad::maxPageLoadTime",
+          "owner": "OutpatientSchedulingModel::fastPageLoad",
+          "types": [
+            "ISQBase::DurationValue"
+          ],
+          "line": 135
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "OutpatientSchedulingModel::fastPageLoad",
+          "types": [],
+          "line": 136
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "gdprCompliance",
+          "short_name": "R-008",
+          "qualified_name": "OutpatientSchedulingModel::gdprCompliance",
+          "owner": "OutpatientSchedulingModel",
+          "types": [],
+          "line": 139
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "OutpatientSchedulingModel::gdprCompliance",
+          "types": [],
+          "line": 142
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "staffTwoFactorLogin",
+          "short_name": "R-009",
+          "qualified_name": "OutpatientSchedulingModel::staffTwoFactorLogin",
+          "owner": "OutpatientSchedulingModel",
+          "types": [],
+          "line": 145
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "OutpatientSchedulingModel::staffTwoFactorLogin",
+          "types": [],
+          "line": 148
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "highAvailability",
+          "short_name": "R-010",
+          "qualified_name": "OutpatientSchedulingModel::highAvailability",
+          "owner": "OutpatientSchedulingModel",
+          "types": [],
+          "line": 151
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "minAvailability",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::highAvailability::minAvailability",
+          "owner": "OutpatientSchedulingModel::highAvailability",
+          "types": [
+            "ScalarValues::Real"
+          ],
+          "line": 154
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "OutpatientSchedulingModel::highAvailability",
+          "types": [],
+          "line": 155
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "onlineAppointmentHandlingTest",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::onlineAppointmentHandlingTest",
+          "owner": "OutpatientSchedulingModel",
+          "types": [],
+          "line": 175
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::onlineAppointmentHandlingTest::obj",
+          "owner": "OutpatientSchedulingModel::onlineAppointmentHandlingTest",
+          "types": [],
+          "line": 177
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "availableSlotsTest",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::availableSlotsTest",
+          "owner": "OutpatientSchedulingModel",
+          "types": [],
+          "line": 182
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::availableSlotsTest::obj",
+          "owner": "OutpatientSchedulingModel::availableSlotsTest",
+          "types": [],
+          "line": 184
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "smsReminderTest",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::smsReminderTest",
+          "owner": "OutpatientSchedulingModel",
+          "types": [],
+          "line": 189
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::smsReminderTest::obj",
+          "owner": "OutpatientSchedulingModel::smsReminderTest",
+          "types": [],
+          "line": 191
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "blockTimeSlotsTest",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::blockTimeSlotsTest",
+          "owner": "OutpatientSchedulingModel",
+          "types": [],
+          "line": 196
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::blockTimeSlotsTest::obj",
+          "owner": "OutpatientSchedulingModel::blockTimeSlotsTest",
+          "types": [],
+          "line": 198
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "hisTransferTest",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::hisTransferTest",
+          "owner": "OutpatientSchedulingModel",
+          "types": [],
+          "line": 203
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::hisTransferTest::obj",
+          "owner": "OutpatientSchedulingModel::hisTransferTest",
+          "types": [],
+          "line": 205
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "waitingListOfferTest",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::waitingListOfferTest",
+          "owner": "OutpatientSchedulingModel",
+          "types": [],
+          "line": 210
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::waitingListOfferTest::obj",
+          "owner": "OutpatientSchedulingModel::waitingListOfferTest",
+          "types": [],
+          "line": 212
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "pageLoadPerformanceTest",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::pageLoadPerformanceTest",
+          "owner": "OutpatientSchedulingModel",
+          "types": [],
+          "line": 217
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::pageLoadPerformanceTest::obj",
+          "owner": "OutpatientSchedulingModel::pageLoadPerformanceTest",
+          "types": [],
+          "line": 219
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "gdprAuditTest",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::gdprAuditTest",
+          "owner": "OutpatientSchedulingModel",
+          "types": [],
+          "line": 224
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::gdprAuditTest::obj",
+          "owner": "OutpatientSchedulingModel::gdprAuditTest",
+          "types": [],
+          "line": 226
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "twoFactorLoginTest",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::twoFactorLoginTest",
+          "owner": "OutpatientSchedulingModel",
+          "types": [],
+          "line": 231
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::twoFactorLoginTest::obj",
+          "owner": "OutpatientSchedulingModel::twoFactorLoginTest",
+          "types": [],
+          "line": 233
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "availabilityTest",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::availabilityTest",
+          "owner": "OutpatientSchedulingModel",
+          "types": [],
+          "line": 238
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel::availabilityTest::obj",
+          "owner": "OutpatientSchedulingModel::availabilityTest",
+          "types": [],
+          "line": 240
+        }
+      ],
+      "requirements": [
+        {
+          "role": "usage",
+          "name": "onlineAppointmentHandling",
+          "short_name": "R-001",
+          "qualified_name": "OutpatientSchedulingModel::onlineAppointmentHandling",
+          "req_id": "R-001",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "Patients shall be able to book, reschedule and cancel appointments online. "
+          ],
+          "line": 95
+        },
+        {
+          "role": "usage",
+          "name": "offerOnlyAvailableSlots",
+          "short_name": "R-002",
+          "qualified_name": "OutpatientSchedulingModel::offerOnlyAvailableSlots",
+          "req_id": "R-002",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The system shall only offer time slots in which the required clinician and examination room are both available. "
+          ],
+          "line": 101
+        },
+        {
+          "role": "usage",
+          "name": "smsReminder",
+          "short_name": "R-003",
+          "qualified_name": "OutpatientSchedulingModel::smsReminder",
+          "req_id": "R-003",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The system shall send an SMS reminder 48 hours before each appointment. "
+          ],
+          "line": 107
+        },
+        {
+          "role": "usage",
+          "name": "blockTimeSlots",
+          "short_name": "R-004",
+          "qualified_name": "OutpatientSchedulingModel::blockTimeSlots",
+          "req_id": "R-004",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "Clinic staff shall be able to block time slots for holidays and training. "
+          ],
+          "line": 114
+        },
+        {
+          "role": "usage",
+          "name": "transferToHis",
+          "short_name": "R-005",
+          "qualified_name": "OutpatientSchedulingModel::transferToHis",
+          "req_id": "R-005",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "Confirmed appointments shall be transferred to the hospital information system. "
+          ],
+          "line": 120
+        },
+        {
+          "role": "usage",
+          "name": "offerFreedSlot",
+          "short_name": "R-006",
+          "qualified_name": "OutpatientSchedulingModel::offerFreedSlot",
+          "req_id": "R-006",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "When an appointment is cancelled, the system shall offer the freed slot to patients on the waiting list. "
+          ],
+          "line": 126
+        },
+        {
+          "role": "usage",
+          "name": "fastPageLoad",
+          "short_name": "R-007",
+          "qualified_name": "OutpatientSchedulingModel::fastPageLoad",
+          "req_id": "R-007",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The booking pages should load quickly even at peak times. "
+          ],
+          "line": 132
+        },
+        {
+          "role": "usage",
+          "name": "gdprCompliance",
+          "short_name": "R-008",
+          "qualified_name": "OutpatientSchedulingModel::gdprCompliance",
+          "req_id": "R-008",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "Patient data shall be processed in accordance with the GDPR. "
+          ],
+          "line": 139
+        },
+        {
+          "role": "usage",
+          "name": "staffTwoFactorLogin",
+          "short_name": "R-009",
+          "qualified_name": "OutpatientSchedulingModel::staffTwoFactorLogin",
+          "req_id": "R-009",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "Staff users shall log in with two-factor authentication. "
+          ],
+          "line": 145
+        },
+        {
+          "role": "usage",
+          "name": "highAvailability",
+          "short_name": "R-010",
+          "qualified_name": "OutpatientSchedulingModel::highAvailability",
+          "req_id": "R-010",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The system should be highly available. "
+          ],
+          "line": 151
+        }
+      ],
+      "satisfy": [
+        {
+          "requirement": "OutpatientSchedulingModel::onlineAppointmentHandling",
+          "requirement_req_id": "R-001",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "OutpatientSchedulingModel::OutpatientSchedulingSystem::appointmentManager",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "OutpatientSchedulingModel::OnlineAppointmentManager"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "OutpatientSchedulingModel",
+          "source_text": "satisfy onlineAppointmentHandling by outpatientSchedulingSystem.appointmentManager;",
+          "line": 159
+        },
+        {
+          "requirement": "OutpatientSchedulingModel::onlineAppointmentHandling",
+          "requirement_req_id": "R-001",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "OutpatientSchedulingModel::OutpatientSchedulingSystem::portal",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "OutpatientSchedulingModel::BookingPortal"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "OutpatientSchedulingModel",
+          "source_text": "satisfy onlineAppointmentHandling by outpatientSchedulingSystem.portal;",
+          "line": 160
+        },
+        {
+          "requirement": "OutpatientSchedulingModel::offerOnlyAvailableSlots",
+          "requirement_req_id": "R-002",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "OutpatientSchedulingModel::OutpatientSchedulingSystem::engine",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "OutpatientSchedulingModel::SchedulingEngine"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "OutpatientSchedulingModel",
+          "source_text": "satisfy offerOnlyAvailableSlots by outpatientSchedulingSystem.engine;",
+          "line": 161
+        },
+        {
+          "requirement": "OutpatientSchedulingModel::smsReminder",
+          "requirement_req_id": "R-003",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "OutpatientSchedulingModel::OutpatientSchedulingSystem::reminderService",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "OutpatientSchedulingModel::ReminderService"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "OutpatientSchedulingModel",
+          "source_text": "satisfy smsReminder by outpatientSchedulingSystem.reminderService;",
+          "line": 162
+        },
+        {
+          "requirement": "OutpatientSchedulingModel::smsReminder",
+          "requirement_req_id": "R-003",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "OutpatientSchedulingModel::OutpatientSchedulingSystem::engine",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "OutpatientSchedulingModel::SchedulingEngine"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "OutpatientSchedulingModel",
+          "source_text": "satisfy smsReminder by outpatientSchedulingSystem.engine;",
+          "line": 163
+        },
+        {
+          "requirement": "OutpatientSchedulingModel::blockTimeSlots",
+          "requirement_req_id": "R-004",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "OutpatientSchedulingModel::OutpatientSchedulingSystem::staffConsole",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "OutpatientSchedulingModel::StaffConsole"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "OutpatientSchedulingModel",
+          "source_text": "satisfy blockTimeSlots by outpatientSchedulingSystem.staffConsole;",
+          "line": 164
+        },
+        {
+          "requirement": "OutpatientSchedulingModel::blockTimeSlots",
+          "requirement_req_id": "R-004",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "OutpatientSchedulingModel::OutpatientSchedulingSystem::engine",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "OutpatientSchedulingModel::SchedulingEngine"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "OutpatientSchedulingModel",
+          "source_text": "satisfy blockTimeSlots by outpatientSchedulingSystem.engine;",
+          "line": 165
+        },
+        {
+          "requirement": "OutpatientSchedulingModel::transferToHis",
+          "requirement_req_id": "R-005",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "OutpatientSchedulingModel::OutpatientSchedulingSystem::hisConnector",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "OutpatientSchedulingModel::HisConnector"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "OutpatientSchedulingModel",
+          "source_text": "satisfy transferToHis by outpatientSchedulingSystem.hisConnector;",
+          "line": 166
+        },
+        {
+          "requirement": "OutpatientSchedulingModel::offerFreedSlot",
+          "requirement_req_id": "R-006",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "OutpatientSchedulingModel::OutpatientSchedulingSystem::waitingList",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "OutpatientSchedulingModel::WaitingListManager"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "OutpatientSchedulingModel",
+          "source_text": "satisfy offerFreedSlot by outpatientSchedulingSystem.waitingList;",
+          "line": 167
+        },
+        {
+          "requirement": "OutpatientSchedulingModel::fastPageLoad",
+          "requirement_req_id": "R-007",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "OutpatientSchedulingModel::OutpatientSchedulingSystem::portal",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "OutpatientSchedulingModel::BookingPortal"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "OutpatientSchedulingModel",
+          "source_text": "satisfy fastPageLoad by outpatientSchedulingSystem.portal;",
+          "line": 168
+        },
+        {
+          "requirement": "OutpatientSchedulingModel::fastPageLoad",
+          "requirement_req_id": "R-007",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "OutpatientSchedulingModel::OutpatientSchedulingSystem::platform",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "OutpatientSchedulingModel::HostingPlatform"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "OutpatientSchedulingModel",
+          "source_text": "satisfy fastPageLoad by outpatientSchedulingSystem.platform;",
+          "line": 169
+        },
+        {
+          "requirement": "OutpatientSchedulingModel::gdprCompliance",
+          "requirement_req_id": "R-008",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "OutpatientSchedulingModel::OutpatientSchedulingSystem::dataProtection",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "OutpatientSchedulingModel::DataProtectionModule"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "OutpatientSchedulingModel",
+          "source_text": "satisfy gdprCompliance by outpatientSchedulingSystem.dataProtection;",
+          "line": 170
+        },
+        {
+          "requirement": "OutpatientSchedulingModel::staffTwoFactorLogin",
+          "requirement_req_id": "R-009",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "OutpatientSchedulingModel::OutpatientSchedulingSystem::authentication",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "OutpatientSchedulingModel::AuthenticationService"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "OutpatientSchedulingModel",
+          "source_text": "satisfy staffTwoFactorLogin by outpatientSchedulingSystem.authentication;",
+          "line": 171
+        },
+        {
+          "requirement": "OutpatientSchedulingModel::highAvailability",
+          "requirement_req_id": "R-010",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "OutpatientSchedulingModel::OutpatientSchedulingSystem::platform",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "OutpatientSchedulingModel::HostingPlatform"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "OutpatientSchedulingModel",
+          "source_text": "satisfy highAvailability by outpatientSchedulingSystem.platform;",
+          "line": 172
+        }
+      ],
+      "verify": [
+        {
+          "verification_case": "OutpatientSchedulingModel::onlineAppointmentHandlingTest",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "OutpatientSchedulingModel::onlineAppointmentHandling",
+          "requirement_req_id": "R-001",
+          "requirement_resolved": true,
+          "source_text": "onlineAppointmentHandling;",
+          "line": 178
+        },
+        {
+          "verification_case": "OutpatientSchedulingModel::availableSlotsTest",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "OutpatientSchedulingModel::offerOnlyAvailableSlots",
+          "requirement_req_id": "R-002",
+          "requirement_resolved": true,
+          "source_text": "offerOnlyAvailableSlots;",
+          "line": 185
+        },
+        {
+          "verification_case": "OutpatientSchedulingModel::smsReminderTest",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "OutpatientSchedulingModel::smsReminder",
+          "requirement_req_id": "R-003",
+          "requirement_resolved": true,
+          "source_text": "smsReminder;",
+          "line": 192
+        },
+        {
+          "verification_case": "OutpatientSchedulingModel::blockTimeSlotsTest",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "OutpatientSchedulingModel::blockTimeSlots",
+          "requirement_req_id": "R-004",
+          "requirement_resolved": true,
+          "source_text": "blockTimeSlots;",
+          "line": 199
+        },
+        {
+          "verification_case": "OutpatientSchedulingModel::hisTransferTest",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "OutpatientSchedulingModel::transferToHis",
+          "requirement_req_id": "R-005",
+          "requirement_resolved": true,
+          "source_text": "transferToHis;",
+          "line": 206
+        },
+        {
+          "verification_case": "OutpatientSchedulingModel::waitingListOfferTest",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "OutpatientSchedulingModel::offerFreedSlot",
+          "requirement_req_id": "R-006",
+          "requirement_resolved": true,
+          "source_text": "offerFreedSlot;",
+          "line": 213
+        },
+        {
+          "verification_case": "OutpatientSchedulingModel::pageLoadPerformanceTest",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "OutpatientSchedulingModel::fastPageLoad",
+          "requirement_req_id": "R-007",
+          "requirement_resolved": true,
+          "source_text": "fastPageLoad;",
+          "line": 220
+        },
+        {
+          "verification_case": "OutpatientSchedulingModel::gdprAuditTest",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "OutpatientSchedulingModel::gdprCompliance",
+          "requirement_req_id": "R-008",
+          "requirement_resolved": true,
+          "source_text": "gdprCompliance;",
+          "line": 227
+        },
+        {
+          "verification_case": "OutpatientSchedulingModel::twoFactorLoginTest",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "OutpatientSchedulingModel::staffTwoFactorLogin",
+          "requirement_req_id": "R-009",
+          "requirement_resolved": true,
+          "source_text": "staffTwoFactorLogin;",
+          "line": 234
+        },
+        {
+          "verification_case": "OutpatientSchedulingModel::availabilityTest",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "OutpatientSchedulingModel::highAvailability",
+          "requirement_req_id": "R-010",
+          "requirement_resolved": true,
+          "source_text": "highAvailability;",
+          "line": 241
+        }
+      ]
+    },
+    "exception": null,
+    "elapsed_ms": 770.034631
+  },
+  "repair_attempts": [
+    {
+      "iteration": 0,
+      "model_path": "results/runs/sonnet-5.5/hospital_scheduling/rep1/single-shot/models/model_v0.sysml",
+      "diagnostics_path": "results/runs/sonnet-5.5/hospital_scheduling/rep1/single-shot/models/model_v0.diagnostics.json",
+      "valid": true,
+      "error_count": 0,
+      "error_signatures": [],
+      "unchanged_from_previous": false,
+      "lost_requirement_ids": [],
+      "note": null
+    }
+  ],
+  "repair_count": 0,
+  "repair_stop_reason": "valid",
+  "traceability": {
+    "analysis_basis": "parser_semantic_model",
+    "rows": [
+      {
+        "requirement_id": "R-001",
+        "requirement_text": "Patients shall be able to book, reschedule and cancel appointments online.",
+        "classification": "functional",
+        "model_element": "onlineAppointmentHandling",
+        "satisfied_by": [
+          "OutpatientSchedulingSystem::appointmentManager",
+          "OutpatientSchedulingSystem::portal"
+        ],
+        "verified_by": [
+          "onlineAppointmentHandlingTest"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "R-002",
+        "requirement_text": "The system shall only offer time slots in which the required clinician and examination room are both available.",
+        "classification": "functional",
+        "model_element": "offerOnlyAvailableSlots",
+        "satisfied_by": [
+          "OutpatientSchedulingSystem::engine"
+        ],
+        "verified_by": [
+          "availableSlotsTest"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "R-003",
+        "requirement_text": "The system shall send an SMS reminder 48 hours before each appointment.",
+        "classification": "functional",
+        "model_element": "smsReminder",
+        "satisfied_by": [
+          "OutpatientSchedulingSystem::engine",
+          "OutpatientSchedulingSystem::reminderService"
+        ],
+        "verified_by": [
+          "smsReminderTest"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "R-004",
+        "requirement_text": "Clinic staff shall be able to block time slots for holidays and training.",
+        "classification": "functional",
+        "model_element": "blockTimeSlots",
+        "satisfied_by": [
+          "OutpatientSchedulingSystem::engine",
+          "OutpatientSchedulingSystem::staffConsole"
+        ],
+        "verified_by": [
+          "blockTimeSlotsTest"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "R-005",
+        "requirement_text": "Confirmed appointments shall be transferred to the hospital information system.",
+        "classification": "functional",
+        "model_element": "transferToHis",
+        "satisfied_by": [
+          "OutpatientSchedulingSystem::hisConnector"
+        ],
+        "verified_by": [
+          "hisTransferTest"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "R-006",
+        "requirement_text": "When an appointment is cancelled, the system shall offer the freed slot to patients on the waiting list.",
+        "classification": "functional",
+        "model_element": "offerFreedSlot",
+        "satisfied_by": [
+          "OutpatientSchedulingSystem::waitingList"
+        ],
+        "verified_by": [
+          "waitingListOfferTest"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "R-007",
+        "requirement_text": "The booking pages should load quickly even at peak times.",
+        "classification": "functional",
+        "model_element": "fastPageLoad",
+        "satisfied_by": [
+          "OutpatientSchedulingSystem::platform",
+          "OutpatientSchedulingSystem::portal"
+        ],
+        "verified_by": [
+          "pageLoadPerformanceTest"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "R-008",
+        "requirement_text": "Patient data shall be processed in accordance with the GDPR.",
+        "classification": "functional",
+        "model_element": "gdprCompliance",
+        "satisfied_by": [
+          "OutpatientSchedulingSystem::dataProtection"
+        ],
+        "verified_by": [
+          "gdprAuditTest"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "R-009",
+        "requirement_text": "Staff users shall log in with two-factor authentication.",
+        "classification": "functional",
+        "model_element": "staffTwoFactorLogin",
+        "satisfied_by": [
+          "OutpatientSchedulingSystem::authentication"
+        ],
+        "verified_by": [
+          "twoFactorLoginTest"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "R-010",
+        "requirement_text": "The system should be highly available.",
+        "classification": "functional",
+        "model_element": "highAvailability",
+        "satisfied_by": [
+          "OutpatientSchedulingSystem::platform"
+        ],
+        "verified_by": [
+          "availabilityTest"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      }
+    ],
+    "issues": [],
+    "satisfaction_coverage": 1.0,
+    "verification_coverage": 1.0,
+    "requirement_element_coverage": 1.0,
+    "n_requirements": 10,
+    "note": "Coverage measures the *existence* of well-formed, resolved links in the parsed model. It does not establish that a link is semantically correct, and a modeled verification case does not mean the real system has passed verification."
+  },
+  "llm_calls": [
+    {
+      "stage": "single_shot",
+      "provider": "claude-cli",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "output_tokens": 4258,
+      "cache_read_tokens": 3075,
+      "cache_write_tokens": 1324,
+      "cost_usd": 0.048187499999999994,
+      "latency_s": 25.739,
+      "prompt_path": "results/runs/sonnet-5.5/hospital_scheduling/rep1/single-shot/llm/01_single_shot.prompt.md",
+      "response_path": "results/runs/sonnet-5.5/hospital_scheduling/rep1/single-shot/llm/01_single_shot.response.md",
+      "error": null
+    }
+  ],
+  "errors": [],
+  "elapsed_s": 27.359
+}

@@ -1,0 +1,4495 @@
+{
+  "run_id": "haiku-5.5/smart_irrigation/rep1/agentic",
+  "started_at": "2026-12-22T17:08:43.533572+00:00",
+  "finished_at": "2026-12-22T18:10:38+0100",
+  "strategy": "agentic",
+  "config": {
+    "llm": {
+      "provider": "claude-cli",
+      "model": "claude-haiku-5-5",
+      "temperature": 0.0,
+      "max_tokens": 16000,
+      "timeout_s": 900.0,
+      "base_url": null,
+      "max_retries": 2,
+      "input_price_per_mtok": null,
+      "output_price_per_mtok": null
+    },
+    "pipeline": {
+      "strategy": "agentic",
+      "max_repairs": 5,
+      "separate_classification": true,
+      "repeated_error_patience": 2,
+      "max_document_chars": 60000,
+      "syntax_guide": true
+    },
+    "validator": {
+      "kind": "pilot",
+      "pilot_version": "0.64.0",
+      "pilot_release": "2026-10",
+      "home": "~/.cache/req2sysml/pilot-0.64.0",
+      "java": "java",
+      "javac": "javac",
+      "timeout_s": 120.0,
+      "jvm_args": [
+        "-Xmx2g"
+      ]
+    },
+    "output_dir": "results/runs",
+    "log_level": "INFO",
+    "llm_resolved": {
+      "provider": "claude-cli",
+      "model": "claude-haiku-5-5",
+      "temperature": 0.0,
+      "max_tokens": 16000
+    }
+  },
+  "stage": "done",
+  "stage_history": [
+    {
+      "stage": "ingest",
+      "started": 1797959323.5336642,
+      "elapsed_s": 0.0,
+      "blocks": 4
+    },
+    {
+      "stage": "extract",
+      "started": 1797959323.533959,
+      "elapsed_s": 26.557,
+      "requirements": 9
+    },
+    {
+      "stage": "classify",
+      "started": 1797959350.0908349,
+      "elapsed_s": 9.008,
+      "separate_pass": true
+    },
+    {
+      "stage": "architect",
+      "started": 1797959359.0996535,
+      "elapsed_s": 47.223,
+      "components": 10
+    },
+    {
+      "stage": "generate",
+      "started": 1797959406.3224957,
+      "elapsed_s": 13.045,
+      "lines": 263
+    },
+    {
+      "stage": "validate",
+      "started": 1797959419.3676126,
+      "elapsed_s": 0.402,
+      "valid": false,
+      "errors": 5
+    },
+    {
+      "stage": "repair",
+      "started": 1797959419.7697906,
+      "elapsed_s": 18.408,
+      "repairs": 1,
+      "stop_reason": "valid"
+    },
+    {
+      "stage": "trace",
+      "started": 1797959438.179304,
+      "elapsed_s": 0.001,
+      "satisfaction": 1.0,
+      "verification": 1.0
+    },
+    {
+      "stage": "report",
+      "started": 1797959438.1817153,
+      "elapsed_s": 0.0
+    }
+  ],
+  "document": {
+    "path": "benchmarks/datasets/smart_irrigation/requirements.txt",
+    "name": "requirements.txt",
+    "format": "text",
+    "text": "SMART IRRIGATION CONTROLLER FOR ORCHARDS - REQUIREMENTS\n\nThe irrigation controller waters an apple orchard of 12 hectares divided into six zones. Water comes from a well with an electric pump. The regional weather service is an external data source.\n\n1 Description of the required behaviour\n\nThe system shall measure the soil moisture in each zone. The orchard owner currently irrigates manually twice a week. The system shall open the valve of a zone when its soil moisture falls below the configured threshold. The system shall skip scheduled irrigation if the weather forecast predicts more than 5 mm of rain in the next 24 hours.\n\nThe pump shall only run while at least one zone valve is open. Soil in the orchard is mostly sandy loam. The system shall record the water volume used per zone and per day. The farmer shall be able to view moisture levels and water consumption on a web dashboard.\n\nThe system shall stop the pump and raise an alarm if the measured flow indicates a burst pipe. Sensor nodes shall operate for at least two years on one battery set. The dashboard should be simple enough for farmers with little computer experience.\n",
+    "blocks": [
+      {
+        "text": "The irrigation controller waters an apple orchard of 12 hectares divided into six zones. Water comes from a well with an electric pump. The regional weather service is an external data source.",
+        "location": {
+          "document": "requirements.txt",
+          "page": null,
+          "section": "Smart Irrigation Controller For Orchards - Requirements",
+          "line_start": 3,
+          "line_end": 3
+        },
+        "candidate_id": null
+      },
+      {
+        "text": "The system shall measure the soil moisture in each zone. The orchard owner currently irrigates manually twice a week. The system shall open the valve of a zone when its soil moisture falls below the configured threshold. The system shall skip scheduled irrigation if the weather forecast predicts more than 5 mm of rain in the next 24 hours.",
+        "location": {
+          "document": "requirements.txt",
+          "page": null,
+          "section": "1 Description of the required behaviour",
+          "line_start": 7,
+          "line_end": 7
+        },
+        "candidate_id": null
+      },
+      {
+        "text": "The pump shall only run while at least one zone valve is open. Soil in the orchard is mostly sandy loam. The system shall record the water volume used per zone and per day. The farmer shall be able to view moisture levels and water consumption on a web dashboard.",
+        "location": {
+          "document": "requirements.txt",
+          "page": null,
+          "section": "1 Description of the required behaviour",
+          "line_start": 9,
+          "line_end": 9
+        },
+        "candidate_id": null
+      },
+      {
+        "text": "The system shall stop the pump and raise an alarm if the measured flow indicates a burst pipe. Sensor nodes shall operate for at least two years on one battery set. The dashboard should be simple enough for farmers with little computer experience.",
+        "location": {
+          "document": "requirements.txt",
+          "page": null,
+          "section": "1 Description of the required behaviour",
+          "line_start": 11,
+          "line_end": 11
+        },
+        "candidate_id": null
+      }
+    ],
+    "page_count": null,
+    "sha256": "e8959e9bbf9f8ce5f00e9a8a451ed1fc8a3fcb6d3a2e6f889603ef04cc85e84f"
+  },
+  "requirements": {
+    "document": "requirements.txt",
+    "requirements": [
+      {
+        "id": "R-001",
+        "id_from_source": false,
+        "original_text": "The system shall measure the soil moisture in each zone.",
+        "normalized_text": "The system shall measure the soil moisture in each zone.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": "requirements.txt",
+          "page": null,
+          "section": "1 Description of the required behaviour",
+          "line_start": 7,
+          "line_end": 7
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [
+          "Measurement frequency is not stated",
+          "Units and sensor type for soil moisture are not stated"
+        ],
+        "confidence": 0.9,
+        "inferred_notes": []
+      },
+      {
+        "id": "R-002",
+        "id_from_source": false,
+        "original_text": "The system shall open the valve of a zone when its soil moisture falls below the configured threshold.",
+        "normalized_text": "The system shall open the valve of a zone when the soil moisture of that zone falls below the configured threshold.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": "requirements.txt",
+          "page": null,
+          "section": "1 Description of the required behaviour",
+          "line_start": 7,
+          "line_end": 7
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [
+          "The threshold value is not given and the source does not say who configures it or in which units",
+          "Valve open duration and water quantity are not specified"
+        ],
+        "confidence": 0.85,
+        "inferred_notes": []
+      },
+      {
+        "id": "R-003",
+        "id_from_source": false,
+        "original_text": "The system shall skip scheduled irrigation if the weather forecast predicts more than 5 mm of rain in the next 24 hours.",
+        "normalized_text": "The system shall skip scheduled irrigation if the weather forecast predicts more than 5 mm of rain in the next 24 hours.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": "requirements.txt",
+          "page": null,
+          "section": "1 Description of the required behaviour",
+          "line_start": 7,
+          "line_end": 7
+        },
+        "constraints": [
+          {
+            "parameter": "forecast rainfall",
+            "operator": ">",
+            "value": "5",
+            "unit": "mm",
+            "source_quote": "predicts more than 5 mm of rain",
+            "verified_in_source": true
+          },
+          {
+            "parameter": "forecast look-ahead",
+            "operator": "=",
+            "value": "24",
+            "unit": "hours",
+            "source_quote": "in the next 24 hours",
+            "verified_in_source": true
+          }
+        ],
+        "acceptance_criteria": [],
+        "ambiguity": [
+          "The schedule that defines 'scheduled irrigation' is not described",
+          "The source does not state how often the forecast is retrieved or which forecast source is used"
+        ],
+        "confidence": 0.85,
+        "inferred_notes": [
+          "The forecast is presumably supplied by the regional weather service named in B1, but the requirement itself does not name it."
+        ]
+      },
+      {
+        "id": "R-004",
+        "id_from_source": false,
+        "original_text": "The pump shall only run while at least one zone valve is open.",
+        "normalized_text": "The system shall run the pump only while at least one zone valve is open.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": "requirements.txt",
+          "page": null,
+          "section": "1 Description of the required behaviour",
+          "line_start": 9,
+          "line_end": 9
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [],
+        "confidence": 0.9,
+        "inferred_notes": []
+      },
+      {
+        "id": "R-005",
+        "id_from_source": false,
+        "original_text": "The system shall record the water volume used per zone and per day.",
+        "normalized_text": "The system shall record the water volume used per zone and per day.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": "requirements.txt",
+          "page": null,
+          "section": "1 Description of the required behaviour",
+          "line_start": 9,
+          "line_end": 9
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [
+          "The unit of water volume is not stated",
+          "The source does not say how the volume is measured"
+        ],
+        "confidence": 0.9,
+        "inferred_notes": []
+      },
+      {
+        "id": "R-006",
+        "id_from_source": false,
+        "original_text": "The farmer shall be able to view moisture levels and water consumption on a web dashboard.",
+        "normalized_text": "The system shall allow the farmer to view soil moisture levels and water consumption on a web dashboard.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": "requirements.txt",
+          "page": null,
+          "section": "1 Description of the required behaviour",
+          "line_start": 9,
+          "line_end": 9
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [
+          "The source uses both 'farmer' here and 'orchard owner' in the context text; it is unclear whether these are the same actor"
+        ],
+        "confidence": 0.9,
+        "inferred_notes": []
+      },
+      {
+        "id": "R-007",
+        "id_from_source": false,
+        "original_text": "The system shall stop the pump and raise an alarm if the measured flow indicates a burst pipe.",
+        "normalized_text": "The system shall stop the pump and raise an alarm if the measured flow indicates a burst pipe.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": "requirements.txt",
+          "page": null,
+          "section": "1 Description of the required behaviour",
+          "line_start": 11,
+          "line_end": 11
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [
+          "The flow pattern or threshold that indicates a burst pipe is not defined",
+          "The form and recipient of the alarm are not specified"
+        ],
+        "confidence": 0.85,
+        "inferred_notes": []
+      },
+      {
+        "id": "R-008",
+        "id_from_source": false,
+        "original_text": "Sensor nodes shall operate for at least two years on one battery set.",
+        "normalized_text": "Sensor nodes shall operate for at least two years on one battery set.",
+        "type": "non-functional",
+        "subtype": "performance",
+        "location": {
+          "document": "requirements.txt",
+          "page": null,
+          "section": "1 Description of the required behaviour",
+          "line_start": 11,
+          "line_end": 11
+        },
+        "constraints": [
+          {
+            "parameter": "operating duration on one battery set",
+            "operator": ">=",
+            "value": "2",
+            "unit": "years",
+            "source_quote": "operate for at least two years on one battery set",
+            "verified_in_source": false
+          }
+        ],
+        "acceptance_criteria": [],
+        "ambiguity": [
+          "The battery type and capacity are not specified",
+          "The operating conditions (load, temperature, sampling rate) under which the two years apply are not stated"
+        ],
+        "confidence": 0.9,
+        "inferred_notes": [
+          "constraint 'operating duration on one battery set >= 2 years' not found verbatim in the source"
+        ]
+      },
+      {
+        "id": "R-009",
+        "id_from_source": false,
+        "original_text": "The dashboard should be simple enough for farmers with little computer experience.",
+        "normalized_text": "The system should provide a dashboard that is simple enough for farmers with little computer experience.",
+        "type": "non-functional",
+        "subtype": "usability",
+        "location": {
+          "document": "requirements.txt",
+          "page": null,
+          "section": "1 Description of the required behaviour",
+          "line_start": 11,
+          "line_end": 11
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [
+          "'simple enough' is vague and has no measurable criterion",
+          "The modal verb is 'should', not 'shall'; the priority of this requirement is unclear",
+          "'little computer experience' is not defined"
+        ],
+        "confidence": 0.75,
+        "inferred_notes": []
+      }
+    ],
+    "notes": [
+      "The source document has no requirement IDs, so R-001 to R-009 were assigned in source order and id_from_source is false for all entries.",
+      "Context and description statements were excluded, including the orchard size, the well and pump description, the owner's current manual irrigation, the sandy loam soil, and the regional weather service as an external data source.",
+      "R-009 uses 'should' rather than 'shall'. It is included because it states a desired property, but it is flagged as ambiguous.",
+      "R-007 combines stopping the pump and raising an alarm in one sentence joined by 'and'. It was not split because the source does not list the two actions separately.",
+      "The source uses both 'farmer' and 'orchard owner' as actors. This is flagged in R-006 and may need clarification.",
+      "The document gives no measurable values for the moisture threshold, the burst-pipe detection criterion, the water volume unit, or the soil moisture measurement method. These gaps are flagged in the relevant requirements.",
+      "The source gives no acceptance criteria, so all acceptance_criteria arrays are empty.",
+      "No interface requirement is stated for the external regional weather service, even though it is named as a data source in B1."
+    ]
+  },
+  "architecture": {
+    "system_name": "IrrigationSystem",
+    "description": "IrrigationSystem is a zoned, sensor-driven irrigation controller. Wireless soil moisture sensor nodes report moisture per zone to an IrrigationController, which opens a zone's ZoneValve when moisture falls below a configured threshold, skips scheduled irrigation when the WeatherForecastProvider predicts more than 5 mm of rain within 24 hours, and runs the PumpUnit only while at least one valve is open. A FlowMeter measures delivered flow, which the WaterUsageLogger records as volume per zone per day and which the IrrigationController also uses to detect a burst pipe, in which case it stops the pump and raises an alarm on the AlarmIndicator. A FarmerDashboard presents moisture levels, water consumption and alarms to the farmer through a simple web interface.",
+    "boundary": [
+      "Inside: IrrigationController, SoilMoistureSensorNode, ZoneValve, PumpUnit, FlowMeter, WaterUsageLogger, AlarmIndicator, FarmerDashboard",
+      "Outside: Farmer (user of the dashboard), WeatherForecastProvider (external forecast service), water source, field plumbing and crops, electrical mains supply"
+    ],
+    "components": [
+      {
+        "name": "IrrigationController",
+        "usage_name": "irrigationController",
+        "description": "Central control logic: evaluates moisture thresholds, applies the forecast-based skip rule, opens and closes zone valves, commands the pump, detects burst pipes from flow data and forwards volume and status data.",
+        "parent": null,
+        "ports": [
+          {
+            "name": "moistureIn",
+            "port_type": "MoistureReadingPort",
+            "direction": "in",
+            "items": [
+              "MoistureReading"
+            ]
+          },
+          {
+            "name": "flowIn",
+            "port_type": "FlowReadingPort",
+            "direction": "in",
+            "items": [
+              "FlowReading"
+            ]
+          },
+          {
+            "name": "forecastIn",
+            "port_type": "ForecastPort",
+            "direction": "in",
+            "items": [
+              "RainForecast"
+            ]
+          },
+          {
+            "name": "valveOut",
+            "port_type": "ValveCommandPort",
+            "direction": "out",
+            "items": [
+              "ValveCommand"
+            ]
+          },
+          {
+            "name": "pumpOut",
+            "port_type": "PumpCommandPort",
+            "direction": "out",
+            "items": [
+              "PumpCommand"
+            ]
+          },
+          {
+            "name": "volumeOut",
+            "port_type": "VolumeRecordPort",
+            "direction": "out",
+            "items": [
+              "WaterVolumeRecord"
+            ]
+          },
+          {
+            "name": "alarmOut",
+            "port_type": "AlarmPort",
+            "direction": "out",
+            "items": [
+              "AlarmSignal"
+            ]
+          },
+          {
+            "name": "dashboardOut",
+            "port_type": "DashboardDataPort",
+            "direction": "out",
+            "items": [
+              "MoistureReading",
+              "AlarmSignal"
+            ]
+          }
+        ],
+        "attributes": [
+          {
+            "name": "moistureThreshold",
+            "type": "Real",
+            "value": null,
+            "unit": "%",
+            "source_requirement": "R-002"
+          },
+          {
+            "name": "rainForecastLimit",
+            "type": "Real",
+            "value": "5",
+            "unit": "mm",
+            "source_requirement": "R-003"
+          },
+          {
+            "name": "forecastLookAhead",
+            "type": "DurationValue",
+            "value": "24",
+            "unit": "hours",
+            "source_requirement": "R-003"
+          }
+        ],
+        "multiplicity": null,
+        "external": false
+      },
+      {
+        "name": "SoilMoistureSensorNode",
+        "usage_name": "soilMoistureSensorNode",
+        "description": "Battery-powered wireless node that measures soil moisture in one zone and reports readings to the IrrigationController.",
+        "parent": null,
+        "ports": [
+          {
+            "name": "moistureOut",
+            "port_type": "MoistureReadingPort",
+            "direction": "out",
+            "items": [
+              "MoistureReading"
+            ]
+          }
+        ],
+        "attributes": [
+          {
+            "name": "batteryLifetime",
+            "type": "DurationValue",
+            "value": "2",
+            "unit": "years",
+            "source_requirement": "R-008"
+          }
+        ],
+        "multiplicity": "1..*",
+        "external": false
+      },
+      {
+        "name": "ZoneValve",
+        "usage_name": "zoneValve",
+        "description": "Motorised valve that controls water supply to one irrigation zone.",
+        "parent": null,
+        "ports": [
+          {
+            "name": "valveIn",
+            "port_type": "ValveCommandPort",
+            "direction": "in",
+            "items": [
+              "ValveCommand"
+            ]
+          }
+        ],
+        "attributes": [],
+        "multiplicity": "1..*",
+        "external": false
+      },
+      {
+        "name": "PumpUnit",
+        "usage_name": "pumpUnit",
+        "description": "Pump that supplies water to the zone valves; runs only when commanded by the IrrigationController and is stopped on burst detection.",
+        "parent": null,
+        "ports": [
+          {
+            "name": "pumpIn",
+            "port_type": "PumpCommandPort",
+            "direction": "in",
+            "items": [
+              "PumpCommand"
+            ]
+          }
+        ],
+        "attributes": [],
+        "multiplicity": null,
+        "external": false
+      },
+      {
+        "name": "FlowMeter",
+        "usage_name": "flowMeter",
+        "description": "Inline flow sensor on the supply main that measures delivered water flow.",
+        "parent": null,
+        "ports": [
+          {
+            "name": "flowOut",
+            "port_type": "FlowReadingPort",
+            "direction": "out",
+            "items": [
+              "FlowReading"
+            ]
+          }
+        ],
+        "attributes": [],
+        "multiplicity": null,
+        "external": false
+      },
+      {
+        "name": "WaterUsageLogger",
+        "usage_name": "waterUsageLogger",
+        "description": "Stores water volume per zone per day and provides consumption data to the dashboard.",
+        "parent": null,
+        "ports": [
+          {
+            "name": "volumeIn",
+            "port_type": "VolumeRecordPort",
+            "direction": "in",
+            "items": [
+              "WaterVolumeRecord"
+            ]
+          },
+          {
+            "name": "dashboardOut",
+            "port_type": "DashboardDataPort",
+            "direction": "out",
+            "items": [
+              "WaterVolumeRecord"
+            ]
+          }
+        ],
+        "attributes": [],
+        "multiplicity": null,
+        "external": false
+      },
+      {
+        "name": "AlarmIndicator",
+        "usage_name": "alarmIndicator",
+        "description": "Local audible and visual alarm that signals a burst-pipe condition.",
+        "parent": null,
+        "ports": [
+          {
+            "name": "alarmIn",
+            "port_type": "AlarmPort",
+            "direction": "in",
+            "items": [
+              "AlarmSignal"
+            ]
+          }
+        ],
+        "attributes": [],
+        "multiplicity": null,
+        "external": false
+      },
+      {
+        "name": "FarmerDashboard",
+        "usage_name": "farmerDashboard",
+        "description": "Web dashboard showing soil moisture, water consumption and alarms, designed for low computer experience.",
+        "parent": null,
+        "ports": [
+          {
+            "name": "controllerDataIn",
+            "port_type": "DashboardDataPort",
+            "direction": "in",
+            "items": [
+              "MoistureReading",
+              "AlarmSignal"
+            ]
+          },
+          {
+            "name": "loggerDataIn",
+            "port_type": "DashboardDataPort",
+            "direction": "in",
+            "items": [
+              "WaterVolumeRecord"
+            ]
+          },
+          {
+            "name": "farmerPort",
+            "port_type": "FarmerInteractionPort",
+            "direction": "inout",
+            "items": [
+              "DashboardView"
+            ]
+          }
+        ],
+        "attributes": [],
+        "multiplicity": null,
+        "external": false
+      },
+      {
+        "name": "Farmer",
+        "usage_name": "farmer",
+        "description": "External actor who views the dashboard.",
+        "parent": null,
+        "ports": [
+          {
+            "name": "dashboardPort",
+            "port_type": "FarmerInteractionPort",
+            "direction": "inout",
+            "items": [
+              "DashboardView"
+            ]
+          }
+        ],
+        "attributes": [],
+        "multiplicity": null,
+        "external": true
+      },
+      {
+        "name": "WeatherForecastProvider",
+        "usage_name": "weatherForecastProvider",
+        "description": "External weather forecast service supplying rainfall predictions.",
+        "parent": null,
+        "ports": [
+          {
+            "name": "forecastOut",
+            "port_type": "ForecastPort",
+            "direction": "out",
+            "items": [
+              "RainForecast"
+            ]
+          }
+        ],
+        "attributes": [],
+        "multiplicity": null,
+        "external": true
+      }
+    ],
+    "port_types": [
+      "MoistureReadingPort",
+      "FlowReadingPort",
+      "ForecastPort",
+      "ValveCommandPort",
+      "PumpCommandPort",
+      "VolumeRecordPort",
+      "AlarmPort",
+      "DashboardDataPort",
+      "FarmerInteractionPort"
+    ],
+    "interfaces": [],
+    "connections": [
+      {
+        "name": "moistureToController",
+        "source": "soilMoistureSensorNode.moistureOut",
+        "target": "irrigationController.moistureIn",
+        "interface": null,
+        "description": "Wireless moisture readings per zone."
+      },
+      {
+        "name": "forecastToController",
+        "source": "weatherForecastProvider.forecastOut",
+        "target": "irrigationController.forecastIn",
+        "interface": null,
+        "description": "Rainfall forecast used for the skip rule."
+      },
+      {
+        "name": "flowToController",
+        "source": "flowMeter.flowOut",
+        "target": "irrigationController.flowIn",
+        "interface": null,
+        "description": "Measured flow for volume accounting and burst detection."
+      },
+      {
+        "name": "valveCommands",
+        "source": "irrigationController.valveOut",
+        "target": "zoneValve.valveIn",
+        "interface": null,
+        "description": "Open and close commands per zone."
+      },
+      {
+        "name": "pumpCommands",
+        "source": "irrigationController.pumpOut",
+        "target": "pumpUnit.pumpIn",
+        "interface": null,
+        "description": "Run and stop commands for the pump."
+      },
+      {
+        "name": "volumeToLogger",
+        "source": "irrigationController.volumeOut",
+        "target": "waterUsageLogger.volumeIn",
+        "interface": null,
+        "description": "Per-zone water volume records."
+      },
+      {
+        "name": "alarmToIndicator",
+        "source": "irrigationController.alarmOut",
+        "target": "alarmIndicator.alarmIn",
+        "interface": null,
+        "description": "Burst-pipe alarm signal."
+      },
+      {
+        "name": "controllerToDashboard",
+        "source": "irrigationController.dashboardOut",
+        "target": "farmerDashboard.controllerDataIn",
+        "interface": null,
+        "description": "Moisture levels and alarms for display."
+      },
+      {
+        "name": "loggerToDashboard",
+        "source": "waterUsageLogger.dashboardOut",
+        "target": "farmerDashboard.loggerDataIn",
+        "interface": null,
+        "description": "Water consumption data for display."
+      },
+      {
+        "name": "farmerToDashboard",
+        "source": "farmer.dashboardPort",
+        "target": "farmerDashboard.farmerPort",
+        "interface": null,
+        "description": "Farmer's interaction with the web dashboard."
+      }
+    ],
+    "allocations": [
+      {
+        "requirement_id": "R-001",
+        "components": [
+          "soilMoistureSensorNode"
+        ],
+        "rationale": "Sensor nodes perform the soil moisture measurement in each zone."
+      },
+      {
+        "requirement_id": "R-002",
+        "components": [
+          "irrigationController",
+          "zoneValve"
+        ],
+        "rationale": "The controller decides on threshold breach and the zone valve executes the opening."
+      },
+      {
+        "requirement_id": "R-003",
+        "components": [
+          "irrigationController"
+        ],
+        "rationale": "The controller holds the forecast rule and gates scheduled irrigation."
+      },
+      {
+        "requirement_id": "R-004",
+        "components": [
+          "irrigationController",
+          "pumpUnit"
+        ],
+        "rationale": "The controller issues pump commands only while a valve is open; the pump runs on those commands."
+      },
+      {
+        "requirement_id": "R-005",
+        "components": [
+          "waterUsageLogger",
+          "flowMeter"
+        ],
+        "rationale": "The flow meter measures flow and the logger accumulates volume per zone per day."
+      },
+      {
+        "requirement_id": "R-006",
+        "components": [
+          "farmerDashboard"
+        ],
+        "rationale": "The web dashboard provides the farmer's view of moisture and consumption."
+      },
+      {
+        "requirement_id": "R-007",
+        "components": [
+          "irrigationController",
+          "flowMeter",
+          "pumpUnit",
+          "alarmIndicator"
+        ],
+        "rationale": "The flow meter supplies the measurement, the controller detects the burst, the pump is stopped and the alarm is raised."
+      },
+      {
+        "requirement_id": "R-008",
+        "components": [
+          "soilMoistureSensorNode"
+        ],
+        "rationale": "Battery life is a property of the sensor node power design."
+      },
+      {
+        "requirement_id": "R-009",
+        "components": [
+          "farmerDashboard"
+        ],
+        "rationale": "Dashboard usability is a property of the dashboard user interface."
+      }
+    ],
+    "verifications": [
+      {
+        "name": "moistureMeasurementTest",
+        "requirement_ids": [
+          "R-001"
+        ],
+        "method": "test",
+        "description": "Compare node readings against calibrated reference soil samples in each zone."
+      },
+      {
+        "name": "valveOpenThresholdTest",
+        "requirement_ids": [
+          "R-002"
+        ],
+        "method": "test",
+        "description": "Hardware-in-the-loop test: drop simulated moisture below threshold and confirm the correct zone valve opens."
+      },
+      {
+        "name": "forecastSkipTest",
+        "requirement_ids": [
+          "R-003"
+        ],
+        "method": "test",
+        "description": "Inject forecasts of 4 mm and 6 mm within 24 hours and confirm scheduled irrigation is skipped only for the 6 mm case."
+      },
+      {
+        "name": "pumpInterlockTest",
+        "requirement_ids": [
+          "R-004"
+        ],
+        "method": "test",
+        "description": "Verify the pump is never energised while all zone valves are closed, across all command sequences."
+      },
+      {
+        "name": "waterVolumeLoggingTest",
+        "requirement_ids": [
+          "R-005"
+        ],
+        "method": "test",
+        "description": "Run known flow profiles across zones and days and compare logged volumes to the reference volume."
+      },
+      {
+        "name": "dashboardViewDemo",
+        "requirement_ids": [
+          "R-006"
+        ],
+        "method": "demonstration",
+        "description": "Show moisture levels and water consumption on the web dashboard against live system data."
+      },
+      {
+        "name": "burstPipeResponseTest",
+        "requirement_ids": [
+          "R-007"
+        ],
+        "method": "test",
+        "description": "Simulate a burst-pipe flow profile and confirm the pump stops and the alarm is raised within the specified time."
+      },
+      {
+        "name": "batteryLifeAnalysis",
+        "requirement_ids": [
+          "R-008"
+        ],
+        "method": "analysis",
+        "description": "Estimate battery consumption from the node duty cycle and radio and sensor current profiles, and confirm at least two years of operation."
+      },
+      {
+        "name": "dashboardUsabilityDemo",
+        "requirement_ids": [
+          "R-009"
+        ],
+        "method": "demonstration",
+        "description": "Have farmers with little computer experience complete core tasks on the dashboard unaided and record success and time."
+      }
+    ],
+    "assumptions": [
+      "Soil moisture is expressed as volumetric percent; the moisture threshold is configured per zone, and its value is not given in the source.",
+      "Scheduled irrigation is driven by a schedule held in the IrrigationController; scheduling itself is not a stated requirement.",
+      "The WeatherForecastProvider is an external service reached over the internet; forecast retrieval is assumed to be done by the controller.",
+      "Sensor nodes communicate with the IrrigationController over a wireless link; the protocol is not specified.",
+      "Zone valves are normally closed and the pump is a single shared pump supplying all zones.",
+      "The FlowMeter sits on the common supply main, so per-zone volume is attributed by the controller from the open valve state.",
+      "A burst pipe is detected from a flow reading that exceeds an expected limit; the limit value is not given in the source and is assumed to be configured.",
+      "Alarms are delivered both locally by the AlarmIndicator and on the FarmerDashboard.",
+      "The 24-hour look-ahead and 5 mm rain limit are taken directly from R-003 and are configured parameters.",
+      "Battery life of two years (R-008) is taken from the requirement text; the constraint is marked as not verified in the source and should be confirmed.",
+      "Multiplicity 1..* for SoilMoistureSensorNode and ZoneValve means one instance per irrigation zone, with the number of zones not fixed by the requirements.",
+      "The IrrigationController and WaterUsageLogger are assumed to run on mains power, so battery constraints apply only to the sensor nodes.",
+      "The WaterUsageLogger keeps data locally so consumption history is available to the dashboard; retention period is not specified."
+    ]
+  },
+  "current_model": "package IrrigationSystemModel {\n    private import ScalarValues::*;\n    private import ISQ::*;\n    private import SI::*;\n\n    // ---------------- Items ----------------\n    item def MoistureReading;\n    item def FlowReading;\n    item def RainForecast;\n    item def ValveCommand;\n    item def PumpCommand;\n    item def WaterVolumeRecord;\n    item def AlarmSignal;\n    item def DashboardView;\n\n    // ---------------- Ports ----------------\n    port def MoistureReadingPort {\n        out item reading : MoistureReading;\n    }\n    port def FlowReadingPort {\n        out item reading : FlowReading;\n    }\n    port def ForecastPort {\n        out item forecast : RainForecast;\n    }\n    port def ValveCommandPort {\n        out item command : ValveCommand;\n    }\n    port def PumpCommandPort {\n        out item command : PumpCommand;\n    }\n    port def VolumeRecordPort {\n        out item record : WaterVolumeRecord;\n    }\n    port def AlarmPort {\n        out item alarm : AlarmSignal;\n    }\n    port def DashboardDataPort {\n        out item data : MoistureReading;\n        out item alarmData : AlarmSignal;\n        out item volumeData : WaterVolumeRecord;\n    }\n    port def FarmerInteractionPort {\n        inout item dashboardView : DashboardView;\n    }\n\n    // ---------------- Part definitions ----------------\n    part def IrrigationController {\n        port moistureIn : ~MoistureReadingPort;\n        port flowIn : ~FlowReadingPort;\n        port forecastIn : ~ForecastPort;\n        port valveOut : ValveCommandPort;\n        port pumpOut : PumpCommandPort;\n        port volumeOut : VolumeRecordPort;\n        port alarmOut : AlarmPort;\n        port dashboardOut : DashboardDataPort;\n\n        attribute moistureThreshold : Real;\n        attribute rainForecastLimit : Real = 5;\n        attribute forecastLookAhead : DurationValue = 24 [h];\n    }\n\n    part def SoilMoistureSensorNode {\n        port moistureOut : MoistureReadingPort;\n\n        attribute batteryLifetime : DurationValue = 17520 [h];\n    }\n\n    part def ZoneValve {\n        port valveIn : ~ValveCommandPort;\n    }\n\n    part def PumpUnit {\n        port pumpIn : ~PumpCommandPort;\n    }\n\n    part def FlowMeter {\n        port flowOut : FlowReadingPort;\n    }\n\n    part def WaterUsageLogger {\n        port volumeIn : ~VolumeRecordPort;\n        port dashboardOut : DashboardDataPort;\n    }\n\n    part def AlarmIndicator {\n        port alarmIn : ~AlarmPort;\n    }\n\n    part def FarmerDashboard {\n        port controllerDataIn : ~DashboardDataPort;\n        port loggerDataIn : ~DashboardDataPort;\n        port farmerPort : FarmerInteractionPort;\n    }\n\n    part def Farmer {\n        port dashboardPort : FarmerInteractionPort;\n    }\n\n    part def WeatherForecastProvider {\n        port forecastOut : ForecastPort;\n    }\n\n    // ---------------- System ----------------\n    part def IrrigationSystem {\n        part irrigationController : IrrigationController;\n        part soilMoistureSensorNode : SoilMoistureSensorNode [1..*];\n        part zoneValve : ZoneValve [1..*];\n        part pumpUnit : PumpUnit;\n        part flowMeter : FlowMeter;\n        part waterUsageLogger : WaterUsageLogger;\n        part alarmIndicator : AlarmIndicator;\n        part farmerDashboard : FarmerDashboard;\n        part weatherForecastProvider : WeatherForecastProvider;\n\n        connect soilMoistureSensorNode.moistureOut to irrigationController.moistureIn;\n        connect weatherForecastProvider.forecastOut to irrigationController.forecastIn;\n        connect flowMeter.flowOut to irrigationController.flowIn;\n        connect irrigationController.valveOut to zoneValve.valveIn;\n        connect irrigationController.pumpOut to pumpUnit.pumpIn;\n        connect irrigationController.volumeOut to waterUsageLogger.volumeIn;\n        connect irrigationController.alarmOut to alarmIndicator.alarmIn;\n        connect irrigationController.dashboardOut to farmerDashboard.controllerDataIn;\n        connect waterUsageLogger.dashboardOut to farmerDashboard.loggerDataIn;\n    }\n\n    part irrigationSystem : IrrigationSystem;\n    part farmer : Farmer;\n    part weatherForecastProvider : WeatherForecastProvider;\n\n    // ---------------- Requirements ----------------\n    requirement <'R-001'> measureSoilMoisture {\n        doc /* The system shall measure the soil moisture in each zone. */\n    }\n\n    requirement <'R-002'> openZoneValveOnDryZone {\n        doc /* The system shall open the valve of a zone when its soil moisture falls below the configured threshold. */\n    }\n\n    requirement <'R-003'> skipIrrigationOnForecastRain {\n        doc /* The system shall skip scheduled irrigation if the weather forecast predicts more than 5 mm of rain in the next 24 hours. */\n        subject controller : IrrigationController;\n        attribute forecastRainfall : Real = 5;\n        attribute lookAhead : DurationValue = 24 [h];\n        require constraint { controller.rainForecastLimit >= forecastRainfall }\n        require constraint { controller.forecastLookAhead == lookAhead }\n    }\n\n    requirement <'R-004'> runPumpOnlyWhenValveOpen {\n        doc /* The pump shall only run while at least one zone valve is open. */\n    }\n\n    requirement <'R-005'> recordWaterVolumePerZonePerDay {\n        doc /* The system shall record the water volume used per zone and per day. */\n    }\n\n    requirement <'R-006'> farmerViewsDashboard {\n        doc /* The farmer shall be able to view moisture levels and water consumption on a web dashboard. */\n    }\n\n    requirement <'R-007'> stopPumpOnBurstPipe {\n        doc /* The system shall stop the pump and raise an alarm if the measured flow indicates a burst pipe. */\n    }\n\n    requirement <'R-008'> sensorNodeBatteryLife {\n        doc /* Sensor nodes shall operate for at least two years on one battery set. */\n        subject sensorNode : SoilMoistureSensorNode;\n        attribute minBatteryLife : DurationValue = 17520 [h];\n        require constraint { sensorNode.batteryLifetime >= minBatteryLife }\n    }\n\n    requirement <'R-009'> dashboardSimplicity {\n        doc /* The dashboard should be simple enough for farmers with little computer experience. */\n    }\n\n    // ---------------- Satisfaction ----------------\n    satisfy measureSoilMoisture by irrigationSystem.soilMoistureSensorNode;\n\n    satisfy openZoneValveOnDryZone by irrigationSystem.irrigationController;\n    satisfy openZoneValveOnDryZone by irrigationSystem.zoneValve;\n\n    satisfy skipIrrigationOnForecastRain by irrigationSystem.irrigationController;\n\n    satisfy runPumpOnlyWhenValveOpen by irrigationSystem.irrigationController;\n    satisfy runPumpOnlyWhenValveOpen by irrigationSystem.pumpUnit;\n\n    satisfy recordWaterVolumePerZonePerDay by irrigationSystem.waterUsageLogger;\n    satisfy recordWaterVolumePerZonePerDay by irrigationSystem.flowMeter;\n\n    satisfy farmerViewsDashboard by irrigationSystem.farmerDashboard;\n\n    satisfy stopPumpOnBurstPipe by irrigationSystem.irrigationController;\n    satisfy stopPumpOnBurstPipe by irrigationSystem.flowMeter;\n    satisfy stopPumpOnBurstPipe by irrigationSystem.pumpUnit;\n    satisfy stopPumpOnBurstPipe by irrigationSystem.alarmIndicator;\n\n    satisfy sensorNodeBatteryLife by irrigationSystem.soilMoistureSensorNode;\n\n    satisfy dashboardSimplicity by irrigationSystem.farmerDashboard;\n\n    // ---------------- Verification ----------------\n    verification moistureMeasurementTest {\n        subject testSubject : IrrigationSystem;\n        objective {\n            verify measureSoilMoisture;\n        }\n    }\n\n    verification valveOpenThresholdTest {\n        subject testSubject : IrrigationSystem;\n        objective {\n            verify openZoneValveOnDryZone;\n        }\n    }\n\n    verification forecastSkipTest {\n        subject testSubject : IrrigationSystem;\n        objective {\n            verify skipIrrigationOnForecastRain;\n        }\n    }\n\n    verification pumpInterlockTest {\n        subject testSubject : IrrigationSystem;\n        objective {\n            verify runPumpOnlyWhenValveOpen;\n        }\n    }\n\n    verification waterVolumeLoggingTest {\n        subject testSubject : IrrigationSystem;\n        objective {\n            verify recordWaterVolumePerZonePerDay;\n        }\n    }\n\n    verification dashboardViewDemo {\n        subject testSubject : IrrigationSystem;\n        objective {\n            verify farmerViewsDashboard;\n        }\n    }\n\n    verification burstPipeResponseTest {\n        subject testSubject : IrrigationSystem;\n        objective {\n            verify stopPumpOnBurstPipe;\n        }\n    }\n\n    verification batteryLifeAnalysis {\n        subject testSubject : SoilMoistureSensorNode;\n        objective {\n            verify sensorNodeBatteryLife;\n        }\n    }\n\n    verification dashboardUsabilityDemo {\n        subject testSubject : IrrigationSystem;\n        objective {\n            verify dashboardSimplicity;\n        }\n    }\n}\n",
+  "model_versions": [
+    "results/runs/haiku-5.5/smart_irrigation/rep1/agentic/models/model_v0.sysml",
+    "results/runs/haiku-5.5/smart_irrigation/rep1/agentic/models/model_v1.sysml"
+  ],
+  "validation": {
+    "validator": "sysml-v2-pilot-implementation",
+    "validator_version": "0.64.0",
+    "valid": true,
+    "syntax_ok": true,
+    "diagnostics": [],
+    "model": {
+      "elements": [
+        {
+          "kind": "Package",
+          "name": "IrrigationSystemModel",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel",
+          "owner": null,
+          "types": [],
+          "line": 1
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "MoistureReading",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::MoistureReading",
+          "owner": "IrrigationSystemModel",
+          "types": [],
+          "line": 7
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "FlowReading",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::FlowReading",
+          "owner": "IrrigationSystemModel",
+          "types": [],
+          "line": 8
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "RainForecast",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::RainForecast",
+          "owner": "IrrigationSystemModel",
+          "types": [],
+          "line": 9
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "ValveCommand",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::ValveCommand",
+          "owner": "IrrigationSystemModel",
+          "types": [],
+          "line": 10
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "PumpCommand",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::PumpCommand",
+          "owner": "IrrigationSystemModel",
+          "types": [],
+          "line": 11
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "WaterVolumeRecord",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::WaterVolumeRecord",
+          "owner": "IrrigationSystemModel",
+          "types": [],
+          "line": 12
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "AlarmSignal",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::AlarmSignal",
+          "owner": "IrrigationSystemModel",
+          "types": [],
+          "line": 13
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "DashboardView",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::DashboardView",
+          "owner": "IrrigationSystemModel",
+          "types": [],
+          "line": 14
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "MoistureReadingPort",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::MoistureReadingPort",
+          "owner": "IrrigationSystemModel",
+          "types": [],
+          "line": 17
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "reading",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::MoistureReadingPort::reading",
+          "owner": "IrrigationSystemModel::MoistureReadingPort",
+          "types": [
+            "IrrigationSystemModel::MoistureReading"
+          ],
+          "line": 18
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "FlowReadingPort",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::FlowReadingPort",
+          "owner": "IrrigationSystemModel",
+          "types": [],
+          "line": 20
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "reading",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::FlowReadingPort::reading",
+          "owner": "IrrigationSystemModel::FlowReadingPort",
+          "types": [
+            "IrrigationSystemModel::FlowReading"
+          ],
+          "line": 21
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "ForecastPort",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::ForecastPort",
+          "owner": "IrrigationSystemModel",
+          "types": [],
+          "line": 23
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "forecast",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::ForecastPort::forecast",
+          "owner": "IrrigationSystemModel::ForecastPort",
+          "types": [
+            "IrrigationSystemModel::RainForecast"
+          ],
+          "line": 24
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "ValveCommandPort",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::ValveCommandPort",
+          "owner": "IrrigationSystemModel",
+          "types": [],
+          "line": 26
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "command",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::ValveCommandPort::command",
+          "owner": "IrrigationSystemModel::ValveCommandPort",
+          "types": [
+            "IrrigationSystemModel::ValveCommand"
+          ],
+          "line": 27
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "PumpCommandPort",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::PumpCommandPort",
+          "owner": "IrrigationSystemModel",
+          "types": [],
+          "line": 29
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "command",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::PumpCommandPort::command",
+          "owner": "IrrigationSystemModel::PumpCommandPort",
+          "types": [
+            "IrrigationSystemModel::PumpCommand"
+          ],
+          "line": 30
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "VolumeRecordPort",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::VolumeRecordPort",
+          "owner": "IrrigationSystemModel",
+          "types": [],
+          "line": 32
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "record",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::VolumeRecordPort::record",
+          "owner": "IrrigationSystemModel::VolumeRecordPort",
+          "types": [
+            "IrrigationSystemModel::WaterVolumeRecord"
+          ],
+          "line": 33
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "AlarmPort",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::AlarmPort",
+          "owner": "IrrigationSystemModel",
+          "types": [],
+          "line": 35
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "alarm",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::AlarmPort::alarm",
+          "owner": "IrrigationSystemModel::AlarmPort",
+          "types": [
+            "IrrigationSystemModel::AlarmSignal"
+          ],
+          "line": 36
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "DashboardDataPort",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::DashboardDataPort",
+          "owner": "IrrigationSystemModel",
+          "types": [],
+          "line": 38
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "data",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::DashboardDataPort::data",
+          "owner": "IrrigationSystemModel::DashboardDataPort",
+          "types": [
+            "IrrigationSystemModel::MoistureReading"
+          ],
+          "line": 39
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "alarmData",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::DashboardDataPort::alarmData",
+          "owner": "IrrigationSystemModel::DashboardDataPort",
+          "types": [
+            "IrrigationSystemModel::AlarmSignal"
+          ],
+          "line": 40
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "volumeData",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::DashboardDataPort::volumeData",
+          "owner": "IrrigationSystemModel::DashboardDataPort",
+          "types": [
+            "IrrigationSystemModel::WaterVolumeRecord"
+          ],
+          "line": 41
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "FarmerInteractionPort",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::FarmerInteractionPort",
+          "owner": "IrrigationSystemModel",
+          "types": [],
+          "line": 43
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "dashboardView",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::FarmerInteractionPort::dashboardView",
+          "owner": "IrrigationSystemModel::FarmerInteractionPort",
+          "types": [
+            "IrrigationSystemModel::DashboardView"
+          ],
+          "line": 44
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "IrrigationController",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::IrrigationController",
+          "owner": "IrrigationSystemModel",
+          "types": [],
+          "line": 48
+        },
+        {
+          "kind": "PortUsage",
+          "name": "moistureIn",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::IrrigationController::moistureIn",
+          "owner": "IrrigationSystemModel::IrrigationController",
+          "types": [
+            "IrrigationSystemModel::MoistureReadingPort::'~MoistureReadingPort'"
+          ],
+          "line": 49
+        },
+        {
+          "kind": "PortUsage",
+          "name": "flowIn",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::IrrigationController::flowIn",
+          "owner": "IrrigationSystemModel::IrrigationController",
+          "types": [
+            "IrrigationSystemModel::FlowReadingPort::'~FlowReadingPort'"
+          ],
+          "line": 50
+        },
+        {
+          "kind": "PortUsage",
+          "name": "forecastIn",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::IrrigationController::forecastIn",
+          "owner": "IrrigationSystemModel::IrrigationController",
+          "types": [
+            "IrrigationSystemModel::ForecastPort::'~ForecastPort'"
+          ],
+          "line": 51
+        },
+        {
+          "kind": "PortUsage",
+          "name": "valveOut",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::IrrigationController::valveOut",
+          "owner": "IrrigationSystemModel::IrrigationController",
+          "types": [
+            "IrrigationSystemModel::ValveCommandPort"
+          ],
+          "line": 52
+        },
+        {
+          "kind": "PortUsage",
+          "name": "pumpOut",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::IrrigationController::pumpOut",
+          "owner": "IrrigationSystemModel::IrrigationController",
+          "types": [
+            "IrrigationSystemModel::PumpCommandPort"
+          ],
+          "line": 53
+        },
+        {
+          "kind": "PortUsage",
+          "name": "volumeOut",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::IrrigationController::volumeOut",
+          "owner": "IrrigationSystemModel::IrrigationController",
+          "types": [
+            "IrrigationSystemModel::VolumeRecordPort"
+          ],
+          "line": 54
+        },
+        {
+          "kind": "PortUsage",
+          "name": "alarmOut",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::IrrigationController::alarmOut",
+          "owner": "IrrigationSystemModel::IrrigationController",
+          "types": [
+            "IrrigationSystemModel::AlarmPort"
+          ],
+          "line": 55
+        },
+        {
+          "kind": "PortUsage",
+          "name": "dashboardOut",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::IrrigationController::dashboardOut",
+          "owner": "IrrigationSystemModel::IrrigationController",
+          "types": [
+            "IrrigationSystemModel::DashboardDataPort"
+          ],
+          "line": 56
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "moistureThreshold",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::IrrigationController::moistureThreshold",
+          "owner": "IrrigationSystemModel::IrrigationController",
+          "types": [
+            "ScalarValues::Real"
+          ],
+          "line": 58
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "rainForecastLimit",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::IrrigationController::rainForecastLimit",
+          "owner": "IrrigationSystemModel::IrrigationController",
+          "types": [
+            "ScalarValues::Real"
+          ],
+          "line": 59
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "forecastLookAhead",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::IrrigationController::forecastLookAhead",
+          "owner": "IrrigationSystemModel::IrrigationController",
+          "types": [
+            "ISQBase::DurationValue"
+          ],
+          "line": 60
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "SoilMoistureSensorNode",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::SoilMoistureSensorNode",
+          "owner": "IrrigationSystemModel",
+          "types": [],
+          "line": 63
+        },
+        {
+          "kind": "PortUsage",
+          "name": "moistureOut",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::SoilMoistureSensorNode::moistureOut",
+          "owner": "IrrigationSystemModel::SoilMoistureSensorNode",
+          "types": [
+            "IrrigationSystemModel::MoistureReadingPort"
+          ],
+          "line": 64
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "batteryLifetime",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::SoilMoistureSensorNode::batteryLifetime",
+          "owner": "IrrigationSystemModel::SoilMoistureSensorNode",
+          "types": [
+            "ISQBase::DurationValue"
+          ],
+          "line": 66
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "ZoneValve",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::ZoneValve",
+          "owner": "IrrigationSystemModel",
+          "types": [],
+          "line": 69
+        },
+        {
+          "kind": "PortUsage",
+          "name": "valveIn",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::ZoneValve::valveIn",
+          "owner": "IrrigationSystemModel::ZoneValve",
+          "types": [
+            "IrrigationSystemModel::ValveCommandPort::'~ValveCommandPort'"
+          ],
+          "line": 70
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "PumpUnit",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::PumpUnit",
+          "owner": "IrrigationSystemModel",
+          "types": [],
+          "line": 73
+        },
+        {
+          "kind": "PortUsage",
+          "name": "pumpIn",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::PumpUnit::pumpIn",
+          "owner": "IrrigationSystemModel::PumpUnit",
+          "types": [
+            "IrrigationSystemModel::PumpCommandPort::'~PumpCommandPort'"
+          ],
+          "line": 74
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "FlowMeter",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::FlowMeter",
+          "owner": "IrrigationSystemModel",
+          "types": [],
+          "line": 77
+        },
+        {
+          "kind": "PortUsage",
+          "name": "flowOut",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::FlowMeter::flowOut",
+          "owner": "IrrigationSystemModel::FlowMeter",
+          "types": [
+            "IrrigationSystemModel::FlowReadingPort"
+          ],
+          "line": 78
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "WaterUsageLogger",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::WaterUsageLogger",
+          "owner": "IrrigationSystemModel",
+          "types": [],
+          "line": 81
+        },
+        {
+          "kind": "PortUsage",
+          "name": "volumeIn",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::WaterUsageLogger::volumeIn",
+          "owner": "IrrigationSystemModel::WaterUsageLogger",
+          "types": [
+            "IrrigationSystemModel::VolumeRecordPort::'~VolumeRecordPort'"
+          ],
+          "line": 82
+        },
+        {
+          "kind": "PortUsage",
+          "name": "dashboardOut",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::WaterUsageLogger::dashboardOut",
+          "owner": "IrrigationSystemModel::WaterUsageLogger",
+          "types": [
+            "IrrigationSystemModel::DashboardDataPort"
+          ],
+          "line": 83
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "AlarmIndicator",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::AlarmIndicator",
+          "owner": "IrrigationSystemModel",
+          "types": [],
+          "line": 86
+        },
+        {
+          "kind": "PortUsage",
+          "name": "alarmIn",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::AlarmIndicator::alarmIn",
+          "owner": "IrrigationSystemModel::AlarmIndicator",
+          "types": [
+            "IrrigationSystemModel::AlarmPort::'~AlarmPort'"
+          ],
+          "line": 87
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "FarmerDashboard",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::FarmerDashboard",
+          "owner": "IrrigationSystemModel",
+          "types": [],
+          "line": 90
+        },
+        {
+          "kind": "PortUsage",
+          "name": "controllerDataIn",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::FarmerDashboard::controllerDataIn",
+          "owner": "IrrigationSystemModel::FarmerDashboard",
+          "types": [
+            "IrrigationSystemModel::DashboardDataPort::'~DashboardDataPort'"
+          ],
+          "line": 91
+        },
+        {
+          "kind": "PortUsage",
+          "name": "loggerDataIn",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::FarmerDashboard::loggerDataIn",
+          "owner": "IrrigationSystemModel::FarmerDashboard",
+          "types": [
+            "IrrigationSystemModel::DashboardDataPort::'~DashboardDataPort'"
+          ],
+          "line": 92
+        },
+        {
+          "kind": "PortUsage",
+          "name": "farmerPort",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::FarmerDashboard::farmerPort",
+          "owner": "IrrigationSystemModel::FarmerDashboard",
+          "types": [
+            "IrrigationSystemModel::FarmerInteractionPort"
+          ],
+          "line": 93
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "Farmer",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::Farmer",
+          "owner": "IrrigationSystemModel",
+          "types": [],
+          "line": 96
+        },
+        {
+          "kind": "PortUsage",
+          "name": "dashboardPort",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::Farmer::dashboardPort",
+          "owner": "IrrigationSystemModel::Farmer",
+          "types": [
+            "IrrigationSystemModel::FarmerInteractionPort"
+          ],
+          "line": 97
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "WeatherForecastProvider",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::WeatherForecastProvider",
+          "owner": "IrrigationSystemModel",
+          "types": [],
+          "line": 100
+        },
+        {
+          "kind": "PortUsage",
+          "name": "forecastOut",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::WeatherForecastProvider::forecastOut",
+          "owner": "IrrigationSystemModel::WeatherForecastProvider",
+          "types": [
+            "IrrigationSystemModel::ForecastPort"
+          ],
+          "line": 101
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "IrrigationSystem",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::IrrigationSystem",
+          "owner": "IrrigationSystemModel",
+          "types": [],
+          "line": 105
+        },
+        {
+          "kind": "PartUsage",
+          "name": "irrigationController",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::IrrigationSystem::irrigationController",
+          "owner": "IrrigationSystemModel::IrrigationSystem",
+          "types": [
+            "IrrigationSystemModel::IrrigationController"
+          ],
+          "line": 106
+        },
+        {
+          "kind": "PartUsage",
+          "name": "soilMoistureSensorNode",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::IrrigationSystem::soilMoistureSensorNode",
+          "owner": "IrrigationSystemModel::IrrigationSystem",
+          "types": [
+            "IrrigationSystemModel::SoilMoistureSensorNode"
+          ],
+          "line": 107
+        },
+        {
+          "kind": "PartUsage",
+          "name": "zoneValve",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::IrrigationSystem::zoneValve",
+          "owner": "IrrigationSystemModel::IrrigationSystem",
+          "types": [
+            "IrrigationSystemModel::ZoneValve"
+          ],
+          "line": 108
+        },
+        {
+          "kind": "PartUsage",
+          "name": "pumpUnit",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::IrrigationSystem::pumpUnit",
+          "owner": "IrrigationSystemModel::IrrigationSystem",
+          "types": [
+            "IrrigationSystemModel::PumpUnit"
+          ],
+          "line": 109
+        },
+        {
+          "kind": "PartUsage",
+          "name": "flowMeter",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::IrrigationSystem::flowMeter",
+          "owner": "IrrigationSystemModel::IrrigationSystem",
+          "types": [
+            "IrrigationSystemModel::FlowMeter"
+          ],
+          "line": 110
+        },
+        {
+          "kind": "PartUsage",
+          "name": "waterUsageLogger",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::IrrigationSystem::waterUsageLogger",
+          "owner": "IrrigationSystemModel::IrrigationSystem",
+          "types": [
+            "IrrigationSystemModel::WaterUsageLogger"
+          ],
+          "line": 111
+        },
+        {
+          "kind": "PartUsage",
+          "name": "alarmIndicator",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::IrrigationSystem::alarmIndicator",
+          "owner": "IrrigationSystemModel::IrrigationSystem",
+          "types": [
+            "IrrigationSystemModel::AlarmIndicator"
+          ],
+          "line": 112
+        },
+        {
+          "kind": "PartUsage",
+          "name": "farmerDashboard",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::IrrigationSystem::farmerDashboard",
+          "owner": "IrrigationSystemModel::IrrigationSystem",
+          "types": [
+            "IrrigationSystemModel::FarmerDashboard"
+          ],
+          "line": 113
+        },
+        {
+          "kind": "PartUsage",
+          "name": "weatherForecastProvider",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::IrrigationSystem::weatherForecastProvider",
+          "owner": "IrrigationSystemModel::IrrigationSystem",
+          "types": [
+            "IrrigationSystemModel::WeatherForecastProvider"
+          ],
+          "line": 114
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "IrrigationSystemModel::IrrigationSystem",
+          "types": [],
+          "line": 116
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "IrrigationSystemModel::IrrigationSystem",
+          "types": [],
+          "line": 117
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "IrrigationSystemModel::IrrigationSystem",
+          "types": [],
+          "line": 118
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "IrrigationSystemModel::IrrigationSystem",
+          "types": [],
+          "line": 119
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "IrrigationSystemModel::IrrigationSystem",
+          "types": [],
+          "line": 120
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "IrrigationSystemModel::IrrigationSystem",
+          "types": [],
+          "line": 121
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "IrrigationSystemModel::IrrigationSystem",
+          "types": [],
+          "line": 122
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "IrrigationSystemModel::IrrigationSystem",
+          "types": [],
+          "line": 123
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "IrrigationSystemModel::IrrigationSystem",
+          "types": [],
+          "line": 124
+        },
+        {
+          "kind": "PartUsage",
+          "name": "irrigationSystem",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::irrigationSystem",
+          "owner": "IrrigationSystemModel",
+          "types": [
+            "IrrigationSystemModel::IrrigationSystem"
+          ],
+          "line": 127
+        },
+        {
+          "kind": "PartUsage",
+          "name": "farmer",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::farmer",
+          "owner": "IrrigationSystemModel",
+          "types": [
+            "IrrigationSystemModel::Farmer"
+          ],
+          "line": 128
+        },
+        {
+          "kind": "PartUsage",
+          "name": "weatherForecastProvider",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::weatherForecastProvider",
+          "owner": "IrrigationSystemModel",
+          "types": [
+            "IrrigationSystemModel::WeatherForecastProvider"
+          ],
+          "line": 129
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "measureSoilMoisture",
+          "short_name": "R-001",
+          "qualified_name": "IrrigationSystemModel::measureSoilMoisture",
+          "owner": "IrrigationSystemModel",
+          "types": [],
+          "line": 132
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "openZoneValveOnDryZone",
+          "short_name": "R-002",
+          "qualified_name": "IrrigationSystemModel::openZoneValveOnDryZone",
+          "owner": "IrrigationSystemModel",
+          "types": [],
+          "line": 136
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "skipIrrigationOnForecastRain",
+          "short_name": "R-003",
+          "qualified_name": "IrrigationSystemModel::skipIrrigationOnForecastRain",
+          "owner": "IrrigationSystemModel",
+          "types": [],
+          "line": 140
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "forecastRainfall",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::skipIrrigationOnForecastRain::forecastRainfall",
+          "owner": "IrrigationSystemModel::skipIrrigationOnForecastRain",
+          "types": [
+            "ScalarValues::Real"
+          ],
+          "line": 143
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "lookAhead",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::skipIrrigationOnForecastRain::lookAhead",
+          "owner": "IrrigationSystemModel::skipIrrigationOnForecastRain",
+          "types": [
+            "ISQBase::DurationValue"
+          ],
+          "line": 144
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "IrrigationSystemModel::skipIrrigationOnForecastRain",
+          "types": [],
+          "line": 145
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "IrrigationSystemModel::skipIrrigationOnForecastRain",
+          "types": [],
+          "line": 146
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "runPumpOnlyWhenValveOpen",
+          "short_name": "R-004",
+          "qualified_name": "IrrigationSystemModel::runPumpOnlyWhenValveOpen",
+          "owner": "IrrigationSystemModel",
+          "types": [],
+          "line": 149
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "recordWaterVolumePerZonePerDay",
+          "short_name": "R-005",
+          "qualified_name": "IrrigationSystemModel::recordWaterVolumePerZonePerDay",
+          "owner": "IrrigationSystemModel",
+          "types": [],
+          "line": 153
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "farmerViewsDashboard",
+          "short_name": "R-006",
+          "qualified_name": "IrrigationSystemModel::farmerViewsDashboard",
+          "owner": "IrrigationSystemModel",
+          "types": [],
+          "line": 157
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "stopPumpOnBurstPipe",
+          "short_name": "R-007",
+          "qualified_name": "IrrigationSystemModel::stopPumpOnBurstPipe",
+          "owner": "IrrigationSystemModel",
+          "types": [],
+          "line": 161
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "sensorNodeBatteryLife",
+          "short_name": "R-008",
+          "qualified_name": "IrrigationSystemModel::sensorNodeBatteryLife",
+          "owner": "IrrigationSystemModel",
+          "types": [],
+          "line": 165
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "minBatteryLife",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::sensorNodeBatteryLife::minBatteryLife",
+          "owner": "IrrigationSystemModel::sensorNodeBatteryLife",
+          "types": [
+            "ISQBase::DurationValue"
+          ],
+          "line": 168
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "IrrigationSystemModel::sensorNodeBatteryLife",
+          "types": [],
+          "line": 169
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "dashboardSimplicity",
+          "short_name": "R-009",
+          "qualified_name": "IrrigationSystemModel::dashboardSimplicity",
+          "owner": "IrrigationSystemModel",
+          "types": [],
+          "line": 172
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "moistureMeasurementTest",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::moistureMeasurementTest",
+          "owner": "IrrigationSystemModel",
+          "types": [],
+          "line": 202
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::moistureMeasurementTest::obj",
+          "owner": "IrrigationSystemModel::moistureMeasurementTest",
+          "types": [],
+          "line": 204
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "valveOpenThresholdTest",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::valveOpenThresholdTest",
+          "owner": "IrrigationSystemModel",
+          "types": [],
+          "line": 209
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::valveOpenThresholdTest::obj",
+          "owner": "IrrigationSystemModel::valveOpenThresholdTest",
+          "types": [],
+          "line": 211
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "forecastSkipTest",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::forecastSkipTest",
+          "owner": "IrrigationSystemModel",
+          "types": [],
+          "line": 216
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::forecastSkipTest::obj",
+          "owner": "IrrigationSystemModel::forecastSkipTest",
+          "types": [],
+          "line": 218
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "pumpInterlockTest",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::pumpInterlockTest",
+          "owner": "IrrigationSystemModel",
+          "types": [],
+          "line": 223
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::pumpInterlockTest::obj",
+          "owner": "IrrigationSystemModel::pumpInterlockTest",
+          "types": [],
+          "line": 225
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "waterVolumeLoggingTest",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::waterVolumeLoggingTest",
+          "owner": "IrrigationSystemModel",
+          "types": [],
+          "line": 230
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::waterVolumeLoggingTest::obj",
+          "owner": "IrrigationSystemModel::waterVolumeLoggingTest",
+          "types": [],
+          "line": 232
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "dashboardViewDemo",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::dashboardViewDemo",
+          "owner": "IrrigationSystemModel",
+          "types": [],
+          "line": 237
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::dashboardViewDemo::obj",
+          "owner": "IrrigationSystemModel::dashboardViewDemo",
+          "types": [],
+          "line": 239
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "burstPipeResponseTest",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::burstPipeResponseTest",
+          "owner": "IrrigationSystemModel",
+          "types": [],
+          "line": 244
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::burstPipeResponseTest::obj",
+          "owner": "IrrigationSystemModel::burstPipeResponseTest",
+          "types": [],
+          "line": 246
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "batteryLifeAnalysis",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::batteryLifeAnalysis",
+          "owner": "IrrigationSystemModel",
+          "types": [],
+          "line": 251
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::batteryLifeAnalysis::obj",
+          "owner": "IrrigationSystemModel::batteryLifeAnalysis",
+          "types": [],
+          "line": 253
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "dashboardUsabilityDemo",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::dashboardUsabilityDemo",
+          "owner": "IrrigationSystemModel",
+          "types": [],
+          "line": 258
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::dashboardUsabilityDemo::obj",
+          "owner": "IrrigationSystemModel::dashboardUsabilityDemo",
+          "types": [],
+          "line": 260
+        }
+      ],
+      "requirements": [
+        {
+          "role": "usage",
+          "name": "measureSoilMoisture",
+          "short_name": "R-001",
+          "qualified_name": "IrrigationSystemModel::measureSoilMoisture",
+          "req_id": "R-001",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The system shall measure the soil moisture in each zone. "
+          ],
+          "line": 132
+        },
+        {
+          "role": "usage",
+          "name": "openZoneValveOnDryZone",
+          "short_name": "R-002",
+          "qualified_name": "IrrigationSystemModel::openZoneValveOnDryZone",
+          "req_id": "R-002",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The system shall open the valve of a zone when its soil moisture falls below the configured threshold. "
+          ],
+          "line": 136
+        },
+        {
+          "role": "usage",
+          "name": "skipIrrigationOnForecastRain",
+          "short_name": "R-003",
+          "qualified_name": "IrrigationSystemModel::skipIrrigationOnForecastRain",
+          "req_id": "R-003",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The system shall skip scheduled irrigation if the weather forecast predicts more than 5 mm of rain in the next 24 hours. "
+          ],
+          "line": 140
+        },
+        {
+          "role": "usage",
+          "name": "runPumpOnlyWhenValveOpen",
+          "short_name": "R-004",
+          "qualified_name": "IrrigationSystemModel::runPumpOnlyWhenValveOpen",
+          "req_id": "R-004",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The pump shall only run while at least one zone valve is open. "
+          ],
+          "line": 149
+        },
+        {
+          "role": "usage",
+          "name": "recordWaterVolumePerZonePerDay",
+          "short_name": "R-005",
+          "qualified_name": "IrrigationSystemModel::recordWaterVolumePerZonePerDay",
+          "req_id": "R-005",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The system shall record the water volume used per zone and per day. "
+          ],
+          "line": 153
+        },
+        {
+          "role": "usage",
+          "name": "farmerViewsDashboard",
+          "short_name": "R-006",
+          "qualified_name": "IrrigationSystemModel::farmerViewsDashboard",
+          "req_id": "R-006",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The farmer shall be able to view moisture levels and water consumption on a web dashboard. "
+          ],
+          "line": 157
+        },
+        {
+          "role": "usage",
+          "name": "stopPumpOnBurstPipe",
+          "short_name": "R-007",
+          "qualified_name": "IrrigationSystemModel::stopPumpOnBurstPipe",
+          "req_id": "R-007",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The system shall stop the pump and raise an alarm if the measured flow indicates a burst pipe. "
+          ],
+          "line": 161
+        },
+        {
+          "role": "usage",
+          "name": "sensorNodeBatteryLife",
+          "short_name": "R-008",
+          "qualified_name": "IrrigationSystemModel::sensorNodeBatteryLife",
+          "req_id": "R-008",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "Sensor nodes shall operate for at least two years on one battery set. "
+          ],
+          "line": 165
+        },
+        {
+          "role": "usage",
+          "name": "dashboardSimplicity",
+          "short_name": "R-009",
+          "qualified_name": "IrrigationSystemModel::dashboardSimplicity",
+          "req_id": "R-009",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The dashboard should be simple enough for farmers with little computer experience. "
+          ],
+          "line": 172
+        }
+      ],
+      "satisfy": [
+        {
+          "requirement": "IrrigationSystemModel::measureSoilMoisture",
+          "requirement_req_id": "R-001",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "IrrigationSystemModel::IrrigationSystem::soilMoistureSensorNode",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "IrrigationSystemModel::SoilMoistureSensorNode"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "IrrigationSystemModel",
+          "source_text": "satisfy measureSoilMoisture by irrigationSystem.soilMoistureSensorNode;",
+          "line": 177
+        },
+        {
+          "requirement": "IrrigationSystemModel::openZoneValveOnDryZone",
+          "requirement_req_id": "R-002",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "IrrigationSystemModel::IrrigationSystem::irrigationController",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "IrrigationSystemModel::IrrigationController"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "IrrigationSystemModel",
+          "source_text": "satisfy openZoneValveOnDryZone by irrigationSystem.irrigationController;",
+          "line": 179
+        },
+        {
+          "requirement": "IrrigationSystemModel::openZoneValveOnDryZone",
+          "requirement_req_id": "R-002",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "IrrigationSystemModel::IrrigationSystem::zoneValve",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "IrrigationSystemModel::ZoneValve"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "IrrigationSystemModel",
+          "source_text": "satisfy openZoneValveOnDryZone by irrigationSystem.zoneValve;",
+          "line": 180
+        },
+        {
+          "requirement": "IrrigationSystemModel::skipIrrigationOnForecastRain",
+          "requirement_req_id": "R-003",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "IrrigationSystemModel::IrrigationSystem::irrigationController",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "IrrigationSystemModel::IrrigationController"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "IrrigationSystemModel",
+          "source_text": "satisfy skipIrrigationOnForecastRain by irrigationSystem.irrigationController;",
+          "line": 182
+        },
+        {
+          "requirement": "IrrigationSystemModel::runPumpOnlyWhenValveOpen",
+          "requirement_req_id": "R-004",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "IrrigationSystemModel::IrrigationSystem::irrigationController",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "IrrigationSystemModel::IrrigationController"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "IrrigationSystemModel",
+          "source_text": "satisfy runPumpOnlyWhenValveOpen by irrigationSystem.irrigationController;",
+          "line": 184
+        },
+        {
+          "requirement": "IrrigationSystemModel::runPumpOnlyWhenValveOpen",
+          "requirement_req_id": "R-004",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "IrrigationSystemModel::IrrigationSystem::pumpUnit",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "IrrigationSystemModel::PumpUnit"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "IrrigationSystemModel",
+          "source_text": "satisfy runPumpOnlyWhenValveOpen by irrigationSystem.pumpUnit;",
+          "line": 185
+        },
+        {
+          "requirement": "IrrigationSystemModel::recordWaterVolumePerZonePerDay",
+          "requirement_req_id": "R-005",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "IrrigationSystemModel::IrrigationSystem::waterUsageLogger",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "IrrigationSystemModel::WaterUsageLogger"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "IrrigationSystemModel",
+          "source_text": "satisfy recordWaterVolumePerZonePerDay by irrigationSystem.waterUsageLogger;",
+          "line": 187
+        },
+        {
+          "requirement": "IrrigationSystemModel::recordWaterVolumePerZonePerDay",
+          "requirement_req_id": "R-005",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "IrrigationSystemModel::IrrigationSystem::flowMeter",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "IrrigationSystemModel::FlowMeter"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "IrrigationSystemModel",
+          "source_text": "satisfy recordWaterVolumePerZonePerDay by irrigationSystem.flowMeter;",
+          "line": 188
+        },
+        {
+          "requirement": "IrrigationSystemModel::farmerViewsDashboard",
+          "requirement_req_id": "R-006",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "IrrigationSystemModel::IrrigationSystem::farmerDashboard",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "IrrigationSystemModel::FarmerDashboard"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "IrrigationSystemModel",
+          "source_text": "satisfy farmerViewsDashboard by irrigationSystem.farmerDashboard;",
+          "line": 190
+        },
+        {
+          "requirement": "IrrigationSystemModel::stopPumpOnBurstPipe",
+          "requirement_req_id": "R-007",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "IrrigationSystemModel::IrrigationSystem::irrigationController",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "IrrigationSystemModel::IrrigationController"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "IrrigationSystemModel",
+          "source_text": "satisfy stopPumpOnBurstPipe by irrigationSystem.irrigationController;",
+          "line": 192
+        },
+        {
+          "requirement": "IrrigationSystemModel::stopPumpOnBurstPipe",
+          "requirement_req_id": "R-007",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "IrrigationSystemModel::IrrigationSystem::flowMeter",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "IrrigationSystemModel::FlowMeter"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "IrrigationSystemModel",
+          "source_text": "satisfy stopPumpOnBurstPipe by irrigationSystem.flowMeter;",
+          "line": 193
+        },
+        {
+          "requirement": "IrrigationSystemModel::stopPumpOnBurstPipe",
+          "requirement_req_id": "R-007",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "IrrigationSystemModel::IrrigationSystem::pumpUnit",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "IrrigationSystemModel::PumpUnit"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "IrrigationSystemModel",
+          "source_text": "satisfy stopPumpOnBurstPipe by irrigationSystem.pumpUnit;",
+          "line": 194
+        },
+        {
+          "requirement": "IrrigationSystemModel::stopPumpOnBurstPipe",
+          "requirement_req_id": "R-007",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "IrrigationSystemModel::IrrigationSystem::alarmIndicator",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "IrrigationSystemModel::AlarmIndicator"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "IrrigationSystemModel",
+          "source_text": "satisfy stopPumpOnBurstPipe by irrigationSystem.alarmIndicator;",
+          "line": 195
+        },
+        {
+          "requirement": "IrrigationSystemModel::sensorNodeBatteryLife",
+          "requirement_req_id": "R-008",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "IrrigationSystemModel::IrrigationSystem::soilMoistureSensorNode",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "IrrigationSystemModel::SoilMoistureSensorNode"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "IrrigationSystemModel",
+          "source_text": "satisfy sensorNodeBatteryLife by irrigationSystem.soilMoistureSensorNode;",
+          "line": 197
+        },
+        {
+          "requirement": "IrrigationSystemModel::dashboardSimplicity",
+          "requirement_req_id": "R-009",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "IrrigationSystemModel::IrrigationSystem::farmerDashboard",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "IrrigationSystemModel::FarmerDashboard"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "IrrigationSystemModel",
+          "source_text": "satisfy dashboardSimplicity by irrigationSystem.farmerDashboard;",
+          "line": 199
+        }
+      ],
+      "verify": [
+        {
+          "verification_case": "IrrigationSystemModel::moistureMeasurementTest",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "IrrigationSystemModel::measureSoilMoisture",
+          "requirement_req_id": "R-001",
+          "requirement_resolved": true,
+          "source_text": "measureSoilMoisture;",
+          "line": 205
+        },
+        {
+          "verification_case": "IrrigationSystemModel::valveOpenThresholdTest",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "IrrigationSystemModel::openZoneValveOnDryZone",
+          "requirement_req_id": "R-002",
+          "requirement_resolved": true,
+          "source_text": "openZoneValveOnDryZone;",
+          "line": 212
+        },
+        {
+          "verification_case": "IrrigationSystemModel::forecastSkipTest",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "IrrigationSystemModel::skipIrrigationOnForecastRain",
+          "requirement_req_id": "R-003",
+          "requirement_resolved": true,
+          "source_text": "skipIrrigationOnForecastRain;",
+          "line": 219
+        },
+        {
+          "verification_case": "IrrigationSystemModel::pumpInterlockTest",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "IrrigationSystemModel::runPumpOnlyWhenValveOpen",
+          "requirement_req_id": "R-004",
+          "requirement_resolved": true,
+          "source_text": "runPumpOnlyWhenValveOpen;",
+          "line": 226
+        },
+        {
+          "verification_case": "IrrigationSystemModel::waterVolumeLoggingTest",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "IrrigationSystemModel::recordWaterVolumePerZonePerDay",
+          "requirement_req_id": "R-005",
+          "requirement_resolved": true,
+          "source_text": "recordWaterVolumePerZonePerDay;",
+          "line": 233
+        },
+        {
+          "verification_case": "IrrigationSystemModel::dashboardViewDemo",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "IrrigationSystemModel::farmerViewsDashboard",
+          "requirement_req_id": "R-006",
+          "requirement_resolved": true,
+          "source_text": "farmerViewsDashboard;",
+          "line": 240
+        },
+        {
+          "verification_case": "IrrigationSystemModel::burstPipeResponseTest",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "IrrigationSystemModel::stopPumpOnBurstPipe",
+          "requirement_req_id": "R-007",
+          "requirement_resolved": true,
+          "source_text": "stopPumpOnBurstPipe;",
+          "line": 247
+        },
+        {
+          "verification_case": "IrrigationSystemModel::batteryLifeAnalysis",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "IrrigationSystemModel::sensorNodeBatteryLife",
+          "requirement_req_id": "R-008",
+          "requirement_resolved": true,
+          "source_text": "sensorNodeBatteryLife;",
+          "line": 254
+        },
+        {
+          "verification_case": "IrrigationSystemModel::dashboardUsabilityDemo",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "IrrigationSystemModel::dashboardSimplicity",
+          "requirement_req_id": "R-009",
+          "requirement_resolved": true,
+          "source_text": "dashboardSimplicity;",
+          "line": 261
+        }
+      ]
+    },
+    "exception": null,
+    "elapsed_ms": 399.664766
+  },
+  "initial_validation": {
+    "validator": "sysml-v2-pilot-implementation",
+    "validator_version": "0.64.0",
+    "valid": false,
+    "syntax_ok": false,
+    "diagnostics": [
+      {
+        "severity": "error",
+        "category": "syntax",
+        "message": "no viable alternative at input 'view'",
+        "line": 44,
+        "column": 20,
+        "end_line": 44,
+        "end_column": 24,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Syntax"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Element 'a'.",
+        "line": 66,
+        "column": 56,
+        "end_line": 66,
+        "end_column": 57,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Element 'a'.",
+        "line": 167,
+        "column": 55,
+        "end_line": 167,
+        "end_column": 56,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "Owned usages of a port definition (other than ports) must be referential.",
+        "line": 44,
+        "column": 20,
+        "end_line": 44,
+        "end_column": 41,
+        "code": "validatePortDefinitionOwnedUsagesNotComposite"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "A view must be typed by one view definition.",
+        "line": 44,
+        "column": 20,
+        "end_line": 44,
+        "end_column": 41,
+        "code": "validateViewUsageType_"
+      },
+      {
+        "severity": "warning",
+        "category": "semantic",
+        "message": "Should be a measurement reference (unit).",
+        "line": 66,
+        "column": 56,
+        "end_line": 66,
+        "end_column": 57,
+        "code": "validateOperatorExpressionQuantity"
+      },
+      {
+        "severity": "warning",
+        "category": "semantic",
+        "message": "Bound features should have conforming types",
+        "line": 66,
+        "column": 56,
+        "end_line": 66,
+        "end_column": 57,
+        "code": "validateBindingConnectorTypeConformance"
+      },
+      {
+        "severity": "warning",
+        "category": "semantic",
+        "message": "Should be a measurement reference (unit).",
+        "line": 167,
+        "column": 55,
+        "end_line": 167,
+        "end_column": 56,
+        "code": "validateOperatorExpressionQuantity"
+      },
+      {
+        "severity": "warning",
+        "category": "semantic",
+        "message": "Bound features should have conforming types",
+        "line": 167,
+        "column": 55,
+        "end_line": 167,
+        "end_column": 56,
+        "code": "validateBindingConnectorTypeConformance"
+      }
+    ],
+    "model": {
+      "elements": [
+        {
+          "kind": "Package",
+          "name": "IrrigationSystemModel",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel",
+          "owner": null,
+          "types": [],
+          "line": 1
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "MoistureReading",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::MoistureReading",
+          "owner": "IrrigationSystemModel",
+          "types": [],
+          "line": 7
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "FlowReading",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::FlowReading",
+          "owner": "IrrigationSystemModel",
+          "types": [],
+          "line": 8
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "RainForecast",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::RainForecast",
+          "owner": "IrrigationSystemModel",
+          "types": [],
+          "line": 9
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "ValveCommand",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::ValveCommand",
+          "owner": "IrrigationSystemModel",
+          "types": [],
+          "line": 10
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "PumpCommand",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::PumpCommand",
+          "owner": "IrrigationSystemModel",
+          "types": [],
+          "line": 11
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "WaterVolumeRecord",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::WaterVolumeRecord",
+          "owner": "IrrigationSystemModel",
+          "types": [],
+          "line": 12
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "AlarmSignal",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::AlarmSignal",
+          "owner": "IrrigationSystemModel",
+          "types": [],
+          "line": 13
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "DashboardView",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::DashboardView",
+          "owner": "IrrigationSystemModel",
+          "types": [],
+          "line": 14
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "MoistureReadingPort",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::MoistureReadingPort",
+          "owner": "IrrigationSystemModel",
+          "types": [],
+          "line": 17
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "reading",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::MoistureReadingPort::reading",
+          "owner": "IrrigationSystemModel::MoistureReadingPort",
+          "types": [
+            "IrrigationSystemModel::MoistureReading"
+          ],
+          "line": 18
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "FlowReadingPort",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::FlowReadingPort",
+          "owner": "IrrigationSystemModel",
+          "types": [],
+          "line": 20
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "reading",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::FlowReadingPort::reading",
+          "owner": "IrrigationSystemModel::FlowReadingPort",
+          "types": [
+            "IrrigationSystemModel::FlowReading"
+          ],
+          "line": 21
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "ForecastPort",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::ForecastPort",
+          "owner": "IrrigationSystemModel",
+          "types": [],
+          "line": 23
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "forecast",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::ForecastPort::forecast",
+          "owner": "IrrigationSystemModel::ForecastPort",
+          "types": [
+            "IrrigationSystemModel::RainForecast"
+          ],
+          "line": 24
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "ValveCommandPort",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::ValveCommandPort",
+          "owner": "IrrigationSystemModel",
+          "types": [],
+          "line": 26
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "command",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::ValveCommandPort::command",
+          "owner": "IrrigationSystemModel::ValveCommandPort",
+          "types": [
+            "IrrigationSystemModel::ValveCommand"
+          ],
+          "line": 27
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "PumpCommandPort",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::PumpCommandPort",
+          "owner": "IrrigationSystemModel",
+          "types": [],
+          "line": 29
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "command",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::PumpCommandPort::command",
+          "owner": "IrrigationSystemModel::PumpCommandPort",
+          "types": [
+            "IrrigationSystemModel::PumpCommand"
+          ],
+          "line": 30
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "VolumeRecordPort",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::VolumeRecordPort",
+          "owner": "IrrigationSystemModel",
+          "types": [],
+          "line": 32
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "record",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::VolumeRecordPort::record",
+          "owner": "IrrigationSystemModel::VolumeRecordPort",
+          "types": [
+            "IrrigationSystemModel::WaterVolumeRecord"
+          ],
+          "line": 33
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "AlarmPort",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::AlarmPort",
+          "owner": "IrrigationSystemModel",
+          "types": [],
+          "line": 35
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "alarm",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::AlarmPort::alarm",
+          "owner": "IrrigationSystemModel::AlarmPort",
+          "types": [
+            "IrrigationSystemModel::AlarmSignal"
+          ],
+          "line": 36
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "DashboardDataPort",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::DashboardDataPort",
+          "owner": "IrrigationSystemModel",
+          "types": [],
+          "line": 38
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "data",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::DashboardDataPort::data",
+          "owner": "IrrigationSystemModel::DashboardDataPort",
+          "types": [
+            "IrrigationSystemModel::MoistureReading"
+          ],
+          "line": 39
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "alarmData",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::DashboardDataPort::alarmData",
+          "owner": "IrrigationSystemModel::DashboardDataPort",
+          "types": [
+            "IrrigationSystemModel::AlarmSignal"
+          ],
+          "line": 40
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "volumeData",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::DashboardDataPort::volumeData",
+          "owner": "IrrigationSystemModel::DashboardDataPort",
+          "types": [
+            "IrrigationSystemModel::WaterVolumeRecord"
+          ],
+          "line": 41
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "FarmerInteractionPort",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::FarmerInteractionPort",
+          "owner": "IrrigationSystemModel",
+          "types": [],
+          "line": 43
+        },
+        {
+          "kind": "ItemUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "IrrigationSystemModel::FarmerInteractionPort",
+          "types": [],
+          "line": 44
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "IrrigationController",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::IrrigationController",
+          "owner": "IrrigationSystemModel",
+          "types": [],
+          "line": 48
+        },
+        {
+          "kind": "PortUsage",
+          "name": "moistureIn",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::IrrigationController::moistureIn",
+          "owner": "IrrigationSystemModel::IrrigationController",
+          "types": [
+            "IrrigationSystemModel::MoistureReadingPort::'~MoistureReadingPort'"
+          ],
+          "line": 49
+        },
+        {
+          "kind": "PortUsage",
+          "name": "flowIn",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::IrrigationController::flowIn",
+          "owner": "IrrigationSystemModel::IrrigationController",
+          "types": [
+            "IrrigationSystemModel::FlowReadingPort::'~FlowReadingPort'"
+          ],
+          "line": 50
+        },
+        {
+          "kind": "PortUsage",
+          "name": "forecastIn",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::IrrigationController::forecastIn",
+          "owner": "IrrigationSystemModel::IrrigationController",
+          "types": [
+            "IrrigationSystemModel::ForecastPort::'~ForecastPort'"
+          ],
+          "line": 51
+        },
+        {
+          "kind": "PortUsage",
+          "name": "valveOut",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::IrrigationController::valveOut",
+          "owner": "IrrigationSystemModel::IrrigationController",
+          "types": [
+            "IrrigationSystemModel::ValveCommandPort"
+          ],
+          "line": 52
+        },
+        {
+          "kind": "PortUsage",
+          "name": "pumpOut",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::IrrigationController::pumpOut",
+          "owner": "IrrigationSystemModel::IrrigationController",
+          "types": [
+            "IrrigationSystemModel::PumpCommandPort"
+          ],
+          "line": 53
+        },
+        {
+          "kind": "PortUsage",
+          "name": "volumeOut",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::IrrigationController::volumeOut",
+          "owner": "IrrigationSystemModel::IrrigationController",
+          "types": [
+            "IrrigationSystemModel::VolumeRecordPort"
+          ],
+          "line": 54
+        },
+        {
+          "kind": "PortUsage",
+          "name": "alarmOut",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::IrrigationController::alarmOut",
+          "owner": "IrrigationSystemModel::IrrigationController",
+          "types": [
+            "IrrigationSystemModel::AlarmPort"
+          ],
+          "line": 55
+        },
+        {
+          "kind": "PortUsage",
+          "name": "dashboardOut",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::IrrigationController::dashboardOut",
+          "owner": "IrrigationSystemModel::IrrigationController",
+          "types": [
+            "IrrigationSystemModel::DashboardDataPort"
+          ],
+          "line": 56
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "moistureThreshold",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::IrrigationController::moistureThreshold",
+          "owner": "IrrigationSystemModel::IrrigationController",
+          "types": [
+            "ScalarValues::Real"
+          ],
+          "line": 58
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "rainForecastLimit",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::IrrigationController::rainForecastLimit",
+          "owner": "IrrigationSystemModel::IrrigationController",
+          "types": [
+            "ScalarValues::Real"
+          ],
+          "line": 59
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "forecastLookAhead",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::IrrigationController::forecastLookAhead",
+          "owner": "IrrigationSystemModel::IrrigationController",
+          "types": [
+            "ISQBase::DurationValue"
+          ],
+          "line": 60
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "SoilMoistureSensorNode",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::SoilMoistureSensorNode",
+          "owner": "IrrigationSystemModel",
+          "types": [],
+          "line": 63
+        },
+        {
+          "kind": "PortUsage",
+          "name": "moistureOut",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::SoilMoistureSensorNode::moistureOut",
+          "owner": "IrrigationSystemModel::SoilMoistureSensorNode",
+          "types": [
+            "IrrigationSystemModel::MoistureReadingPort"
+          ],
+          "line": 64
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "batteryLifetime",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::SoilMoistureSensorNode::batteryLifetime",
+          "owner": "IrrigationSystemModel::SoilMoistureSensorNode",
+          "types": [
+            "ISQBase::DurationValue"
+          ],
+          "line": 66
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "ZoneValve",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::ZoneValve",
+          "owner": "IrrigationSystemModel",
+          "types": [],
+          "line": 69
+        },
+        {
+          "kind": "PortUsage",
+          "name": "valveIn",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::ZoneValve::valveIn",
+          "owner": "IrrigationSystemModel::ZoneValve",
+          "types": [
+            "IrrigationSystemModel::ValveCommandPort::'~ValveCommandPort'"
+          ],
+          "line": 70
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "PumpUnit",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::PumpUnit",
+          "owner": "IrrigationSystemModel",
+          "types": [],
+          "line": 73
+        },
+        {
+          "kind": "PortUsage",
+          "name": "pumpIn",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::PumpUnit::pumpIn",
+          "owner": "IrrigationSystemModel::PumpUnit",
+          "types": [
+            "IrrigationSystemModel::PumpCommandPort::'~PumpCommandPort'"
+          ],
+          "line": 74
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "FlowMeter",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::FlowMeter",
+          "owner": "IrrigationSystemModel",
+          "types": [],
+          "line": 77
+        },
+        {
+          "kind": "PortUsage",
+          "name": "flowOut",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::FlowMeter::flowOut",
+          "owner": "IrrigationSystemModel::FlowMeter",
+          "types": [
+            "IrrigationSystemModel::FlowReadingPort"
+          ],
+          "line": 78
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "WaterUsageLogger",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::WaterUsageLogger",
+          "owner": "IrrigationSystemModel",
+          "types": [],
+          "line": 81
+        },
+        {
+          "kind": "PortUsage",
+          "name": "volumeIn",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::WaterUsageLogger::volumeIn",
+          "owner": "IrrigationSystemModel::WaterUsageLogger",
+          "types": [
+            "IrrigationSystemModel::VolumeRecordPort::'~VolumeRecordPort'"
+          ],
+          "line": 82
+        },
+        {
+          "kind": "PortUsage",
+          "name": "dashboardOut",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::WaterUsageLogger::dashboardOut",
+          "owner": "IrrigationSystemModel::WaterUsageLogger",
+          "types": [
+            "IrrigationSystemModel::DashboardDataPort"
+          ],
+          "line": 83
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "AlarmIndicator",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::AlarmIndicator",
+          "owner": "IrrigationSystemModel",
+          "types": [],
+          "line": 86
+        },
+        {
+          "kind": "PortUsage",
+          "name": "alarmIn",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::AlarmIndicator::alarmIn",
+          "owner": "IrrigationSystemModel::AlarmIndicator",
+          "types": [
+            "IrrigationSystemModel::AlarmPort::'~AlarmPort'"
+          ],
+          "line": 87
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "FarmerDashboard",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::FarmerDashboard",
+          "owner": "IrrigationSystemModel",
+          "types": [],
+          "line": 90
+        },
+        {
+          "kind": "PortUsage",
+          "name": "controllerDataIn",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::FarmerDashboard::controllerDataIn",
+          "owner": "IrrigationSystemModel::FarmerDashboard",
+          "types": [
+            "IrrigationSystemModel::DashboardDataPort::'~DashboardDataPort'"
+          ],
+          "line": 91
+        },
+        {
+          "kind": "PortUsage",
+          "name": "loggerDataIn",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::FarmerDashboard::loggerDataIn",
+          "owner": "IrrigationSystemModel::FarmerDashboard",
+          "types": [
+            "IrrigationSystemModel::DashboardDataPort::'~DashboardDataPort'"
+          ],
+          "line": 92
+        },
+        {
+          "kind": "PortUsage",
+          "name": "farmerPort",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::FarmerDashboard::farmerPort",
+          "owner": "IrrigationSystemModel::FarmerDashboard",
+          "types": [
+            "IrrigationSystemModel::FarmerInteractionPort"
+          ],
+          "line": 93
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "Farmer",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::Farmer",
+          "owner": "IrrigationSystemModel",
+          "types": [],
+          "line": 96
+        },
+        {
+          "kind": "PortUsage",
+          "name": "dashboardPort",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::Farmer::dashboardPort",
+          "owner": "IrrigationSystemModel::Farmer",
+          "types": [
+            "IrrigationSystemModel::FarmerInteractionPort"
+          ],
+          "line": 97
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "WeatherForecastProvider",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::WeatherForecastProvider",
+          "owner": "IrrigationSystemModel",
+          "types": [],
+          "line": 100
+        },
+        {
+          "kind": "PortUsage",
+          "name": "forecastOut",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::WeatherForecastProvider::forecastOut",
+          "owner": "IrrigationSystemModel::WeatherForecastProvider",
+          "types": [
+            "IrrigationSystemModel::ForecastPort"
+          ],
+          "line": 101
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "IrrigationSystem",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::IrrigationSystem",
+          "owner": "IrrigationSystemModel",
+          "types": [],
+          "line": 105
+        },
+        {
+          "kind": "PartUsage",
+          "name": "irrigationController",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::IrrigationSystem::irrigationController",
+          "owner": "IrrigationSystemModel::IrrigationSystem",
+          "types": [
+            "IrrigationSystemModel::IrrigationController"
+          ],
+          "line": 106
+        },
+        {
+          "kind": "PartUsage",
+          "name": "soilMoistureSensorNode",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::IrrigationSystem::soilMoistureSensorNode",
+          "owner": "IrrigationSystemModel::IrrigationSystem",
+          "types": [
+            "IrrigationSystemModel::SoilMoistureSensorNode"
+          ],
+          "line": 107
+        },
+        {
+          "kind": "PartUsage",
+          "name": "zoneValve",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::IrrigationSystem::zoneValve",
+          "owner": "IrrigationSystemModel::IrrigationSystem",
+          "types": [
+            "IrrigationSystemModel::ZoneValve"
+          ],
+          "line": 108
+        },
+        {
+          "kind": "PartUsage",
+          "name": "pumpUnit",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::IrrigationSystem::pumpUnit",
+          "owner": "IrrigationSystemModel::IrrigationSystem",
+          "types": [
+            "IrrigationSystemModel::PumpUnit"
+          ],
+          "line": 109
+        },
+        {
+          "kind": "PartUsage",
+          "name": "flowMeter",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::IrrigationSystem::flowMeter",
+          "owner": "IrrigationSystemModel::IrrigationSystem",
+          "types": [
+            "IrrigationSystemModel::FlowMeter"
+          ],
+          "line": 110
+        },
+        {
+          "kind": "PartUsage",
+          "name": "waterUsageLogger",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::IrrigationSystem::waterUsageLogger",
+          "owner": "IrrigationSystemModel::IrrigationSystem",
+          "types": [
+            "IrrigationSystemModel::WaterUsageLogger"
+          ],
+          "line": 111
+        },
+        {
+          "kind": "PartUsage",
+          "name": "alarmIndicator",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::IrrigationSystem::alarmIndicator",
+          "owner": "IrrigationSystemModel::IrrigationSystem",
+          "types": [
+            "IrrigationSystemModel::AlarmIndicator"
+          ],
+          "line": 112
+        },
+        {
+          "kind": "PartUsage",
+          "name": "farmerDashboard",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::IrrigationSystem::farmerDashboard",
+          "owner": "IrrigationSystemModel::IrrigationSystem",
+          "types": [
+            "IrrigationSystemModel::FarmerDashboard"
+          ],
+          "line": 113
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "IrrigationSystemModel::IrrigationSystem",
+          "types": [],
+          "line": 115
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "IrrigationSystemModel::IrrigationSystem",
+          "types": [],
+          "line": 116
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "IrrigationSystemModel::IrrigationSystem",
+          "types": [],
+          "line": 117
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "IrrigationSystemModel::IrrigationSystem",
+          "types": [],
+          "line": 118
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "IrrigationSystemModel::IrrigationSystem",
+          "types": [],
+          "line": 119
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "IrrigationSystemModel::IrrigationSystem",
+          "types": [],
+          "line": 120
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "IrrigationSystemModel::IrrigationSystem",
+          "types": [],
+          "line": 121
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "IrrigationSystemModel::IrrigationSystem",
+          "types": [],
+          "line": 122
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "IrrigationSystemModel::IrrigationSystem",
+          "types": [],
+          "line": 123
+        },
+        {
+          "kind": "PartUsage",
+          "name": "irrigationSystem",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::irrigationSystem",
+          "owner": "IrrigationSystemModel",
+          "types": [
+            "IrrigationSystemModel::IrrigationSystem"
+          ],
+          "line": 126
+        },
+        {
+          "kind": "PartUsage",
+          "name": "farmer",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::farmer",
+          "owner": "IrrigationSystemModel",
+          "types": [
+            "IrrigationSystemModel::Farmer"
+          ],
+          "line": 127
+        },
+        {
+          "kind": "PartUsage",
+          "name": "weatherForecastProvider",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::weatherForecastProvider",
+          "owner": "IrrigationSystemModel",
+          "types": [
+            "IrrigationSystemModel::WeatherForecastProvider"
+          ],
+          "line": 128
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "measureSoilMoisture",
+          "short_name": "R-001",
+          "qualified_name": "IrrigationSystemModel::measureSoilMoisture",
+          "owner": "IrrigationSystemModel",
+          "types": [],
+          "line": 131
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "openZoneValveOnDryZone",
+          "short_name": "R-002",
+          "qualified_name": "IrrigationSystemModel::openZoneValveOnDryZone",
+          "owner": "IrrigationSystemModel",
+          "types": [],
+          "line": 135
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "skipIrrigationOnForecastRain",
+          "short_name": "R-003",
+          "qualified_name": "IrrigationSystemModel::skipIrrigationOnForecastRain",
+          "owner": "IrrigationSystemModel",
+          "types": [],
+          "line": 139
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "forecastRainfall",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::skipIrrigationOnForecastRain::forecastRainfall",
+          "owner": "IrrigationSystemModel::skipIrrigationOnForecastRain",
+          "types": [
+            "ScalarValues::Real"
+          ],
+          "line": 142
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "lookAhead",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::skipIrrigationOnForecastRain::lookAhead",
+          "owner": "IrrigationSystemModel::skipIrrigationOnForecastRain",
+          "types": [
+            "ISQBase::DurationValue"
+          ],
+          "line": 143
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "IrrigationSystemModel::skipIrrigationOnForecastRain",
+          "types": [],
+          "line": 144
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "IrrigationSystemModel::skipIrrigationOnForecastRain",
+          "types": [],
+          "line": 145
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "runPumpOnlyWhenValveOpen",
+          "short_name": "R-004",
+          "qualified_name": "IrrigationSystemModel::runPumpOnlyWhenValveOpen",
+          "owner": "IrrigationSystemModel",
+          "types": [],
+          "line": 148
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "recordWaterVolumePerZonePerDay",
+          "short_name": "R-005",
+          "qualified_name": "IrrigationSystemModel::recordWaterVolumePerZonePerDay",
+          "owner": "IrrigationSystemModel",
+          "types": [],
+          "line": 152
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "farmerViewsDashboard",
+          "short_name": "R-006",
+          "qualified_name": "IrrigationSystemModel::farmerViewsDashboard",
+          "owner": "IrrigationSystemModel",
+          "types": [],
+          "line": 156
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "stopPumpOnBurstPipe",
+          "short_name": "R-007",
+          "qualified_name": "IrrigationSystemModel::stopPumpOnBurstPipe",
+          "owner": "IrrigationSystemModel",
+          "types": [],
+          "line": 160
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "sensorNodeBatteryLife",
+          "short_name": "R-008",
+          "qualified_name": "IrrigationSystemModel::sensorNodeBatteryLife",
+          "owner": "IrrigationSystemModel",
+          "types": [],
+          "line": 164
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "minBatteryLife",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::sensorNodeBatteryLife::minBatteryLife",
+          "owner": "IrrigationSystemModel::sensorNodeBatteryLife",
+          "types": [
+            "ISQBase::DurationValue"
+          ],
+          "line": 167
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "IrrigationSystemModel::sensorNodeBatteryLife",
+          "types": [],
+          "line": 168
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "dashboardSimplicity",
+          "short_name": "R-009",
+          "qualified_name": "IrrigationSystemModel::dashboardSimplicity",
+          "owner": "IrrigationSystemModel",
+          "types": [],
+          "line": 171
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "moistureMeasurementTest",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::moistureMeasurementTest",
+          "owner": "IrrigationSystemModel",
+          "types": [],
+          "line": 201
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::moistureMeasurementTest::obj",
+          "owner": "IrrigationSystemModel::moistureMeasurementTest",
+          "types": [],
+          "line": 203
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "valveOpenThresholdTest",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::valveOpenThresholdTest",
+          "owner": "IrrigationSystemModel",
+          "types": [],
+          "line": 208
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::valveOpenThresholdTest::obj",
+          "owner": "IrrigationSystemModel::valveOpenThresholdTest",
+          "types": [],
+          "line": 210
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "forecastSkipTest",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::forecastSkipTest",
+          "owner": "IrrigationSystemModel",
+          "types": [],
+          "line": 215
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::forecastSkipTest::obj",
+          "owner": "IrrigationSystemModel::forecastSkipTest",
+          "types": [],
+          "line": 217
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "pumpInterlockTest",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::pumpInterlockTest",
+          "owner": "IrrigationSystemModel",
+          "types": [],
+          "line": 222
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::pumpInterlockTest::obj",
+          "owner": "IrrigationSystemModel::pumpInterlockTest",
+          "types": [],
+          "line": 224
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "waterVolumeLoggingTest",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::waterVolumeLoggingTest",
+          "owner": "IrrigationSystemModel",
+          "types": [],
+          "line": 229
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::waterVolumeLoggingTest::obj",
+          "owner": "IrrigationSystemModel::waterVolumeLoggingTest",
+          "types": [],
+          "line": 231
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "dashboardViewDemo",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::dashboardViewDemo",
+          "owner": "IrrigationSystemModel",
+          "types": [],
+          "line": 236
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::dashboardViewDemo::obj",
+          "owner": "IrrigationSystemModel::dashboardViewDemo",
+          "types": [],
+          "line": 238
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "burstPipeResponseTest",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::burstPipeResponseTest",
+          "owner": "IrrigationSystemModel",
+          "types": [],
+          "line": 243
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::burstPipeResponseTest::obj",
+          "owner": "IrrigationSystemModel::burstPipeResponseTest",
+          "types": [],
+          "line": 245
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "batteryLifeAnalysis",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::batteryLifeAnalysis",
+          "owner": "IrrigationSystemModel",
+          "types": [],
+          "line": 250
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::batteryLifeAnalysis::obj",
+          "owner": "IrrigationSystemModel::batteryLifeAnalysis",
+          "types": [],
+          "line": 252
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "dashboardUsabilityDemo",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::dashboardUsabilityDemo",
+          "owner": "IrrigationSystemModel",
+          "types": [],
+          "line": 257
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "IrrigationSystemModel::dashboardUsabilityDemo::obj",
+          "owner": "IrrigationSystemModel::dashboardUsabilityDemo",
+          "types": [],
+          "line": 259
+        }
+      ],
+      "requirements": [
+        {
+          "role": "usage",
+          "name": "measureSoilMoisture",
+          "short_name": "R-001",
+          "qualified_name": "IrrigationSystemModel::measureSoilMoisture",
+          "req_id": "R-001",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The system shall measure the soil moisture in each zone. "
+          ],
+          "line": 131
+        },
+        {
+          "role": "usage",
+          "name": "openZoneValveOnDryZone",
+          "short_name": "R-002",
+          "qualified_name": "IrrigationSystemModel::openZoneValveOnDryZone",
+          "req_id": "R-002",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The system shall open the valve of a zone when its soil moisture falls below the configured threshold. "
+          ],
+          "line": 135
+        },
+        {
+          "role": "usage",
+          "name": "skipIrrigationOnForecastRain",
+          "short_name": "R-003",
+          "qualified_name": "IrrigationSystemModel::skipIrrigationOnForecastRain",
+          "req_id": "R-003",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The system shall skip scheduled irrigation if the weather forecast predicts more than 5 mm of rain in the next 24 hours. "
+          ],
+          "line": 139
+        },
+        {
+          "role": "usage",
+          "name": "runPumpOnlyWhenValveOpen",
+          "short_name": "R-004",
+          "qualified_name": "IrrigationSystemModel::runPumpOnlyWhenValveOpen",
+          "req_id": "R-004",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The pump shall only run while at least one zone valve is open. "
+          ],
+          "line": 148
+        },
+        {
+          "role": "usage",
+          "name": "recordWaterVolumePerZonePerDay",
+          "short_name": "R-005",
+          "qualified_name": "IrrigationSystemModel::recordWaterVolumePerZonePerDay",
+          "req_id": "R-005",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The system shall record the water volume used per zone and per day. "
+          ],
+          "line": 152
+        },
+        {
+          "role": "usage",
+          "name": "farmerViewsDashboard",
+          "short_name": "R-006",
+          "qualified_name": "IrrigationSystemModel::farmerViewsDashboard",
+          "req_id": "R-006",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The farmer shall be able to view moisture levels and water consumption on a web dashboard. "
+          ],
+          "line": 156
+        },
+        {
+          "role": "usage",
+          "name": "stopPumpOnBurstPipe",
+          "short_name": "R-007",
+          "qualified_name": "IrrigationSystemModel::stopPumpOnBurstPipe",
+          "req_id": "R-007",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The system shall stop the pump and raise an alarm if the measured flow indicates a burst pipe. "
+          ],
+          "line": 160
+        },
+        {
+          "role": "usage",
+          "name": "sensorNodeBatteryLife",
+          "short_name": "R-008",
+          "qualified_name": "IrrigationSystemModel::sensorNodeBatteryLife",
+          "req_id": "R-008",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "Sensor nodes shall operate for at least two years on one battery set. "
+          ],
+          "line": 164
+        },
+        {
+          "role": "usage",
+          "name": "dashboardSimplicity",
+          "short_name": "R-009",
+          "qualified_name": "IrrigationSystemModel::dashboardSimplicity",
+          "req_id": "R-009",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The dashboard should be simple enough for farmers with little computer experience. "
+          ],
+          "line": 171
+        }
+      ],
+      "satisfy": [
+        {
+          "requirement": "IrrigationSystemModel::measureSoilMoisture",
+          "requirement_req_id": "R-001",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "IrrigationSystemModel::IrrigationSystem::soilMoistureSensorNode",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "IrrigationSystemModel::SoilMoistureSensorNode"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "IrrigationSystemModel",
+          "source_text": "satisfy measureSoilMoisture by irrigationSystem.soilMoistureSensorNode;",
+          "line": 176
+        },
+        {
+          "requirement": "IrrigationSystemModel::openZoneValveOnDryZone",
+          "requirement_req_id": "R-002",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "IrrigationSystemModel::IrrigationSystem::irrigationController",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "IrrigationSystemModel::IrrigationController"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "IrrigationSystemModel",
+          "source_text": "satisfy openZoneValveOnDryZone by irrigationSystem.irrigationController;",
+          "line": 178
+        },
+        {
+          "requirement": "IrrigationSystemModel::openZoneValveOnDryZone",
+          "requirement_req_id": "R-002",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "IrrigationSystemModel::IrrigationSystem::zoneValve",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "IrrigationSystemModel::ZoneValve"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "IrrigationSystemModel",
+          "source_text": "satisfy openZoneValveOnDryZone by irrigationSystem.zoneValve;",
+          "line": 179
+        },
+        {
+          "requirement": "IrrigationSystemModel::skipIrrigationOnForecastRain",
+          "requirement_req_id": "R-003",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "IrrigationSystemModel::IrrigationSystem::irrigationController",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "IrrigationSystemModel::IrrigationController"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "IrrigationSystemModel",
+          "source_text": "satisfy skipIrrigationOnForecastRain by irrigationSystem.irrigationController;",
+          "line": 181
+        },
+        {
+          "requirement": "IrrigationSystemModel::runPumpOnlyWhenValveOpen",
+          "requirement_req_id": "R-004",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "IrrigationSystemModel::IrrigationSystem::irrigationController",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "IrrigationSystemModel::IrrigationController"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "IrrigationSystemModel",
+          "source_text": "satisfy runPumpOnlyWhenValveOpen by irrigationSystem.irrigationController;",
+          "line": 183
+        },
+        {
+          "requirement": "IrrigationSystemModel::runPumpOnlyWhenValveOpen",
+          "requirement_req_id": "R-004",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "IrrigationSystemModel::IrrigationSystem::pumpUnit",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "IrrigationSystemModel::PumpUnit"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "IrrigationSystemModel",
+          "source_text": "satisfy runPumpOnlyWhenValveOpen by irrigationSystem.pumpUnit;",
+          "line": 184
+        },
+        {
+          "requirement": "IrrigationSystemModel::recordWaterVolumePerZonePerDay",
+          "requirement_req_id": "R-005",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "IrrigationSystemModel::IrrigationSystem::waterUsageLogger",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "IrrigationSystemModel::WaterUsageLogger"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "IrrigationSystemModel",
+          "source_text": "satisfy recordWaterVolumePerZonePerDay by irrigationSystem.waterUsageLogger;",
+          "line": 186
+        },
+        {
+          "requirement": "IrrigationSystemModel::recordWaterVolumePerZonePerDay",
+          "requirement_req_id": "R-005",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "IrrigationSystemModel::IrrigationSystem::flowMeter",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "IrrigationSystemModel::FlowMeter"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "IrrigationSystemModel",
+          "source_text": "satisfy recordWaterVolumePerZonePerDay by irrigationSystem.flowMeter;",
+          "line": 187
+        },
+        {
+          "requirement": "IrrigationSystemModel::farmerViewsDashboard",
+          "requirement_req_id": "R-006",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "IrrigationSystemModel::IrrigationSystem::farmerDashboard",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "IrrigationSystemModel::FarmerDashboard"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "IrrigationSystemModel",
+          "source_text": "satisfy farmerViewsDashboard by irrigationSystem.farmerDashboard;",
+          "line": 189
+        },
+        {
+          "requirement": "IrrigationSystemModel::stopPumpOnBurstPipe",
+          "requirement_req_id": "R-007",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "IrrigationSystemModel::IrrigationSystem::irrigationController",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "IrrigationSystemModel::IrrigationController"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "IrrigationSystemModel",
+          "source_text": "satisfy stopPumpOnBurstPipe by irrigationSystem.irrigationController;",
+          "line": 191
+        },
+        {
+          "requirement": "IrrigationSystemModel::stopPumpOnBurstPipe",
+          "requirement_req_id": "R-007",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "IrrigationSystemModel::IrrigationSystem::flowMeter",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "IrrigationSystemModel::FlowMeter"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "IrrigationSystemModel",
+          "source_text": "satisfy stopPumpOnBurstPipe by irrigationSystem.flowMeter;",
+          "line": 192
+        },
+        {
+          "requirement": "IrrigationSystemModel::stopPumpOnBurstPipe",
+          "requirement_req_id": "R-007",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "IrrigationSystemModel::IrrigationSystem::pumpUnit",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "IrrigationSystemModel::PumpUnit"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "IrrigationSystemModel",
+          "source_text": "satisfy stopPumpOnBurstPipe by irrigationSystem.pumpUnit;",
+          "line": 193
+        },
+        {
+          "requirement": "IrrigationSystemModel::stopPumpOnBurstPipe",
+          "requirement_req_id": "R-007",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "IrrigationSystemModel::IrrigationSystem::alarmIndicator",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "IrrigationSystemModel::AlarmIndicator"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "IrrigationSystemModel",
+          "source_text": "satisfy stopPumpOnBurstPipe by irrigationSystem.alarmIndicator;",
+          "line": 194
+        },
+        {
+          "requirement": "IrrigationSystemModel::sensorNodeBatteryLife",
+          "requirement_req_id": "R-008",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "IrrigationSystemModel::IrrigationSystem::soilMoistureSensorNode",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "IrrigationSystemModel::SoilMoistureSensorNode"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "IrrigationSystemModel",
+          "source_text": "satisfy sensorNodeBatteryLife by irrigationSystem.soilMoistureSensorNode;",
+          "line": 196
+        },
+        {
+          "requirement": "IrrigationSystemModel::dashboardSimplicity",
+          "requirement_req_id": "R-009",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "IrrigationSystemModel::IrrigationSystem::farmerDashboard",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "IrrigationSystemModel::FarmerDashboard"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "IrrigationSystemModel",
+          "source_text": "satisfy dashboardSimplicity by irrigationSystem.farmerDashboard;",
+          "line": 198
+        }
+      ],
+      "verify": [
+        {
+          "verification_case": "IrrigationSystemModel::moistureMeasurementTest",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "IrrigationSystemModel::measureSoilMoisture",
+          "requirement_req_id": "R-001",
+          "requirement_resolved": true,
+          "source_text": "measureSoilMoisture;",
+          "line": 204
+        },
+        {
+          "verification_case": "IrrigationSystemModel::valveOpenThresholdTest",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "IrrigationSystemModel::openZoneValveOnDryZone",
+          "requirement_req_id": "R-002",
+          "requirement_resolved": true,
+          "source_text": "openZoneValveOnDryZone;",
+          "line": 211
+        },
+        {
+          "verification_case": "IrrigationSystemModel::forecastSkipTest",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "IrrigationSystemModel::skipIrrigationOnForecastRain",
+          "requirement_req_id": "R-003",
+          "requirement_resolved": true,
+          "source_text": "skipIrrigationOnForecastRain;",
+          "line": 218
+        },
+        {
+          "verification_case": "IrrigationSystemModel::pumpInterlockTest",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "IrrigationSystemModel::runPumpOnlyWhenValveOpen",
+          "requirement_req_id": "R-004",
+          "requirement_resolved": true,
+          "source_text": "runPumpOnlyWhenValveOpen;",
+          "line": 225
+        },
+        {
+          "verification_case": "IrrigationSystemModel::waterVolumeLoggingTest",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "IrrigationSystemModel::recordWaterVolumePerZonePerDay",
+          "requirement_req_id": "R-005",
+          "requirement_resolved": true,
+          "source_text": "recordWaterVolumePerZonePerDay;",
+          "line": 232
+        },
+        {
+          "verification_case": "IrrigationSystemModel::dashboardViewDemo",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "IrrigationSystemModel::farmerViewsDashboard",
+          "requirement_req_id": "R-006",
+          "requirement_resolved": true,
+          "source_text": "farmerViewsDashboard;",
+          "line": 239
+        },
+        {
+          "verification_case": "IrrigationSystemModel::burstPipeResponseTest",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "IrrigationSystemModel::stopPumpOnBurstPipe",
+          "requirement_req_id": "R-007",
+          "requirement_resolved": true,
+          "source_text": "stopPumpOnBurstPipe;",
+          "line": 246
+        },
+        {
+          "verification_case": "IrrigationSystemModel::batteryLifeAnalysis",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "IrrigationSystemModel::sensorNodeBatteryLife",
+          "requirement_req_id": "R-008",
+          "requirement_resolved": true,
+          "source_text": "sensorNodeBatteryLife;",
+          "line": 253
+        },
+        {
+          "verification_case": "IrrigationSystemModel::dashboardUsabilityDemo",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "IrrigationSystemModel::dashboardSimplicity",
+          "requirement_req_id": "R-009",
+          "requirement_resolved": true,
+          "source_text": "dashboardSimplicity;",
+          "line": 260
+        }
+      ]
+    },
+    "exception": null,
+    "elapsed_ms": 399.427005
+  },
+  "repair_attempts": [
+    {
+      "iteration": 0,
+      "model_path": "results/runs/haiku-5.5/smart_irrigation/rep1/agentic/models/model_v0.sysml",
+      "diagnostics_path": "results/runs/haiku-5.5/smart_irrigation/rep1/agentic/models/model_v0.diagnostics.json",
+      "valid": false,
+      "error_count": 5,
+      "error_signatures": [
+        "semantic|A view must be typed by one view definition.",
+        "semantic|Owned usages of a port definition (other than ports) must be referential.",
+        "syntax|no viable alternative at input 'view'",
+        "unresolved_reference|Couldn't resolve reference to Element 'a'."
+      ],
+      "unchanged_from_previous": false,
+      "lost_requirement_ids": [],
+      "note": null
+    },
+    {
+      "iteration": 1,
+      "model_path": "results/runs/haiku-5.5/smart_irrigation/rep1/agentic/models/model_v1.sysml",
+      "diagnostics_path": "results/runs/haiku-5.5/smart_irrigation/rep1/agentic/models/model_v1.diagnostics.json",
+      "valid": true,
+      "error_count": 0,
+      "error_signatures": [],
+      "unchanged_from_previous": false,
+      "lost_requirement_ids": [],
+      "note": null
+    }
+  ],
+  "repair_count": 1,
+  "repair_stop_reason": "valid",
+  "traceability": {
+    "analysis_basis": "parser_semantic_model",
+    "rows": [
+      {
+        "requirement_id": "R-001",
+        "requirement_text": "The system shall measure the soil moisture in each zone.",
+        "classification": "functional",
+        "model_element": "measureSoilMoisture",
+        "satisfied_by": [
+          "IrrigationSystem::soilMoistureSensorNode"
+        ],
+        "verified_by": [
+          "moistureMeasurementTest"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "R-002",
+        "requirement_text": "The system shall open the valve of a zone when the soil moisture of that zone falls below the configured threshold.",
+        "classification": "functional",
+        "model_element": "openZoneValveOnDryZone",
+        "satisfied_by": [
+          "IrrigationSystem::irrigationController",
+          "IrrigationSystem::zoneValve"
+        ],
+        "verified_by": [
+          "valveOpenThresholdTest"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "R-003",
+        "requirement_text": "The system shall skip scheduled irrigation if the weather forecast predicts more than 5 mm of rain in the next 24 hours.",
+        "classification": "functional",
+        "model_element": "skipIrrigationOnForecastRain",
+        "satisfied_by": [
+          "IrrigationSystem::irrigationController"
+        ],
+        "verified_by": [
+          "forecastSkipTest"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "R-004",
+        "requirement_text": "The system shall run the pump only while at least one zone valve is open.",
+        "classification": "functional",
+        "model_element": "runPumpOnlyWhenValveOpen",
+        "satisfied_by": [
+          "IrrigationSystem::irrigationController",
+          "IrrigationSystem::pumpUnit"
+        ],
+        "verified_by": [
+          "pumpInterlockTest"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "R-005",
+        "requirement_text": "The system shall record the water volume used per zone and per day.",
+        "classification": "functional",
+        "model_element": "recordWaterVolumePerZonePerDay",
+        "satisfied_by": [
+          "IrrigationSystem::flowMeter",
+          "IrrigationSystem::waterUsageLogger"
+        ],
+        "verified_by": [
+          "waterVolumeLoggingTest"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "R-006",
+        "requirement_text": "The system shall allow the farmer to view soil moisture levels and water consumption on a web dashboard.",
+        "classification": "functional",
+        "model_element": "farmerViewsDashboard",
+        "satisfied_by": [
+          "IrrigationSystem::farmerDashboard"
+        ],
+        "verified_by": [
+          "dashboardViewDemo"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "R-007",
+        "requirement_text": "The system shall stop the pump and raise an alarm if the measured flow indicates a burst pipe.",
+        "classification": "functional",
+        "model_element": "stopPumpOnBurstPipe",
+        "satisfied_by": [
+          "IrrigationSystem::alarmIndicator",
+          "IrrigationSystem::flowMeter",
+          "IrrigationSystem::irrigationController",
+          "IrrigationSystem::pumpUnit"
+        ],
+        "verified_by": [
+          "burstPipeResponseTest"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "R-008",
+        "requirement_text": "Sensor nodes shall operate for at least two years on one battery set.",
+        "classification": "non-functional (performance)",
+        "model_element": "sensorNodeBatteryLife",
+        "satisfied_by": [
+          "IrrigationSystem::soilMoistureSensorNode"
+        ],
+        "verified_by": [
+          "batteryLifeAnalysis"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "R-009",
+        "requirement_text": "The system should provide a dashboard that is simple enough for farmers with little computer experience.",
+        "classification": "non-functional (usability)",
+        "model_element": "dashboardSimplicity",
+        "satisfied_by": [
+          "IrrigationSystem::farmerDashboard"
+        ],
+        "verified_by": [
+          "dashboardUsabilityDemo"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      }
+    ],
+    "issues": [],
+    "satisfaction_coverage": 1.0,
+    "verification_coverage": 1.0,
+    "requirement_element_coverage": 1.0,
+    "n_requirements": 9,
+    "note": "Coverage measures the *existence* of well-formed, resolved links in the parsed model. It does not establish that a link is semantically correct, and a modeled verification case does not mean the real system has passed verification."
+  },
+  "llm_calls": [
+    {
+      "stage": "extract",
+      "provider": "claude-cli",
+      "model": "claude-haiku-5-5",
+      "input_tokens": 2,
+      "output_tokens": 6038,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 2160,
+      "cost_usd": 0.0034512,
+      "latency_s": 25.795,
+      "prompt_path": "results/runs/haiku-5.5/smart_irrigation/rep1/agentic/llm/01_extract.prompt.md",
+      "response_path": "results/runs/haiku-5.5/smart_irrigation/rep1/agentic/llm/01_extract.response.md",
+      "error": null
+    },
+    {
+      "stage": "classify",
+      "provider": "claude-cli",
+      "model": "claude-haiku-5-5",
+      "input_tokens": 2,
+      "output_tokens": 1135,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 1416,
+      "cost_usd": 0.0008508999999999999,
+      "latency_s": 8.054,
+      "prompt_path": "results/runs/haiku-5.5/smart_irrigation/rep1/agentic/llm/02_classify.prompt.md",
+      "response_path": "results/runs/haiku-5.5/smart_irrigation/rep1/agentic/llm/02_classify.response.md",
+      "error": null
+    },
+    {
+      "stage": "architecture",
+      "provider": "claude-cli",
+      "model": "claude-haiku-5-5",
+      "input_tokens": 2,
+      "output_tokens": 11766,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 2690,
+      "cost_usd": 0.0064212,
+      "latency_s": 46.379,
+      "prompt_path": "results/runs/haiku-5.5/smart_irrigation/rep1/agentic/llm/03_architecture.prompt.md",
+      "response_path": "results/runs/haiku-5.5/smart_irrigation/rep1/agentic/llm/03_architecture.response.md",
+      "error": null
+    },
+    {
+      "stage": "generate",
+      "provider": "claude-cli",
+      "model": "claude-haiku-5-5",
+      "input_tokens": 2,
+      "output_tokens": 3519,
+      "cache_read_tokens": 3080,
+      "cache_write_tokens": 8466,
+      "cost_usd": 0.0034837,
+      "latency_s": 12.039,
+      "prompt_path": "results/runs/haiku-5.5/smart_irrigation/rep1/agentic/llm/04_generate.prompt.md",
+      "response_path": "results/runs/haiku-5.5/smart_irrigation/rep1/agentic/llm/04_generate.response.md",
+      "error": null
+    },
+    {
+      "stage": "repair",
+      "provider": "claude-cli",
+      "model": "claude-haiku-5-5",
+      "input_tokens": 2,
+      "output_tokens": 4652,
+      "cache_read_tokens": 3161,
+      "cache_write_tokens": 5813,
+      "cost_usd": 0.00352041,
+      "latency_s": 17.212,
+      "prompt_path": "results/runs/haiku-5.5/smart_irrigation/rep1/agentic/llm/05_repair.prompt.md",
+      "response_path": "results/runs/haiku-5.5/smart_irrigation/rep1/agentic/llm/05_repair.response.md",
+      "error": null
+    }
+  ],
+  "errors": [],
+  "elapsed_s": 114.655
+}

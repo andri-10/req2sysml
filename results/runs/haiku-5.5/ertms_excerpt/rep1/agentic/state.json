@@ -1,0 +1,4792 @@
+{
+  "run_id": "haiku-5.5/ertms_excerpt/rep1/agentic",
+  "started_at": "2026-12-22T17:03:22.575798+00:00",
+  "finished_at": "2026-12-22T18:05:29+0100",
+  "strategy": "agentic",
+  "config": {
+    "llm": {
+      "provider": "claude-cli",
+      "model": "claude-haiku-5-5",
+      "temperature": 0.0,
+      "max_tokens": 16000,
+      "timeout_s": 900.0,
+      "base_url": null,
+      "max_retries": 2,
+      "input_price_per_mtok": null,
+      "output_price_per_mtok": null
+    },
+    "pipeline": {
+      "strategy": "agentic",
+      "max_repairs": 5,
+      "separate_classification": true,
+      "repeated_error_patience": 2,
+      "max_document_chars": 60000,
+      "syntax_guide": true
+    },
+    "validator": {
+      "kind": "pilot",
+      "pilot_version": "0.64.0",
+      "pilot_release": "2026-10",
+      "home": "~/.cache/req2sysml/pilot-0.64.0",
+      "java": "java",
+      "javac": "javac",
+      "timeout_s": 120.0,
+      "jvm_args": [
+        "-Xmx2g"
+      ]
+    },
+    "output_dir": "results/runs",
+    "log_level": "INFO",
+    "llm_resolved": {
+      "provider": "claude-cli",
+      "model": "claude-haiku-5-5",
+      "temperature": 0.0,
+      "max_tokens": 16000
+    }
+  },
+  "stage": "done",
+  "stage_history": [
+    {
+      "stage": "ingest",
+      "started": 1797959002.5759382,
+      "elapsed_s": 0.0,
+      "blocks": 7
+    },
+    {
+      "stage": "extract",
+      "started": 1797959002.5764267,
+      "elapsed_s": 27.846,
+      "requirements": 13
+    },
+    {
+      "stage": "classify",
+      "started": 1797959030.422267,
+      "elapsed_s": 9.467,
+      "separate_pass": true
+    },
+    {
+      "stage": "architect",
+      "started": 1797959039.8897548,
+      "elapsed_s": 57.284,
+      "components": 11
+    },
+    {
+      "stage": "generate",
+      "started": 1797959097.1743035,
+      "elapsed_s": 14.861,
+      "lines": 276
+    },
+    {
+      "stage": "validate",
+      "started": 1797959112.035187,
+      "elapsed_s": 0.446,
+      "valid": false,
+      "errors": 1
+    },
+    {
+      "stage": "repair",
+      "started": 1797959112.4815524,
+      "elapsed_s": 16.699,
+      "repairs": 1,
+      "stop_reason": "valid"
+    },
+    {
+      "stage": "trace",
+      "started": 1797959129.1813138,
+      "elapsed_s": 0.001,
+      "satisfaction": 1.0,
+      "verification": 1.0
+    },
+    {
+      "stage": "report",
+      "started": 1797959129.183115,
+      "elapsed_s": 0.0
+    }
+  ],
+  "document": {
+    "path": "benchmarks/datasets/ertms_excerpt/requirements.txt",
+    "name": "requirements.txt",
+    "format": "text",
+    "text": "ERTMS/ETCS FUNCTIONAL REQUIREMENTS SPECIFICATION (FRS) - EXCERPT\n\nSource: ERA/ERTMS/003204, ERTMS/ETCS Functional Requirements Specification FRS, version 5.00,\n2007-06-21, as included in the PURE dataset (Ferrari, Spagnolo and Gnesi, 2017; Zenodo record\n1414117, CC BY 4.0). Excerpt prepared for the Req2SysML benchmark: only the requirements listed\nbelow were selected; requirement text is verbatim, the trailing priority marker \"M\" (mandatory) of\nthe source is shown as \"[M]\". Section titles are paraphrased.\n\nETCS (European Train Control System) consists of trackside equipment, including the Radio Block\nCentre (RBC), and on-board (trainborne) equipment with the Driver Machine Interface (DMI).\n\nTRAIN INTEGRITY\n\n4.9.5.1 The ETCS on-board shall be capable of sending to the trackside train integrity information detected by a system outside ETCS [M]\n4.9.5.4 The driver shall be able to confirm the train integrity to the RBC manually. The confirmation requires the train to be stationary. [M]\n\nTRAIN DATA\n\n4.9.9.1 The on board shall be capable of sending train data to the trackside after confirmation by the driver, or when entering the RBC area [M]\n\nCO-OPERATIVE REVOCATION OF MOVEMENT AUTHORITY\n\n4.9.10.1 It shall be possible to revoke a Movement Authority that has already been issued to a train in a co-operative way between RBC and train. [M]\n4.9.10.2 The co-operative revocation of the MA shall be possible to a new target location, proposed from RBC. [M]\n4.9.10.3 The new target location shall be checked for acceptance by the on board. [M]\n4.9.10.4 If a train cannot stop at the proposed new target location it shall reject the request and keep the old target location. [M]\n\nRBC/RBC HANDOVER\n\n4.9.12.1 The train shall be able to automatically pass from one RBC area to another without driver intervention. [M]\n4.9.12.2 If the train is equipped with two operational radios there shall be no performance penalty as a result of a transition from one RBC to another (train spacing and train speed). [M]\n4.9.12.3 If the train is equipped with only one operational radio, passing from one RBC to another shall still be possible but might result in a performance penalty. [M]\n\nFAILURES OF TRAINBORNE EQUIPMENT\n\n5.2.1.1 If there are failures of the trainborne equipment which compromise the safety of train supervision, the ETCS trainborne equipment shall immediately command the brake and bring the train to a stop. [M]\n5.2.1.2a The occurrence of a failure shall be displayed on the DMI. [M]\n5.2.1.2c In ETCS with RBC this restriction on performance shall, if possible be transmitted to the RBC. [M]\n",
+    "blocks": [
+      {
+        "text": "Source: ERA/ERTMS/003204, ERTMS/ETCS Functional Requirements Specification FRS, version 5.00, 2007-06-21, as included in the PURE dataset (Ferrari, Spagnolo and Gnesi, 2017; Zenodo record 1414117, CC BY 4.0). Excerpt prepared for the Req2SysML benchmark: only the requirements listed below were selected; requirement text is verbatim, the trailing priority marker \"M\" (mandatory) of the source is shown as \"[M]\". Section titles are paraphrased.",
+        "location": {
+          "document": "requirements.txt",
+          "page": null,
+          "section": "Ertms/Etcs Functional Requirements Specification (Frs) - Excerpt",
+          "line_start": 3,
+          "line_end": 7
+        },
+        "candidate_id": null
+      },
+      {
+        "text": "ETCS (European Train Control System) consists of trackside equipment, including the Radio Block Centre (RBC), and on-board (trainborne) equipment with the Driver Machine Interface (DMI).",
+        "location": {
+          "document": "requirements.txt",
+          "page": null,
+          "section": "Ertms/Etcs Functional Requirements Specification (Frs) - Excerpt",
+          "line_start": 9,
+          "line_end": 10
+        },
+        "candidate_id": null
+      },
+      {
+        "text": "4.9.5.1 The ETCS on-board shall be capable of sending to the trackside train integrity information detected by a system outside ETCS [M] 4.9.5.4 The driver shall be able to confirm the train integrity to the RBC manually. The confirmation requires the train to be stationary. [M]",
+        "location": {
+          "document": "requirements.txt",
+          "page": null,
+          "section": "Train Integrity",
+          "line_start": 14,
+          "line_end": 15
+        },
+        "candidate_id": null
+      },
+      {
+        "text": "4.9.9.1 The on board shall be capable of sending train data to the trackside after confirmation by the driver, or when entering the RBC area [M]",
+        "location": {
+          "document": "requirements.txt",
+          "page": null,
+          "section": "Train Data",
+          "line_start": 19,
+          "line_end": 19
+        },
+        "candidate_id": null
+      },
+      {
+        "text": "4.9.10.1 It shall be possible to revoke a Movement Authority that has already been issued to a train in a co-operative way between RBC and train. [M] 4.9.10.2 The co-operative revocation of the MA shall be possible to a new target location, proposed from RBC. [M] 4.9.10.3 The new target location shall be checked for acceptance by the on board. [M] 4.9.10.4 If a train cannot stop at the proposed new target location it shall reject the request and keep the old target location. [M]",
+        "location": {
+          "document": "requirements.txt",
+          "page": null,
+          "section": "Co-Operative Revocation Of Movement Authority",
+          "line_start": 23,
+          "line_end": 26
+        },
+        "candidate_id": null
+      },
+      {
+        "text": "4.9.12.1 The train shall be able to automatically pass from one RBC area to another without driver intervention. [M] 4.9.12.2 If the train is equipped with two operational radios there shall be no performance penalty as a result of a transition from one RBC to another (train spacing and train speed). [M] 4.9.12.3 If the train is equipped with only one operational radio, passing from one RBC to another shall still be possible but might result in a performance penalty. [M]",
+        "location": {
+          "document": "requirements.txt",
+          "page": null,
+          "section": "Rbc/Rbc Handover",
+          "line_start": 30,
+          "line_end": 32
+        },
+        "candidate_id": null
+      },
+      {
+        "text": "5.2.1.1 If there are failures of the trainborne equipment which compromise the safety of train supervision, the ETCS trainborne equipment shall immediately command the brake and bring the train to a stop. [M] 5.2.1.2a The occurrence of a failure shall be displayed on the DMI. [M] 5.2.1.2c In ETCS with RBC this restriction on performance shall, if possible be transmitted to the RBC. [M]",
+        "location": {
+          "document": "requirements.txt",
+          "page": null,
+          "section": "Failures Of Trainborne Equipment",
+          "line_start": 36,
+          "line_end": 38
+        },
+        "candidate_id": null
+      }
+    ],
+    "page_count": null,
+    "sha256": "557ad530cd56629602d9f01ae95ed4230c3c5fca2456e709970c6ba58f89da54"
+  },
+  "requirements": {
+    "document": "requirements.txt",
+    "requirements": [
+      {
+        "id": "4.9.5.1",
+        "id_from_source": true,
+        "original_text": "The ETCS on-board shall be capable of sending to the trackside train integrity information detected by a system outside ETCS",
+        "normalized_text": "The ETCS on-board shall be capable of sending train integrity information, detected by a system outside ETCS, to the trackside.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": "requirements.txt",
+          "page": null,
+          "section": "Train Integrity",
+          "line_start": 14,
+          "line_end": 15
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [
+          "'train integrity information' is not defined in the excerpt",
+          "'a system outside ETCS' is not identified",
+          "no timing, frequency or triggering condition for sending is stated"
+        ],
+        "confidence": 0.85,
+        "inferred_notes": []
+      },
+      {
+        "id": "4.9.5.4",
+        "id_from_source": true,
+        "original_text": "The driver shall be able to confirm the train integrity to the RBC manually. The confirmation requires the train to be stationary.",
+        "normalized_text": "The driver shall be able to manually confirm the train integrity to the RBC, and this confirmation shall only be possible while the train is stationary.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": "requirements.txt",
+          "page": null,
+          "section": "Train Integrity",
+          "line_start": 14,
+          "line_end": 15
+        },
+        "constraints": [],
+        "acceptance_criteria": [
+          "The confirmation requires the train to be stationary."
+        ],
+        "ambiguity": [
+          "'stationary' has no measurable threshold (speed value not given)",
+          "the means of manual confirmation (user interface element) is not specified"
+        ],
+        "confidence": 0.9,
+        "inferred_notes": [
+          "The second sentence is treated as part of the same requirement because it states a condition on the same behaviour."
+        ]
+      },
+      {
+        "id": "4.9.9.1",
+        "id_from_source": true,
+        "original_text": "The on board shall be capable of sending train data to the trackside after confirmation by the driver, or when entering the RBC area",
+        "normalized_text": "The ETCS on-board shall be capable of sending train data to the trackside after driver confirmation or when entering an RBC area.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": "requirements.txt",
+          "page": null,
+          "section": "Train Data",
+          "line_start": 19,
+          "line_end": 19
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [
+          "'train data' is not defined and its content is unspecified",
+          "'the on board' is an abbreviated actor name; 'ETCS on-board' is assumed"
+        ],
+        "confidence": 0.85,
+        "inferred_notes": []
+      },
+      {
+        "id": "4.9.10.1",
+        "id_from_source": true,
+        "original_text": "It shall be possible to revoke a Movement Authority that has already been issued to a train in a co-operative way between RBC and train.",
+        "normalized_text": "The system shall support revoking an already issued Movement Authority for a train, in a co-operative way between the RBC and the train.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": "requirements.txt",
+          "page": null,
+          "section": "Co-Operative Revocation Of Movement Authority",
+          "line_start": 23,
+          "line_end": 26
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [
+          "'in a co-operative way' is not defined",
+          "the actor performing the revocation is not explicitly stated; 'It shall be possible' does not name the system"
+        ],
+        "confidence": 0.8,
+        "inferred_notes": []
+      },
+      {
+        "id": "4.9.10.2",
+        "id_from_source": true,
+        "original_text": "The co-operative revocation of the MA shall be possible to a new target location, proposed from RBC.",
+        "normalized_text": "The co-operative revocation of the Movement Authority shall be possible to a new target location proposed by the RBC.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": "requirements.txt",
+          "page": null,
+          "section": "Co-Operative Revocation Of Movement Authority",
+          "line_start": 23,
+          "line_end": 26
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [
+          "'new target location' is not defined (no criteria for selecting or validating it)",
+          "'MA' abbreviation is used; expansion 'Movement Authority' is inferred from 4.9.10.1"
+        ],
+        "confidence": 0.85,
+        "inferred_notes": []
+      },
+      {
+        "id": "4.9.10.3",
+        "id_from_source": true,
+        "original_text": "The new target location shall be checked for acceptance by the on board.",
+        "normalized_text": "The ETCS on-board shall check the proposed new target location for acceptance.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": "requirements.txt",
+          "page": null,
+          "section": "Co-Operative Revocation Of Movement Authority",
+          "line_start": 23,
+          "line_end": 26
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [
+          "acceptance criteria for the new target location are not stated",
+          "'the on board' is an abbreviated actor name; 'ETCS on-board' is assumed"
+        ],
+        "confidence": 0.85,
+        "inferred_notes": []
+      },
+      {
+        "id": "4.9.10.4",
+        "id_from_source": true,
+        "original_text": "If a train cannot stop at the proposed new target location it shall reject the request and keep the old target location.",
+        "normalized_text": "If the train cannot stop at the proposed new target location, the train shall reject the revocation request and keep the old target location.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": "requirements.txt",
+          "page": null,
+          "section": "Co-Operative Revocation Of Movement Authority",
+          "line_start": 23,
+          "line_end": 26
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [
+          "'cannot stop at' is not defined (no criteria for determining stoppability)",
+          "the actor 'it' is assumed to be the train (on-board equipment)"
+        ],
+        "confidence": 0.85,
+        "inferred_notes": []
+      },
+      {
+        "id": "4.9.12.1",
+        "id_from_source": true,
+        "original_text": "The train shall be able to automatically pass from one RBC area to another without driver intervention.",
+        "normalized_text": "The train shall be able to automatically transition from one RBC area to another without driver intervention.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": "requirements.txt",
+          "page": null,
+          "section": "Rbc/Rbc Handover",
+          "line_start": 30,
+          "line_end": 32
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [
+          "no conditions or timing for the RBC handover are stated"
+        ],
+        "confidence": 0.9,
+        "inferred_notes": []
+      },
+      {
+        "id": "4.9.12.2",
+        "id_from_source": true,
+        "original_text": "If the train is equipped with two operational radios there shall be no performance penalty as a result of a transition from one RBC to another (train spacing and train speed).",
+        "normalized_text": "If the train is equipped with two operational radios, a transition from one RBC to another shall incur no performance penalty in train spacing or train speed.",
+        "type": "non-functional",
+        "subtype": "performance",
+        "location": {
+          "document": "requirements.txt",
+          "page": null,
+          "section": "Rbc/Rbc Handover",
+          "line_start": 30,
+          "line_end": 32
+        },
+        "constraints": [],
+        "acceptance_criteria": [
+          "There shall be no performance penalty as a result of a transition from one RBC to another (train spacing and train speed), when the train is equipped with two operational radios."
+        ],
+        "ambiguity": [
+          "'operational' radio is not defined",
+          "'performance penalty' is only partially defined via the parenthetical '(train spacing and train speed)'; no quantitative limits are given"
+        ],
+        "confidence": 0.9,
+        "inferred_notes": []
+      },
+      {
+        "id": "4.9.12.3",
+        "id_from_source": true,
+        "original_text": "If the train is equipped with only one operational radio, passing from one RBC to another shall still be possible but might result in a performance penalty.",
+        "normalized_text": "If the train is equipped with only one operational radio, a transition from one RBC to another shall still be possible, although it may result in a performance penalty.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": "requirements.txt",
+          "page": null,
+          "section": "Rbc/Rbc Handover",
+          "line_start": 30,
+          "line_end": 32
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [
+          "'might result in a performance penalty' is non-deterministic and does not state which penalty applies or how large it is",
+          "'operational' radio is not defined"
+        ],
+        "confidence": 0.85,
+        "inferred_notes": []
+      },
+      {
+        "id": "5.2.1.1",
+        "id_from_source": true,
+        "original_text": "If there are failures of the trainborne equipment which compromise the safety of train supervision, the ETCS trainborne equipment shall immediately command the brake and bring the train to a stop.",
+        "normalized_text": "If trainborne equipment failures compromise the safety of train supervision, the ETCS trainborne equipment shall immediately command the brake and bring the train to a stop.",
+        "type": "non-functional",
+        "subtype": "safety",
+        "location": {
+          "document": "requirements.txt",
+          "page": null,
+          "section": "Failures Of Trainborne Equipment",
+          "line_start": 36,
+          "line_end": 38
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [
+          "'compromise the safety of train supervision' is vague; no criteria for classifying a failure as compromising safety",
+          "'immediately' has no measurable time value",
+          "'failures' of trainborne equipment are not classified or enumerated"
+        ],
+        "confidence": 0.85,
+        "inferred_notes": [
+          "This requirement is safety-related (it prescribes an emergency reaction to failures), but it prescribes a system reaction, so it is classified as functional. Reclassify as non-functional/safety if the project's convention differs."
+        ]
+      },
+      {
+        "id": "5.2.1.2a",
+        "id_from_source": true,
+        "original_text": "The occurrence of a failure shall be displayed on the DMI.",
+        "normalized_text": "The ETCS trainborne equipment shall display the occurrence of a failure on the DMI.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": "requirements.txt",
+          "page": null,
+          "section": "Failures Of Trainborne Equipment",
+          "line_start": 36,
+          "line_end": 38
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [
+          "'a failure' is not defined and is not linked to the failure classes in 5.2.1.1",
+          "the responsible actor is not explicitly stated",
+          "no timing for the display is stated"
+        ],
+        "confidence": 0.85,
+        "inferred_notes": [
+          "The responsible actor is assumed to be the ETCS trainborne equipment, and the display target is the DMI as described in the document's context section."
+        ]
+      },
+      {
+        "id": "5.2.1.2c",
+        "id_from_source": true,
+        "original_text": "In ETCS with RBC this restriction on performance shall, if possible be transmitted to the RBC.",
+        "normalized_text": "In ETCS with RBC, the restriction on performance shall, if possible, be transmitted to the RBC.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": "requirements.txt",
+          "page": null,
+          "section": "Failures Of Trainborne Equipment",
+          "line_start": 36,
+          "line_end": 38
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [
+          "'this restriction on performance' refers to a restriction that is not defined in this excerpt",
+          "'if possible' is an undefined condition with no criteria",
+          "the actor transmitting the restriction is not explicitly stated"
+        ],
+        "confidence": 0.7,
+        "inferred_notes": [
+          "The requirement depends on the restriction defined in requirement 5.2.1.2b, which is not included in this excerpt."
+        ]
+      }
+    ],
+    "notes": [
+      "The excerpt contains no numeric quantities, so no constraints were extracted for any requirement.",
+      "Context and definition blocks (B1, B2) were excluded as non-requirements; B2 was used only to identify the DMI and RBC.",
+      "Block B3 contains two requirements (4.9.5.1 and 4.9.5.4) and block B5 contains four (4.9.10.1 to 4.9.10.4). B6 and B7 also contain multiple requirements, each listed separately with its own ID, so each was extracted separately.",
+      "All requirements carry the source priority marker [M] (mandatory). The marker was excluded from original_text because it is not part of the requirement sentence.",
+      "Requirement 5.2.1.2b is referenced by 5.2.1.2c but is absent from the excerpt, so the ID sequence 5.2.1.2a, 5.2.1.2c has a gap.",
+      "Several terms are undefined in the excerpt, including 'train integrity information', 'train data', 'co-operative way', 'new target location', 'operational radio', and 'failure'. Ambiguity flags were recorded for each affected requirement.",
+      "The source uses the abbreviations 'MA' (Movement Authority), 'RBC' (Radio Block Centre), and 'DMI' (Driver Machine Interface), and the abbreviation 'on board' for the ETCS on-board equipment."
+    ]
+  },
+  "architecture": {
+    "system_name": "EtcsOnboard",
+    "description": "EtcsOnboard is the ETCS trainborne equipment that supervises train movement in cooperation with Radio Block Centres (RBCs). It reports train integrity and train data to the trackside, co-operatively revokes Movement Authorities with proposed new target locations, transitions automatically between RBC areas (with or without dual radios), and handles trainborne equipment failures by commanding the brake, displaying the failure to the driver, and reporting performance restrictions to the RBC. Train integrity detection, driver input, the RBC, and the brake system are outside the system boundary.",
+    "boundary": [
+      "Inside: TrainIntegrityManager, TrainDataReporter, MovementAuthorityManager, RbcTransitionManager, RadioManager, FailureSupervisor, DriverInterface",
+      "Outside: ExternalTrainIntegritySystem (detects train integrity), Driver (provides confirmation and commands), Rbc (trackside Radio Block Centre), BrakeSystem (executes braking)"
+    ],
+    "components": [
+      {
+        "name": "TrainIntegrityManager",
+        "usage_name": "trainIntegrityManager",
+        "description": "Receives train integrity status detected by an external system, accepts driver manual confirmation only while the train is stationary, and forwards the confirmed integrity to the RBC.",
+        "parent": null,
+        "ports": [
+          {
+            "name": "integrityIn",
+            "port_type": "TrainIntegrityPort",
+            "direction": "in",
+            "items": [
+              "IntegrityStatus"
+            ]
+          },
+          {
+            "name": "driverConfirm",
+            "port_type": "DriverInputPort",
+            "direction": "in",
+            "items": [
+              "DriverCommand"
+            ]
+          },
+          {
+            "name": "integrityStatusOut",
+            "port_type": "TrainIntegrityPort",
+            "direction": "out",
+            "items": [
+              "IntegrityStatus"
+            ]
+          },
+          {
+            "name": "trackside",
+            "port_type": "TracksideLinkPort",
+            "direction": "out",
+            "items": [
+              "TracksideMessage"
+            ]
+          }
+        ],
+        "attributes": [
+          {
+            "name": "trainSpeed",
+            "type": "Real",
+            "value": null,
+            "unit": "km/h",
+            "source_requirement": "4.9.5.4"
+          },
+          {
+            "name": "integrityConfirmed",
+            "type": "Boolean",
+            "value": null,
+            "unit": null,
+            "source_requirement": "4.9.5.4"
+          }
+        ],
+        "multiplicity": null,
+        "external": false
+      },
+      {
+        "name": "TrainDataReporter",
+        "usage_name": "trainDataReporter",
+        "description": "Sends train data to the trackside after driver confirmation or on entry into an RBC area.",
+        "parent": null,
+        "ports": [
+          {
+            "name": "confirmIn",
+            "port_type": "TrainIntegrityPort",
+            "direction": "in",
+            "items": [
+              "IntegrityStatus"
+            ]
+          },
+          {
+            "name": "rbcAreaIn",
+            "port_type": "RbcAreaPort",
+            "direction": "in",
+            "items": [
+              "RbcAreaEvent"
+            ]
+          },
+          {
+            "name": "trackside",
+            "port_type": "TracksideLinkPort",
+            "direction": "out",
+            "items": [
+              "TracksideMessage",
+              "TrainData"
+            ]
+          }
+        ],
+        "attributes": [],
+        "multiplicity": null,
+        "external": false
+      },
+      {
+        "name": "MovementAuthorityManager",
+        "usage_name": "movementAuthorityManager",
+        "description": "Handles co-operative revocation of a Movement Authority: receives the RBC's proposed new target location, checks whether the train can stop there, and either accepts the revocation or rejects it and keeps the old target.",
+        "parent": null,
+        "ports": [
+          {
+            "name": "trackside",
+            "port_type": "TracksideLinkPort",
+            "direction": "inout",
+            "items": [
+              "TracksideMessage"
+            ]
+          }
+        ],
+        "attributes": [],
+        "multiplicity": null,
+        "external": false
+      },
+      {
+        "name": "RbcTransitionManager",
+        "usage_name": "rbcTransitionManager",
+        "description": "Performs automatic handover from one RBC area to another without driver intervention, using the available radio(s); with a single radio the transition is still performed, possibly with a performance penalty.",
+        "parent": null,
+        "ports": [
+          {
+            "name": "areaOut",
+            "port_type": "RbcAreaPort",
+            "direction": "out",
+            "items": [
+              "RbcAreaEvent"
+            ]
+          },
+          {
+            "name": "radioLink",
+            "port_type": "RadioLinkPort",
+            "direction": "inout",
+            "items": [
+              "RadioMessage"
+            ]
+          }
+        ],
+        "attributes": [],
+        "multiplicity": null,
+        "external": false
+      },
+      {
+        "name": "RadioManager",
+        "usage_name": "radioManager",
+        "description": "Manages the trainborne radio(s), routes application messages between onboard functions and the RBC, and supports simultaneous connections when two operational radios are fitted.",
+        "parent": null,
+        "ports": [
+          {
+            "name": "onboardBus",
+            "port_type": "TracksideLinkPort",
+            "direction": "inout",
+            "items": [
+              "TracksideMessage"
+            ]
+          },
+          {
+            "name": "rbcLink",
+            "port_type": "TracksideLinkPort",
+            "direction": "inout",
+            "items": [
+              "TracksideMessage"
+            ]
+          },
+          {
+            "name": "rbcTransitionCtl",
+            "port_type": "RadioLinkPort",
+            "direction": "inout",
+            "items": [
+              "RadioMessage"
+            ]
+          }
+        ],
+        "attributes": [
+          {
+            "name": "radioCount",
+            "type": "Integer",
+            "value": null,
+            "unit": null,
+            "source_requirement": "4.9.12.2"
+          }
+        ],
+        "multiplicity": null,
+        "external": false
+      },
+      {
+        "name": "FailureSupervisor",
+        "usage_name": "failureSupervisor",
+        "description": "Detects trainborne equipment failures that compromise train supervision safety, immediately commands the brake, signals the failure to the DMI, and reports the resulting performance restriction to the RBC if possible.",
+        "parent": null,
+        "ports": [
+          {
+            "name": "trackside",
+            "port_type": "TracksideLinkPort",
+            "direction": "out",
+            "items": [
+              "TracksideMessage"
+            ]
+          },
+          {
+            "name": "brakeCmd",
+            "port_type": "BrakeCommandPort",
+            "direction": "out",
+            "items": [
+              "BrakeCommand"
+            ]
+          },
+          {
+            "name": "dmiOut",
+            "port_type": "DisplayPort",
+            "direction": "out",
+            "items": [
+              "FailureIndication"
+            ]
+          }
+        ],
+        "attributes": [],
+        "multiplicity": null,
+        "external": false
+      },
+      {
+        "name": "DriverInterface",
+        "usage_name": "driverInterface",
+        "description": "Driver Machine Interface (DMI) that presents failure occurrences to the driver and carries the driver's manual integrity confirmation to the onboard logic.",
+        "parent": null,
+        "ports": [
+          {
+            "name": "driverIn",
+            "port_type": "DriverInputPort",
+            "direction": "in",
+            "items": [
+              "DriverCommand"
+            ]
+          },
+          {
+            "name": "confirmOut",
+            "port_type": "DriverInputPort",
+            "direction": "out",
+            "items": [
+              "DriverCommand"
+            ]
+          },
+          {
+            "name": "failureIn",
+            "port_type": "DisplayPort",
+            "direction": "in",
+            "items": [
+              "FailureIndication"
+            ]
+          }
+        ],
+        "attributes": [],
+        "multiplicity": null,
+        "external": false
+      },
+      {
+        "name": "ExternalTrainIntegritySystem",
+        "usage_name": "externalTrainIntegritySystem",
+        "description": "System outside ETCS that detects train integrity.",
+        "parent": null,
+        "ports": [
+          {
+            "name": "integrityOut",
+            "port_type": "TrainIntegrityPort",
+            "direction": "out",
+            "items": [
+              "IntegrityStatus"
+            ]
+          }
+        ],
+        "attributes": [],
+        "multiplicity": null,
+        "external": true
+      },
+      {
+        "name": "Driver",
+        "usage_name": "driver",
+        "description": "Train driver who confirms train integrity and issues commands via the DMI.",
+        "parent": null,
+        "ports": [
+          {
+            "name": "driverCmd",
+            "port_type": "DriverInputPort",
+            "direction": "out",
+            "items": [
+              "DriverCommand"
+            ]
+          }
+        ],
+        "attributes": [],
+        "multiplicity": null,
+        "external": true
+      },
+      {
+        "name": "Rbc",
+        "usage_name": "rbc",
+        "description": "Trackside Radio Block Centre that issues Movement Authorities and receives train data and integrity status.",
+        "parent": null,
+        "ports": [
+          {
+            "name": "tracksideLink",
+            "port_type": "TracksideLinkPort",
+            "direction": "inout",
+            "items": [
+              "TracksideMessage"
+            ]
+          }
+        ],
+        "attributes": [],
+        "multiplicity": null,
+        "external": true
+      },
+      {
+        "name": "BrakeSystem",
+        "usage_name": "brakeSystem",
+        "description": "Train brake system that executes brake commands from ETCS.",
+        "parent": null,
+        "ports": [
+          {
+            "name": "brakeIn",
+            "port_type": "BrakeCommandPort",
+            "direction": "in",
+            "items": [
+              "BrakeCommand"
+            ]
+          }
+        ],
+        "attributes": [],
+        "multiplicity": null,
+        "external": true
+      }
+    ],
+    "port_types": [
+      "TrainIntegrityPort",
+      "DriverInputPort",
+      "DisplayPort",
+      "TracksideLinkPort",
+      "RadioLinkPort",
+      "RbcAreaPort",
+      "BrakeCommandPort"
+    ],
+    "interfaces": [],
+    "connections": [
+      {
+        "name": "integrityFeed",
+        "source": "externalTrainIntegritySystem.integrityOut",
+        "target": "trainIntegrityManager.integrityIn",
+        "interface": null,
+        "description": "Train integrity status detected outside ETCS is delivered to the onboard integrity function."
+      },
+      {
+        "name": "driverEntry",
+        "source": "driver.driverCmd",
+        "target": "driverInterface.driverIn",
+        "interface": null,
+        "description": "Driver issues the integrity confirmation through the DMI."
+      },
+      {
+        "name": "driverConfirmation",
+        "source": "driverInterface.confirmOut",
+        "target": "trainIntegrityManager.driverConfirm",
+        "interface": null,
+        "description": "Manual integrity confirmation forwarded to the integrity manager for stationary check and processing."
+      },
+      {
+        "name": "integrityToData",
+        "source": "trainIntegrityManager.integrityStatusOut",
+        "target": "trainDataReporter.confirmIn",
+        "interface": null,
+        "description": "Confirmed integrity triggers the train data report."
+      },
+      {
+        "name": "rbcAreaEvent",
+        "source": "rbcTransitionManager.areaOut",
+        "target": "trainDataReporter.rbcAreaIn",
+        "interface": null,
+        "description": "Entry into an RBC area triggers the train data report."
+      },
+      {
+        "name": "integrityUplink",
+        "source": "trainIntegrityManager.trackside",
+        "target": "radioManager.onboardBus",
+        "interface": null,
+        "description": "Integrity status message to the RBC via the radio manager."
+      },
+      {
+        "name": "dataUplink",
+        "source": "trainDataReporter.trackside",
+        "target": "radioManager.onboardBus",
+        "interface": null,
+        "description": "Train data message to the RBC via the radio manager."
+      },
+      {
+        "name": "maUplink",
+        "source": "movementAuthorityManager.trackside",
+        "target": "radioManager.onboardBus",
+        "interface": null,
+        "description": "Movement Authority revocation exchange (proposal, acceptance or rejection) with the RBC via the radio manager."
+      },
+      {
+        "name": "failureUplink",
+        "source": "failureSupervisor.trackside",
+        "target": "radioManager.onboardBus",
+        "interface": null,
+        "description": "Performance restriction report to the RBC, if possible."
+      },
+      {
+        "name": "transitionControl",
+        "source": "rbcTransitionManager.radioLink",
+        "target": "radioManager.rbcTransitionCtl",
+        "interface": null,
+        "description": "Radio control for RBC handover, using one or two radios as available."
+      },
+      {
+        "name": "rbcLink",
+        "source": "radioManager.rbcLink",
+        "target": "rbc.tracksideLink",
+        "interface": null,
+        "description": "Radio link between the train and the RBC."
+      },
+      {
+        "name": "brakeCommand",
+        "source": "failureSupervisor.brakeCmd",
+        "target": "brakeSystem.brakeIn",
+        "interface": null,
+        "description": "Immediate brake command on failure compromising train supervision safety."
+      },
+      {
+        "name": "failureDisplay",
+        "source": "failureSupervisor.dmiOut",
+        "target": "driverInterface.failureIn",
+        "interface": null,
+        "description": "Failure occurrence shown on the DMI."
+      }
+    ],
+    "allocations": [
+      {
+        "requirement_id": "4.9.5.1",
+        "components": [
+          "trainIntegrityManager"
+        ],
+        "rationale": "Integrity status from the external detection system is handled and sent to the trackside by the integrity manager."
+      },
+      {
+        "requirement_id": "4.9.5.4",
+        "components": [
+          "trainIntegrityManager"
+        ],
+        "rationale": "Driver confirmation logic, including the stationary-only check, belongs to the integrity manager; the DMI only relays the input."
+      },
+      {
+        "requirement_id": "4.9.9.1",
+        "components": [
+          "trainDataReporter"
+        ],
+        "rationale": "Train data reporting is triggered by driver confirmation or RBC area entry, both handled by this component."
+      },
+      {
+        "requirement_id": "4.9.10.1",
+        "components": [
+          "movementAuthorityManager"
+        ],
+        "rationale": "Co-operative Movement Authority revocation is managed by the MA manager."
+      },
+      {
+        "requirement_id": "4.9.10.2",
+        "components": [
+          "movementAuthorityManager"
+        ],
+        "rationale": "Revocation to a new target location proposed by the RBC is handled by the MA manager."
+      },
+      {
+        "requirement_id": "4.9.10.3",
+        "components": [
+          "movementAuthorityManager"
+        ],
+        "rationale": "Acceptance check of the proposed target location is part of the MA manager's revocation logic."
+      },
+      {
+        "requirement_id": "4.9.10.4",
+        "components": [
+          "movementAuthorityManager"
+        ],
+        "rationale": "Rejection of the revocation and retention of the old target is decided by the MA manager."
+      },
+      {
+        "requirement_id": "4.9.12.1",
+        "components": [
+          "rbcTransitionManager"
+        ],
+        "rationale": "Automatic RBC-to-RBC transition is performed by the transition manager."
+      },
+      {
+        "requirement_id": "4.9.12.2",
+        "components": [
+          "radioManager"
+        ],
+        "rationale": "Dual-radio operation without performance penalty depends on the radio manager's use of two operational radios."
+      },
+      {
+        "requirement_id": "4.9.12.3",
+        "components": [
+          "rbcTransitionManager"
+        ],
+        "rationale": "The transition must still be possible with one radio; the transition manager performs it using the single available radio."
+      },
+      {
+        "requirement_id": "5.2.1.1",
+        "components": [
+          "failureSupervisor"
+        ],
+        "rationale": "The failure supervisor detects safety-relevant equipment failures and commands the brake immediately."
+      },
+      {
+        "requirement_id": "5.2.1.2a",
+        "components": [
+          "driverInterface"
+        ],
+        "rationale": "The DMI displays failure occurrences to the driver."
+      },
+      {
+        "requirement_id": "5.2.1.2c",
+        "components": [
+          "failureSupervisor"
+        ],
+        "rationale": "The failure supervisor owns the performance restriction and reports it to the RBC if possible."
+      }
+    ],
+    "verifications": [
+      {
+        "name": "integrityReportingTest",
+        "requirement_ids": [
+          "4.9.5.1"
+        ],
+        "method": "test",
+        "description": "Inject integrity status from the external system and verify it is transmitted to the RBC."
+      },
+      {
+        "name": "driverConfirmationStationaryTest",
+        "requirement_ids": [
+          "4.9.5.4"
+        ],
+        "method": "test",
+        "description": "Verify driver integrity confirmation is accepted only at zero speed and rejected when the train is moving."
+      },
+      {
+        "name": "trainDataTriggerTest",
+        "requirement_ids": [
+          "4.9.9.1"
+        ],
+        "method": "test",
+        "description": "Verify train data is sent after driver confirmation and on entry into an RBC area."
+      },
+      {
+        "name": "maRevocationCooperativeTest",
+        "requirement_ids": [
+          "4.9.10.1",
+          "4.9.10.2"
+        ],
+        "method": "test",
+        "description": "Verify a Movement Authority can be revoked cooperatively with a new target location proposed by the RBC."
+      },
+      {
+        "name": "maRevocationAcceptanceTest",
+        "requirement_ids": [
+          "4.9.10.3",
+          "4.9.10.4"
+        ],
+        "method": "test",
+        "description": "Verify the proposed target is checked for stoppability, that an unstoppable target is rejected, and that the old target is retained."
+      },
+      {
+        "name": "rbcTransitionTest",
+        "requirement_ids": [
+          "4.9.12.1",
+          "4.9.12.3"
+        ],
+        "method": "test",
+        "description": "Verify automatic RBC transition without driver intervention with one radio, including the performance-penalty case."
+      },
+      {
+        "name": "dualRadioTransitionAnalysis",
+        "requirement_ids": [
+          "4.9.12.2"
+        ],
+        "method": "analysis",
+        "description": "Analyse timing and speed/spacing profiles for RBC transition with two operational radios to show no performance penalty."
+      },
+      {
+        "name": "failureBrakeTest",
+        "requirement_ids": [
+          "5.2.1.1"
+        ],
+        "method": "test",
+        "description": "Inject a safety-relevant equipment failure and verify the brake is commanded immediately and the train stops."
+      },
+      {
+        "name": "failureDisplayInspection",
+        "requirement_ids": [
+          "5.2.1.2a"
+        ],
+        "method": "inspection",
+        "description": "Inspect the DMI to confirm a failure occurrence is displayed."
+      },
+      {
+        "name": "restrictionReportingTest",
+        "requirement_ids": [
+          "5.2.1.2c"
+        ],
+        "method": "test",
+        "description": "Verify the performance restriction is transmitted to the RBC when possible."
+      }
+    ],
+    "assumptions": [
+      "The integrity detection system, driver, RBC and brake system are external actors; their internal behaviour is not part of the architecture.",
+      "Movement Authority revocation acceptance (4.9.10.3) uses train speed, position and braking data that are assumed to be available from other ETCS onboard functions not modelled here.",
+      "The stationary check in 4.9.5.4 uses a speed value supplied to TrainIntegrityManager; the source of that speed is not specified.",
+      "Train integrity is confirmed by the driver through the DMI; the DMI relays input but does not own the confirmation logic.",
+      "Failure detection of trainborne equipment is internal to FailureSupervisor; no separate diagnostic component is assumed.",
+      "All trackside-bound messages share a single onboard bus provided by RadioManager, which is a modelling simplification.",
+      "The radio count is a configuration attribute of RadioManager; single-radio operation is a degraded mode of the same components.",
+      "Performance restriction reporting (5.2.1.2c) is 'if possible', so it is modelled as best-effort uplink without a separate acknowledgement path.",
+      "Only the messages named in the requirements are modelled; detailed message content and encoding are not specified."
+    ]
+  },
+  "current_model": "package EtcsOnboardModel {\n    private import ScalarValues::*;\n    private import ISQ::*;\n    private import SI::*;\n\n    // ---------------- Items ----------------\n    item def IntegrityStatus;\n    item def DriverCommand;\n    item def TracksideMessage;\n    item def TrainData;\n    item def RbcAreaEvent;\n    item def RadioMessage;\n    item def BrakeCommand;\n    item def FailureIndication;\n\n    // ---------------- Port definitions ----------------\n    port def TrainIntegrityPort {\n        out item integrity : IntegrityStatus;\n    }\n    port def DriverInputPort {\n        out item command : DriverCommand;\n    }\n    port def DisplayPort {\n        out item indication : FailureIndication;\n    }\n    port def TracksideLinkPort {\n        inout item trackMessage : TracksideMessage;\n    }\n    port def RadioLinkPort {\n        inout item radioMsg : RadioMessage;\n    }\n    port def RbcAreaPort {\n        out item areaEvent : RbcAreaEvent;\n    }\n    port def BrakeCommandPort {\n        out item brake : BrakeCommand;\n    }\n\n    // ---------------- Component part definitions ----------------\n    part def TrainIntegrityManager {\n        port integrityIn : TrainIntegrityPort;\n        port driverConfirm : DriverInputPort;\n        port integrityStatusOut : TrainIntegrityPort;\n        port trackside : TracksideLinkPort;\n\n        attribute trainSpeed : SpeedValue = 0 [km/h];\n        attribute integrityConfirmed : Boolean;\n    }\n\n    part def TrainDataReporter {\n        port confirmIn : TrainIntegrityPort;\n        port rbcAreaIn : RbcAreaPort;\n        port trackside : TracksideLinkPort;\n    }\n\n    part def MovementAuthorityManager {\n        port trackside : TracksideLinkPort;\n    }\n\n    part def RbcTransitionManager {\n        port areaOut : RbcAreaPort;\n        port radioLink : RadioLinkPort;\n    }\n\n    part def RadioManager {\n        attribute radioCount : Integer;\n        port onboardBus : TracksideLinkPort;\n        port rbcLink : TracksideLinkPort;\n        port rbcTransitionCtl : RadioLinkPort;\n    }\n\n    part def FailureSupervisor {\n        port trackside : TracksideLinkPort;\n        port brakeCmd : BrakeCommandPort;\n        port dmiOut : DisplayPort;\n    }\n\n    part def DriverInterface {\n        port driverIn : DriverInputPort;\n        port confirmOut : DriverInputPort;\n        port failureIn : DisplayPort;\n    }\n\n    // ---------------- External part definitions ----------------\n    part def ExternalTrainIntegritySystem {\n        port integrityOut : TrainIntegrityPort;\n    }\n\n    part def Driver {\n        port driverCmd : DriverInputPort;\n    }\n\n    part def Rbc {\n        port tracksideLink : TracksideLinkPort;\n    }\n\n    part def BrakeSystem {\n        port brakeIn : BrakeCommandPort;\n    }\n\n    // ---------------- System ----------------\n    part def EtcsOnboard {\n        part trainIntegrityManager : TrainIntegrityManager;\n        part trainDataReporter : TrainDataReporter;\n        part movementAuthorityManager : MovementAuthorityManager;\n        part rbcTransitionManager : RbcTransitionManager;\n        part radioManager : RadioManager;\n        part failureSupervisor : FailureSupervisor;\n        part driverInterface : DriverInterface;\n\n        connect externalTrainIntegritySystem.integrityOut to trainIntegrityManager.integrityIn;\n        connect driverInterface.confirmOut to trainIntegrityManager.driverConfirm;\n        connect trainIntegrityManager.integrityStatusOut to trainDataReporter.confirmIn;\n        connect rbcTransitionManager.areaOut to trainDataReporter.rbcAreaIn;\n        connect trainIntegrityManager.trackside to radioManager.onboardBus;\n        connect trainDataReporter.trackside to radioManager.onboardBus;\n        connect movementAuthorityManager.trackside to radioManager.onboardBus;\n        connect failureSupervisor.trackside to radioManager.onboardBus;\n        connect rbcTransitionManager.radioLink to radioManager.rbcTransitionCtl;\n        connect radioManager.rbcLink to rbc.tracksideLink;\n        connect failureSupervisor.brakeCmd to brakeSystem.brakeIn;\n        connect failureSupervisor.dmiOut to driverInterface.failureIn;\n    }\n\n    // ---------------- Top-level usages ----------------\n    part etcsOnboard : EtcsOnboard;\n    part driver : Driver;\n    part rbc : Rbc;\n    part brakeSystem : BrakeSystem;\n    part externalTrainIntegritySystem : ExternalTrainIntegritySystem;\n\n    // ---------------- Requirements ----------------\n    requirement <'4.9.5.1'> integrityReporting {\n        doc /* The ETCS on-board shall be capable of sending to the trackside train integrity information detected by a system outside ETCS */\n    }\n\n    requirement <'4.9.5.4'> driverIntegrityConfirmation {\n        doc /* The driver shall be able to confirm the train integrity to the RBC manually. The confirmation requires the train to be stationary. */\n        subject trainIntegrityManager : TrainIntegrityManager;\n        attribute maxConfirmSpeed : SpeedValue = 0 [km/h];\n        require constraint { trainIntegrityManager.trainSpeed <= maxConfirmSpeed }\n    }\n\n    requirement <'4.9.9.1'> trainDataReporting {\n        doc /* The on board shall be capable of sending train data to the trackside after confirmation by the driver, or when entering the RBC area */\n    }\n\n    requirement <'4.9.10.1'> maRevocationCooperative {\n        doc /* It shall be possible to revoke a Movement Authority that has already been issued to a train in a co-operative way between RBC and train. */\n    }\n\n    requirement <'4.9.10.2'> maRevocationNewTarget {\n        doc /* The co-operative revocation of the MA shall be possible to a new target location, proposed from RBC. */\n    }\n\n    requirement <'4.9.10.3'> newTargetAcceptanceCheck {\n        doc /* The new target location shall be checked for acceptance by the on board. */\n    }\n\n    requirement <'4.9.10.4'> maRevocationRejection {\n        doc /* If a train cannot stop at the proposed new target location it shall reject the request and keep the old target location. */\n    }\n\n    requirement <'4.9.12.1'> automaticRbcTransition {\n        doc /* The train shall be able to automatically pass from one RBC area to another without driver intervention. */\n    }\n\n    requirement <'4.9.12.2'> dualRadioNoPenalty {\n        doc /* If the train is equipped with two operational radios there shall be no performance penalty as a result of a transition from one RBC to another (train spacing and train speed). */\n    }\n\n    requirement <'4.9.12.3'> singleRadioTransition {\n        doc /* If the train is equipped with only one operational radio, passing from one RBC to another shall still be possible but might result in a performance penalty. */\n    }\n\n    requirement <'5.2.1.1'> failureImmediateBrake {\n        doc /* If there are failures of the trainborne equipment which compromise the safety of train supervision, the ETCS trainborne equipment shall immediately command the brake and bring the train to a stop. */\n    }\n\n    requirement <'5.2.1.2a'> failureDisplay {\n        doc /* The occurrence of a failure shall be displayed on the DMI. */\n    }\n\n    requirement <'5.2.1.2c'> restrictionReporting {\n        doc /* In ETCS with RBC this restriction on performance shall, if possible be transmitted to the RBC. */\n    }\n\n    // ---------------- Satisfaction ----------------\n    satisfy integrityReporting by etcsOnboard.trainIntegrityManager;\n    satisfy driverIntegrityConfirmation by etcsOnboard.trainIntegrityManager;\n    satisfy trainDataReporting by etcsOnboard.trainDataReporter;\n    satisfy maRevocationCooperative by etcsOnboard.movementAuthorityManager;\n    satisfy maRevocationNewTarget by etcsOnboard.movementAuthorityManager;\n    satisfy newTargetAcceptanceCheck by etcsOnboard.movementAuthorityManager;\n    satisfy maRevocationRejection by etcsOnboard.movementAuthorityManager;\n    satisfy automaticRbcTransition by etcsOnboard.rbcTransitionManager;\n    satisfy dualRadioNoPenalty by etcsOnboard.radioManager;\n    satisfy singleRadioTransition by etcsOnboard.rbcTransitionManager;\n    satisfy failureImmediateBrake by etcsOnboard.failureSupervisor;\n    satisfy failureDisplay by etcsOnboard.driverInterface;\n    satisfy restrictionReporting by etcsOnboard.failureSupervisor;\n\n    // ---------------- Verification ----------------\n    verification integrityReportingTest {\n        subject testSubject : EtcsOnboard;\n        objective {\n            verify integrityReporting;\n        }\n    }\n\n    verification driverConfirmationStationaryTest {\n        subject testSubject : EtcsOnboard;\n        objective {\n            verify driverIntegrityConfirmation;\n        }\n    }\n\n    verification trainDataTriggerTest {\n        subject testSubject : EtcsOnboard;\n        objective {\n            verify trainDataReporting;\n        }\n    }\n\n    verification maRevocationCooperativeTest {\n        subject testSubject : EtcsOnboard;\n        objective {\n            verify maRevocationCooperative;\n            verify maRevocationNewTarget;\n        }\n    }\n\n    verification maRevocationAcceptanceTest {\n        subject testSubject : EtcsOnboard;\n        objective {\n            verify newTargetAcceptanceCheck;\n            verify maRevocationRejection;\n        }\n    }\n\n    verification rbcTransitionTest {\n        subject testSubject : EtcsOnboard;\n        objective {\n            verify automaticRbcTransition;\n            verify singleRadioTransition;\n        }\n    }\n\n    verification dualRadioTransitionAnalysis {\n        subject testSubject : EtcsOnboard;\n        objective {\n            verify dualRadioNoPenalty;\n        }\n    }\n\n    verification failureBrakeTest {\n        subject testSubject : EtcsOnboard;\n        objective {\n            verify failureImmediateBrake;\n        }\n    }\n\n    verification failureDisplayInspection {\n        subject testSubject : EtcsOnboard;\n        objective {\n            verify failureDisplay;\n        }\n    }\n\n    verification restrictionReportingTest {\n        subject testSubject : EtcsOnboard;\n        objective {\n            verify restrictionReporting;\n        }\n    }\n}\n",
+  "model_versions": [
+    "results/runs/haiku-5.5/ertms_excerpt/rep1/agentic/models/model_v0.sysml",
+    "results/runs/haiku-5.5/ertms_excerpt/rep1/agentic/models/model_v1.sysml"
+  ],
+  "validation": {
+    "validator": "sysml-v2-pilot-implementation",
+    "validator_version": "0.64.0",
+    "valid": true,
+    "syntax_ok": true,
+    "diagnostics": [],
+    "model": {
+      "elements": [
+        {
+          "kind": "Package",
+          "name": "EtcsOnboardModel",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel",
+          "owner": null,
+          "types": [],
+          "line": 1
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "IntegrityStatus",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::IntegrityStatus",
+          "owner": "EtcsOnboardModel",
+          "types": [],
+          "line": 7
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "DriverCommand",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::DriverCommand",
+          "owner": "EtcsOnboardModel",
+          "types": [],
+          "line": 8
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "TracksideMessage",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::TracksideMessage",
+          "owner": "EtcsOnboardModel",
+          "types": [],
+          "line": 9
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "TrainData",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::TrainData",
+          "owner": "EtcsOnboardModel",
+          "types": [],
+          "line": 10
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "RbcAreaEvent",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::RbcAreaEvent",
+          "owner": "EtcsOnboardModel",
+          "types": [],
+          "line": 11
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "RadioMessage",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::RadioMessage",
+          "owner": "EtcsOnboardModel",
+          "types": [],
+          "line": 12
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "BrakeCommand",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::BrakeCommand",
+          "owner": "EtcsOnboardModel",
+          "types": [],
+          "line": 13
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "FailureIndication",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::FailureIndication",
+          "owner": "EtcsOnboardModel",
+          "types": [],
+          "line": 14
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "TrainIntegrityPort",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::TrainIntegrityPort",
+          "owner": "EtcsOnboardModel",
+          "types": [],
+          "line": 17
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "integrity",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::TrainIntegrityPort::integrity",
+          "owner": "EtcsOnboardModel::TrainIntegrityPort",
+          "types": [
+            "EtcsOnboardModel::IntegrityStatus"
+          ],
+          "line": 18
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "DriverInputPort",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::DriverInputPort",
+          "owner": "EtcsOnboardModel",
+          "types": [],
+          "line": 20
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "command",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::DriverInputPort::command",
+          "owner": "EtcsOnboardModel::DriverInputPort",
+          "types": [
+            "EtcsOnboardModel::DriverCommand"
+          ],
+          "line": 21
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "DisplayPort",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::DisplayPort",
+          "owner": "EtcsOnboardModel",
+          "types": [],
+          "line": 23
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "indication",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::DisplayPort::indication",
+          "owner": "EtcsOnboardModel::DisplayPort",
+          "types": [
+            "EtcsOnboardModel::FailureIndication"
+          ],
+          "line": 24
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "TracksideLinkPort",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::TracksideLinkPort",
+          "owner": "EtcsOnboardModel",
+          "types": [],
+          "line": 26
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "trackMessage",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::TracksideLinkPort::trackMessage",
+          "owner": "EtcsOnboardModel::TracksideLinkPort",
+          "types": [
+            "EtcsOnboardModel::TracksideMessage"
+          ],
+          "line": 27
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "RadioLinkPort",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::RadioLinkPort",
+          "owner": "EtcsOnboardModel",
+          "types": [],
+          "line": 29
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "radioMsg",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::RadioLinkPort::radioMsg",
+          "owner": "EtcsOnboardModel::RadioLinkPort",
+          "types": [
+            "EtcsOnboardModel::RadioMessage"
+          ],
+          "line": 30
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "RbcAreaPort",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::RbcAreaPort",
+          "owner": "EtcsOnboardModel",
+          "types": [],
+          "line": 32
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "areaEvent",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::RbcAreaPort::areaEvent",
+          "owner": "EtcsOnboardModel::RbcAreaPort",
+          "types": [
+            "EtcsOnboardModel::RbcAreaEvent"
+          ],
+          "line": 33
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "BrakeCommandPort",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::BrakeCommandPort",
+          "owner": "EtcsOnboardModel",
+          "types": [],
+          "line": 35
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "brake",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::BrakeCommandPort::brake",
+          "owner": "EtcsOnboardModel::BrakeCommandPort",
+          "types": [
+            "EtcsOnboardModel::BrakeCommand"
+          ],
+          "line": 36
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "TrainIntegrityManager",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::TrainIntegrityManager",
+          "owner": "EtcsOnboardModel",
+          "types": [],
+          "line": 40
+        },
+        {
+          "kind": "PortUsage",
+          "name": "integrityIn",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::TrainIntegrityManager::integrityIn",
+          "owner": "EtcsOnboardModel::TrainIntegrityManager",
+          "types": [
+            "EtcsOnboardModel::TrainIntegrityPort"
+          ],
+          "line": 41
+        },
+        {
+          "kind": "PortUsage",
+          "name": "driverConfirm",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::TrainIntegrityManager::driverConfirm",
+          "owner": "EtcsOnboardModel::TrainIntegrityManager",
+          "types": [
+            "EtcsOnboardModel::DriverInputPort"
+          ],
+          "line": 42
+        },
+        {
+          "kind": "PortUsage",
+          "name": "integrityStatusOut",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::TrainIntegrityManager::integrityStatusOut",
+          "owner": "EtcsOnboardModel::TrainIntegrityManager",
+          "types": [
+            "EtcsOnboardModel::TrainIntegrityPort"
+          ],
+          "line": 43
+        },
+        {
+          "kind": "PortUsage",
+          "name": "trackside",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::TrainIntegrityManager::trackside",
+          "owner": "EtcsOnboardModel::TrainIntegrityManager",
+          "types": [
+            "EtcsOnboardModel::TracksideLinkPort"
+          ],
+          "line": 44
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "trainSpeed",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::TrainIntegrityManager::trainSpeed",
+          "owner": "EtcsOnboardModel::TrainIntegrityManager",
+          "types": [
+            "ISQSpaceTime::SpeedValue"
+          ],
+          "line": 46
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "integrityConfirmed",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::TrainIntegrityManager::integrityConfirmed",
+          "owner": "EtcsOnboardModel::TrainIntegrityManager",
+          "types": [
+            "ScalarValues::Boolean"
+          ],
+          "line": 47
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "TrainDataReporter",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::TrainDataReporter",
+          "owner": "EtcsOnboardModel",
+          "types": [],
+          "line": 50
+        },
+        {
+          "kind": "PortUsage",
+          "name": "confirmIn",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::TrainDataReporter::confirmIn",
+          "owner": "EtcsOnboardModel::TrainDataReporter",
+          "types": [
+            "EtcsOnboardModel::TrainIntegrityPort"
+          ],
+          "line": 51
+        },
+        {
+          "kind": "PortUsage",
+          "name": "rbcAreaIn",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::TrainDataReporter::rbcAreaIn",
+          "owner": "EtcsOnboardModel::TrainDataReporter",
+          "types": [
+            "EtcsOnboardModel::RbcAreaPort"
+          ],
+          "line": 52
+        },
+        {
+          "kind": "PortUsage",
+          "name": "trackside",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::TrainDataReporter::trackside",
+          "owner": "EtcsOnboardModel::TrainDataReporter",
+          "types": [
+            "EtcsOnboardModel::TracksideLinkPort"
+          ],
+          "line": 53
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "MovementAuthorityManager",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::MovementAuthorityManager",
+          "owner": "EtcsOnboardModel",
+          "types": [],
+          "line": 56
+        },
+        {
+          "kind": "PortUsage",
+          "name": "trackside",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::MovementAuthorityManager::trackside",
+          "owner": "EtcsOnboardModel::MovementAuthorityManager",
+          "types": [
+            "EtcsOnboardModel::TracksideLinkPort"
+          ],
+          "line": 57
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "RbcTransitionManager",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::RbcTransitionManager",
+          "owner": "EtcsOnboardModel",
+          "types": [],
+          "line": 60
+        },
+        {
+          "kind": "PortUsage",
+          "name": "areaOut",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::RbcTransitionManager::areaOut",
+          "owner": "EtcsOnboardModel::RbcTransitionManager",
+          "types": [
+            "EtcsOnboardModel::RbcAreaPort"
+          ],
+          "line": 61
+        },
+        {
+          "kind": "PortUsage",
+          "name": "radioLink",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::RbcTransitionManager::radioLink",
+          "owner": "EtcsOnboardModel::RbcTransitionManager",
+          "types": [
+            "EtcsOnboardModel::RadioLinkPort"
+          ],
+          "line": 62
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "RadioManager",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::RadioManager",
+          "owner": "EtcsOnboardModel",
+          "types": [],
+          "line": 65
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "radioCount",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::RadioManager::radioCount",
+          "owner": "EtcsOnboardModel::RadioManager",
+          "types": [
+            "ScalarValues::Integer"
+          ],
+          "line": 66
+        },
+        {
+          "kind": "PortUsage",
+          "name": "onboardBus",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::RadioManager::onboardBus",
+          "owner": "EtcsOnboardModel::RadioManager",
+          "types": [
+            "EtcsOnboardModel::TracksideLinkPort"
+          ],
+          "line": 67
+        },
+        {
+          "kind": "PortUsage",
+          "name": "rbcLink",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::RadioManager::rbcLink",
+          "owner": "EtcsOnboardModel::RadioManager",
+          "types": [
+            "EtcsOnboardModel::TracksideLinkPort"
+          ],
+          "line": 68
+        },
+        {
+          "kind": "PortUsage",
+          "name": "rbcTransitionCtl",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::RadioManager::rbcTransitionCtl",
+          "owner": "EtcsOnboardModel::RadioManager",
+          "types": [
+            "EtcsOnboardModel::RadioLinkPort"
+          ],
+          "line": 69
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "FailureSupervisor",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::FailureSupervisor",
+          "owner": "EtcsOnboardModel",
+          "types": [],
+          "line": 72
+        },
+        {
+          "kind": "PortUsage",
+          "name": "trackside",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::FailureSupervisor::trackside",
+          "owner": "EtcsOnboardModel::FailureSupervisor",
+          "types": [
+            "EtcsOnboardModel::TracksideLinkPort"
+          ],
+          "line": 73
+        },
+        {
+          "kind": "PortUsage",
+          "name": "brakeCmd",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::FailureSupervisor::brakeCmd",
+          "owner": "EtcsOnboardModel::FailureSupervisor",
+          "types": [
+            "EtcsOnboardModel::BrakeCommandPort"
+          ],
+          "line": 74
+        },
+        {
+          "kind": "PortUsage",
+          "name": "dmiOut",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::FailureSupervisor::dmiOut",
+          "owner": "EtcsOnboardModel::FailureSupervisor",
+          "types": [
+            "EtcsOnboardModel::DisplayPort"
+          ],
+          "line": 75
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "DriverInterface",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::DriverInterface",
+          "owner": "EtcsOnboardModel",
+          "types": [],
+          "line": 78
+        },
+        {
+          "kind": "PortUsage",
+          "name": "driverIn",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::DriverInterface::driverIn",
+          "owner": "EtcsOnboardModel::DriverInterface",
+          "types": [
+            "EtcsOnboardModel::DriverInputPort"
+          ],
+          "line": 79
+        },
+        {
+          "kind": "PortUsage",
+          "name": "confirmOut",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::DriverInterface::confirmOut",
+          "owner": "EtcsOnboardModel::DriverInterface",
+          "types": [
+            "EtcsOnboardModel::DriverInputPort"
+          ],
+          "line": 80
+        },
+        {
+          "kind": "PortUsage",
+          "name": "failureIn",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::DriverInterface::failureIn",
+          "owner": "EtcsOnboardModel::DriverInterface",
+          "types": [
+            "EtcsOnboardModel::DisplayPort"
+          ],
+          "line": 81
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "ExternalTrainIntegritySystem",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::ExternalTrainIntegritySystem",
+          "owner": "EtcsOnboardModel",
+          "types": [],
+          "line": 85
+        },
+        {
+          "kind": "PortUsage",
+          "name": "integrityOut",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::ExternalTrainIntegritySystem::integrityOut",
+          "owner": "EtcsOnboardModel::ExternalTrainIntegritySystem",
+          "types": [
+            "EtcsOnboardModel::TrainIntegrityPort"
+          ],
+          "line": 86
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "Driver",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::Driver",
+          "owner": "EtcsOnboardModel",
+          "types": [],
+          "line": 89
+        },
+        {
+          "kind": "PortUsage",
+          "name": "driverCmd",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::Driver::driverCmd",
+          "owner": "EtcsOnboardModel::Driver",
+          "types": [
+            "EtcsOnboardModel::DriverInputPort"
+          ],
+          "line": 90
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "Rbc",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::Rbc",
+          "owner": "EtcsOnboardModel",
+          "types": [],
+          "line": 93
+        },
+        {
+          "kind": "PortUsage",
+          "name": "tracksideLink",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::Rbc::tracksideLink",
+          "owner": "EtcsOnboardModel::Rbc",
+          "types": [
+            "EtcsOnboardModel::TracksideLinkPort"
+          ],
+          "line": 94
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "BrakeSystem",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::BrakeSystem",
+          "owner": "EtcsOnboardModel",
+          "types": [],
+          "line": 97
+        },
+        {
+          "kind": "PortUsage",
+          "name": "brakeIn",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::BrakeSystem::brakeIn",
+          "owner": "EtcsOnboardModel::BrakeSystem",
+          "types": [
+            "EtcsOnboardModel::BrakeCommandPort"
+          ],
+          "line": 98
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "EtcsOnboard",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::EtcsOnboard",
+          "owner": "EtcsOnboardModel",
+          "types": [],
+          "line": 102
+        },
+        {
+          "kind": "PartUsage",
+          "name": "trainIntegrityManager",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::EtcsOnboard::trainIntegrityManager",
+          "owner": "EtcsOnboardModel::EtcsOnboard",
+          "types": [
+            "EtcsOnboardModel::TrainIntegrityManager"
+          ],
+          "line": 103
+        },
+        {
+          "kind": "PartUsage",
+          "name": "trainDataReporter",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::EtcsOnboard::trainDataReporter",
+          "owner": "EtcsOnboardModel::EtcsOnboard",
+          "types": [
+            "EtcsOnboardModel::TrainDataReporter"
+          ],
+          "line": 104
+        },
+        {
+          "kind": "PartUsage",
+          "name": "movementAuthorityManager",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::EtcsOnboard::movementAuthorityManager",
+          "owner": "EtcsOnboardModel::EtcsOnboard",
+          "types": [
+            "EtcsOnboardModel::MovementAuthorityManager"
+          ],
+          "line": 105
+        },
+        {
+          "kind": "PartUsage",
+          "name": "rbcTransitionManager",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::EtcsOnboard::rbcTransitionManager",
+          "owner": "EtcsOnboardModel::EtcsOnboard",
+          "types": [
+            "EtcsOnboardModel::RbcTransitionManager"
+          ],
+          "line": 106
+        },
+        {
+          "kind": "PartUsage",
+          "name": "radioManager",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::EtcsOnboard::radioManager",
+          "owner": "EtcsOnboardModel::EtcsOnboard",
+          "types": [
+            "EtcsOnboardModel::RadioManager"
+          ],
+          "line": 107
+        },
+        {
+          "kind": "PartUsage",
+          "name": "failureSupervisor",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::EtcsOnboard::failureSupervisor",
+          "owner": "EtcsOnboardModel::EtcsOnboard",
+          "types": [
+            "EtcsOnboardModel::FailureSupervisor"
+          ],
+          "line": 108
+        },
+        {
+          "kind": "PartUsage",
+          "name": "driverInterface",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::EtcsOnboard::driverInterface",
+          "owner": "EtcsOnboardModel::EtcsOnboard",
+          "types": [
+            "EtcsOnboardModel::DriverInterface"
+          ],
+          "line": 109
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "EtcsOnboardModel::EtcsOnboard",
+          "types": [],
+          "line": 111
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "EtcsOnboardModel::EtcsOnboard",
+          "types": [],
+          "line": 112
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "EtcsOnboardModel::EtcsOnboard",
+          "types": [],
+          "line": 113
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "EtcsOnboardModel::EtcsOnboard",
+          "types": [],
+          "line": 114
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "EtcsOnboardModel::EtcsOnboard",
+          "types": [],
+          "line": 115
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "EtcsOnboardModel::EtcsOnboard",
+          "types": [],
+          "line": 116
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "EtcsOnboardModel::EtcsOnboard",
+          "types": [],
+          "line": 117
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "EtcsOnboardModel::EtcsOnboard",
+          "types": [],
+          "line": 118
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "EtcsOnboardModel::EtcsOnboard",
+          "types": [],
+          "line": 119
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "EtcsOnboardModel::EtcsOnboard",
+          "types": [],
+          "line": 120
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "EtcsOnboardModel::EtcsOnboard",
+          "types": [],
+          "line": 121
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "EtcsOnboardModel::EtcsOnboard",
+          "types": [],
+          "line": 122
+        },
+        {
+          "kind": "PartUsage",
+          "name": "etcsOnboard",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::etcsOnboard",
+          "owner": "EtcsOnboardModel",
+          "types": [
+            "EtcsOnboardModel::EtcsOnboard"
+          ],
+          "line": 126
+        },
+        {
+          "kind": "PartUsage",
+          "name": "driver",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::driver",
+          "owner": "EtcsOnboardModel",
+          "types": [
+            "EtcsOnboardModel::Driver"
+          ],
+          "line": 127
+        },
+        {
+          "kind": "PartUsage",
+          "name": "rbc",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::rbc",
+          "owner": "EtcsOnboardModel",
+          "types": [
+            "EtcsOnboardModel::Rbc"
+          ],
+          "line": 128
+        },
+        {
+          "kind": "PartUsage",
+          "name": "brakeSystem",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::brakeSystem",
+          "owner": "EtcsOnboardModel",
+          "types": [
+            "EtcsOnboardModel::BrakeSystem"
+          ],
+          "line": 129
+        },
+        {
+          "kind": "PartUsage",
+          "name": "externalTrainIntegritySystem",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::externalTrainIntegritySystem",
+          "owner": "EtcsOnboardModel",
+          "types": [
+            "EtcsOnboardModel::ExternalTrainIntegritySystem"
+          ],
+          "line": 130
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "integrityReporting",
+          "short_name": "4.9.5.1",
+          "qualified_name": "EtcsOnboardModel::integrityReporting",
+          "owner": "EtcsOnboardModel",
+          "types": [],
+          "line": 133
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "driverIntegrityConfirmation",
+          "short_name": "4.9.5.4",
+          "qualified_name": "EtcsOnboardModel::driverIntegrityConfirmation",
+          "owner": "EtcsOnboardModel",
+          "types": [],
+          "line": 137
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "maxConfirmSpeed",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::driverIntegrityConfirmation::maxConfirmSpeed",
+          "owner": "EtcsOnboardModel::driverIntegrityConfirmation",
+          "types": [
+            "ISQSpaceTime::SpeedValue"
+          ],
+          "line": 140
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "EtcsOnboardModel::driverIntegrityConfirmation",
+          "types": [],
+          "line": 141
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "trainDataReporting",
+          "short_name": "4.9.9.1",
+          "qualified_name": "EtcsOnboardModel::trainDataReporting",
+          "owner": "EtcsOnboardModel",
+          "types": [],
+          "line": 144
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "maRevocationCooperative",
+          "short_name": "4.9.10.1",
+          "qualified_name": "EtcsOnboardModel::maRevocationCooperative",
+          "owner": "EtcsOnboardModel",
+          "types": [],
+          "line": 148
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "maRevocationNewTarget",
+          "short_name": "4.9.10.2",
+          "qualified_name": "EtcsOnboardModel::maRevocationNewTarget",
+          "owner": "EtcsOnboardModel",
+          "types": [],
+          "line": 152
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "newTargetAcceptanceCheck",
+          "short_name": "4.9.10.3",
+          "qualified_name": "EtcsOnboardModel::newTargetAcceptanceCheck",
+          "owner": "EtcsOnboardModel",
+          "types": [],
+          "line": 156
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "maRevocationRejection",
+          "short_name": "4.9.10.4",
+          "qualified_name": "EtcsOnboardModel::maRevocationRejection",
+          "owner": "EtcsOnboardModel",
+          "types": [],
+          "line": 160
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "automaticRbcTransition",
+          "short_name": "4.9.12.1",
+          "qualified_name": "EtcsOnboardModel::automaticRbcTransition",
+          "owner": "EtcsOnboardModel",
+          "types": [],
+          "line": 164
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "dualRadioNoPenalty",
+          "short_name": "4.9.12.2",
+          "qualified_name": "EtcsOnboardModel::dualRadioNoPenalty",
+          "owner": "EtcsOnboardModel",
+          "types": [],
+          "line": 168
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "singleRadioTransition",
+          "short_name": "4.9.12.3",
+          "qualified_name": "EtcsOnboardModel::singleRadioTransition",
+          "owner": "EtcsOnboardModel",
+          "types": [],
+          "line": 172
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "failureImmediateBrake",
+          "short_name": "5.2.1.1",
+          "qualified_name": "EtcsOnboardModel::failureImmediateBrake",
+          "owner": "EtcsOnboardModel",
+          "types": [],
+          "line": 176
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "failureDisplay",
+          "short_name": "5.2.1.2a",
+          "qualified_name": "EtcsOnboardModel::failureDisplay",
+          "owner": "EtcsOnboardModel",
+          "types": [],
+          "line": 180
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "restrictionReporting",
+          "short_name": "5.2.1.2c",
+          "qualified_name": "EtcsOnboardModel::restrictionReporting",
+          "owner": "EtcsOnboardModel",
+          "types": [],
+          "line": 184
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "integrityReportingTest",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::integrityReportingTest",
+          "owner": "EtcsOnboardModel",
+          "types": [],
+          "line": 204
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::integrityReportingTest::obj",
+          "owner": "EtcsOnboardModel::integrityReportingTest",
+          "types": [],
+          "line": 206
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "driverConfirmationStationaryTest",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::driverConfirmationStationaryTest",
+          "owner": "EtcsOnboardModel",
+          "types": [],
+          "line": 211
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::driverConfirmationStationaryTest::obj",
+          "owner": "EtcsOnboardModel::driverConfirmationStationaryTest",
+          "types": [],
+          "line": 213
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "trainDataTriggerTest",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::trainDataTriggerTest",
+          "owner": "EtcsOnboardModel",
+          "types": [],
+          "line": 218
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::trainDataTriggerTest::obj",
+          "owner": "EtcsOnboardModel::trainDataTriggerTest",
+          "types": [],
+          "line": 220
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "maRevocationCooperativeTest",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::maRevocationCooperativeTest",
+          "owner": "EtcsOnboardModel",
+          "types": [],
+          "line": 225
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::maRevocationCooperativeTest::obj",
+          "owner": "EtcsOnboardModel::maRevocationCooperativeTest",
+          "types": [],
+          "line": 227
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "maRevocationAcceptanceTest",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::maRevocationAcceptanceTest",
+          "owner": "EtcsOnboardModel",
+          "types": [],
+          "line": 233
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::maRevocationAcceptanceTest::obj",
+          "owner": "EtcsOnboardModel::maRevocationAcceptanceTest",
+          "types": [],
+          "line": 235
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "rbcTransitionTest",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::rbcTransitionTest",
+          "owner": "EtcsOnboardModel",
+          "types": [],
+          "line": 241
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::rbcTransitionTest::obj",
+          "owner": "EtcsOnboardModel::rbcTransitionTest",
+          "types": [],
+          "line": 243
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "dualRadioTransitionAnalysis",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::dualRadioTransitionAnalysis",
+          "owner": "EtcsOnboardModel",
+          "types": [],
+          "line": 249
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::dualRadioTransitionAnalysis::obj",
+          "owner": "EtcsOnboardModel::dualRadioTransitionAnalysis",
+          "types": [],
+          "line": 251
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "failureBrakeTest",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::failureBrakeTest",
+          "owner": "EtcsOnboardModel",
+          "types": [],
+          "line": 256
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::failureBrakeTest::obj",
+          "owner": "EtcsOnboardModel::failureBrakeTest",
+          "types": [],
+          "line": 258
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "failureDisplayInspection",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::failureDisplayInspection",
+          "owner": "EtcsOnboardModel",
+          "types": [],
+          "line": 263
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::failureDisplayInspection::obj",
+          "owner": "EtcsOnboardModel::failureDisplayInspection",
+          "types": [],
+          "line": 265
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "restrictionReportingTest",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::restrictionReportingTest",
+          "owner": "EtcsOnboardModel",
+          "types": [],
+          "line": 270
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::restrictionReportingTest::obj",
+          "owner": "EtcsOnboardModel::restrictionReportingTest",
+          "types": [],
+          "line": 272
+        }
+      ],
+      "requirements": [
+        {
+          "role": "usage",
+          "name": "integrityReporting",
+          "short_name": "4.9.5.1",
+          "qualified_name": "EtcsOnboardModel::integrityReporting",
+          "req_id": "4.9.5.1",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The ETCS on-board shall be capable of sending to the trackside train integrity information detected by a system outside ETCS "
+          ],
+          "line": 133
+        },
+        {
+          "role": "usage",
+          "name": "driverIntegrityConfirmation",
+          "short_name": "4.9.5.4",
+          "qualified_name": "EtcsOnboardModel::driverIntegrityConfirmation",
+          "req_id": "4.9.5.4",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The driver shall be able to confirm the train integrity to the RBC manually. The confirmation requires the train to be stationary. "
+          ],
+          "line": 137
+        },
+        {
+          "role": "usage",
+          "name": "trainDataReporting",
+          "short_name": "4.9.9.1",
+          "qualified_name": "EtcsOnboardModel::trainDataReporting",
+          "req_id": "4.9.9.1",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The on board shall be capable of sending train data to the trackside after confirmation by the driver, or when entering the RBC area "
+          ],
+          "line": 144
+        },
+        {
+          "role": "usage",
+          "name": "maRevocationCooperative",
+          "short_name": "4.9.10.1",
+          "qualified_name": "EtcsOnboardModel::maRevocationCooperative",
+          "req_id": "4.9.10.1",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "It shall be possible to revoke a Movement Authority that has already been issued to a train in a co-operative way between RBC and train. "
+          ],
+          "line": 148
+        },
+        {
+          "role": "usage",
+          "name": "maRevocationNewTarget",
+          "short_name": "4.9.10.2",
+          "qualified_name": "EtcsOnboardModel::maRevocationNewTarget",
+          "req_id": "4.9.10.2",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The co-operative revocation of the MA shall be possible to a new target location, proposed from RBC. "
+          ],
+          "line": 152
+        },
+        {
+          "role": "usage",
+          "name": "newTargetAcceptanceCheck",
+          "short_name": "4.9.10.3",
+          "qualified_name": "EtcsOnboardModel::newTargetAcceptanceCheck",
+          "req_id": "4.9.10.3",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The new target location shall be checked for acceptance by the on board. "
+          ],
+          "line": 156
+        },
+        {
+          "role": "usage",
+          "name": "maRevocationRejection",
+          "short_name": "4.9.10.4",
+          "qualified_name": "EtcsOnboardModel::maRevocationRejection",
+          "req_id": "4.9.10.4",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "If a train cannot stop at the proposed new target location it shall reject the request and keep the old target location. "
+          ],
+          "line": 160
+        },
+        {
+          "role": "usage",
+          "name": "automaticRbcTransition",
+          "short_name": "4.9.12.1",
+          "qualified_name": "EtcsOnboardModel::automaticRbcTransition",
+          "req_id": "4.9.12.1",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The train shall be able to automatically pass from one RBC area to another without driver intervention. "
+          ],
+          "line": 164
+        },
+        {
+          "role": "usage",
+          "name": "dualRadioNoPenalty",
+          "short_name": "4.9.12.2",
+          "qualified_name": "EtcsOnboardModel::dualRadioNoPenalty",
+          "req_id": "4.9.12.2",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "If the train is equipped with two operational radios there shall be no performance penalty as a result of a transition from one RBC to another (train spacing and train speed). "
+          ],
+          "line": 168
+        },
+        {
+          "role": "usage",
+          "name": "singleRadioTransition",
+          "short_name": "4.9.12.3",
+          "qualified_name": "EtcsOnboardModel::singleRadioTransition",
+          "req_id": "4.9.12.3",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "If the train is equipped with only one operational radio, passing from one RBC to another shall still be possible but might result in a performance penalty. "
+          ],
+          "line": 172
+        },
+        {
+          "role": "usage",
+          "name": "failureImmediateBrake",
+          "short_name": "5.2.1.1",
+          "qualified_name": "EtcsOnboardModel::failureImmediateBrake",
+          "req_id": "5.2.1.1",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "If there are failures of the trainborne equipment which compromise the safety of train supervision, the ETCS trainborne equipment shall immediately command the brake and bring the train to a stop. "
+          ],
+          "line": 176
+        },
+        {
+          "role": "usage",
+          "name": "failureDisplay",
+          "short_name": "5.2.1.2a",
+          "qualified_name": "EtcsOnboardModel::failureDisplay",
+          "req_id": "5.2.1.2a",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The occurrence of a failure shall be displayed on the DMI. "
+          ],
+          "line": 180
+        },
+        {
+          "role": "usage",
+          "name": "restrictionReporting",
+          "short_name": "5.2.1.2c",
+          "qualified_name": "EtcsOnboardModel::restrictionReporting",
+          "req_id": "5.2.1.2c",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "In ETCS with RBC this restriction on performance shall, if possible be transmitted to the RBC. "
+          ],
+          "line": 184
+        }
+      ],
+      "satisfy": [
+        {
+          "requirement": "EtcsOnboardModel::integrityReporting",
+          "requirement_req_id": "4.9.5.1",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "EtcsOnboardModel::EtcsOnboard::trainIntegrityManager",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "EtcsOnboardModel::TrainIntegrityManager"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "EtcsOnboardModel",
+          "source_text": "satisfy integrityReporting by etcsOnboard.trainIntegrityManager;",
+          "line": 189
+        },
+        {
+          "requirement": "EtcsOnboardModel::driverIntegrityConfirmation",
+          "requirement_req_id": "4.9.5.4",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "EtcsOnboardModel::EtcsOnboard::trainIntegrityManager",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "EtcsOnboardModel::TrainIntegrityManager"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "EtcsOnboardModel",
+          "source_text": "satisfy driverIntegrityConfirmation by etcsOnboard.trainIntegrityManager;",
+          "line": 190
+        },
+        {
+          "requirement": "EtcsOnboardModel::trainDataReporting",
+          "requirement_req_id": "4.9.9.1",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "EtcsOnboardModel::EtcsOnboard::trainDataReporter",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "EtcsOnboardModel::TrainDataReporter"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "EtcsOnboardModel",
+          "source_text": "satisfy trainDataReporting by etcsOnboard.trainDataReporter;",
+          "line": 191
+        },
+        {
+          "requirement": "EtcsOnboardModel::maRevocationCooperative",
+          "requirement_req_id": "4.9.10.1",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "EtcsOnboardModel::EtcsOnboard::movementAuthorityManager",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "EtcsOnboardModel::MovementAuthorityManager"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "EtcsOnboardModel",
+          "source_text": "satisfy maRevocationCooperative by etcsOnboard.movementAuthorityManager;",
+          "line": 192
+        },
+        {
+          "requirement": "EtcsOnboardModel::maRevocationNewTarget",
+          "requirement_req_id": "4.9.10.2",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "EtcsOnboardModel::EtcsOnboard::movementAuthorityManager",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "EtcsOnboardModel::MovementAuthorityManager"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "EtcsOnboardModel",
+          "source_text": "satisfy maRevocationNewTarget by etcsOnboard.movementAuthorityManager;",
+          "line": 193
+        },
+        {
+          "requirement": "EtcsOnboardModel::newTargetAcceptanceCheck",
+          "requirement_req_id": "4.9.10.3",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "EtcsOnboardModel::EtcsOnboard::movementAuthorityManager",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "EtcsOnboardModel::MovementAuthorityManager"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "EtcsOnboardModel",
+          "source_text": "satisfy newTargetAcceptanceCheck by etcsOnboard.movementAuthorityManager;",
+          "line": 194
+        },
+        {
+          "requirement": "EtcsOnboardModel::maRevocationRejection",
+          "requirement_req_id": "4.9.10.4",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "EtcsOnboardModel::EtcsOnboard::movementAuthorityManager",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "EtcsOnboardModel::MovementAuthorityManager"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "EtcsOnboardModel",
+          "source_text": "satisfy maRevocationRejection by etcsOnboard.movementAuthorityManager;",
+          "line": 195
+        },
+        {
+          "requirement": "EtcsOnboardModel::automaticRbcTransition",
+          "requirement_req_id": "4.9.12.1",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "EtcsOnboardModel::EtcsOnboard::rbcTransitionManager",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "EtcsOnboardModel::RbcTransitionManager"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "EtcsOnboardModel",
+          "source_text": "satisfy automaticRbcTransition by etcsOnboard.rbcTransitionManager;",
+          "line": 196
+        },
+        {
+          "requirement": "EtcsOnboardModel::dualRadioNoPenalty",
+          "requirement_req_id": "4.9.12.2",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "EtcsOnboardModel::EtcsOnboard::radioManager",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "EtcsOnboardModel::RadioManager"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "EtcsOnboardModel",
+          "source_text": "satisfy dualRadioNoPenalty by etcsOnboard.radioManager;",
+          "line": 197
+        },
+        {
+          "requirement": "EtcsOnboardModel::singleRadioTransition",
+          "requirement_req_id": "4.9.12.3",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "EtcsOnboardModel::EtcsOnboard::rbcTransitionManager",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "EtcsOnboardModel::RbcTransitionManager"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "EtcsOnboardModel",
+          "source_text": "satisfy singleRadioTransition by etcsOnboard.rbcTransitionManager;",
+          "line": 198
+        },
+        {
+          "requirement": "EtcsOnboardModel::failureImmediateBrake",
+          "requirement_req_id": "5.2.1.1",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "EtcsOnboardModel::EtcsOnboard::failureSupervisor",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "EtcsOnboardModel::FailureSupervisor"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "EtcsOnboardModel",
+          "source_text": "satisfy failureImmediateBrake by etcsOnboard.failureSupervisor;",
+          "line": 199
+        },
+        {
+          "requirement": "EtcsOnboardModel::failureDisplay",
+          "requirement_req_id": "5.2.1.2a",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "EtcsOnboardModel::EtcsOnboard::driverInterface",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "EtcsOnboardModel::DriverInterface"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "EtcsOnboardModel",
+          "source_text": "satisfy failureDisplay by etcsOnboard.driverInterface;",
+          "line": 200
+        },
+        {
+          "requirement": "EtcsOnboardModel::restrictionReporting",
+          "requirement_req_id": "5.2.1.2c",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "EtcsOnboardModel::EtcsOnboard::failureSupervisor",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "EtcsOnboardModel::FailureSupervisor"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "EtcsOnboardModel",
+          "source_text": "satisfy restrictionReporting by etcsOnboard.failureSupervisor;",
+          "line": 201
+        }
+      ],
+      "verify": [
+        {
+          "verification_case": "EtcsOnboardModel::integrityReportingTest",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "EtcsOnboardModel::integrityReporting",
+          "requirement_req_id": "4.9.5.1",
+          "requirement_resolved": true,
+          "source_text": "integrityReporting;",
+          "line": 207
+        },
+        {
+          "verification_case": "EtcsOnboardModel::driverConfirmationStationaryTest",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "EtcsOnboardModel::driverIntegrityConfirmation",
+          "requirement_req_id": "4.9.5.4",
+          "requirement_resolved": true,
+          "source_text": "driverIntegrityConfirmation;",
+          "line": 214
+        },
+        {
+          "verification_case": "EtcsOnboardModel::trainDataTriggerTest",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "EtcsOnboardModel::trainDataReporting",
+          "requirement_req_id": "4.9.9.1",
+          "requirement_resolved": true,
+          "source_text": "trainDataReporting;",
+          "line": 221
+        },
+        {
+          "verification_case": "EtcsOnboardModel::maRevocationCooperativeTest",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "EtcsOnboardModel::maRevocationCooperative",
+          "requirement_req_id": "4.9.10.1",
+          "requirement_resolved": true,
+          "source_text": "maRevocationCooperative;",
+          "line": 228
+        },
+        {
+          "verification_case": "EtcsOnboardModel::maRevocationCooperativeTest",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "EtcsOnboardModel::maRevocationNewTarget",
+          "requirement_req_id": "4.9.10.2",
+          "requirement_resolved": true,
+          "source_text": "maRevocationNewTarget;",
+          "line": 229
+        },
+        {
+          "verification_case": "EtcsOnboardModel::maRevocationAcceptanceTest",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "EtcsOnboardModel::newTargetAcceptanceCheck",
+          "requirement_req_id": "4.9.10.3",
+          "requirement_resolved": true,
+          "source_text": "newTargetAcceptanceCheck;",
+          "line": 236
+        },
+        {
+          "verification_case": "EtcsOnboardModel::maRevocationAcceptanceTest",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "EtcsOnboardModel::maRevocationRejection",
+          "requirement_req_id": "4.9.10.4",
+          "requirement_resolved": true,
+          "source_text": "maRevocationRejection;",
+          "line": 237
+        },
+        {
+          "verification_case": "EtcsOnboardModel::rbcTransitionTest",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "EtcsOnboardModel::automaticRbcTransition",
+          "requirement_req_id": "4.9.12.1",
+          "requirement_resolved": true,
+          "source_text": "automaticRbcTransition;",
+          "line": 244
+        },
+        {
+          "verification_case": "EtcsOnboardModel::rbcTransitionTest",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "EtcsOnboardModel::singleRadioTransition",
+          "requirement_req_id": "4.9.12.3",
+          "requirement_resolved": true,
+          "source_text": "singleRadioTransition;",
+          "line": 245
+        },
+        {
+          "verification_case": "EtcsOnboardModel::dualRadioTransitionAnalysis",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "EtcsOnboardModel::dualRadioNoPenalty",
+          "requirement_req_id": "4.9.12.2",
+          "requirement_resolved": true,
+          "source_text": "dualRadioNoPenalty;",
+          "line": 252
+        },
+        {
+          "verification_case": "EtcsOnboardModel::failureBrakeTest",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "EtcsOnboardModel::failureImmediateBrake",
+          "requirement_req_id": "5.2.1.1",
+          "requirement_resolved": true,
+          "source_text": "failureImmediateBrake;",
+          "line": 259
+        },
+        {
+          "verification_case": "EtcsOnboardModel::failureDisplayInspection",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "EtcsOnboardModel::failureDisplay",
+          "requirement_req_id": "5.2.1.2a",
+          "requirement_resolved": true,
+          "source_text": "failureDisplay;",
+          "line": 266
+        },
+        {
+          "verification_case": "EtcsOnboardModel::restrictionReportingTest",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "EtcsOnboardModel::restrictionReporting",
+          "requirement_req_id": "5.2.1.2c",
+          "requirement_resolved": true,
+          "source_text": "restrictionReporting;",
+          "line": 273
+        }
+      ]
+    },
+    "exception": null,
+    "elapsed_ms": 459.403963
+  },
+  "initial_validation": {
+    "validator": "sysml-v2-pilot-implementation",
+    "validator_version": "0.64.0",
+    "valid": false,
+    "syntax_ok": false,
+    "diagnostics": [
+      {
+        "severity": "error",
+        "category": "syntax",
+        "message": "no viable alternative at input 'message'",
+        "line": 27,
+        "column": 20,
+        "end_line": 27,
+        "end_column": 27,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Syntax"
+      }
+    ],
+    "model": {
+      "elements": [
+        {
+          "kind": "Package",
+          "name": "EtcsOnboardModel",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel",
+          "owner": null,
+          "types": [],
+          "line": 1
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "IntegrityStatus",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::IntegrityStatus",
+          "owner": "EtcsOnboardModel",
+          "types": [],
+          "line": 7
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "DriverCommand",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::DriverCommand",
+          "owner": "EtcsOnboardModel",
+          "types": [],
+          "line": 8
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "TracksideMessage",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::TracksideMessage",
+          "owner": "EtcsOnboardModel",
+          "types": [],
+          "line": 9
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "TrainData",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::TrainData",
+          "owner": "EtcsOnboardModel",
+          "types": [],
+          "line": 10
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "RbcAreaEvent",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::RbcAreaEvent",
+          "owner": "EtcsOnboardModel",
+          "types": [],
+          "line": 11
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "RadioMessage",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::RadioMessage",
+          "owner": "EtcsOnboardModel",
+          "types": [],
+          "line": 12
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "BrakeCommand",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::BrakeCommand",
+          "owner": "EtcsOnboardModel",
+          "types": [],
+          "line": 13
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "FailureIndication",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::FailureIndication",
+          "owner": "EtcsOnboardModel",
+          "types": [],
+          "line": 14
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "TrainIntegrityPort",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::TrainIntegrityPort",
+          "owner": "EtcsOnboardModel",
+          "types": [],
+          "line": 17
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "integrity",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::TrainIntegrityPort::integrity",
+          "owner": "EtcsOnboardModel::TrainIntegrityPort",
+          "types": [
+            "EtcsOnboardModel::IntegrityStatus"
+          ],
+          "line": 18
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "DriverInputPort",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::DriverInputPort",
+          "owner": "EtcsOnboardModel",
+          "types": [],
+          "line": 20
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "command",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::DriverInputPort::command",
+          "owner": "EtcsOnboardModel::DriverInputPort",
+          "types": [
+            "EtcsOnboardModel::DriverCommand"
+          ],
+          "line": 21
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "DisplayPort",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::DisplayPort",
+          "owner": "EtcsOnboardModel",
+          "types": [],
+          "line": 23
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "indication",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::DisplayPort::indication",
+          "owner": "EtcsOnboardModel::DisplayPort",
+          "types": [
+            "EtcsOnboardModel::FailureIndication"
+          ],
+          "line": 24
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "TracksideLinkPort",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::TracksideLinkPort",
+          "owner": "EtcsOnboardModel",
+          "types": [],
+          "line": 26
+        },
+        {
+          "kind": "ItemUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "EtcsOnboardModel::TracksideLinkPort",
+          "types": [],
+          "line": 27
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "RadioLinkPort",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::RadioLinkPort",
+          "owner": "EtcsOnboardModel",
+          "types": [],
+          "line": 29
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "radioMsg",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::RadioLinkPort::radioMsg",
+          "owner": "EtcsOnboardModel::RadioLinkPort",
+          "types": [
+            "EtcsOnboardModel::RadioMessage"
+          ],
+          "line": 30
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "RbcAreaPort",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::RbcAreaPort",
+          "owner": "EtcsOnboardModel",
+          "types": [],
+          "line": 32
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "areaEvent",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::RbcAreaPort::areaEvent",
+          "owner": "EtcsOnboardModel::RbcAreaPort",
+          "types": [
+            "EtcsOnboardModel::RbcAreaEvent"
+          ],
+          "line": 33
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "BrakeCommandPort",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::BrakeCommandPort",
+          "owner": "EtcsOnboardModel",
+          "types": [],
+          "line": 35
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "brake",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::BrakeCommandPort::brake",
+          "owner": "EtcsOnboardModel::BrakeCommandPort",
+          "types": [
+            "EtcsOnboardModel::BrakeCommand"
+          ],
+          "line": 36
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "TrainIntegrityManager",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::TrainIntegrityManager",
+          "owner": "EtcsOnboardModel",
+          "types": [],
+          "line": 40
+        },
+        {
+          "kind": "PortUsage",
+          "name": "integrityIn",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::TrainIntegrityManager::integrityIn",
+          "owner": "EtcsOnboardModel::TrainIntegrityManager",
+          "types": [
+            "EtcsOnboardModel::TrainIntegrityPort"
+          ],
+          "line": 41
+        },
+        {
+          "kind": "PortUsage",
+          "name": "driverConfirm",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::TrainIntegrityManager::driverConfirm",
+          "owner": "EtcsOnboardModel::TrainIntegrityManager",
+          "types": [
+            "EtcsOnboardModel::DriverInputPort"
+          ],
+          "line": 42
+        },
+        {
+          "kind": "PortUsage",
+          "name": "integrityStatusOut",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::TrainIntegrityManager::integrityStatusOut",
+          "owner": "EtcsOnboardModel::TrainIntegrityManager",
+          "types": [
+            "EtcsOnboardModel::TrainIntegrityPort"
+          ],
+          "line": 43
+        },
+        {
+          "kind": "PortUsage",
+          "name": "trackside",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::TrainIntegrityManager::trackside",
+          "owner": "EtcsOnboardModel::TrainIntegrityManager",
+          "types": [
+            "EtcsOnboardModel::TracksideLinkPort"
+          ],
+          "line": 44
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "trainSpeed",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::TrainIntegrityManager::trainSpeed",
+          "owner": "EtcsOnboardModel::TrainIntegrityManager",
+          "types": [
+            "ISQSpaceTime::SpeedValue"
+          ],
+          "line": 46
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "integrityConfirmed",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::TrainIntegrityManager::integrityConfirmed",
+          "owner": "EtcsOnboardModel::TrainIntegrityManager",
+          "types": [
+            "ScalarValues::Boolean"
+          ],
+          "line": 47
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "TrainDataReporter",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::TrainDataReporter",
+          "owner": "EtcsOnboardModel",
+          "types": [],
+          "line": 50
+        },
+        {
+          "kind": "PortUsage",
+          "name": "confirmIn",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::TrainDataReporter::confirmIn",
+          "owner": "EtcsOnboardModel::TrainDataReporter",
+          "types": [
+            "EtcsOnboardModel::TrainIntegrityPort"
+          ],
+          "line": 51
+        },
+        {
+          "kind": "PortUsage",
+          "name": "rbcAreaIn",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::TrainDataReporter::rbcAreaIn",
+          "owner": "EtcsOnboardModel::TrainDataReporter",
+          "types": [
+            "EtcsOnboardModel::RbcAreaPort"
+          ],
+          "line": 52
+        },
+        {
+          "kind": "PortUsage",
+          "name": "trackside",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::TrainDataReporter::trackside",
+          "owner": "EtcsOnboardModel::TrainDataReporter",
+          "types": [
+            "EtcsOnboardModel::TracksideLinkPort"
+          ],
+          "line": 53
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "MovementAuthorityManager",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::MovementAuthorityManager",
+          "owner": "EtcsOnboardModel",
+          "types": [],
+          "line": 56
+        },
+        {
+          "kind": "PortUsage",
+          "name": "trackside",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::MovementAuthorityManager::trackside",
+          "owner": "EtcsOnboardModel::MovementAuthorityManager",
+          "types": [
+            "EtcsOnboardModel::TracksideLinkPort"
+          ],
+          "line": 57
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "RbcTransitionManager",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::RbcTransitionManager",
+          "owner": "EtcsOnboardModel",
+          "types": [],
+          "line": 60
+        },
+        {
+          "kind": "PortUsage",
+          "name": "areaOut",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::RbcTransitionManager::areaOut",
+          "owner": "EtcsOnboardModel::RbcTransitionManager",
+          "types": [
+            "EtcsOnboardModel::RbcAreaPort"
+          ],
+          "line": 61
+        },
+        {
+          "kind": "PortUsage",
+          "name": "radioLink",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::RbcTransitionManager::radioLink",
+          "owner": "EtcsOnboardModel::RbcTransitionManager",
+          "types": [
+            "EtcsOnboardModel::RadioLinkPort"
+          ],
+          "line": 62
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "RadioManager",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::RadioManager",
+          "owner": "EtcsOnboardModel",
+          "types": [],
+          "line": 65
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "radioCount",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::RadioManager::radioCount",
+          "owner": "EtcsOnboardModel::RadioManager",
+          "types": [
+            "ScalarValues::Integer"
+          ],
+          "line": 66
+        },
+        {
+          "kind": "PortUsage",
+          "name": "onboardBus",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::RadioManager::onboardBus",
+          "owner": "EtcsOnboardModel::RadioManager",
+          "types": [
+            "EtcsOnboardModel::TracksideLinkPort"
+          ],
+          "line": 67
+        },
+        {
+          "kind": "PortUsage",
+          "name": "rbcLink",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::RadioManager::rbcLink",
+          "owner": "EtcsOnboardModel::RadioManager",
+          "types": [
+            "EtcsOnboardModel::TracksideLinkPort"
+          ],
+          "line": 68
+        },
+        {
+          "kind": "PortUsage",
+          "name": "rbcTransitionCtl",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::RadioManager::rbcTransitionCtl",
+          "owner": "EtcsOnboardModel::RadioManager",
+          "types": [
+            "EtcsOnboardModel::RadioLinkPort"
+          ],
+          "line": 69
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "FailureSupervisor",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::FailureSupervisor",
+          "owner": "EtcsOnboardModel",
+          "types": [],
+          "line": 72
+        },
+        {
+          "kind": "PortUsage",
+          "name": "trackside",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::FailureSupervisor::trackside",
+          "owner": "EtcsOnboardModel::FailureSupervisor",
+          "types": [
+            "EtcsOnboardModel::TracksideLinkPort"
+          ],
+          "line": 73
+        },
+        {
+          "kind": "PortUsage",
+          "name": "brakeCmd",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::FailureSupervisor::brakeCmd",
+          "owner": "EtcsOnboardModel::FailureSupervisor",
+          "types": [
+            "EtcsOnboardModel::BrakeCommandPort"
+          ],
+          "line": 74
+        },
+        {
+          "kind": "PortUsage",
+          "name": "dmiOut",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::FailureSupervisor::dmiOut",
+          "owner": "EtcsOnboardModel::FailureSupervisor",
+          "types": [
+            "EtcsOnboardModel::DisplayPort"
+          ],
+          "line": 75
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "DriverInterface",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::DriverInterface",
+          "owner": "EtcsOnboardModel",
+          "types": [],
+          "line": 78
+        },
+        {
+          "kind": "PortUsage",
+          "name": "driverIn",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::DriverInterface::driverIn",
+          "owner": "EtcsOnboardModel::DriverInterface",
+          "types": [
+            "EtcsOnboardModel::DriverInputPort"
+          ],
+          "line": 79
+        },
+        {
+          "kind": "PortUsage",
+          "name": "confirmOut",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::DriverInterface::confirmOut",
+          "owner": "EtcsOnboardModel::DriverInterface",
+          "types": [
+            "EtcsOnboardModel::DriverInputPort"
+          ],
+          "line": 80
+        },
+        {
+          "kind": "PortUsage",
+          "name": "failureIn",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::DriverInterface::failureIn",
+          "owner": "EtcsOnboardModel::DriverInterface",
+          "types": [
+            "EtcsOnboardModel::DisplayPort"
+          ],
+          "line": 81
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "ExternalTrainIntegritySystem",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::ExternalTrainIntegritySystem",
+          "owner": "EtcsOnboardModel",
+          "types": [],
+          "line": 85
+        },
+        {
+          "kind": "PortUsage",
+          "name": "integrityOut",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::ExternalTrainIntegritySystem::integrityOut",
+          "owner": "EtcsOnboardModel::ExternalTrainIntegritySystem",
+          "types": [
+            "EtcsOnboardModel::TrainIntegrityPort"
+          ],
+          "line": 86
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "Driver",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::Driver",
+          "owner": "EtcsOnboardModel",
+          "types": [],
+          "line": 89
+        },
+        {
+          "kind": "PortUsage",
+          "name": "driverCmd",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::Driver::driverCmd",
+          "owner": "EtcsOnboardModel::Driver",
+          "types": [
+            "EtcsOnboardModel::DriverInputPort"
+          ],
+          "line": 90
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "Rbc",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::Rbc",
+          "owner": "EtcsOnboardModel",
+          "types": [],
+          "line": 93
+        },
+        {
+          "kind": "PortUsage",
+          "name": "tracksideLink",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::Rbc::tracksideLink",
+          "owner": "EtcsOnboardModel::Rbc",
+          "types": [
+            "EtcsOnboardModel::TracksideLinkPort"
+          ],
+          "line": 94
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "BrakeSystem",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::BrakeSystem",
+          "owner": "EtcsOnboardModel",
+          "types": [],
+          "line": 97
+        },
+        {
+          "kind": "PortUsage",
+          "name": "brakeIn",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::BrakeSystem::brakeIn",
+          "owner": "EtcsOnboardModel::BrakeSystem",
+          "types": [
+            "EtcsOnboardModel::BrakeCommandPort"
+          ],
+          "line": 98
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "EtcsOnboard",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::EtcsOnboard",
+          "owner": "EtcsOnboardModel",
+          "types": [],
+          "line": 102
+        },
+        {
+          "kind": "PartUsage",
+          "name": "trainIntegrityManager",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::EtcsOnboard::trainIntegrityManager",
+          "owner": "EtcsOnboardModel::EtcsOnboard",
+          "types": [
+            "EtcsOnboardModel::TrainIntegrityManager"
+          ],
+          "line": 103
+        },
+        {
+          "kind": "PartUsage",
+          "name": "trainDataReporter",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::EtcsOnboard::trainDataReporter",
+          "owner": "EtcsOnboardModel::EtcsOnboard",
+          "types": [
+            "EtcsOnboardModel::TrainDataReporter"
+          ],
+          "line": 104
+        },
+        {
+          "kind": "PartUsage",
+          "name": "movementAuthorityManager",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::EtcsOnboard::movementAuthorityManager",
+          "owner": "EtcsOnboardModel::EtcsOnboard",
+          "types": [
+            "EtcsOnboardModel::MovementAuthorityManager"
+          ],
+          "line": 105
+        },
+        {
+          "kind": "PartUsage",
+          "name": "rbcTransitionManager",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::EtcsOnboard::rbcTransitionManager",
+          "owner": "EtcsOnboardModel::EtcsOnboard",
+          "types": [
+            "EtcsOnboardModel::RbcTransitionManager"
+          ],
+          "line": 106
+        },
+        {
+          "kind": "PartUsage",
+          "name": "radioManager",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::EtcsOnboard::radioManager",
+          "owner": "EtcsOnboardModel::EtcsOnboard",
+          "types": [
+            "EtcsOnboardModel::RadioManager"
+          ],
+          "line": 107
+        },
+        {
+          "kind": "PartUsage",
+          "name": "failureSupervisor",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::EtcsOnboard::failureSupervisor",
+          "owner": "EtcsOnboardModel::EtcsOnboard",
+          "types": [
+            "EtcsOnboardModel::FailureSupervisor"
+          ],
+          "line": 108
+        },
+        {
+          "kind": "PartUsage",
+          "name": "driverInterface",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::EtcsOnboard::driverInterface",
+          "owner": "EtcsOnboardModel::EtcsOnboard",
+          "types": [
+            "EtcsOnboardModel::DriverInterface"
+          ],
+          "line": 109
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "EtcsOnboardModel::EtcsOnboard",
+          "types": [],
+          "line": 111
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "EtcsOnboardModel::EtcsOnboard",
+          "types": [],
+          "line": 112
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "EtcsOnboardModel::EtcsOnboard",
+          "types": [],
+          "line": 113
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "EtcsOnboardModel::EtcsOnboard",
+          "types": [],
+          "line": 114
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "EtcsOnboardModel::EtcsOnboard",
+          "types": [],
+          "line": 115
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "EtcsOnboardModel::EtcsOnboard",
+          "types": [],
+          "line": 116
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "EtcsOnboardModel::EtcsOnboard",
+          "types": [],
+          "line": 117
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "EtcsOnboardModel::EtcsOnboard",
+          "types": [],
+          "line": 118
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "EtcsOnboardModel::EtcsOnboard",
+          "types": [],
+          "line": 119
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "EtcsOnboardModel::EtcsOnboard",
+          "types": [],
+          "line": 120
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "EtcsOnboardModel::EtcsOnboard",
+          "types": [],
+          "line": 121
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "EtcsOnboardModel::EtcsOnboard",
+          "types": [],
+          "line": 122
+        },
+        {
+          "kind": "PartUsage",
+          "name": "etcsOnboard",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::etcsOnboard",
+          "owner": "EtcsOnboardModel",
+          "types": [
+            "EtcsOnboardModel::EtcsOnboard"
+          ],
+          "line": 126
+        },
+        {
+          "kind": "PartUsage",
+          "name": "driver",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::driver",
+          "owner": "EtcsOnboardModel",
+          "types": [
+            "EtcsOnboardModel::Driver"
+          ],
+          "line": 127
+        },
+        {
+          "kind": "PartUsage",
+          "name": "rbc",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::rbc",
+          "owner": "EtcsOnboardModel",
+          "types": [
+            "EtcsOnboardModel::Rbc"
+          ],
+          "line": 128
+        },
+        {
+          "kind": "PartUsage",
+          "name": "brakeSystem",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::brakeSystem",
+          "owner": "EtcsOnboardModel",
+          "types": [
+            "EtcsOnboardModel::BrakeSystem"
+          ],
+          "line": 129
+        },
+        {
+          "kind": "PartUsage",
+          "name": "externalTrainIntegritySystem",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::externalTrainIntegritySystem",
+          "owner": "EtcsOnboardModel",
+          "types": [
+            "EtcsOnboardModel::ExternalTrainIntegritySystem"
+          ],
+          "line": 130
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "integrityReporting",
+          "short_name": "4.9.5.1",
+          "qualified_name": "EtcsOnboardModel::integrityReporting",
+          "owner": "EtcsOnboardModel",
+          "types": [],
+          "line": 133
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "driverIntegrityConfirmation",
+          "short_name": "4.9.5.4",
+          "qualified_name": "EtcsOnboardModel::driverIntegrityConfirmation",
+          "owner": "EtcsOnboardModel",
+          "types": [],
+          "line": 137
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "maxConfirmSpeed",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::driverIntegrityConfirmation::maxConfirmSpeed",
+          "owner": "EtcsOnboardModel::driverIntegrityConfirmation",
+          "types": [
+            "ISQSpaceTime::SpeedValue"
+          ],
+          "line": 140
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "EtcsOnboardModel::driverIntegrityConfirmation",
+          "types": [],
+          "line": 141
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "trainDataReporting",
+          "short_name": "4.9.9.1",
+          "qualified_name": "EtcsOnboardModel::trainDataReporting",
+          "owner": "EtcsOnboardModel",
+          "types": [],
+          "line": 144
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "maRevocationCooperative",
+          "short_name": "4.9.10.1",
+          "qualified_name": "EtcsOnboardModel::maRevocationCooperative",
+          "owner": "EtcsOnboardModel",
+          "types": [],
+          "line": 148
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "maRevocationNewTarget",
+          "short_name": "4.9.10.2",
+          "qualified_name": "EtcsOnboardModel::maRevocationNewTarget",
+          "owner": "EtcsOnboardModel",
+          "types": [],
+          "line": 152
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "newTargetAcceptanceCheck",
+          "short_name": "4.9.10.3",
+          "qualified_name": "EtcsOnboardModel::newTargetAcceptanceCheck",
+          "owner": "EtcsOnboardModel",
+          "types": [],
+          "line": 156
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "maRevocationRejection",
+          "short_name": "4.9.10.4",
+          "qualified_name": "EtcsOnboardModel::maRevocationRejection",
+          "owner": "EtcsOnboardModel",
+          "types": [],
+          "line": 160
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "automaticRbcTransition",
+          "short_name": "4.9.12.1",
+          "qualified_name": "EtcsOnboardModel::automaticRbcTransition",
+          "owner": "EtcsOnboardModel",
+          "types": [],
+          "line": 164
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "dualRadioNoPenalty",
+          "short_name": "4.9.12.2",
+          "qualified_name": "EtcsOnboardModel::dualRadioNoPenalty",
+          "owner": "EtcsOnboardModel",
+          "types": [],
+          "line": 168
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "singleRadioTransition",
+          "short_name": "4.9.12.3",
+          "qualified_name": "EtcsOnboardModel::singleRadioTransition",
+          "owner": "EtcsOnboardModel",
+          "types": [],
+          "line": 172
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "failureImmediateBrake",
+          "short_name": "5.2.1.1",
+          "qualified_name": "EtcsOnboardModel::failureImmediateBrake",
+          "owner": "EtcsOnboardModel",
+          "types": [],
+          "line": 176
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "failureDisplay",
+          "short_name": "5.2.1.2a",
+          "qualified_name": "EtcsOnboardModel::failureDisplay",
+          "owner": "EtcsOnboardModel",
+          "types": [],
+          "line": 180
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "restrictionReporting",
+          "short_name": "5.2.1.2c",
+          "qualified_name": "EtcsOnboardModel::restrictionReporting",
+          "owner": "EtcsOnboardModel",
+          "types": [],
+          "line": 184
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "integrityReportingTest",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::integrityReportingTest",
+          "owner": "EtcsOnboardModel",
+          "types": [],
+          "line": 204
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::integrityReportingTest::obj",
+          "owner": "EtcsOnboardModel::integrityReportingTest",
+          "types": [],
+          "line": 206
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "driverConfirmationStationaryTest",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::driverConfirmationStationaryTest",
+          "owner": "EtcsOnboardModel",
+          "types": [],
+          "line": 211
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::driverConfirmationStationaryTest::obj",
+          "owner": "EtcsOnboardModel::driverConfirmationStationaryTest",
+          "types": [],
+          "line": 213
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "trainDataTriggerTest",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::trainDataTriggerTest",
+          "owner": "EtcsOnboardModel",
+          "types": [],
+          "line": 218
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::trainDataTriggerTest::obj",
+          "owner": "EtcsOnboardModel::trainDataTriggerTest",
+          "types": [],
+          "line": 220
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "maRevocationCooperativeTest",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::maRevocationCooperativeTest",
+          "owner": "EtcsOnboardModel",
+          "types": [],
+          "line": 225
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::maRevocationCooperativeTest::obj",
+          "owner": "EtcsOnboardModel::maRevocationCooperativeTest",
+          "types": [],
+          "line": 227
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "maRevocationAcceptanceTest",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::maRevocationAcceptanceTest",
+          "owner": "EtcsOnboardModel",
+          "types": [],
+          "line": 233
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::maRevocationAcceptanceTest::obj",
+          "owner": "EtcsOnboardModel::maRevocationAcceptanceTest",
+          "types": [],
+          "line": 235
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "rbcTransitionTest",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::rbcTransitionTest",
+          "owner": "EtcsOnboardModel",
+          "types": [],
+          "line": 241
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::rbcTransitionTest::obj",
+          "owner": "EtcsOnboardModel::rbcTransitionTest",
+          "types": [],
+          "line": 243
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "dualRadioTransitionAnalysis",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::dualRadioTransitionAnalysis",
+          "owner": "EtcsOnboardModel",
+          "types": [],
+          "line": 249
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::dualRadioTransitionAnalysis::obj",
+          "owner": "EtcsOnboardModel::dualRadioTransitionAnalysis",
+          "types": [],
+          "line": 251
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "failureBrakeTest",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::failureBrakeTest",
+          "owner": "EtcsOnboardModel",
+          "types": [],
+          "line": 256
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::failureBrakeTest::obj",
+          "owner": "EtcsOnboardModel::failureBrakeTest",
+          "types": [],
+          "line": 258
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "failureDisplayInspection",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::failureDisplayInspection",
+          "owner": "EtcsOnboardModel",
+          "types": [],
+          "line": 263
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::failureDisplayInspection::obj",
+          "owner": "EtcsOnboardModel::failureDisplayInspection",
+          "types": [],
+          "line": 265
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "restrictionReportingTest",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::restrictionReportingTest",
+          "owner": "EtcsOnboardModel",
+          "types": [],
+          "line": 270
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "EtcsOnboardModel::restrictionReportingTest::obj",
+          "owner": "EtcsOnboardModel::restrictionReportingTest",
+          "types": [],
+          "line": 272
+        }
+      ],
+      "requirements": [
+        {
+          "role": "usage",
+          "name": "integrityReporting",
+          "short_name": "4.9.5.1",
+          "qualified_name": "EtcsOnboardModel::integrityReporting",
+          "req_id": "4.9.5.1",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The ETCS on-board shall be capable of sending to the trackside train integrity information detected by a system outside ETCS "
+          ],
+          "line": 133
+        },
+        {
+          "role": "usage",
+          "name": "driverIntegrityConfirmation",
+          "short_name": "4.9.5.4",
+          "qualified_name": "EtcsOnboardModel::driverIntegrityConfirmation",
+          "req_id": "4.9.5.4",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The driver shall be able to confirm the train integrity to the RBC manually. The confirmation requires the train to be stationary. "
+          ],
+          "line": 137
+        },
+        {
+          "role": "usage",
+          "name": "trainDataReporting",
+          "short_name": "4.9.9.1",
+          "qualified_name": "EtcsOnboardModel::trainDataReporting",
+          "req_id": "4.9.9.1",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The on board shall be capable of sending train data to the trackside after confirmation by the driver, or when entering the RBC area "
+          ],
+          "line": 144
+        },
+        {
+          "role": "usage",
+          "name": "maRevocationCooperative",
+          "short_name": "4.9.10.1",
+          "qualified_name": "EtcsOnboardModel::maRevocationCooperative",
+          "req_id": "4.9.10.1",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "It shall be possible to revoke a Movement Authority that has already been issued to a train in a co-operative way between RBC and train. "
+          ],
+          "line": 148
+        },
+        {
+          "role": "usage",
+          "name": "maRevocationNewTarget",
+          "short_name": "4.9.10.2",
+          "qualified_name": "EtcsOnboardModel::maRevocationNewTarget",
+          "req_id": "4.9.10.2",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The co-operative revocation of the MA shall be possible to a new target location, proposed from RBC. "
+          ],
+          "line": 152
+        },
+        {
+          "role": "usage",
+          "name": "newTargetAcceptanceCheck",
+          "short_name": "4.9.10.3",
+          "qualified_name": "EtcsOnboardModel::newTargetAcceptanceCheck",
+          "req_id": "4.9.10.3",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The new target location shall be checked for acceptance by the on board. "
+          ],
+          "line": 156
+        },
+        {
+          "role": "usage",
+          "name": "maRevocationRejection",
+          "short_name": "4.9.10.4",
+          "qualified_name": "EtcsOnboardModel::maRevocationRejection",
+          "req_id": "4.9.10.4",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "If a train cannot stop at the proposed new target location it shall reject the request and keep the old target location. "
+          ],
+          "line": 160
+        },
+        {
+          "role": "usage",
+          "name": "automaticRbcTransition",
+          "short_name": "4.9.12.1",
+          "qualified_name": "EtcsOnboardModel::automaticRbcTransition",
+          "req_id": "4.9.12.1",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The train shall be able to automatically pass from one RBC area to another without driver intervention. "
+          ],
+          "line": 164
+        },
+        {
+          "role": "usage",
+          "name": "dualRadioNoPenalty",
+          "short_name": "4.9.12.2",
+          "qualified_name": "EtcsOnboardModel::dualRadioNoPenalty",
+          "req_id": "4.9.12.2",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "If the train is equipped with two operational radios there shall be no performance penalty as a result of a transition from one RBC to another (train spacing and train speed). "
+          ],
+          "line": 168
+        },
+        {
+          "role": "usage",
+          "name": "singleRadioTransition",
+          "short_name": "4.9.12.3",
+          "qualified_name": "EtcsOnboardModel::singleRadioTransition",
+          "req_id": "4.9.12.3",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "If the train is equipped with only one operational radio, passing from one RBC to another shall still be possible but might result in a performance penalty. "
+          ],
+          "line": 172
+        },
+        {
+          "role": "usage",
+          "name": "failureImmediateBrake",
+          "short_name": "5.2.1.1",
+          "qualified_name": "EtcsOnboardModel::failureImmediateBrake",
+          "req_id": "5.2.1.1",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "If there are failures of the trainborne equipment which compromise the safety of train supervision, the ETCS trainborne equipment shall immediately command the brake and bring the train to a stop. "
+          ],
+          "line": 176
+        },
+        {
+          "role": "usage",
+          "name": "failureDisplay",
+          "short_name": "5.2.1.2a",
+          "qualified_name": "EtcsOnboardModel::failureDisplay",
+          "req_id": "5.2.1.2a",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The occurrence of a failure shall be displayed on the DMI. "
+          ],
+          "line": 180
+        },
+        {
+          "role": "usage",
+          "name": "restrictionReporting",
+          "short_name": "5.2.1.2c",
+          "qualified_name": "EtcsOnboardModel::restrictionReporting",
+          "req_id": "5.2.1.2c",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "In ETCS with RBC this restriction on performance shall, if possible be transmitted to the RBC. "
+          ],
+          "line": 184
+        }
+      ],
+      "satisfy": [
+        {
+          "requirement": "EtcsOnboardModel::integrityReporting",
+          "requirement_req_id": "4.9.5.1",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "EtcsOnboardModel::EtcsOnboard::trainIntegrityManager",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "EtcsOnboardModel::TrainIntegrityManager"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "EtcsOnboardModel",
+          "source_text": "satisfy integrityReporting by etcsOnboard.trainIntegrityManager;",
+          "line": 189
+        },
+        {
+          "requirement": "EtcsOnboardModel::driverIntegrityConfirmation",
+          "requirement_req_id": "4.9.5.4",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "EtcsOnboardModel::EtcsOnboard::trainIntegrityManager",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "EtcsOnboardModel::TrainIntegrityManager"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "EtcsOnboardModel",
+          "source_text": "satisfy driverIntegrityConfirmation by etcsOnboard.trainIntegrityManager;",
+          "line": 190
+        },
+        {
+          "requirement": "EtcsOnboardModel::trainDataReporting",
+          "requirement_req_id": "4.9.9.1",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "EtcsOnboardModel::EtcsOnboard::trainDataReporter",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "EtcsOnboardModel::TrainDataReporter"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "EtcsOnboardModel",
+          "source_text": "satisfy trainDataReporting by etcsOnboard.trainDataReporter;",
+          "line": 191
+        },
+        {
+          "requirement": "EtcsOnboardModel::maRevocationCooperative",
+          "requirement_req_id": "4.9.10.1",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "EtcsOnboardModel::EtcsOnboard::movementAuthorityManager",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "EtcsOnboardModel::MovementAuthorityManager"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "EtcsOnboardModel",
+          "source_text": "satisfy maRevocationCooperative by etcsOnboard.movementAuthorityManager;",
+          "line": 192
+        },
+        {
+          "requirement": "EtcsOnboardModel::maRevocationNewTarget",
+          "requirement_req_id": "4.9.10.2",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "EtcsOnboardModel::EtcsOnboard::movementAuthorityManager",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "EtcsOnboardModel::MovementAuthorityManager"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "EtcsOnboardModel",
+          "source_text": "satisfy maRevocationNewTarget by etcsOnboard.movementAuthorityManager;",
+          "line": 193
+        },
+        {
+          "requirement": "EtcsOnboardModel::newTargetAcceptanceCheck",
+          "requirement_req_id": "4.9.10.3",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "EtcsOnboardModel::EtcsOnboard::movementAuthorityManager",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "EtcsOnboardModel::MovementAuthorityManager"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "EtcsOnboardModel",
+          "source_text": "satisfy newTargetAcceptanceCheck by etcsOnboard.movementAuthorityManager;",
+          "line": 194
+        },
+        {
+          "requirement": "EtcsOnboardModel::maRevocationRejection",
+          "requirement_req_id": "4.9.10.4",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "EtcsOnboardModel::EtcsOnboard::movementAuthorityManager",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "EtcsOnboardModel::MovementAuthorityManager"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "EtcsOnboardModel",
+          "source_text": "satisfy maRevocationRejection by etcsOnboard.movementAuthorityManager;",
+          "line": 195
+        },
+        {
+          "requirement": "EtcsOnboardModel::automaticRbcTransition",
+          "requirement_req_id": "4.9.12.1",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "EtcsOnboardModel::EtcsOnboard::rbcTransitionManager",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "EtcsOnboardModel::RbcTransitionManager"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "EtcsOnboardModel",
+          "source_text": "satisfy automaticRbcTransition by etcsOnboard.rbcTransitionManager;",
+          "line": 196
+        },
+        {
+          "requirement": "EtcsOnboardModel::dualRadioNoPenalty",
+          "requirement_req_id": "4.9.12.2",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "EtcsOnboardModel::EtcsOnboard::radioManager",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "EtcsOnboardModel::RadioManager"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "EtcsOnboardModel",
+          "source_text": "satisfy dualRadioNoPenalty by etcsOnboard.radioManager;",
+          "line": 197
+        },
+        {
+          "requirement": "EtcsOnboardModel::singleRadioTransition",
+          "requirement_req_id": "4.9.12.3",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "EtcsOnboardModel::EtcsOnboard::rbcTransitionManager",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "EtcsOnboardModel::RbcTransitionManager"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "EtcsOnboardModel",
+          "source_text": "satisfy singleRadioTransition by etcsOnboard.rbcTransitionManager;",
+          "line": 198
+        },
+        {
+          "requirement": "EtcsOnboardModel::failureImmediateBrake",
+          "requirement_req_id": "5.2.1.1",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "EtcsOnboardModel::EtcsOnboard::failureSupervisor",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "EtcsOnboardModel::FailureSupervisor"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "EtcsOnboardModel",
+          "source_text": "satisfy failureImmediateBrake by etcsOnboard.failureSupervisor;",
+          "line": 199
+        },
+        {
+          "requirement": "EtcsOnboardModel::failureDisplay",
+          "requirement_req_id": "5.2.1.2a",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "EtcsOnboardModel::EtcsOnboard::driverInterface",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "EtcsOnboardModel::DriverInterface"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "EtcsOnboardModel",
+          "source_text": "satisfy failureDisplay by etcsOnboard.driverInterface;",
+          "line": 200
+        },
+        {
+          "requirement": "EtcsOnboardModel::restrictionReporting",
+          "requirement_req_id": "5.2.1.2c",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "EtcsOnboardModel::EtcsOnboard::failureSupervisor",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "EtcsOnboardModel::FailureSupervisor"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "EtcsOnboardModel",
+          "source_text": "satisfy restrictionReporting by etcsOnboard.failureSupervisor;",
+          "line": 201
+        }
+      ],
+      "verify": [
+        {
+          "verification_case": "EtcsOnboardModel::integrityReportingTest",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "EtcsOnboardModel::integrityReporting",
+          "requirement_req_id": "4.9.5.1",
+          "requirement_resolved": true,
+          "source_text": "integrityReporting;",
+          "line": 207
+        },
+        {
+          "verification_case": "EtcsOnboardModel::driverConfirmationStationaryTest",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "EtcsOnboardModel::driverIntegrityConfirmation",
+          "requirement_req_id": "4.9.5.4",
+          "requirement_resolved": true,
+          "source_text": "driverIntegrityConfirmation;",
+          "line": 214
+        },
+        {
+          "verification_case": "EtcsOnboardModel::trainDataTriggerTest",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "EtcsOnboardModel::trainDataReporting",
+          "requirement_req_id": "4.9.9.1",
+          "requirement_resolved": true,
+          "source_text": "trainDataReporting;",
+          "line": 221
+        },
+        {
+          "verification_case": "EtcsOnboardModel::maRevocationCooperativeTest",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "EtcsOnboardModel::maRevocationCooperative",
+          "requirement_req_id": "4.9.10.1",
+          "requirement_resolved": true,
+          "source_text": "maRevocationCooperative;",
+          "line": 228
+        },
+        {
+          "verification_case": "EtcsOnboardModel::maRevocationCooperativeTest",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "EtcsOnboardModel::maRevocationNewTarget",
+          "requirement_req_id": "4.9.10.2",
+          "requirement_resolved": true,
+          "source_text": "maRevocationNewTarget;",
+          "line": 229
+        },
+        {
+          "verification_case": "EtcsOnboardModel::maRevocationAcceptanceTest",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "EtcsOnboardModel::newTargetAcceptanceCheck",
+          "requirement_req_id": "4.9.10.3",
+          "requirement_resolved": true,
+          "source_text": "newTargetAcceptanceCheck;",
+          "line": 236
+        },
+        {
+          "verification_case": "EtcsOnboardModel::maRevocationAcceptanceTest",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "EtcsOnboardModel::maRevocationRejection",
+          "requirement_req_id": "4.9.10.4",
+          "requirement_resolved": true,
+          "source_text": "maRevocationRejection;",
+          "line": 237
+        },
+        {
+          "verification_case": "EtcsOnboardModel::rbcTransitionTest",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "EtcsOnboardModel::automaticRbcTransition",
+          "requirement_req_id": "4.9.12.1",
+          "requirement_resolved": true,
+          "source_text": "automaticRbcTransition;",
+          "line": 244
+        },
+        {
+          "verification_case": "EtcsOnboardModel::rbcTransitionTest",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "EtcsOnboardModel::singleRadioTransition",
+          "requirement_req_id": "4.9.12.3",
+          "requirement_resolved": true,
+          "source_text": "singleRadioTransition;",
+          "line": 245
+        },
+        {
+          "verification_case": "EtcsOnboardModel::dualRadioTransitionAnalysis",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "EtcsOnboardModel::dualRadioNoPenalty",
+          "requirement_req_id": "4.9.12.2",
+          "requirement_resolved": true,
+          "source_text": "dualRadioNoPenalty;",
+          "line": 252
+        },
+        {
+          "verification_case": "EtcsOnboardModel::failureBrakeTest",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "EtcsOnboardModel::failureImmediateBrake",
+          "requirement_req_id": "5.2.1.1",
+          "requirement_resolved": true,
+          "source_text": "failureImmediateBrake;",
+          "line": 259
+        },
+        {
+          "verification_case": "EtcsOnboardModel::failureDisplayInspection",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "EtcsOnboardModel::failureDisplay",
+          "requirement_req_id": "5.2.1.2a",
+          "requirement_resolved": true,
+          "source_text": "failureDisplay;",
+          "line": 266
+        },
+        {
+          "verification_case": "EtcsOnboardModel::restrictionReportingTest",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "EtcsOnboardModel::restrictionReporting",
+          "requirement_req_id": "5.2.1.2c",
+          "requirement_resolved": true,
+          "source_text": "restrictionReporting;",
+          "line": 273
+        }
+      ]
+    },
+    "exception": null,
+    "elapsed_ms": 444.150023
+  },
+  "repair_attempts": [
+    {
+      "iteration": 0,
+      "model_path": "results/runs/haiku-5.5/ertms_excerpt/rep1/agentic/models/model_v0.sysml",
+      "diagnostics_path": "results/runs/haiku-5.5/ertms_excerpt/rep1/agentic/models/model_v0.diagnostics.json",
+      "valid": false,
+      "error_count": 1,
+      "error_signatures": [
+        "syntax|no viable alternative at input 'message'"
+      ],
+      "unchanged_from_previous": false,
+      "lost_requirement_ids": [],
+      "note": null
+    },
+    {
+      "iteration": 1,
+      "model_path": "results/runs/haiku-5.5/ertms_excerpt/rep1/agentic/models/model_v1.sysml",
+      "diagnostics_path": "results/runs/haiku-5.5/ertms_excerpt/rep1/agentic/models/model_v1.diagnostics.json",
+      "valid": true,
+      "error_count": 0,
+      "error_signatures": [],
+      "unchanged_from_previous": false,
+      "lost_requirement_ids": [],
+      "note": null
+    }
+  ],
+  "repair_count": 1,
+  "repair_stop_reason": "valid",
+  "traceability": {
+    "analysis_basis": "parser_semantic_model",
+    "rows": [
+      {
+        "requirement_id": "4.9.5.1",
+        "requirement_text": "The ETCS on-board shall be capable of sending train integrity information, detected by a system outside ETCS, to the trackside.",
+        "classification": "functional",
+        "model_element": "integrityReporting",
+        "satisfied_by": [
+          "EtcsOnboard::trainIntegrityManager"
+        ],
+        "verified_by": [
+          "integrityReportingTest"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "4.9.5.4",
+        "requirement_text": "The driver shall be able to manually confirm the train integrity to the RBC, and this confirmation shall only be possible while the train is stationary.",
+        "classification": "functional",
+        "model_element": "driverIntegrityConfirmation",
+        "satisfied_by": [
+          "EtcsOnboard::trainIntegrityManager"
+        ],
+        "verified_by": [
+          "driverConfirmationStationaryTest"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "4.9.9.1",
+        "requirement_text": "The ETCS on-board shall be capable of sending train data to the trackside after driver confirmation or when entering an RBC area.",
+        "classification": "functional",
+        "model_element": "trainDataReporting",
+        "satisfied_by": [
+          "EtcsOnboard::trainDataReporter"
+        ],
+        "verified_by": [
+          "trainDataTriggerTest"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "4.9.10.1",
+        "requirement_text": "The system shall support revoking an already issued Movement Authority for a train, in a co-operative way between the RBC and the train.",
+        "classification": "functional",
+        "model_element": "maRevocationCooperative",
+        "satisfied_by": [
+          "EtcsOnboard::movementAuthorityManager"
+        ],
+        "verified_by": [
+          "maRevocationCooperativeTest"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "4.9.10.2",
+        "requirement_text": "The co-operative revocation of the Movement Authority shall be possible to a new target location proposed by the RBC.",
+        "classification": "functional",
+        "model_element": "maRevocationNewTarget",
+        "satisfied_by": [
+          "EtcsOnboard::movementAuthorityManager"
+        ],
+        "verified_by": [
+          "maRevocationCooperativeTest"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "4.9.10.3",
+        "requirement_text": "The ETCS on-board shall check the proposed new target location for acceptance.",
+        "classification": "functional",
+        "model_element": "newTargetAcceptanceCheck",
+        "satisfied_by": [
+          "EtcsOnboard::movementAuthorityManager"
+        ],
+        "verified_by": [
+          "maRevocationAcceptanceTest"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "4.9.10.4",
+        "requirement_text": "If the train cannot stop at the proposed new target location, the train shall reject the revocation request and keep the old target location.",
+        "classification": "functional",
+        "model_element": "maRevocationRejection",
+        "satisfied_by": [
+          "EtcsOnboard::movementAuthorityManager"
+        ],
+        "verified_by": [
+          "maRevocationAcceptanceTest"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "4.9.12.1",
+        "requirement_text": "The train shall be able to automatically transition from one RBC area to another without driver intervention.",
+        "classification": "functional",
+        "model_element": "automaticRbcTransition",
+        "satisfied_by": [
+          "EtcsOnboard::rbcTransitionManager"
+        ],
+        "verified_by": [
+          "rbcTransitionTest"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "4.9.12.2",
+        "requirement_text": "If the train is equipped with two operational radios, a transition from one RBC to another shall incur no performance penalty in train spacing or train speed.",
+        "classification": "non-functional (performance)",
+        "model_element": "dualRadioNoPenalty",
+        "satisfied_by": [
+          "EtcsOnboard::radioManager"
+        ],
+        "verified_by": [
+          "dualRadioTransitionAnalysis"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "4.9.12.3",
+        "requirement_text": "If the train is equipped with only one operational radio, a transition from one RBC to another shall still be possible, although it may result in a performance penalty.",
+        "classification": "functional",
+        "model_element": "singleRadioTransition",
+        "satisfied_by": [
+          "EtcsOnboard::rbcTransitionManager"
+        ],
+        "verified_by": [
+          "rbcTransitionTest"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "5.2.1.1",
+        "requirement_text": "If trainborne equipment failures compromise the safety of train supervision, the ETCS trainborne equipment shall immediately command the brake and bring the train to a stop.",
+        "classification": "non-functional (safety)",
+        "model_element": "failureImmediateBrake",
+        "satisfied_by": [
+          "EtcsOnboard::failureSupervisor"
+        ],
+        "verified_by": [
+          "failureBrakeTest"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "5.2.1.2a",
+        "requirement_text": "The ETCS trainborne equipment shall display the occurrence of a failure on the DMI.",
+        "classification": "functional",
+        "model_element": "failureDisplay",
+        "satisfied_by": [
+          "EtcsOnboard::driverInterface"
+        ],
+        "verified_by": [
+          "failureDisplayInspection"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "5.2.1.2c",
+        "requirement_text": "In ETCS with RBC, the restriction on performance shall, if possible, be transmitted to the RBC.",
+        "classification": "functional",
+        "model_element": "restrictionReporting",
+        "satisfied_by": [
+          "EtcsOnboard::failureSupervisor"
+        ],
+        "verified_by": [
+          "restrictionReportingTest"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      }
+    ],
+    "issues": [],
+    "satisfaction_coverage": 1.0,
+    "verification_coverage": 1.0,
+    "requirement_element_coverage": 1.0,
+    "n_requirements": 13,
+    "note": "Coverage measures the *existence* of well-formed, resolved links in the parsed model. It does not establish that a link is semantically correct, and a modeled verification case does not mean the real system has passed verification."
+  },
+  "llm_calls": [
+    {
+      "stage": "extract",
+      "provider": "claude-cli",
+      "model": "claude-haiku-5-5",
+      "input_tokens": 2,
+      "output_tokens": 6642,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 2812,
+      "cost_usd": 0.0038836,
+      "latency_s": 27.098,
+      "prompt_path": "results/runs/haiku-5.5/ertms_excerpt/rep1/agentic/llm/01_extract.prompt.md",
+      "response_path": "results/runs/haiku-5.5/ertms_excerpt/rep1/agentic/llm/01_extract.response.md",
+      "error": null
+    },
+    {
+      "stage": "classify",
+      "provider": "claude-cli",
+      "model": "claude-haiku-5-5",
+      "input_tokens": 2,
+      "output_tokens": 1552,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 1744,
+      "cost_usd": 0.0011250000000000001,
+      "latency_s": 8.474,
+      "prompt_path": "results/runs/haiku-5.5/ertms_excerpt/rep1/agentic/llm/02_classify.prompt.md",
+      "response_path": "results/runs/haiku-5.5/ertms_excerpt/rep1/agentic/llm/02_classify.response.md",
+      "error": null
+    },
+    {
+      "stage": "architecture",
+      "provider": "claude-cli",
+      "model": "claude-haiku-5-5",
+      "input_tokens": 2,
+      "output_tokens": 14820,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 2935,
+      "cost_usd": 0.0079972,
+      "latency_s": 56.414,
+      "prompt_path": "results/runs/haiku-5.5/ertms_excerpt/rep1/agentic/llm/03_architecture.prompt.md",
+      "response_path": "results/runs/haiku-5.5/ertms_excerpt/rep1/agentic/llm/03_architecture.response.md",
+      "error": null
+    },
+    {
+      "stage": "generate",
+      "provider": "claude-cli",
+      "model": "claude-haiku-5-5",
+      "input_tokens": 2,
+      "output_tokens": 3875,
+      "cache_read_tokens": 3080,
+      "cache_write_tokens": 9953,
+      "cost_usd": 0.0039591,
+      "latency_s": 13.873,
+      "prompt_path": "results/runs/haiku-5.5/ertms_excerpt/rep1/agentic/llm/04_generate.prompt.md",
+      "response_path": "results/runs/haiku-5.5/ertms_excerpt/rep1/agentic/llm/04_generate.response.md",
+      "error": null
+    },
+    {
+      "stage": "repair",
+      "provider": "claude-cli",
+      "model": "claude-haiku-5-5",
+      "input_tokens": 2,
+      "output_tokens": 4217,
+      "cache_read_tokens": 3161,
+      "cache_write_tokens": 6162,
+      "cost_usd": 0.00337271,
+      "latency_s": 15.445,
+      "prompt_path": "results/runs/haiku-5.5/ertms_excerpt/rep1/agentic/llm/05_repair.prompt.md",
+      "response_path": "results/runs/haiku-5.5/ertms_excerpt/rep1/agentic/llm/05_repair.response.md",
+      "error": null
+    }
+  ],
+  "errors": [],
+  "elapsed_s": 126.614
+}

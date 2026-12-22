@@ -1,0 +1,180 @@
+{
+  "analysis_basis": "parser_semantic_model",
+  "rows": [
+    {
+      "requirement_id": "AGV-01",
+      "requirement_text": "The fleet manager shall receive transport orders from the WMS and assign each transport order to an available AGV.",
+      "classification": "functional",
+      "model_element": "AgvPalletTransportSystem::fleetOrderAssignment",
+      "satisfied_by": [
+        "AgvPalletTransportSystem::communicationLink",
+        "AgvPalletTransportSystem::fleetManager"
+      ],
+      "verified_by": [
+        "AgvPalletTransportSystem::transportOrderAssignmentTest"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "AGV-02",
+      "requirement_text": "Each AGV shall navigate to pick-up and drop-off locations without requiring physical guide lines.",
+      "classification": "functional",
+      "model_element": "AgvPalletTransportSystem::guideLessNavigation",
+      "satisfied_by": [
+        "AgvPalletTransportSystem::navigationUnit"
+      ],
+      "verified_by": [
+        "AgvPalletTransportSystem::guideLessNavigationDemo"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "AGV-03",
+      "requirement_text": "Each AGV shall lift and lower standard EUR pallets with a load of up to 1,000 kg.",
+      "classification": "functional",
+      "model_element": "AgvPalletTransportSystem::liftCapacity",
+      "satisfied_by": [
+        "AgvPalletTransportSystem::liftingUnit"
+      ],
+      "verified_by": [
+        "AgvPalletTransportSystem::liftCapacityTest"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "AGV-04",
+      "requirement_text": "The fleet manager shall prevent two AGVs from entering the same aisle segment in opposite directions.",
+      "classification": "non-functional (safety)",
+      "model_element": "AgvPalletTransportSystem::aisleDirectionExclusion",
+      "satisfied_by": [
+        "AgvPalletTransportSystem::fleetManager"
+      ],
+      "verified_by": [
+        "AgvPalletTransportSystem::aisleDirectionExclusionAnalysis"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "AGV-05",
+      "requirement_text": "An AGV shall drive to a free charging station when its battery level falls below 20 %.",
+      "classification": "functional",
+      "model_element": "AgvPalletTransportSystem::lowBatteryCharging",
+      "satisfied_by": [
+        "batteryManager"
+      ],
+      "verified_by": [
+        "AgvPalletTransportSystem::lowBatteryChargingTest"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "AGV-06",
+      "requirement_text": "The fleet manager shall report the completion of each transport order to the WMS.",
+      "classification": "functional",
+      "model_element": "AgvPalletTransportSystem::completionReporting",
+      "satisfied_by": [
+        "AgvPalletTransportSystem::fleetManager"
+      ],
+      "verified_by": [
+        "AgvPalletTransportSystem::completionReportingTest"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "AGV-07",
+      "requirement_text": "An AGV shall stop before contact when a person is detected within 1 m in its direction of travel.",
+      "classification": "non-functional (safety)",
+      "model_element": "AgvPalletTransportSystem::personStopBeforeContact",
+      "satisfied_by": [
+        "AgvPalletTransportSystem::personDetectionSensor",
+        "AgvPalletTransportSystem::safetyMonitor"
+      ],
+      "verified_by": [
+        "AgvPalletTransportSystem::personStopDemonstration"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "AGV-08",
+      "requirement_text": "Each AGV shall travel at a maximum speed of 2 m/s when unloaded and at a maximum speed of 1.2 m/s when loaded.",
+      "classification": "non-functional (performance)",
+      "model_element": "AgvPalletTransportSystem::loadDependentSpeedLimit",
+      "satisfied_by": [
+        "AgvPalletTransportSystem::driveUnit"
+      ],
+      "verified_by": [
+        "AgvPalletTransportSystem::speedLimitTest"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "AGV-09",
+      "requirement_text": "The fleet shall handle at least 120 pallet movements per hour.",
+      "classification": "non-functional (performance)",
+      "model_element": "AgvPalletTransportSystem::fleetThroughput",
+      "satisfied_by": [
+        "AgvPalletTransportSystem::fleetManager"
+      ],
+      "verified_by": [
+        "AgvPalletTransportSystem::fleetThroughputTest"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "AGV-10",
+      "requirement_text": "Each AGV shall position pallets at drop-off locations with an accuracy of \u00b110 mm.",
+      "classification": "non-functional (performance)",
+      "model_element": "AgvPalletTransportSystem::palletPositioningAccuracy",
+      "satisfied_by": [
+        "AgvPalletTransportSystem::liftingUnit",
+        "AgvPalletTransportSystem::navigationUnit"
+      ],
+      "verified_by": [
+        "AgvPalletTransportSystem::palletPositioningAccuracyTest"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "AGV-11",
+      "requirement_text": "If communication between an AGV and the fleet manager is lost, the AGV shall stop safely and wait for reconnection.",
+      "classification": "non-functional (safety)",
+      "model_element": "AgvPalletTransportSystem::commLossSafeStop",
+      "satisfied_by": [
+        "AgvPalletTransportSystem::communicationLink",
+        "AgvPalletTransportSystem::safetyMonitor"
+      ],
+      "verified_by": [
+        "AgvPalletTransportSystem::commLossSafeStopTest"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    }
+  ],
+  "issues": [],
+  "satisfaction_coverage": 1.0,
+  "verification_coverage": 1.0,
+  "requirement_element_coverage": 1.0,
+  "n_requirements": 11,
+  "note": "Coverage measures the *existence* of well-formed, resolved links in the parsed model. It does not establish that a link is semantically correct, and a modeled verification case does not mean the real system has passed verification."
+}

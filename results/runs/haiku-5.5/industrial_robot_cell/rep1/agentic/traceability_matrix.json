@@ -1,0 +1,178 @@
+{
+  "analysis_basis": "parser_semantic_model",
+  "rows": [
+    {
+      "requirement_id": "RC-F1",
+      "requirement_text": "The robot shall pick components from the feeder and insert them into the circuit board.",
+      "classification": "functional",
+      "model_element": "pickAndInsertComponents",
+      "satisfied_by": [
+        "CircuitBoardAssemblyCell::robotManipulator"
+      ],
+      "verified_by": [
+        "verifyPickAndInsert"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "RC-F2",
+      "requirement_text": "The vision system shall determine the position and orientation of each circuit board before insertion.",
+      "classification": "functional",
+      "model_element": "boardPoseMeasurement",
+      "satisfied_by": [
+        "CircuitBoardAssemblyCell::visionSystem"
+      ],
+      "verified_by": [
+        "verifyBoardPoseMeasurement"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "RC-F3",
+      "requirement_text": "The assembly cell shall reject any circuit board on which a component is missing after insertion.",
+      "classification": "functional",
+      "model_element": "missingComponentRejection",
+      "satisfied_by": [
+        "CircuitBoardAssemblyCell::rejectionStation",
+        "CircuitBoardAssemblyCell::visionSystem"
+      ],
+      "verified_by": [
+        "verifyMissingComponentRejection"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "RC-F4",
+      "requirement_text": "The assembly cell shall transport finished circuit boards to the outfeed conveyor.",
+      "classification": "functional",
+      "model_element": "outfeedTransport",
+      "satisfied_by": [
+        "CircuitBoardAssemblyCell::boardTransport"
+      ],
+      "verified_by": [
+        "demonstrateOutfeedTransport"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "RC-F5",
+      "requirement_text": "The operator shall be able to select the product variant on the operator panel.",
+      "classification": "functional",
+      "model_element": "operatorVariantSelection",
+      "satisfied_by": [
+        "CircuitBoardAssemblyCell::operatorPanel"
+      ],
+      "verified_by": [
+        "demonstrateVariantSelection"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "RC-F6",
+      "requirement_text": "The assembly cell shall report the number of good and rejected boards to the external MES after each shift.",
+      "classification": "functional",
+      "model_element": "shiftProductionReport",
+      "satisfied_by": [
+        "CircuitBoardAssemblyCell::cellController"
+      ],
+      "verified_by": [
+        "inspectMesReport"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "RC-N1",
+      "requirement_text": "The robot shall reduce its speed to 250 mm/s when a person enters the collaborative zone.",
+      "classification": "non-functional (safety)",
+      "model_element": "personSpeedReduction",
+      "satisfied_by": [
+        "CircuitBoardAssemblyCell::robotManipulator",
+        "CircuitBoardAssemblyCell::safetyController"
+      ],
+      "verified_by": [
+        "testPersonSpeedReduction"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "RC-N2",
+      "requirement_text": "The system shall stop all robot motion within 500 ms of an emergency stop button being pressed.",
+      "classification": "non-functional (safety)",
+      "model_element": "emergencyStopResponse",
+      "satisfied_by": [
+        "CircuitBoardAssemblyCell::safetyController"
+      ],
+      "verified_by": [
+        "testEmergencyStopResponse"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "RC-N3",
+      "requirement_text": "The contact force of the robot on any human body region shall not exceed the limits defined in ISO/TS 15066.",
+      "classification": "non-functional (safety)",
+      "model_element": "contactForceLimit",
+      "satisfied_by": [
+        "CircuitBoardAssemblyCell::robotManipulator"
+      ],
+      "verified_by": [
+        "analyseContactForce"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "RC-N4",
+      "requirement_text": "The cycle time per board shall not exceed 45 seconds.",
+      "classification": "non-functional (performance)",
+      "model_element": "cycleTimeBudget",
+      "satisfied_by": [
+        "CircuitBoardAssemblyCell::cellController"
+      ],
+      "verified_by": [
+        "measureCycleTime"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "RC-N5",
+      "requirement_text": "Components shall be placed with a positional accuracy of \u00b10.1 mm.",
+      "classification": "non-functional (performance)",
+      "model_element": "componentPlacementAccuracy",
+      "satisfied_by": [
+        "CircuitBoardAssemblyCell::robotManipulator"
+      ],
+      "verified_by": [
+        "measurePlacementAccuracy"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    }
+  ],
+  "issues": [],
+  "satisfaction_coverage": 1.0,
+  "verification_coverage": 1.0,
+  "requirement_element_coverage": 1.0,
+  "n_requirements": 11,
+  "note": "Coverage measures the *existence* of well-formed, resolved links in the parsed model. It does not establish that a link is semantically correct, and a modeled verification case does not mean the real system has passed verification."
+}

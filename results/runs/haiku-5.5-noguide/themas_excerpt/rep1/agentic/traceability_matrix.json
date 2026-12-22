@@ -1,0 +1,206 @@
+{
+  "analysis_basis": "parser_semantic_model",
+  "rows": [
+    {
+      "requirement_id": "R-001",
+      "requirement_text": "The THEMAS system shall be designed to run on the Microsoft Windows NT operating system.",
+      "classification": "non-functional (portability)",
+      "model_element": "platformRequirement",
+      "satisfied_by": [
+        "ThemasContext::themas"
+      ],
+      "verified_by": [
+        "ThemasContext::verifyPlatformCompatibility"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "R-002",
+      "requirement_text": "The THEMAS system shall control the heating and cooling units that are defined as part of the THEMAS system.",
+      "classification": "functional",
+      "model_element": "heatingCoolingControlRequirement",
+      "satisfied_by": [
+        "ThemasSystem::hvacUnitController"
+      ],
+      "verified_by": [
+        "ThemasContext::verifyHeatingCoolingControl"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "R-003",
+      "requirement_text": "Each thermostat shall have a unique identifier by which that thermostat is identified in the THEMAS system.",
+      "classification": "functional",
+      "model_element": "uniqueThermostatIdRequirement",
+      "satisfied_by": [
+        "ThemasSystem::thermostatManager"
+      ],
+      "verified_by": [
+        "ThemasContext::verifyUniqueThermostatIds"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "R-004",
+      "requirement_text": "The THEMAS system shall limit the number of heating or cooling units that are on at any given time to a maximum number.",
+      "classification": "non-functional (other)",
+      "model_element": "concurrentUnitLimitRequirement",
+      "satisfied_by": [
+        "ThemasSystem::hvacUnitController"
+      ],
+      "verified_by": [
+        "ThemasContext::verifyConcurrentUnitLimit"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "R-005",
+      "requirement_text": "The THEMAS system shall ensure that the deviation of the temperature reported by a given thermostat does not exceed 3 degrees Fahrenheit.",
+      "classification": "non-functional (reliability)",
+      "model_element": "deviationLimitRequirement",
+      "satisfied_by": [
+        "ThemasSystem::thermostatManager"
+      ],
+      "verified_by": [
+        "ThemasContext::verifyDeviationLimit"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "R-006",
+      "requirement_text": "When the THEMAS system is initialized, the THEMAS system shall first turn off all heating and cooling units, then check all thermostats and determine whether any thermostat setting requires a heating or cooling unit to be turned on.",
+      "classification": "functional",
+      "model_element": "initializationRequirement",
+      "satisfied_by": [
+        "ThemasSystem::hvacUnitController"
+      ],
+      "verified_by": [
+        "ThemasContext::verifyInitializationSequence"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "R-007",
+      "requirement_text": "The THEMAS system shall respond only to temperatures reported by thermostats that are within the specified valid range.",
+      "classification": "functional",
+      "model_element": "validRangeRequirement",
+      "satisfied_by": [
+        "ThemasSystem::thermostatManager"
+      ],
+      "verified_by": [
+        "ThemasContext::verifyValidRangeFiltering"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "R-008",
+      "requirement_text": "The THEMAS system shall determine when a reported temperature or a changed temperature setting exceeds the limits set by the overtemperature values.",
+      "classification": "functional",
+      "model_element": "overtemperatureRequirement",
+      "satisfied_by": [
+        "ThemasSystem::temperatureMonitor"
+      ],
+      "verified_by": [
+        "ThemasContext::verifyOvertemperatureDetection"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "R-009",
+      "requirement_text": "When the current temperature value exceeds the current temperature setting by a pre-defined amount, the THEMAS system shall activate the appropriate heating or cooling unit.",
+      "classification": "functional",
+      "model_element": "activationRequirement",
+      "satisfied_by": [
+        "ThemasSystem::hvacUnitController"
+      ],
+      "verified_by": [
+        "ThemasContext::verifyActivationOnDeviation"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "R-010",
+      "requirement_text": "When a request to turn on a heating or cooling unit is denied, the THEMAS system shall generate an event and record that event.",
+      "classification": "functional",
+      "model_element": "deniedRequestEventRequirement",
+      "satisfied_by": [
+        "ThemasSystem::eventRecorder"
+      ],
+      "verified_by": [
+        "ThemasContext::verifyDeniedRequestEvent"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "R-011",
+      "requirement_text": "The THEMAS system shall generate an alarm condition when either an invalid temperature value is reported from a thermostat, or the reported temperature has exceeded the defined limits.",
+      "classification": "functional",
+      "model_element": "alarmRequirement",
+      "satisfied_by": [
+        "ThemasSystem::temperatureMonitor"
+      ],
+      "verified_by": [
+        "ThemasContext::verifyAlarmGeneration"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "R-012",
+      "requirement_text": "The THEMAS system shall provide the supervisor with a mechanism to change the temperature setting of any thermostat in the system.",
+      "classification": "functional",
+      "model_element": "setpointChangeRequirement",
+      "satisfied_by": [
+        "ThemasSystem::supervisorConsole"
+      ],
+      "verified_by": [
+        "ThemasContext::verifySetpointChange"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "R-013",
+      "requirement_text": "The THEMAS system shall provide the ability for the supervisor to select between two report types: 1) the operational history of the THEMAS system for the past twelve months, and 2) a statistical summary for any selected month.",
+      "classification": "functional",
+      "model_element": "reportRequirement",
+      "satisfied_by": [
+        "ThemasSystem::reportGenerator"
+      ],
+      "verified_by": [
+        "ThemasContext::verifyReportSelection"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    }
+  ],
+  "issues": [],
+  "satisfaction_coverage": 1.0,
+  "verification_coverage": 1.0,
+  "requirement_element_coverage": 1.0,
+  "n_requirements": 13,
+  "note": "Coverage measures the *existence* of well-formed, resolved links in the parsed model. It does not establish that a link is semantically correct, and a modeled verification case does not mean the real system has passed verification."
+}

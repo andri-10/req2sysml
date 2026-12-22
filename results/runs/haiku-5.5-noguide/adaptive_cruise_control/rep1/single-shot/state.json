@@ -1,0 +1,4582 @@
+{
+  "run_id": "haiku-5.5-noguide/adaptive_cruise_control/rep1/single-shot",
+  "started_at": "2026-12-22T17:25:23.530668+00:00",
+  "finished_at": "2026-12-22T18:26:21+0100",
+  "strategy": "single-shot",
+  "config": {
+    "llm": {
+      "provider": "claude-cli",
+      "model": "claude-haiku-5-5",
+      "temperature": 0.0,
+      "max_tokens": 16000,
+      "timeout_s": 900.0,
+      "base_url": null,
+      "max_retries": 2,
+      "input_price_per_mtok": null,
+      "output_price_per_mtok": null
+    },
+    "pipeline": {
+      "strategy": "single-shot",
+      "max_repairs": 5,
+      "separate_classification": true,
+      "repeated_error_patience": 2,
+      "max_document_chars": 60000,
+      "syntax_guide": false
+    },
+    "validator": {
+      "kind": "pilot",
+      "pilot_version": "0.64.0",
+      "pilot_release": "2026-10",
+      "home": "~/.cache/req2sysml/pilot-0.64.0",
+      "java": "java",
+      "javac": "javac",
+      "timeout_s": 120.0,
+      "jvm_args": [
+        "-Xmx2g"
+      ]
+    },
+    "output_dir": "results/runs",
+    "log_level": "INFO",
+    "llm_resolved": {
+      "provider": "claude-cli",
+      "model": "claude-haiku-5-5",
+      "temperature": 0.0,
+      "max_tokens": 16000
+    }
+  },
+  "stage": "done",
+  "stage_history": [
+    {
+      "stage": "ingest",
+      "started": 1797960323.5307446,
+      "elapsed_s": 0.0,
+      "blocks": 12
+    },
+    {
+      "stage": "generate_single_shot",
+      "started": 1797960323.531096,
+      "elapsed_s": 57.042,
+      "lines": 339
+    },
+    {
+      "stage": "validate",
+      "started": 1797960380.5736148,
+      "elapsed_s": 0.498,
+      "valid": false,
+      "errors": 51
+    },
+    {
+      "stage": "trace",
+      "started": 1797960381.0716703,
+      "elapsed_s": 0.001,
+      "satisfaction": 1.0,
+      "verification": 0.0
+    },
+    {
+      "stage": "report",
+      "started": 1797960381.0732267,
+      "elapsed_s": 0.0
+    }
+  ],
+  "document": {
+    "path": "benchmarks/datasets/adaptive_cruise_control/requirements.md",
+    "name": "requirements.md",
+    "format": "markdown",
+    "text": "# Adaptive Cruise Control Function - Requirements\n\nAdaptive cruise control (ACC) keeps a driver-selected speed and automatically maintains a safe distance to the vehicle ahead. The powertrain and brake systems are existing vehicle systems.\n\n## 1. Background\n\nThe function is intended for highways and rural roads.\n\n## 2. Functional requirements\n\n- **ACC-01**: The driver shall be able to activate ACC and set a target speed between 30 and 180 km/h.\n- **ACC-02**: ACC shall maintain the set speed when no vehicle is detected ahead.\n- **ACC-03**: ACC shall detect a preceding vehicle in the same lane up to 150 m ahead.\n- **ACC-04**: ACC shall adjust the vehicle speed to keep the time gap selected by the driver to the preceding vehicle.\n- **ACC-05**: The driver shall be able to select one of three time gaps: 1.0 s, 1.5 s or 2.0 s.\n- **ACC-06**: ACC shall deactivate immediately when the driver presses the brake pedal.\n- **ACC-07**: ACC shall warn the driver acoustically and visually when the required deceleration exceeds the ACC braking limit.\n\n## 3. Non-functional requirements\n\n- **ACC-08**: The deceleration commanded by ACC shall not exceed 3.5 m/s².\n- **ACC-09**: The ACC function shall be developed according to ISO 26262 ASIL B.\n- **ACC-10**: ACC shall react to a cut-in vehicle within 300 ms of its detection.\n",
+    "blocks": [
+      {
+        "text": "Adaptive cruise control (ACC) keeps a driver-selected speed and automatically maintains a safe distance to the vehicle ahead. The powertrain and brake systems are existing vehicle systems.",
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "Adaptive Cruise Control Function - Requirements",
+          "line_start": 3,
+          "line_end": 3
+        },
+        "candidate_id": null
+      },
+      {
+        "text": "The function is intended for highways and rural roads.",
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "1. Background",
+          "line_start": 7,
+          "line_end": 7
+        },
+        "candidate_id": null
+      },
+      {
+        "text": "- **ACC-01**: The driver shall be able to activate ACC and set a target speed between 30 and 180 km/h.",
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "2. Functional requirements",
+          "line_start": 11,
+          "line_end": 11
+        },
+        "candidate_id": "ACC-01"
+      },
+      {
+        "text": "- **ACC-02**: ACC shall maintain the set speed when no vehicle is detected ahead.",
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "2. Functional requirements",
+          "line_start": 12,
+          "line_end": 12
+        },
+        "candidate_id": "ACC-02"
+      },
+      {
+        "text": "- **ACC-03**: ACC shall detect a preceding vehicle in the same lane up to 150 m ahead.",
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "2. Functional requirements",
+          "line_start": 13,
+          "line_end": 13
+        },
+        "candidate_id": "ACC-03"
+      },
+      {
+        "text": "- **ACC-04**: ACC shall adjust the vehicle speed to keep the time gap selected by the driver to the preceding vehicle.",
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "2. Functional requirements",
+          "line_start": 14,
+          "line_end": 14
+        },
+        "candidate_id": "ACC-04"
+      },
+      {
+        "text": "- **ACC-05**: The driver shall be able to select one of three time gaps: 1.0 s, 1.5 s or 2.0 s.",
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "2. Functional requirements",
+          "line_start": 15,
+          "line_end": 15
+        },
+        "candidate_id": "ACC-05"
+      },
+      {
+        "text": "- **ACC-06**: ACC shall deactivate immediately when the driver presses the brake pedal.",
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "2. Functional requirements",
+          "line_start": 16,
+          "line_end": 16
+        },
+        "candidate_id": "ACC-06"
+      },
+      {
+        "text": "- **ACC-07**: ACC shall warn the driver acoustically and visually when the required deceleration exceeds the ACC braking limit.",
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "2. Functional requirements",
+          "line_start": 17,
+          "line_end": 17
+        },
+        "candidate_id": "ACC-07"
+      },
+      {
+        "text": "- **ACC-08**: The deceleration commanded by ACC shall not exceed 3.5 m/s².",
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "3. Non-functional requirements",
+          "line_start": 21,
+          "line_end": 21
+        },
+        "candidate_id": "ACC-08"
+      },
+      {
+        "text": "- **ACC-09**: The ACC function shall be developed according to ISO 26262 ASIL B.",
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "3. Non-functional requirements",
+          "line_start": 22,
+          "line_end": 22
+        },
+        "candidate_id": "ACC-09"
+      },
+      {
+        "text": "- **ACC-10**: ACC shall react to a cut-in vehicle within 300 ms of its detection.",
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "3. Non-functional requirements",
+          "line_start": 23,
+          "line_end": 23
+        },
+        "candidate_id": "ACC-10"
+      }
+    ],
+    "page_count": null,
+    "sha256": "a523aa8e4846bba8d7570cdb9ea45dd790eb48af7415bb79b33df056804ff11e"
+  },
+  "requirements": {
+    "document": "requirements.md",
+    "requirements": [
+      {
+        "id": "ACC-01",
+        "id_from_source": false,
+        "original_text": "The driver shall be able to activate ACC and set a target speed between 30 and 180 km/h.",
+        "normalized_text": "The driver shall be able to activate ACC and set a target speed between 30 and 180 km/h.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": null,
+          "page": null,
+          "section": null,
+          "line_start": null,
+          "line_end": null
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [],
+        "confidence": null,
+        "inferred_notes": [
+          "recovered from the generated model (single-shot); type not classified"
+        ]
+      },
+      {
+        "id": "ACC-02",
+        "id_from_source": false,
+        "original_text": "ACC shall maintain the set speed when no vehicle is detected ahead.",
+        "normalized_text": "ACC shall maintain the set speed when no vehicle is detected ahead.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": null,
+          "page": null,
+          "section": null,
+          "line_start": null,
+          "line_end": null
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [],
+        "confidence": null,
+        "inferred_notes": [
+          "recovered from the generated model (single-shot); type not classified"
+        ]
+      },
+      {
+        "id": "ACC-03",
+        "id_from_source": false,
+        "original_text": "ACC shall detect a preceding vehicle in the same lane up to 150 m ahead.",
+        "normalized_text": "ACC shall detect a preceding vehicle in the same lane up to 150 m ahead.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": null,
+          "page": null,
+          "section": null,
+          "line_start": null,
+          "line_end": null
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [],
+        "confidence": null,
+        "inferred_notes": [
+          "recovered from the generated model (single-shot); type not classified"
+        ]
+      },
+      {
+        "id": "ACC-04",
+        "id_from_source": false,
+        "original_text": "ACC shall adjust the vehicle speed to keep the time gap selected by the driver to the preceding vehicle.",
+        "normalized_text": "ACC shall adjust the vehicle speed to keep the time gap selected by the driver to the preceding vehicle.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": null,
+          "page": null,
+          "section": null,
+          "line_start": null,
+          "line_end": null
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [],
+        "confidence": null,
+        "inferred_notes": [
+          "recovered from the generated model (single-shot); type not classified"
+        ]
+      },
+      {
+        "id": "ACC-05",
+        "id_from_source": false,
+        "original_text": "The driver shall be able to select one of three time gaps: 1.0 s, 1.5 s or 2.0 s.",
+        "normalized_text": "The driver shall be able to select one of three time gaps: 1.0 s, 1.5 s or 2.0 s.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": null,
+          "page": null,
+          "section": null,
+          "line_start": null,
+          "line_end": null
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [],
+        "confidence": null,
+        "inferred_notes": [
+          "recovered from the generated model (single-shot); type not classified"
+        ]
+      },
+      {
+        "id": "ACC-06",
+        "id_from_source": false,
+        "original_text": "ACC shall deactivate immediately when the driver presses the brake pedal.",
+        "normalized_text": "ACC shall deactivate immediately when the driver presses the brake pedal.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": null,
+          "page": null,
+          "section": null,
+          "line_start": null,
+          "line_end": null
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [],
+        "confidence": null,
+        "inferred_notes": [
+          "recovered from the generated model (single-shot); type not classified"
+        ]
+      },
+      {
+        "id": "ACC-07",
+        "id_from_source": false,
+        "original_text": "ACC shall warn the driver acoustically and visually when the required deceleration exceeds the ACC braking limit.",
+        "normalized_text": "ACC shall warn the driver acoustically and visually when the required deceleration exceeds the ACC braking limit.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": null,
+          "page": null,
+          "section": null,
+          "line_start": null,
+          "line_end": null
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [],
+        "confidence": null,
+        "inferred_notes": [
+          "recovered from the generated model (single-shot); type not classified"
+        ]
+      },
+      {
+        "id": "ACC-08",
+        "id_from_source": false,
+        "original_text": "The deceleration commanded by ACC shall not exceed 3.5 m/s².",
+        "normalized_text": "The deceleration commanded by ACC shall not exceed 3.5 m/s².",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": null,
+          "page": null,
+          "section": null,
+          "line_start": null,
+          "line_end": null
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [],
+        "confidence": null,
+        "inferred_notes": [
+          "recovered from the generated model (single-shot); type not classified"
+        ]
+      },
+      {
+        "id": "ACC-09",
+        "id_from_source": false,
+        "original_text": "The ACC function shall be developed according to ISO 26262 ASIL B.",
+        "normalized_text": "The ACC function shall be developed according to ISO 26262 ASIL B.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": null,
+          "page": null,
+          "section": null,
+          "line_start": null,
+          "line_end": null
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [],
+        "confidence": null,
+        "inferred_notes": [
+          "recovered from the generated model (single-shot); type not classified"
+        ]
+      },
+      {
+        "id": "ACC-10",
+        "id_from_source": false,
+        "original_text": "ACC shall react to a cut-in vehicle within 300 ms of its detection.",
+        "normalized_text": "ACC shall react to a cut-in vehicle within 300 ms of its detection.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": null,
+          "page": null,
+          "section": null,
+          "line_start": null,
+          "line_end": null
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [],
+        "confidence": null,
+        "inferred_notes": [
+          "recovered from the generated model (single-shot); type not classified"
+        ]
+      }
+    ],
+    "notes": [
+      "requirements recovered from the parsed single-shot model"
+    ]
+  },
+  "architecture": null,
+  "current_model": "package AdaptiveCruiseControl_Model {\n\n\timport ScalarValues::*;\n\n\t// ---------------------------------------------------------------\n\t// Enumerations\n\t// ---------------------------------------------------------------\n\n\tenum def TimeGapKind {\n\t\tenum oneSecond;\n\t\tenum oneAndHalfSecond;\n\t\tenum twoSeconds;\n\t}\n\n\tenum def AsilLevel {\n\t\tenum asilQM;\n\t\tenum asilA;\n\t\tenum asilB;\n\t\tenum asilC;\n\t\tenum asilD;\n\t}\n\n\t// ---------------------------------------------------------------\n\t// Items exchanged over ports (units in doc: km/h, s, m, m/s^2, ms)\n\t// ---------------------------------------------------------------\n\n\titem def DriverCommand {\n\t\tattribute activate : Boolean;\n\t\tattribute setSpeedKmh : Real;\n\t\tattribute timeGap : TimeGapKind;\n\t}\n\n\titem def DriverFeedback {\n\t\tattribute acousticWarning : Boolean;\n\t\tattribute visualWarning : Boolean;\n\t\tattribute accActive : Boolean;\n\t}\n\n\titem def ObjectDetection {\n\t\tattribute rangeM : Real;\n\t\tattribute sameLane : Boolean;\n\t\tattribute cutIn : Boolean;\n\t}\n\n\titem def SpeedCommand {\n\t\tattribute speedKmh : Real;\n\t}\n\n\titem def DecelerationCommand {\n\t\tattribute decelMps2 : Real;\n\t}\n\n\titem def BrakePedalSignal {\n\t\tattribute pressed : Boolean;\n\t}\n\n\t// ---------------------------------------------------------------\n\t// Port definitions\n\t// ---------------------------------------------------------------\n\n\tport def DriverHmiPort {\n\t\tout item driverCmd : DriverCommand;\n\t\tin item feedback : DriverFeedback;\n\t}\n\n\tport def SensorPort {\n\t\tout item detection : ObjectDetection;\n\t}\n\n\tport def BrakePedalPort {\n\t\tout item pedal : BrakePedalSignal;\n\t}\n\n\tport def BrakeCommandPort {\n\t\tin item decelCmd : DecelerationCommand;\n\t}\n\n\tport def PowertrainCommandPort {\n\t\tin item speedCmd : SpeedCommand;\n\t}\n\n\t// ---------------------------------------------------------------\n\t// Part definitions\n\t// ---------------------------------------------------------------\n\n\tpart def Driver {\n\t\tport hmi : DriverHmiPort;\n\t}\n\n\tpart def PrecedingVehicle {\n\t\tdoc /* Vehicle in the same lane ahead of the ego vehicle. */\n\t}\n\n\tpart def RadarSensor {\n\t\tport detOut : SensorPort;\n\t}\n\n\tpart def BrakeSystem {\n\t\tport pedalOut : BrakePedalPort;\n\t\tport cmdIn : BrakeCommandPort;\n\t}\n\n\tpart def Powertrain {\n\t\tport cmdIn : PowertrainCommandPort;\n\t}\n\n\tpart def AdaptiveCruiseControl {\n\t\t// Driver interface\n\t\tport hmi : ~DriverHmiPort;\n\n\t\t// Inputs\n\t\tport sensorIn : ~SensorPort;\n\t\tport brakePedalIn : ~BrakePedalPort;\n\n\t\t// Outputs\n\t\tport brakeOut : ~BrakeCommandPort;\n\t\tport powertrainOut : ~PowertrainCommandPort;\n\n\t\t// Driver settings\n\t\tattribute active : Boolean;\n\t\tattribute targetSpeedKmh : Real;\n\t\tattribute vehicleSpeedKmh : Real;\n\t\tattribute selectedTimeGap : TimeGapKind;\n\t\tattribute selectedTimeGapS : Real;\n\t\tattribute measuredTimeGapS : Real;\n\n\t\t// Perception\n\t\tattribute vehicleDetectedAhead : Boolean;\n\t\tattribute detectionRangeM : Real;\n\t\tattribute cutInReactionTimeMs : Real;\n\n\t\t// Braking\n\t\tattribute brakePedalPressed : Boolean;\n\t\tattribute requiredDecelMps2 : Real;\n\t\tattribute commandedDecelerationMps2 : Real;\n\t\tattribute brakingLimitMps2 : Real = 3.5;\n\t\tattribute warningActive : Boolean;\n\n\t\t// Safety\n\t\tattribute asil : AsilLevel;\n\t}\n\n\tpart def AccVehicle {\n\t\tpart driver : Driver;\n\t\tpart acc : AdaptiveCruiseControl;\n\t\tpart radar : RadarSensor;\n\t\tpart brakeSystem : BrakeSystem;\n\t\tpart powertrain : Powertrain;\n\t\tpart precedingVehicle : PrecedingVehicle;\n\n\t\tconnect driver.hmi to acc.hmi;\n\t\tconnect radar.detOut to acc.sensorIn;\n\t\tconnect brakeSystem.pedalOut to acc.brakePedalIn;\n\t\tconnect acc.brakeOut to brakeSystem.cmdIn;\n\t\tconnect acc.powertrainOut to powertrain.cmdIn;\n\n\t\t// Satisfaction relationships\n\t\tsatisfy acc01_activateAndSetSpeed by acc;\n\t\tsatisfy acc02_maintainSetSpeed by acc;\n\t\tsatisfy acc03_detectPrecedingVehicle by acc;\n\t\tsatisfy acc04_maintainTimeGap by acc;\n\t\tsatisfy acc05_selectTimeGap by acc;\n\t\tsatisfy acc06_deactivateOnBrake by acc;\n\t\tsatisfy acc07_decelerationWarning by acc;\n\t\tsatisfy acc08_decelerationLimit by acc;\n\t\tsatisfy acc09_isoAsilB by acc;\n\t\tsatisfy acc10_cutInReaction by acc;\n\t}\n\n\t// ---------------------------------------------------------------\n\t// Requirements\n\t// ---------------------------------------------------------------\n\n\trequirement <'ACC-01'> acc01_activateAndSetSpeed {\n\t\tdoc /* The driver shall be able to activate ACC and set a target speed between 30 and 180 km/h. */\n\t\tsubject acc : AdaptiveCruiseControl;\n\t\trequire constraint {\n\t\t\tacc.targetSpeedKmh >= 30.0 and acc.targetSpeedKmh <= 180.0\n\t\t}\n\t}\n\n\trequirement <'ACC-02'> acc02_maintainSetSpeed {\n\t\tdoc /* ACC shall maintain the set speed when no vehicle is detected ahead. */\n\t\tsubject acc : AdaptiveCruiseControl;\n\t\trequire constraint {\n\t\t\tacc.vehicleDetectedAhead or acc.vehicleSpeedKmh == acc.targetSpeedKmh\n\t\t}\n\t}\n\n\trequirement <'ACC-03'> acc03_detectPrecedingVehicle {\n\t\tdoc /* ACC shall detect a preceding vehicle in the same lane up to 150 m ahead. */\n\t\tsubject acc : AdaptiveCruiseControl;\n\t\trequire constraint {\n\t\t\tacc.detectionRangeM >= 150.0\n\t\t}\n\t}\n\n\trequirement <'ACC-04'> acc04_maintainTimeGap {\n\t\tdoc /* ACC shall adjust the vehicle speed to keep the time gap selected by the driver to the preceding vehicle. */\n\t\tsubject acc : AdaptiveCruiseControl;\n\t\trequire constraint {\n\t\t\tnot acc.vehicleDetectedAhead or acc.measuredTimeGapS == acc.selectedTimeGapS\n\t\t}\n\t}\n\n\trequirement <'ACC-05'> acc05_selectTimeGap {\n\t\tdoc /* The driver shall be able to select one of three time gaps: 1.0 s, 1.5 s or 2.0 s. */\n\t\tsubject acc : AdaptiveCruiseControl;\n\t\trequire constraint {\n\t\t\tacc.selectedTimeGap == TimeGapKind::oneSecond\n\t\t\t\tor acc.selectedTimeGap == TimeGapKind::oneAndHalfSecond\n\t\t\t\tor acc.selectedTimeGap == TimeGapKind::twoSeconds\n\t\t}\n\t}\n\n\trequirement <'ACC-06'> acc06_deactivateOnBrake {\n\t\tdoc /* ACC shall deactivate immediately when the driver presses the brake pedal. */\n\t\tsubject acc : AdaptiveCruiseControl;\n\t\trequire constraint {\n\t\t\tnot acc.brakePedalPressed or not acc.active\n\t\t}\n\t}\n\n\trequirement <'ACC-07'> acc07_decelerationWarning {\n\t\tdoc /* ACC shall warn the driver acoustically and visually when the required deceleration exceeds the ACC braking limit. */\n\t\tsubject acc : AdaptiveCruiseControl;\n\t\trequire constraint {\n\t\t\tacc.requiredDecelMps2 <= acc.brakingLimitMps2 or acc.warningActive\n\t\t}\n\t}\n\n\trequirement <'ACC-08'> acc08_decelerationLimit {\n\t\tdoc /* The deceleration commanded by ACC shall not exceed 3.5 m/s². */\n\t\tsubject acc : AdaptiveCruiseControl;\n\t\trequire constraint {\n\t\t\tacc.commandedDecelerationMps2 <= 3.5\n\t\t}\n\t}\n\n\trequirement <'ACC-09'> acc09_isoAsilB {\n\t\tdoc /* The ACC function shall be developed according to ISO 26262 ASIL B. */\n\t\tsubject acc : AdaptiveCruiseControl;\n\t\trequire constraint {\n\t\t\tacc.asil == AsilLevel::asilB\n\t\t}\n\t}\n\n\trequirement <'ACC-10'> acc10_cutInReaction {\n\t\tdoc /* ACC shall react to a cut-in vehicle within 300 ms of its detection. */\n\t\tsubject acc : AdaptiveCruiseControl;\n\t\trequire constraint {\n\t\t\tacc.cutInReactionTimeMs <= 300.0\n\t\t}\n\t}\n\n\t// ---------------------------------------------------------------\n\t// Verification cases (one per requirement)\n\t// ---------------------------------------------------------------\n\n\tverification def Verify_ACC01 {\n\t\tdoc /* Method: test. Set target speed at 30, 180 and an in-range value via HMI and check acceptance. */\n\t\tsubject sut : AccVehicle;\n\t\tobjective {\n\t\t\tverify requirement acc01_activateAndSetSpeed;\n\t\t}\n\t}\n\n\tverification def Verify_ACC02 {\n\t\tdoc /* Method: test. Free-road scenario; check speed converges to set speed. */\n\t\tsubject sut : AccVehicle;\n\t\tobjective {\n\t\t\tverify requirement acc02_maintainSetSpeed;\n\t\t}\n\t}\n\n\tverification def Verify_ACC03 {\n\t\tdoc /* Method: test. Place target vehicle in same lane at 150 m; confirm detection. */\n\t\tsubject sut : AccVehicle;\n\t\tobjective {\n\t\t\tverify requirement acc03_detectPrecedingVehicle;\n\t\t}\n\t}\n\n\tverification def Verify_ACC04 {\n\t\tdoc /* Method: test. Follow lead vehicle for each time gap setting; measure steady-state gap. */\n\t\tsubject sut : AccVehicle;\n\t\tobjective {\n\t\t\tverify requirement acc04_maintainTimeGap;\n\t\t}\n\t}\n\n\tverification def Verify_ACC05 {\n\t\tdoc /* Method: inspection and test. Cycle through the three gap settings and verify each selection. */\n\t\tsubject sut : AccVehicle;\n\t\tobjective {\n\t\t\tverify requirement acc05_selectTimeGap;\n\t\t}\n\t}\n\n\tverification def Verify_ACC06 {\n\t\tdoc /* Method: test. Press brake pedal while ACC active; verify deactivation before next control cycle. */\n\t\tsubject sut : AccVehicle;\n\t\tobjective {\n\t\t\tverify requirement acc06_deactivateOnBrake;\n\t\t}\n\t}\n\n\tverification def Verify_ACC07 {\n\t\tdoc /* Method: test. Induce required deceleration above limit; verify acoustic and visual warnings. */\n\t\tsubject sut : AccVehicle;\n\t\tobjective {\n\t\t\tverify requirement acc07_decelerationWarning;\n\t\t}\n\t}\n\n\tverification def Verify_ACC08 {\n\t\tdoc /* Method: test and analysis. Log commanded deceleration over all scenarios; verify maximum. */\n\t\tsubject sut : AccVehicle;\n\t\tobjective {\n\t\t\tverify requirement acc08_decelerationLimit;\n\t\t}\n\t}\n\n\tverification def Verify_ACC09 {\n\t\tdoc /* Method: inspection. Review safety plan and ISO 26262 work products for ASIL B compliance. */\n\t\tsubject sut : AccVehicle;\n\t\tobjective {\n\t\t\tverify requirement acc09_isoAsilB;\n\t\t}\n\t}\n\n\tverification def Verify_ACC10 {\n\t\tdoc /* Method: test. Inject cut-in vehicle; measure time from detection to commanded response. */\n\t\tsubject sut : AccVehicle;\n\t\tobjective {\n\t\t\tverify requirement acc10_cutInReaction;\n\t\t}\n\t}\n}\n",
+  "model_versions": [
+    "results/runs/haiku-5.5-noguide/adaptive_cruise_control/rep1/single-shot/models/model_v0.sysml"
+  ],
+  "validation": {
+    "validator": "sysml-v2-pilot-implementation",
+    "validator_version": "0.64.0",
+    "valid": false,
+    "syntax_ok": false,
+    "diagnostics": [
+      {
+        "severity": "error",
+        "category": "syntax",
+        "message": "mismatched input 'import' expecting '}'",
+        "line": 3,
+        "column": 2,
+        "end_line": 3,
+        "end_column": 8,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Syntax"
+      },
+      {
+        "severity": "error",
+        "category": "syntax",
+        "message": "no viable alternative at input '::'",
+        "line": 3,
+        "column": 21,
+        "end_line": 3,
+        "end_column": 23,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Syntax"
+      },
+      {
+        "severity": "error",
+        "category": "syntax",
+        "message": "extraneous input '}' expecting EOF",
+        "line": 339,
+        "column": 1,
+        "end_line": 339,
+        "end_column": 2,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Syntax"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Type 'Boolean'.",
+        "line": 28,
+        "column": 24,
+        "end_line": 28,
+        "end_column": 31,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Type 'Real'.",
+        "line": 29,
+        "column": 27,
+        "end_line": 29,
+        "end_column": 31,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Type 'Boolean'.",
+        "line": 34,
+        "column": 31,
+        "end_line": 34,
+        "end_column": 38,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Type 'Boolean'.",
+        "line": 35,
+        "column": 29,
+        "end_line": 35,
+        "end_column": 36,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Type 'Boolean'.",
+        "line": 36,
+        "column": 25,
+        "end_line": 36,
+        "end_column": 32,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Type 'Real'.",
+        "line": 40,
+        "column": 22,
+        "end_line": 40,
+        "end_column": 26,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Type 'Boolean'.",
+        "line": 41,
+        "column": 24,
+        "end_line": 41,
+        "end_column": 31,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Type 'Boolean'.",
+        "line": 42,
+        "column": 21,
+        "end_line": 42,
+        "end_column": 28,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Type 'Real'.",
+        "line": 46,
+        "column": 24,
+        "end_line": 46,
+        "end_column": 28,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Type 'Real'.",
+        "line": 50,
+        "column": 25,
+        "end_line": 50,
+        "end_column": 29,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Type 'Boolean'.",
+        "line": 54,
+        "column": 23,
+        "end_line": 54,
+        "end_column": 30,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Type 'Boolean'.",
+        "line": 120,
+        "column": 22,
+        "end_line": 120,
+        "end_column": 29,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Type 'Real'.",
+        "line": 121,
+        "column": 30,
+        "end_line": 121,
+        "end_column": 34,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Type 'Real'.",
+        "line": 122,
+        "column": 31,
+        "end_line": 122,
+        "end_column": 35,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Type 'Real'.",
+        "line": 124,
+        "column": 32,
+        "end_line": 124,
+        "end_column": 36,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Type 'Real'.",
+        "line": 125,
+        "column": 32,
+        "end_line": 125,
+        "end_column": 36,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Type 'Boolean'.",
+        "line": 128,
+        "column": 36,
+        "end_line": 128,
+        "end_column": 43,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Type 'Real'.",
+        "line": 129,
+        "column": 31,
+        "end_line": 129,
+        "end_column": 35,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Type 'Real'.",
+        "line": 130,
+        "column": 35,
+        "end_line": 130,
+        "end_column": 39,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Type 'Boolean'.",
+        "line": 133,
+        "column": 33,
+        "end_line": 133,
+        "end_column": 40,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Type 'Real'.",
+        "line": 134,
+        "column": 33,
+        "end_line": 134,
+        "end_column": 37,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Type 'Real'.",
+        "line": 135,
+        "column": 41,
+        "end_line": 135,
+        "end_column": 45,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Type 'Real'.",
+        "line": 136,
+        "column": 32,
+        "end_line": 136,
+        "end_column": 36,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Type 'Boolean'.",
+        "line": 137,
+        "column": 29,
+        "end_line": 137,
+        "end_column": 36,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "An attribute must be typed by attribute definitions.",
+        "line": 28,
+        "column": 3,
+        "end_line": 28,
+        "end_column": 32,
+        "code": "validateAttributeUsageType_"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "An attribute must be typed by attribute definitions.",
+        "line": 29,
+        "column": 3,
+        "end_line": 29,
+        "end_column": 32,
+        "code": "validateAttributeUsageType_"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "An attribute must be typed by attribute definitions.",
+        "line": 34,
+        "column": 3,
+        "end_line": 34,
+        "end_column": 39,
+        "code": "validateAttributeUsageType_"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "An attribute must be typed by attribute definitions.",
+        "line": 35,
+        "column": 3,
+        "end_line": 35,
+        "end_column": 37,
+        "code": "validateAttributeUsageType_"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "An attribute must be typed by attribute definitions.",
+        "line": 36,
+        "column": 3,
+        "end_line": 36,
+        "end_column": 33,
+        "code": "validateAttributeUsageType_"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "An attribute must be typed by attribute definitions.",
+        "line": 40,
+        "column": 3,
+        "end_line": 40,
+        "end_column": 27,
+        "code": "validateAttributeUsageType_"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "An attribute must be typed by attribute definitions.",
+        "line": 41,
+        "column": 3,
+        "end_line": 41,
+        "end_column": 32,
+        "code": "validateAttributeUsageType_"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "An attribute must be typed by attribute definitions.",
+        "line": 42,
+        "column": 3,
+        "end_line": 42,
+        "end_column": 29,
+        "code": "validateAttributeUsageType_"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "An attribute must be typed by attribute definitions.",
+        "line": 46,
+        "column": 3,
+        "end_line": 46,
+        "end_column": 29,
+        "code": "validateAttributeUsageType_"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "An attribute must be typed by attribute definitions.",
+        "line": 50,
+        "column": 3,
+        "end_line": 50,
+        "end_column": 30,
+        "code": "validateAttributeUsageType_"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "An attribute must be typed by attribute definitions.",
+        "line": 54,
+        "column": 3,
+        "end_line": 54,
+        "end_column": 31,
+        "code": "validateAttributeUsageType_"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "An attribute must be typed by attribute definitions.",
+        "line": 120,
+        "column": 3,
+        "end_line": 120,
+        "end_column": 30,
+        "code": "validateAttributeUsageType_"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "An attribute must be typed by attribute definitions.",
+        "line": 121,
+        "column": 3,
+        "end_line": 121,
+        "end_column": 35,
+        "code": "validateAttributeUsageType_"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "An attribute must be typed by attribute definitions.",
+        "line": 122,
+        "column": 3,
+        "end_line": 122,
+        "end_column": 36,
+        "code": "validateAttributeUsageType_"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "An attribute must be typed by attribute definitions.",
+        "line": 124,
+        "column": 3,
+        "end_line": 124,
+        "end_column": 37,
+        "code": "validateAttributeUsageType_"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "An attribute must be typed by attribute definitions.",
+        "line": 125,
+        "column": 3,
+        "end_line": 125,
+        "end_column": 37,
+        "code": "validateAttributeUsageType_"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "An attribute must be typed by attribute definitions.",
+        "line": 128,
+        "column": 3,
+        "end_line": 128,
+        "end_column": 44,
+        "code": "validateAttributeUsageType_"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "An attribute must be typed by attribute definitions.",
+        "line": 129,
+        "column": 3,
+        "end_line": 129,
+        "end_column": 36,
+        "code": "validateAttributeUsageType_"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "An attribute must be typed by attribute definitions.",
+        "line": 130,
+        "column": 3,
+        "end_line": 130,
+        "end_column": 40,
+        "code": "validateAttributeUsageType_"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "An attribute must be typed by attribute definitions.",
+        "line": 133,
+        "column": 3,
+        "end_line": 133,
+        "end_column": 41,
+        "code": "validateAttributeUsageType_"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "An attribute must be typed by attribute definitions.",
+        "line": 134,
+        "column": 3,
+        "end_line": 134,
+        "end_column": 38,
+        "code": "validateAttributeUsageType_"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "An attribute must be typed by attribute definitions.",
+        "line": 135,
+        "column": 3,
+        "end_line": 135,
+        "end_column": 46,
+        "code": "validateAttributeUsageType_"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "An attribute must be typed by attribute definitions.",
+        "line": 136,
+        "column": 3,
+        "end_line": 136,
+        "end_column": 43,
+        "code": "validateAttributeUsageType_"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "An attribute must be typed by attribute definitions.",
+        "line": 137,
+        "column": 3,
+        "end_line": 137,
+        "end_column": 37,
+        "code": "validateAttributeUsageType_"
+      }
+    ],
+    "model": {
+      "elements": [
+        {
+          "kind": "Package",
+          "name": "AdaptiveCruiseControl_Model",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControl_Model",
+          "owner": null,
+          "types": [],
+          "line": 1
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "DriverCommand",
+          "short_name": null,
+          "qualified_name": "DriverCommand",
+          "owner": null,
+          "types": [],
+          "line": 27
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "activate",
+          "short_name": null,
+          "qualified_name": "DriverCommand::activate",
+          "owner": "DriverCommand",
+          "types": [],
+          "line": 28
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "setSpeedKmh",
+          "short_name": null,
+          "qualified_name": "DriverCommand::setSpeedKmh",
+          "owner": "DriverCommand",
+          "types": [],
+          "line": 29
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "timeGap",
+          "short_name": null,
+          "qualified_name": "DriverCommand::timeGap",
+          "owner": "DriverCommand",
+          "types": [
+            "TimeGapKind"
+          ],
+          "line": 30
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "DriverFeedback",
+          "short_name": null,
+          "qualified_name": "DriverFeedback",
+          "owner": null,
+          "types": [],
+          "line": 33
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "acousticWarning",
+          "short_name": null,
+          "qualified_name": "DriverFeedback::acousticWarning",
+          "owner": "DriverFeedback",
+          "types": [],
+          "line": 34
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "visualWarning",
+          "short_name": null,
+          "qualified_name": "DriverFeedback::visualWarning",
+          "owner": "DriverFeedback",
+          "types": [],
+          "line": 35
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "accActive",
+          "short_name": null,
+          "qualified_name": "DriverFeedback::accActive",
+          "owner": "DriverFeedback",
+          "types": [],
+          "line": 36
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "ObjectDetection",
+          "short_name": null,
+          "qualified_name": "ObjectDetection",
+          "owner": null,
+          "types": [],
+          "line": 39
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "rangeM",
+          "short_name": null,
+          "qualified_name": "ObjectDetection::rangeM",
+          "owner": "ObjectDetection",
+          "types": [],
+          "line": 40
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "sameLane",
+          "short_name": null,
+          "qualified_name": "ObjectDetection::sameLane",
+          "owner": "ObjectDetection",
+          "types": [],
+          "line": 41
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "cutIn",
+          "short_name": null,
+          "qualified_name": "ObjectDetection::cutIn",
+          "owner": "ObjectDetection",
+          "types": [],
+          "line": 42
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "SpeedCommand",
+          "short_name": null,
+          "qualified_name": "SpeedCommand",
+          "owner": null,
+          "types": [],
+          "line": 45
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "speedKmh",
+          "short_name": null,
+          "qualified_name": "SpeedCommand::speedKmh",
+          "owner": "SpeedCommand",
+          "types": [],
+          "line": 46
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "DecelerationCommand",
+          "short_name": null,
+          "qualified_name": "DecelerationCommand",
+          "owner": null,
+          "types": [],
+          "line": 49
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "decelMps2",
+          "short_name": null,
+          "qualified_name": "DecelerationCommand::decelMps2",
+          "owner": "DecelerationCommand",
+          "types": [],
+          "line": 50
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "BrakePedalSignal",
+          "short_name": null,
+          "qualified_name": "BrakePedalSignal",
+          "owner": null,
+          "types": [],
+          "line": 53
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "pressed",
+          "short_name": null,
+          "qualified_name": "BrakePedalSignal::pressed",
+          "owner": "BrakePedalSignal",
+          "types": [],
+          "line": 54
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "DriverHmiPort",
+          "short_name": null,
+          "qualified_name": "DriverHmiPort",
+          "owner": null,
+          "types": [],
+          "line": 61
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "driverCmd",
+          "short_name": null,
+          "qualified_name": "DriverHmiPort::driverCmd",
+          "owner": "DriverHmiPort",
+          "types": [
+            "DriverCommand"
+          ],
+          "line": 62
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "feedback",
+          "short_name": null,
+          "qualified_name": "DriverHmiPort::feedback",
+          "owner": "DriverHmiPort",
+          "types": [
+            "DriverFeedback"
+          ],
+          "line": 63
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "SensorPort",
+          "short_name": null,
+          "qualified_name": "SensorPort",
+          "owner": null,
+          "types": [],
+          "line": 66
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "detection",
+          "short_name": null,
+          "qualified_name": "SensorPort::detection",
+          "owner": "SensorPort",
+          "types": [
+            "ObjectDetection"
+          ],
+          "line": 67
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "BrakePedalPort",
+          "short_name": null,
+          "qualified_name": "BrakePedalPort",
+          "owner": null,
+          "types": [],
+          "line": 70
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "pedal",
+          "short_name": null,
+          "qualified_name": "BrakePedalPort::pedal",
+          "owner": "BrakePedalPort",
+          "types": [
+            "BrakePedalSignal"
+          ],
+          "line": 71
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "BrakeCommandPort",
+          "short_name": null,
+          "qualified_name": "BrakeCommandPort",
+          "owner": null,
+          "types": [],
+          "line": 74
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "decelCmd",
+          "short_name": null,
+          "qualified_name": "BrakeCommandPort::decelCmd",
+          "owner": "BrakeCommandPort",
+          "types": [
+            "DecelerationCommand"
+          ],
+          "line": 75
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "PowertrainCommandPort",
+          "short_name": null,
+          "qualified_name": "PowertrainCommandPort",
+          "owner": null,
+          "types": [],
+          "line": 78
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "speedCmd",
+          "short_name": null,
+          "qualified_name": "PowertrainCommandPort::speedCmd",
+          "owner": "PowertrainCommandPort",
+          "types": [
+            "SpeedCommand"
+          ],
+          "line": 79
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "Driver",
+          "short_name": null,
+          "qualified_name": "Driver",
+          "owner": null,
+          "types": [],
+          "line": 86
+        },
+        {
+          "kind": "PortUsage",
+          "name": "hmi",
+          "short_name": null,
+          "qualified_name": "Driver::hmi",
+          "owner": "Driver",
+          "types": [
+            "DriverHmiPort"
+          ],
+          "line": 87
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "PrecedingVehicle",
+          "short_name": null,
+          "qualified_name": "PrecedingVehicle",
+          "owner": null,
+          "types": [],
+          "line": 90
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "RadarSensor",
+          "short_name": null,
+          "qualified_name": "RadarSensor",
+          "owner": null,
+          "types": [],
+          "line": 94
+        },
+        {
+          "kind": "PortUsage",
+          "name": "detOut",
+          "short_name": null,
+          "qualified_name": "RadarSensor::detOut",
+          "owner": "RadarSensor",
+          "types": [
+            "SensorPort"
+          ],
+          "line": 95
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "BrakeSystem",
+          "short_name": null,
+          "qualified_name": "BrakeSystem",
+          "owner": null,
+          "types": [],
+          "line": 98
+        },
+        {
+          "kind": "PortUsage",
+          "name": "pedalOut",
+          "short_name": null,
+          "qualified_name": "BrakeSystem::pedalOut",
+          "owner": "BrakeSystem",
+          "types": [
+            "BrakePedalPort"
+          ],
+          "line": 99
+        },
+        {
+          "kind": "PortUsage",
+          "name": "cmdIn",
+          "short_name": null,
+          "qualified_name": "BrakeSystem::cmdIn",
+          "owner": "BrakeSystem",
+          "types": [
+            "BrakeCommandPort"
+          ],
+          "line": 100
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "Powertrain",
+          "short_name": null,
+          "qualified_name": "Powertrain",
+          "owner": null,
+          "types": [],
+          "line": 103
+        },
+        {
+          "kind": "PortUsage",
+          "name": "cmdIn",
+          "short_name": null,
+          "qualified_name": "Powertrain::cmdIn",
+          "owner": "Powertrain",
+          "types": [
+            "PowertrainCommandPort"
+          ],
+          "line": 104
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "AdaptiveCruiseControl",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControl",
+          "owner": null,
+          "types": [],
+          "line": 107
+        },
+        {
+          "kind": "PortUsage",
+          "name": "hmi",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControl::hmi",
+          "owner": "AdaptiveCruiseControl",
+          "types": [
+            "DriverHmiPort::'~DriverHmiPort'"
+          ],
+          "line": 109
+        },
+        {
+          "kind": "PortUsage",
+          "name": "sensorIn",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControl::sensorIn",
+          "owner": "AdaptiveCruiseControl",
+          "types": [
+            "SensorPort::'~SensorPort'"
+          ],
+          "line": 112
+        },
+        {
+          "kind": "PortUsage",
+          "name": "brakePedalIn",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControl::brakePedalIn",
+          "owner": "AdaptiveCruiseControl",
+          "types": [
+            "BrakePedalPort::'~BrakePedalPort'"
+          ],
+          "line": 113
+        },
+        {
+          "kind": "PortUsage",
+          "name": "brakeOut",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControl::brakeOut",
+          "owner": "AdaptiveCruiseControl",
+          "types": [
+            "BrakeCommandPort::'~BrakeCommandPort'"
+          ],
+          "line": 116
+        },
+        {
+          "kind": "PortUsage",
+          "name": "powertrainOut",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControl::powertrainOut",
+          "owner": "AdaptiveCruiseControl",
+          "types": [
+            "PowertrainCommandPort::'~PowertrainCommandPort'"
+          ],
+          "line": 117
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "active",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControl::active",
+          "owner": "AdaptiveCruiseControl",
+          "types": [],
+          "line": 120
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "targetSpeedKmh",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControl::targetSpeedKmh",
+          "owner": "AdaptiveCruiseControl",
+          "types": [],
+          "line": 121
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "vehicleSpeedKmh",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControl::vehicleSpeedKmh",
+          "owner": "AdaptiveCruiseControl",
+          "types": [],
+          "line": 122
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "selectedTimeGap",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControl::selectedTimeGap",
+          "owner": "AdaptiveCruiseControl",
+          "types": [
+            "TimeGapKind"
+          ],
+          "line": 123
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "selectedTimeGapS",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControl::selectedTimeGapS",
+          "owner": "AdaptiveCruiseControl",
+          "types": [],
+          "line": 124
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "measuredTimeGapS",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControl::measuredTimeGapS",
+          "owner": "AdaptiveCruiseControl",
+          "types": [],
+          "line": 125
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "vehicleDetectedAhead",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControl::vehicleDetectedAhead",
+          "owner": "AdaptiveCruiseControl",
+          "types": [],
+          "line": 128
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "detectionRangeM",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControl::detectionRangeM",
+          "owner": "AdaptiveCruiseControl",
+          "types": [],
+          "line": 129
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "cutInReactionTimeMs",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControl::cutInReactionTimeMs",
+          "owner": "AdaptiveCruiseControl",
+          "types": [],
+          "line": 130
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "brakePedalPressed",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControl::brakePedalPressed",
+          "owner": "AdaptiveCruiseControl",
+          "types": [],
+          "line": 133
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "requiredDecelMps2",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControl::requiredDecelMps2",
+          "owner": "AdaptiveCruiseControl",
+          "types": [],
+          "line": 134
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "commandedDecelerationMps2",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControl::commandedDecelerationMps2",
+          "owner": "AdaptiveCruiseControl",
+          "types": [],
+          "line": 135
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "brakingLimitMps2",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControl::brakingLimitMps2",
+          "owner": "AdaptiveCruiseControl",
+          "types": [],
+          "line": 136
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "warningActive",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControl::warningActive",
+          "owner": "AdaptiveCruiseControl",
+          "types": [],
+          "line": 137
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "asil",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControl::asil",
+          "owner": "AdaptiveCruiseControl",
+          "types": [
+            "AsilLevel"
+          ],
+          "line": 140
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "AccVehicle",
+          "short_name": null,
+          "qualified_name": "AccVehicle",
+          "owner": null,
+          "types": [],
+          "line": 143
+        },
+        {
+          "kind": "PartUsage",
+          "name": "driver",
+          "short_name": null,
+          "qualified_name": "AccVehicle::driver",
+          "owner": "AccVehicle",
+          "types": [
+            "Driver"
+          ],
+          "line": 144
+        },
+        {
+          "kind": "PartUsage",
+          "name": "acc",
+          "short_name": null,
+          "qualified_name": "AccVehicle::acc",
+          "owner": "AccVehicle",
+          "types": [
+            "AdaptiveCruiseControl"
+          ],
+          "line": 145
+        },
+        {
+          "kind": "PartUsage",
+          "name": "radar",
+          "short_name": null,
+          "qualified_name": "AccVehicle::radar",
+          "owner": "AccVehicle",
+          "types": [
+            "RadarSensor"
+          ],
+          "line": 146
+        },
+        {
+          "kind": "PartUsage",
+          "name": "brakeSystem",
+          "short_name": null,
+          "qualified_name": "AccVehicle::brakeSystem",
+          "owner": "AccVehicle",
+          "types": [
+            "BrakeSystem"
+          ],
+          "line": 147
+        },
+        {
+          "kind": "PartUsage",
+          "name": "powertrain",
+          "short_name": null,
+          "qualified_name": "AccVehicle::powertrain",
+          "owner": "AccVehicle",
+          "types": [
+            "Powertrain"
+          ],
+          "line": 148
+        },
+        {
+          "kind": "PartUsage",
+          "name": "precedingVehicle",
+          "short_name": null,
+          "qualified_name": "AccVehicle::precedingVehicle",
+          "owner": "AccVehicle",
+          "types": [
+            "PrecedingVehicle"
+          ],
+          "line": 149
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "AccVehicle",
+          "types": [],
+          "line": 151
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "AccVehicle",
+          "types": [],
+          "line": 152
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "AccVehicle",
+          "types": [],
+          "line": 153
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "AccVehicle",
+          "types": [],
+          "line": 154
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "AccVehicle",
+          "types": [],
+          "line": 155
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "acc01_activateAndSetSpeed",
+          "short_name": "ACC-01",
+          "qualified_name": "acc01_activateAndSetSpeed",
+          "owner": null,
+          "types": [],
+          "line": 174
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "acc01_activateAndSetSpeed",
+          "types": [],
+          "line": 177
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "acc02_maintainSetSpeed",
+          "short_name": "ACC-02",
+          "qualified_name": "acc02_maintainSetSpeed",
+          "owner": null,
+          "types": [],
+          "line": 182
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "acc02_maintainSetSpeed",
+          "types": [],
+          "line": 185
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "acc03_detectPrecedingVehicle",
+          "short_name": "ACC-03",
+          "qualified_name": "acc03_detectPrecedingVehicle",
+          "owner": null,
+          "types": [],
+          "line": 190
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "acc03_detectPrecedingVehicle",
+          "types": [],
+          "line": 193
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "acc04_maintainTimeGap",
+          "short_name": "ACC-04",
+          "qualified_name": "acc04_maintainTimeGap",
+          "owner": null,
+          "types": [],
+          "line": 198
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "acc04_maintainTimeGap",
+          "types": [],
+          "line": 201
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "acc05_selectTimeGap",
+          "short_name": "ACC-05",
+          "qualified_name": "acc05_selectTimeGap",
+          "owner": null,
+          "types": [],
+          "line": 206
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "acc05_selectTimeGap",
+          "types": [],
+          "line": 209
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "acc06_deactivateOnBrake",
+          "short_name": "ACC-06",
+          "qualified_name": "acc06_deactivateOnBrake",
+          "owner": null,
+          "types": [],
+          "line": 216
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "acc06_deactivateOnBrake",
+          "types": [],
+          "line": 219
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "acc07_decelerationWarning",
+          "short_name": "ACC-07",
+          "qualified_name": "acc07_decelerationWarning",
+          "owner": null,
+          "types": [],
+          "line": 224
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "acc07_decelerationWarning",
+          "types": [],
+          "line": 227
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "acc08_decelerationLimit",
+          "short_name": "ACC-08",
+          "qualified_name": "acc08_decelerationLimit",
+          "owner": null,
+          "types": [],
+          "line": 232
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "acc08_decelerationLimit",
+          "types": [],
+          "line": 235
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "acc09_isoAsilB",
+          "short_name": "ACC-09",
+          "qualified_name": "acc09_isoAsilB",
+          "owner": null,
+          "types": [],
+          "line": 240
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "acc09_isoAsilB",
+          "types": [],
+          "line": 243
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "acc10_cutInReaction",
+          "short_name": "ACC-10",
+          "qualified_name": "acc10_cutInReaction",
+          "owner": null,
+          "types": [],
+          "line": 248
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "acc10_cutInReaction",
+          "types": [],
+          "line": 251
+        },
+        {
+          "kind": "VerificationCaseDefinition",
+          "name": "Verify_ACC01",
+          "short_name": null,
+          "qualified_name": "Verify_ACC01",
+          "owner": null,
+          "types": [],
+          "line": 260
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "Verify_ACC01::obj",
+          "owner": "Verify_ACC01",
+          "types": [],
+          "line": 263
+        },
+        {
+          "kind": "VerificationCaseDefinition",
+          "name": "Verify_ACC02",
+          "short_name": null,
+          "qualified_name": "Verify_ACC02",
+          "owner": null,
+          "types": [],
+          "line": 268
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "Verify_ACC02::obj",
+          "owner": "Verify_ACC02",
+          "types": [],
+          "line": 271
+        },
+        {
+          "kind": "VerificationCaseDefinition",
+          "name": "Verify_ACC03",
+          "short_name": null,
+          "qualified_name": "Verify_ACC03",
+          "owner": null,
+          "types": [],
+          "line": 276
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "Verify_ACC03::obj",
+          "owner": "Verify_ACC03",
+          "types": [],
+          "line": 279
+        },
+        {
+          "kind": "VerificationCaseDefinition",
+          "name": "Verify_ACC04",
+          "short_name": null,
+          "qualified_name": "Verify_ACC04",
+          "owner": null,
+          "types": [],
+          "line": 284
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "Verify_ACC04::obj",
+          "owner": "Verify_ACC04",
+          "types": [],
+          "line": 287
+        },
+        {
+          "kind": "VerificationCaseDefinition",
+          "name": "Verify_ACC05",
+          "short_name": null,
+          "qualified_name": "Verify_ACC05",
+          "owner": null,
+          "types": [],
+          "line": 292
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "Verify_ACC05::obj",
+          "owner": "Verify_ACC05",
+          "types": [],
+          "line": 295
+        },
+        {
+          "kind": "VerificationCaseDefinition",
+          "name": "Verify_ACC06",
+          "short_name": null,
+          "qualified_name": "Verify_ACC06",
+          "owner": null,
+          "types": [],
+          "line": 300
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "Verify_ACC06::obj",
+          "owner": "Verify_ACC06",
+          "types": [],
+          "line": 303
+        },
+        {
+          "kind": "VerificationCaseDefinition",
+          "name": "Verify_ACC07",
+          "short_name": null,
+          "qualified_name": "Verify_ACC07",
+          "owner": null,
+          "types": [],
+          "line": 308
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "Verify_ACC07::obj",
+          "owner": "Verify_ACC07",
+          "types": [],
+          "line": 311
+        },
+        {
+          "kind": "VerificationCaseDefinition",
+          "name": "Verify_ACC08",
+          "short_name": null,
+          "qualified_name": "Verify_ACC08",
+          "owner": null,
+          "types": [],
+          "line": 316
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "Verify_ACC08::obj",
+          "owner": "Verify_ACC08",
+          "types": [],
+          "line": 319
+        },
+        {
+          "kind": "VerificationCaseDefinition",
+          "name": "Verify_ACC09",
+          "short_name": null,
+          "qualified_name": "Verify_ACC09",
+          "owner": null,
+          "types": [],
+          "line": 324
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "Verify_ACC09::obj",
+          "owner": "Verify_ACC09",
+          "types": [],
+          "line": 327
+        },
+        {
+          "kind": "VerificationCaseDefinition",
+          "name": "Verify_ACC10",
+          "short_name": null,
+          "qualified_name": "Verify_ACC10",
+          "owner": null,
+          "types": [],
+          "line": 332
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "Verify_ACC10::obj",
+          "owner": "Verify_ACC10",
+          "types": [],
+          "line": 335
+        }
+      ],
+      "requirements": [
+        {
+          "role": "usage",
+          "name": "acc01_activateAndSetSpeed",
+          "short_name": "ACC-01",
+          "qualified_name": "acc01_activateAndSetSpeed",
+          "req_id": "ACC-01",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The driver shall be able to activate ACC and set a target speed between 30 and 180 km/h. "
+          ],
+          "line": 174
+        },
+        {
+          "role": "usage",
+          "name": "acc02_maintainSetSpeed",
+          "short_name": "ACC-02",
+          "qualified_name": "acc02_maintainSetSpeed",
+          "req_id": "ACC-02",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "ACC shall maintain the set speed when no vehicle is detected ahead. "
+          ],
+          "line": 182
+        },
+        {
+          "role": "usage",
+          "name": "acc03_detectPrecedingVehicle",
+          "short_name": "ACC-03",
+          "qualified_name": "acc03_detectPrecedingVehicle",
+          "req_id": "ACC-03",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "ACC shall detect a preceding vehicle in the same lane up to 150 m ahead. "
+          ],
+          "line": 190
+        },
+        {
+          "role": "usage",
+          "name": "acc04_maintainTimeGap",
+          "short_name": "ACC-04",
+          "qualified_name": "acc04_maintainTimeGap",
+          "req_id": "ACC-04",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "ACC shall adjust the vehicle speed to keep the time gap selected by the driver to the preceding vehicle. "
+          ],
+          "line": 198
+        },
+        {
+          "role": "usage",
+          "name": "acc05_selectTimeGap",
+          "short_name": "ACC-05",
+          "qualified_name": "acc05_selectTimeGap",
+          "req_id": "ACC-05",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The driver shall be able to select one of three time gaps: 1.0 s, 1.5 s or 2.0 s. "
+          ],
+          "line": 206
+        },
+        {
+          "role": "usage",
+          "name": "acc06_deactivateOnBrake",
+          "short_name": "ACC-06",
+          "qualified_name": "acc06_deactivateOnBrake",
+          "req_id": "ACC-06",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "ACC shall deactivate immediately when the driver presses the brake pedal. "
+          ],
+          "line": 216
+        },
+        {
+          "role": "usage",
+          "name": "acc07_decelerationWarning",
+          "short_name": "ACC-07",
+          "qualified_name": "acc07_decelerationWarning",
+          "req_id": "ACC-07",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "ACC shall warn the driver acoustically and visually when the required deceleration exceeds the ACC braking limit. "
+          ],
+          "line": 224
+        },
+        {
+          "role": "usage",
+          "name": "acc08_decelerationLimit",
+          "short_name": "ACC-08",
+          "qualified_name": "acc08_decelerationLimit",
+          "req_id": "ACC-08",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The deceleration commanded by ACC shall not exceed 3.5 m/s². "
+          ],
+          "line": 232
+        },
+        {
+          "role": "usage",
+          "name": "acc09_isoAsilB",
+          "short_name": "ACC-09",
+          "qualified_name": "acc09_isoAsilB",
+          "req_id": "ACC-09",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The ACC function shall be developed according to ISO 26262 ASIL B. "
+          ],
+          "line": 240
+        },
+        {
+          "role": "usage",
+          "name": "acc10_cutInReaction",
+          "short_name": "ACC-10",
+          "qualified_name": "acc10_cutInReaction",
+          "req_id": "ACC-10",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "ACC shall react to a cut-in vehicle within 300 ms of its detection. "
+          ],
+          "line": 248
+        }
+      ],
+      "satisfy": [
+        {
+          "requirement": "acc01_activateAndSetSpeed",
+          "requirement_req_id": "ACC-01",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "acc",
+          "satisfied_by_kind": "ReferenceUsage",
+          "satisfied_by_types": [],
+          "satisfied_by_resolved": true,
+          "owner": "AccVehicle",
+          "source_text": "satisfy acc01_activateAndSetSpeed by acc;",
+          "line": 158
+        },
+        {
+          "requirement": "acc02_maintainSetSpeed",
+          "requirement_req_id": "ACC-02",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "acc",
+          "satisfied_by_kind": "ReferenceUsage",
+          "satisfied_by_types": [],
+          "satisfied_by_resolved": true,
+          "owner": "AccVehicle",
+          "source_text": "satisfy acc02_maintainSetSpeed by acc;",
+          "line": 159
+        },
+        {
+          "requirement": "acc03_detectPrecedingVehicle",
+          "requirement_req_id": "ACC-03",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "acc",
+          "satisfied_by_kind": "ReferenceUsage",
+          "satisfied_by_types": [],
+          "satisfied_by_resolved": true,
+          "owner": "AccVehicle",
+          "source_text": "satisfy acc03_detectPrecedingVehicle by acc;",
+          "line": 160
+        },
+        {
+          "requirement": "acc04_maintainTimeGap",
+          "requirement_req_id": "ACC-04",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "acc",
+          "satisfied_by_kind": "ReferenceUsage",
+          "satisfied_by_types": [],
+          "satisfied_by_resolved": true,
+          "owner": "AccVehicle",
+          "source_text": "satisfy acc04_maintainTimeGap by acc;",
+          "line": 161
+        },
+        {
+          "requirement": "acc05_selectTimeGap",
+          "requirement_req_id": "ACC-05",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "acc",
+          "satisfied_by_kind": "ReferenceUsage",
+          "satisfied_by_types": [],
+          "satisfied_by_resolved": true,
+          "owner": "AccVehicle",
+          "source_text": "satisfy acc05_selectTimeGap by acc;",
+          "line": 162
+        },
+        {
+          "requirement": "acc06_deactivateOnBrake",
+          "requirement_req_id": "ACC-06",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "acc",
+          "satisfied_by_kind": "ReferenceUsage",
+          "satisfied_by_types": [],
+          "satisfied_by_resolved": true,
+          "owner": "AccVehicle",
+          "source_text": "satisfy acc06_deactivateOnBrake by acc;",
+          "line": 163
+        },
+        {
+          "requirement": "acc07_decelerationWarning",
+          "requirement_req_id": "ACC-07",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "acc",
+          "satisfied_by_kind": "ReferenceUsage",
+          "satisfied_by_types": [],
+          "satisfied_by_resolved": true,
+          "owner": "AccVehicle",
+          "source_text": "satisfy acc07_decelerationWarning by acc;",
+          "line": 164
+        },
+        {
+          "requirement": "acc08_decelerationLimit",
+          "requirement_req_id": "ACC-08",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "acc",
+          "satisfied_by_kind": "ReferenceUsage",
+          "satisfied_by_types": [],
+          "satisfied_by_resolved": true,
+          "owner": "AccVehicle",
+          "source_text": "satisfy acc08_decelerationLimit by acc;",
+          "line": 165
+        },
+        {
+          "requirement": "acc09_isoAsilB",
+          "requirement_req_id": "ACC-09",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "acc",
+          "satisfied_by_kind": "ReferenceUsage",
+          "satisfied_by_types": [],
+          "satisfied_by_resolved": true,
+          "owner": "AccVehicle",
+          "source_text": "satisfy acc09_isoAsilB by acc;",
+          "line": 166
+        },
+        {
+          "requirement": "acc10_cutInReaction",
+          "requirement_req_id": "ACC-10",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "acc",
+          "satisfied_by_kind": "ReferenceUsage",
+          "satisfied_by_types": [],
+          "satisfied_by_resolved": true,
+          "owner": "AccVehicle",
+          "source_text": "satisfy acc10_cutInReaction by acc;",
+          "line": 167
+        }
+      ],
+      "verify": [
+        {
+          "verification_case": "Verify_ACC01",
+          "verification_case_kind": "VerificationCaseDefinition",
+          "requirement": "Verify_ACC01::obj::acc01_activateAndSetSpeed",
+          "requirement_req_id": null,
+          "requirement_resolved": true,
+          "source_text": "requirement acc01_activateAndSetSpeed;",
+          "line": 264
+        },
+        {
+          "verification_case": "Verify_ACC02",
+          "verification_case_kind": "VerificationCaseDefinition",
+          "requirement": "Verify_ACC02::obj::acc02_maintainSetSpeed",
+          "requirement_req_id": null,
+          "requirement_resolved": true,
+          "source_text": "requirement acc02_maintainSetSpeed;",
+          "line": 272
+        },
+        {
+          "verification_case": "Verify_ACC03",
+          "verification_case_kind": "VerificationCaseDefinition",
+          "requirement": "Verify_ACC03::obj::acc03_detectPrecedingVehicle",
+          "requirement_req_id": null,
+          "requirement_resolved": true,
+          "source_text": "requirement acc03_detectPrecedingVehicle;",
+          "line": 280
+        },
+        {
+          "verification_case": "Verify_ACC04",
+          "verification_case_kind": "VerificationCaseDefinition",
+          "requirement": "Verify_ACC04::obj::acc04_maintainTimeGap",
+          "requirement_req_id": null,
+          "requirement_resolved": true,
+          "source_text": "requirement acc04_maintainTimeGap;",
+          "line": 288
+        },
+        {
+          "verification_case": "Verify_ACC05",
+          "verification_case_kind": "VerificationCaseDefinition",
+          "requirement": "Verify_ACC05::obj::acc05_selectTimeGap",
+          "requirement_req_id": null,
+          "requirement_resolved": true,
+          "source_text": "requirement acc05_selectTimeGap;",
+          "line": 296
+        },
+        {
+          "verification_case": "Verify_ACC06",
+          "verification_case_kind": "VerificationCaseDefinition",
+          "requirement": "Verify_ACC06::obj::acc06_deactivateOnBrake",
+          "requirement_req_id": null,
+          "requirement_resolved": true,
+          "source_text": "requirement acc06_deactivateOnBrake;",
+          "line": 304
+        },
+        {
+          "verification_case": "Verify_ACC07",
+          "verification_case_kind": "VerificationCaseDefinition",
+          "requirement": "Verify_ACC07::obj::acc07_decelerationWarning",
+          "requirement_req_id": null,
+          "requirement_resolved": true,
+          "source_text": "requirement acc07_decelerationWarning;",
+          "line": 312
+        },
+        {
+          "verification_case": "Verify_ACC08",
+          "verification_case_kind": "VerificationCaseDefinition",
+          "requirement": "Verify_ACC08::obj::acc08_decelerationLimit",
+          "requirement_req_id": null,
+          "requirement_resolved": true,
+          "source_text": "requirement acc08_decelerationLimit;",
+          "line": 320
+        },
+        {
+          "verification_case": "Verify_ACC09",
+          "verification_case_kind": "VerificationCaseDefinition",
+          "requirement": "Verify_ACC09::obj::acc09_isoAsilB",
+          "requirement_req_id": null,
+          "requirement_resolved": true,
+          "source_text": "requirement acc09_isoAsilB;",
+          "line": 328
+        },
+        {
+          "verification_case": "Verify_ACC10",
+          "verification_case_kind": "VerificationCaseDefinition",
+          "requirement": "Verify_ACC10::obj::acc10_cutInReaction",
+          "requirement_req_id": null,
+          "requirement_resolved": true,
+          "source_text": "requirement acc10_cutInReaction;",
+          "line": 336
+        }
+      ]
+    },
+    "exception": null,
+    "elapsed_ms": 487.94601
+  },
+  "initial_validation": {
+    "validator": "sysml-v2-pilot-implementation",
+    "validator_version": "0.64.0",
+    "valid": false,
+    "syntax_ok": false,
+    "diagnostics": [
+      {
+        "severity": "error",
+        "category": "syntax",
+        "message": "mismatched input 'import' expecting '}'",
+        "line": 3,
+        "column": 2,
+        "end_line": 3,
+        "end_column": 8,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Syntax"
+      },
+      {
+        "severity": "error",
+        "category": "syntax",
+        "message": "no viable alternative at input '::'",
+        "line": 3,
+        "column": 21,
+        "end_line": 3,
+        "end_column": 23,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Syntax"
+      },
+      {
+        "severity": "error",
+        "category": "syntax",
+        "message": "extraneous input '}' expecting EOF",
+        "line": 339,
+        "column": 1,
+        "end_line": 339,
+        "end_column": 2,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Syntax"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Type 'Boolean'.",
+        "line": 28,
+        "column": 24,
+        "end_line": 28,
+        "end_column": 31,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Type 'Real'.",
+        "line": 29,
+        "column": 27,
+        "end_line": 29,
+        "end_column": 31,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Type 'Boolean'.",
+        "line": 34,
+        "column": 31,
+        "end_line": 34,
+        "end_column": 38,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Type 'Boolean'.",
+        "line": 35,
+        "column": 29,
+        "end_line": 35,
+        "end_column": 36,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Type 'Boolean'.",
+        "line": 36,
+        "column": 25,
+        "end_line": 36,
+        "end_column": 32,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Type 'Real'.",
+        "line": 40,
+        "column": 22,
+        "end_line": 40,
+        "end_column": 26,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Type 'Boolean'.",
+        "line": 41,
+        "column": 24,
+        "end_line": 41,
+        "end_column": 31,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Type 'Boolean'.",
+        "line": 42,
+        "column": 21,
+        "end_line": 42,
+        "end_column": 28,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Type 'Real'.",
+        "line": 46,
+        "column": 24,
+        "end_line": 46,
+        "end_column": 28,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Type 'Real'.",
+        "line": 50,
+        "column": 25,
+        "end_line": 50,
+        "end_column": 29,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Type 'Boolean'.",
+        "line": 54,
+        "column": 23,
+        "end_line": 54,
+        "end_column": 30,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Type 'Boolean'.",
+        "line": 120,
+        "column": 22,
+        "end_line": 120,
+        "end_column": 29,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Type 'Real'.",
+        "line": 121,
+        "column": 30,
+        "end_line": 121,
+        "end_column": 34,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Type 'Real'.",
+        "line": 122,
+        "column": 31,
+        "end_line": 122,
+        "end_column": 35,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Type 'Real'.",
+        "line": 124,
+        "column": 32,
+        "end_line": 124,
+        "end_column": 36,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Type 'Real'.",
+        "line": 125,
+        "column": 32,
+        "end_line": 125,
+        "end_column": 36,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Type 'Boolean'.",
+        "line": 128,
+        "column": 36,
+        "end_line": 128,
+        "end_column": 43,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Type 'Real'.",
+        "line": 129,
+        "column": 31,
+        "end_line": 129,
+        "end_column": 35,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Type 'Real'.",
+        "line": 130,
+        "column": 35,
+        "end_line": 130,
+        "end_column": 39,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Type 'Boolean'.",
+        "line": 133,
+        "column": 33,
+        "end_line": 133,
+        "end_column": 40,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Type 'Real'.",
+        "line": 134,
+        "column": 33,
+        "end_line": 134,
+        "end_column": 37,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Type 'Real'.",
+        "line": 135,
+        "column": 41,
+        "end_line": 135,
+        "end_column": 45,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Type 'Real'.",
+        "line": 136,
+        "column": 32,
+        "end_line": 136,
+        "end_column": 36,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Type 'Boolean'.",
+        "line": 137,
+        "column": 29,
+        "end_line": 137,
+        "end_column": 36,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "An attribute must be typed by attribute definitions.",
+        "line": 28,
+        "column": 3,
+        "end_line": 28,
+        "end_column": 32,
+        "code": "validateAttributeUsageType_"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "An attribute must be typed by attribute definitions.",
+        "line": 29,
+        "column": 3,
+        "end_line": 29,
+        "end_column": 32,
+        "code": "validateAttributeUsageType_"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "An attribute must be typed by attribute definitions.",
+        "line": 34,
+        "column": 3,
+        "end_line": 34,
+        "end_column": 39,
+        "code": "validateAttributeUsageType_"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "An attribute must be typed by attribute definitions.",
+        "line": 35,
+        "column": 3,
+        "end_line": 35,
+        "end_column": 37,
+        "code": "validateAttributeUsageType_"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "An attribute must be typed by attribute definitions.",
+        "line": 36,
+        "column": 3,
+        "end_line": 36,
+        "end_column": 33,
+        "code": "validateAttributeUsageType_"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "An attribute must be typed by attribute definitions.",
+        "line": 40,
+        "column": 3,
+        "end_line": 40,
+        "end_column": 27,
+        "code": "validateAttributeUsageType_"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "An attribute must be typed by attribute definitions.",
+        "line": 41,
+        "column": 3,
+        "end_line": 41,
+        "end_column": 32,
+        "code": "validateAttributeUsageType_"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "An attribute must be typed by attribute definitions.",
+        "line": 42,
+        "column": 3,
+        "end_line": 42,
+        "end_column": 29,
+        "code": "validateAttributeUsageType_"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "An attribute must be typed by attribute definitions.",
+        "line": 46,
+        "column": 3,
+        "end_line": 46,
+        "end_column": 29,
+        "code": "validateAttributeUsageType_"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "An attribute must be typed by attribute definitions.",
+        "line": 50,
+        "column": 3,
+        "end_line": 50,
+        "end_column": 30,
+        "code": "validateAttributeUsageType_"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "An attribute must be typed by attribute definitions.",
+        "line": 54,
+        "column": 3,
+        "end_line": 54,
+        "end_column": 31,
+        "code": "validateAttributeUsageType_"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "An attribute must be typed by attribute definitions.",
+        "line": 120,
+        "column": 3,
+        "end_line": 120,
+        "end_column": 30,
+        "code": "validateAttributeUsageType_"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "An attribute must be typed by attribute definitions.",
+        "line": 121,
+        "column": 3,
+        "end_line": 121,
+        "end_column": 35,
+        "code": "validateAttributeUsageType_"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "An attribute must be typed by attribute definitions.",
+        "line": 122,
+        "column": 3,
+        "end_line": 122,
+        "end_column": 36,
+        "code": "validateAttributeUsageType_"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "An attribute must be typed by attribute definitions.",
+        "line": 124,
+        "column": 3,
+        "end_line": 124,
+        "end_column": 37,
+        "code": "validateAttributeUsageType_"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "An attribute must be typed by attribute definitions.",
+        "line": 125,
+        "column": 3,
+        "end_line": 125,
+        "end_column": 37,
+        "code": "validateAttributeUsageType_"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "An attribute must be typed by attribute definitions.",
+        "line": 128,
+        "column": 3,
+        "end_line": 128,
+        "end_column": 44,
+        "code": "validateAttributeUsageType_"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "An attribute must be typed by attribute definitions.",
+        "line": 129,
+        "column": 3,
+        "end_line": 129,
+        "end_column": 36,
+        "code": "validateAttributeUsageType_"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "An attribute must be typed by attribute definitions.",
+        "line": 130,
+        "column": 3,
+        "end_line": 130,
+        "end_column": 40,
+        "code": "validateAttributeUsageType_"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "An attribute must be typed by attribute definitions.",
+        "line": 133,
+        "column": 3,
+        "end_line": 133,
+        "end_column": 41,
+        "code": "validateAttributeUsageType_"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "An attribute must be typed by attribute definitions.",
+        "line": 134,
+        "column": 3,
+        "end_line": 134,
+        "end_column": 38,
+        "code": "validateAttributeUsageType_"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "An attribute must be typed by attribute definitions.",
+        "line": 135,
+        "column": 3,
+        "end_line": 135,
+        "end_column": 46,
+        "code": "validateAttributeUsageType_"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "An attribute must be typed by attribute definitions.",
+        "line": 136,
+        "column": 3,
+        "end_line": 136,
+        "end_column": 43,
+        "code": "validateAttributeUsageType_"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "An attribute must be typed by attribute definitions.",
+        "line": 137,
+        "column": 3,
+        "end_line": 137,
+        "end_column": 37,
+        "code": "validateAttributeUsageType_"
+      }
+    ],
+    "model": {
+      "elements": [
+        {
+          "kind": "Package",
+          "name": "AdaptiveCruiseControl_Model",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControl_Model",
+          "owner": null,
+          "types": [],
+          "line": 1
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "DriverCommand",
+          "short_name": null,
+          "qualified_name": "DriverCommand",
+          "owner": null,
+          "types": [],
+          "line": 27
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "activate",
+          "short_name": null,
+          "qualified_name": "DriverCommand::activate",
+          "owner": "DriverCommand",
+          "types": [],
+          "line": 28
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "setSpeedKmh",
+          "short_name": null,
+          "qualified_name": "DriverCommand::setSpeedKmh",
+          "owner": "DriverCommand",
+          "types": [],
+          "line": 29
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "timeGap",
+          "short_name": null,
+          "qualified_name": "DriverCommand::timeGap",
+          "owner": "DriverCommand",
+          "types": [
+            "TimeGapKind"
+          ],
+          "line": 30
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "DriverFeedback",
+          "short_name": null,
+          "qualified_name": "DriverFeedback",
+          "owner": null,
+          "types": [],
+          "line": 33
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "acousticWarning",
+          "short_name": null,
+          "qualified_name": "DriverFeedback::acousticWarning",
+          "owner": "DriverFeedback",
+          "types": [],
+          "line": 34
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "visualWarning",
+          "short_name": null,
+          "qualified_name": "DriverFeedback::visualWarning",
+          "owner": "DriverFeedback",
+          "types": [],
+          "line": 35
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "accActive",
+          "short_name": null,
+          "qualified_name": "DriverFeedback::accActive",
+          "owner": "DriverFeedback",
+          "types": [],
+          "line": 36
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "ObjectDetection",
+          "short_name": null,
+          "qualified_name": "ObjectDetection",
+          "owner": null,
+          "types": [],
+          "line": 39
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "rangeM",
+          "short_name": null,
+          "qualified_name": "ObjectDetection::rangeM",
+          "owner": "ObjectDetection",
+          "types": [],
+          "line": 40
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "sameLane",
+          "short_name": null,
+          "qualified_name": "ObjectDetection::sameLane",
+          "owner": "ObjectDetection",
+          "types": [],
+          "line": 41
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "cutIn",
+          "short_name": null,
+          "qualified_name": "ObjectDetection::cutIn",
+          "owner": "ObjectDetection",
+          "types": [],
+          "line": 42
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "SpeedCommand",
+          "short_name": null,
+          "qualified_name": "SpeedCommand",
+          "owner": null,
+          "types": [],
+          "line": 45
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "speedKmh",
+          "short_name": null,
+          "qualified_name": "SpeedCommand::speedKmh",
+          "owner": "SpeedCommand",
+          "types": [],
+          "line": 46
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "DecelerationCommand",
+          "short_name": null,
+          "qualified_name": "DecelerationCommand",
+          "owner": null,
+          "types": [],
+          "line": 49
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "decelMps2",
+          "short_name": null,
+          "qualified_name": "DecelerationCommand::decelMps2",
+          "owner": "DecelerationCommand",
+          "types": [],
+          "line": 50
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "BrakePedalSignal",
+          "short_name": null,
+          "qualified_name": "BrakePedalSignal",
+          "owner": null,
+          "types": [],
+          "line": 53
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "pressed",
+          "short_name": null,
+          "qualified_name": "BrakePedalSignal::pressed",
+          "owner": "BrakePedalSignal",
+          "types": [],
+          "line": 54
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "DriverHmiPort",
+          "short_name": null,
+          "qualified_name": "DriverHmiPort",
+          "owner": null,
+          "types": [],
+          "line": 61
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "driverCmd",
+          "short_name": null,
+          "qualified_name": "DriverHmiPort::driverCmd",
+          "owner": "DriverHmiPort",
+          "types": [
+            "DriverCommand"
+          ],
+          "line": 62
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "feedback",
+          "short_name": null,
+          "qualified_name": "DriverHmiPort::feedback",
+          "owner": "DriverHmiPort",
+          "types": [
+            "DriverFeedback"
+          ],
+          "line": 63
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "SensorPort",
+          "short_name": null,
+          "qualified_name": "SensorPort",
+          "owner": null,
+          "types": [],
+          "line": 66
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "detection",
+          "short_name": null,
+          "qualified_name": "SensorPort::detection",
+          "owner": "SensorPort",
+          "types": [
+            "ObjectDetection"
+          ],
+          "line": 67
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "BrakePedalPort",
+          "short_name": null,
+          "qualified_name": "BrakePedalPort",
+          "owner": null,
+          "types": [],
+          "line": 70
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "pedal",
+          "short_name": null,
+          "qualified_name": "BrakePedalPort::pedal",
+          "owner": "BrakePedalPort",
+          "types": [
+            "BrakePedalSignal"
+          ],
+          "line": 71
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "BrakeCommandPort",
+          "short_name": null,
+          "qualified_name": "BrakeCommandPort",
+          "owner": null,
+          "types": [],
+          "line": 74
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "decelCmd",
+          "short_name": null,
+          "qualified_name": "BrakeCommandPort::decelCmd",
+          "owner": "BrakeCommandPort",
+          "types": [
+            "DecelerationCommand"
+          ],
+          "line": 75
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "PowertrainCommandPort",
+          "short_name": null,
+          "qualified_name": "PowertrainCommandPort",
+          "owner": null,
+          "types": [],
+          "line": 78
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "speedCmd",
+          "short_name": null,
+          "qualified_name": "PowertrainCommandPort::speedCmd",
+          "owner": "PowertrainCommandPort",
+          "types": [
+            "SpeedCommand"
+          ],
+          "line": 79
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "Driver",
+          "short_name": null,
+          "qualified_name": "Driver",
+          "owner": null,
+          "types": [],
+          "line": 86
+        },
+        {
+          "kind": "PortUsage",
+          "name": "hmi",
+          "short_name": null,
+          "qualified_name": "Driver::hmi",
+          "owner": "Driver",
+          "types": [
+            "DriverHmiPort"
+          ],
+          "line": 87
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "PrecedingVehicle",
+          "short_name": null,
+          "qualified_name": "PrecedingVehicle",
+          "owner": null,
+          "types": [],
+          "line": 90
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "RadarSensor",
+          "short_name": null,
+          "qualified_name": "RadarSensor",
+          "owner": null,
+          "types": [],
+          "line": 94
+        },
+        {
+          "kind": "PortUsage",
+          "name": "detOut",
+          "short_name": null,
+          "qualified_name": "RadarSensor::detOut",
+          "owner": "RadarSensor",
+          "types": [
+            "SensorPort"
+          ],
+          "line": 95
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "BrakeSystem",
+          "short_name": null,
+          "qualified_name": "BrakeSystem",
+          "owner": null,
+          "types": [],
+          "line": 98
+        },
+        {
+          "kind": "PortUsage",
+          "name": "pedalOut",
+          "short_name": null,
+          "qualified_name": "BrakeSystem::pedalOut",
+          "owner": "BrakeSystem",
+          "types": [
+            "BrakePedalPort"
+          ],
+          "line": 99
+        },
+        {
+          "kind": "PortUsage",
+          "name": "cmdIn",
+          "short_name": null,
+          "qualified_name": "BrakeSystem::cmdIn",
+          "owner": "BrakeSystem",
+          "types": [
+            "BrakeCommandPort"
+          ],
+          "line": 100
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "Powertrain",
+          "short_name": null,
+          "qualified_name": "Powertrain",
+          "owner": null,
+          "types": [],
+          "line": 103
+        },
+        {
+          "kind": "PortUsage",
+          "name": "cmdIn",
+          "short_name": null,
+          "qualified_name": "Powertrain::cmdIn",
+          "owner": "Powertrain",
+          "types": [
+            "PowertrainCommandPort"
+          ],
+          "line": 104
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "AdaptiveCruiseControl",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControl",
+          "owner": null,
+          "types": [],
+          "line": 107
+        },
+        {
+          "kind": "PortUsage",
+          "name": "hmi",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControl::hmi",
+          "owner": "AdaptiveCruiseControl",
+          "types": [
+            "DriverHmiPort::'~DriverHmiPort'"
+          ],
+          "line": 109
+        },
+        {
+          "kind": "PortUsage",
+          "name": "sensorIn",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControl::sensorIn",
+          "owner": "AdaptiveCruiseControl",
+          "types": [
+            "SensorPort::'~SensorPort'"
+          ],
+          "line": 112
+        },
+        {
+          "kind": "PortUsage",
+          "name": "brakePedalIn",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControl::brakePedalIn",
+          "owner": "AdaptiveCruiseControl",
+          "types": [
+            "BrakePedalPort::'~BrakePedalPort'"
+          ],
+          "line": 113
+        },
+        {
+          "kind": "PortUsage",
+          "name": "brakeOut",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControl::brakeOut",
+          "owner": "AdaptiveCruiseControl",
+          "types": [
+            "BrakeCommandPort::'~BrakeCommandPort'"
+          ],
+          "line": 116
+        },
+        {
+          "kind": "PortUsage",
+          "name": "powertrainOut",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControl::powertrainOut",
+          "owner": "AdaptiveCruiseControl",
+          "types": [
+            "PowertrainCommandPort::'~PowertrainCommandPort'"
+          ],
+          "line": 117
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "active",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControl::active",
+          "owner": "AdaptiveCruiseControl",
+          "types": [],
+          "line": 120
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "targetSpeedKmh",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControl::targetSpeedKmh",
+          "owner": "AdaptiveCruiseControl",
+          "types": [],
+          "line": 121
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "vehicleSpeedKmh",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControl::vehicleSpeedKmh",
+          "owner": "AdaptiveCruiseControl",
+          "types": [],
+          "line": 122
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "selectedTimeGap",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControl::selectedTimeGap",
+          "owner": "AdaptiveCruiseControl",
+          "types": [
+            "TimeGapKind"
+          ],
+          "line": 123
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "selectedTimeGapS",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControl::selectedTimeGapS",
+          "owner": "AdaptiveCruiseControl",
+          "types": [],
+          "line": 124
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "measuredTimeGapS",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControl::measuredTimeGapS",
+          "owner": "AdaptiveCruiseControl",
+          "types": [],
+          "line": 125
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "vehicleDetectedAhead",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControl::vehicleDetectedAhead",
+          "owner": "AdaptiveCruiseControl",
+          "types": [],
+          "line": 128
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "detectionRangeM",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControl::detectionRangeM",
+          "owner": "AdaptiveCruiseControl",
+          "types": [],
+          "line": 129
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "cutInReactionTimeMs",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControl::cutInReactionTimeMs",
+          "owner": "AdaptiveCruiseControl",
+          "types": [],
+          "line": 130
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "brakePedalPressed",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControl::brakePedalPressed",
+          "owner": "AdaptiveCruiseControl",
+          "types": [],
+          "line": 133
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "requiredDecelMps2",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControl::requiredDecelMps2",
+          "owner": "AdaptiveCruiseControl",
+          "types": [],
+          "line": 134
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "commandedDecelerationMps2",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControl::commandedDecelerationMps2",
+          "owner": "AdaptiveCruiseControl",
+          "types": [],
+          "line": 135
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "brakingLimitMps2",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControl::brakingLimitMps2",
+          "owner": "AdaptiveCruiseControl",
+          "types": [],
+          "line": 136
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "warningActive",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControl::warningActive",
+          "owner": "AdaptiveCruiseControl",
+          "types": [],
+          "line": 137
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "asil",
+          "short_name": null,
+          "qualified_name": "AdaptiveCruiseControl::asil",
+          "owner": "AdaptiveCruiseControl",
+          "types": [
+            "AsilLevel"
+          ],
+          "line": 140
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "AccVehicle",
+          "short_name": null,
+          "qualified_name": "AccVehicle",
+          "owner": null,
+          "types": [],
+          "line": 143
+        },
+        {
+          "kind": "PartUsage",
+          "name": "driver",
+          "short_name": null,
+          "qualified_name": "AccVehicle::driver",
+          "owner": "AccVehicle",
+          "types": [
+            "Driver"
+          ],
+          "line": 144
+        },
+        {
+          "kind": "PartUsage",
+          "name": "acc",
+          "short_name": null,
+          "qualified_name": "AccVehicle::acc",
+          "owner": "AccVehicle",
+          "types": [
+            "AdaptiveCruiseControl"
+          ],
+          "line": 145
+        },
+        {
+          "kind": "PartUsage",
+          "name": "radar",
+          "short_name": null,
+          "qualified_name": "AccVehicle::radar",
+          "owner": "AccVehicle",
+          "types": [
+            "RadarSensor"
+          ],
+          "line": 146
+        },
+        {
+          "kind": "PartUsage",
+          "name": "brakeSystem",
+          "short_name": null,
+          "qualified_name": "AccVehicle::brakeSystem",
+          "owner": "AccVehicle",
+          "types": [
+            "BrakeSystem"
+          ],
+          "line": 147
+        },
+        {
+          "kind": "PartUsage",
+          "name": "powertrain",
+          "short_name": null,
+          "qualified_name": "AccVehicle::powertrain",
+          "owner": "AccVehicle",
+          "types": [
+            "Powertrain"
+          ],
+          "line": 148
+        },
+        {
+          "kind": "PartUsage",
+          "name": "precedingVehicle",
+          "short_name": null,
+          "qualified_name": "AccVehicle::precedingVehicle",
+          "owner": "AccVehicle",
+          "types": [
+            "PrecedingVehicle"
+          ],
+          "line": 149
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "AccVehicle",
+          "types": [],
+          "line": 151
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "AccVehicle",
+          "types": [],
+          "line": 152
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "AccVehicle",
+          "types": [],
+          "line": 153
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "AccVehicle",
+          "types": [],
+          "line": 154
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "AccVehicle",
+          "types": [],
+          "line": 155
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "acc01_activateAndSetSpeed",
+          "short_name": "ACC-01",
+          "qualified_name": "acc01_activateAndSetSpeed",
+          "owner": null,
+          "types": [],
+          "line": 174
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "acc01_activateAndSetSpeed",
+          "types": [],
+          "line": 177
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "acc02_maintainSetSpeed",
+          "short_name": "ACC-02",
+          "qualified_name": "acc02_maintainSetSpeed",
+          "owner": null,
+          "types": [],
+          "line": 182
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "acc02_maintainSetSpeed",
+          "types": [],
+          "line": 185
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "acc03_detectPrecedingVehicle",
+          "short_name": "ACC-03",
+          "qualified_name": "acc03_detectPrecedingVehicle",
+          "owner": null,
+          "types": [],
+          "line": 190
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "acc03_detectPrecedingVehicle",
+          "types": [],
+          "line": 193
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "acc04_maintainTimeGap",
+          "short_name": "ACC-04",
+          "qualified_name": "acc04_maintainTimeGap",
+          "owner": null,
+          "types": [],
+          "line": 198
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "acc04_maintainTimeGap",
+          "types": [],
+          "line": 201
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "acc05_selectTimeGap",
+          "short_name": "ACC-05",
+          "qualified_name": "acc05_selectTimeGap",
+          "owner": null,
+          "types": [],
+          "line": 206
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "acc05_selectTimeGap",
+          "types": [],
+          "line": 209
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "acc06_deactivateOnBrake",
+          "short_name": "ACC-06",
+          "qualified_name": "acc06_deactivateOnBrake",
+          "owner": null,
+          "types": [],
+          "line": 216
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "acc06_deactivateOnBrake",
+          "types": [],
+          "line": 219
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "acc07_decelerationWarning",
+          "short_name": "ACC-07",
+          "qualified_name": "acc07_decelerationWarning",
+          "owner": null,
+          "types": [],
+          "line": 224
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "acc07_decelerationWarning",
+          "types": [],
+          "line": 227
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "acc08_decelerationLimit",
+          "short_name": "ACC-08",
+          "qualified_name": "acc08_decelerationLimit",
+          "owner": null,
+          "types": [],
+          "line": 232
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "acc08_decelerationLimit",
+          "types": [],
+          "line": 235
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "acc09_isoAsilB",
+          "short_name": "ACC-09",
+          "qualified_name": "acc09_isoAsilB",
+          "owner": null,
+          "types": [],
+          "line": 240
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "acc09_isoAsilB",
+          "types": [],
+          "line": 243
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "acc10_cutInReaction",
+          "short_name": "ACC-10",
+          "qualified_name": "acc10_cutInReaction",
+          "owner": null,
+          "types": [],
+          "line": 248
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "acc10_cutInReaction",
+          "types": [],
+          "line": 251
+        },
+        {
+          "kind": "VerificationCaseDefinition",
+          "name": "Verify_ACC01",
+          "short_name": null,
+          "qualified_name": "Verify_ACC01",
+          "owner": null,
+          "types": [],
+          "line": 260
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "Verify_ACC01::obj",
+          "owner": "Verify_ACC01",
+          "types": [],
+          "line": 263
+        },
+        {
+          "kind": "VerificationCaseDefinition",
+          "name": "Verify_ACC02",
+          "short_name": null,
+          "qualified_name": "Verify_ACC02",
+          "owner": null,
+          "types": [],
+          "line": 268
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "Verify_ACC02::obj",
+          "owner": "Verify_ACC02",
+          "types": [],
+          "line": 271
+        },
+        {
+          "kind": "VerificationCaseDefinition",
+          "name": "Verify_ACC03",
+          "short_name": null,
+          "qualified_name": "Verify_ACC03",
+          "owner": null,
+          "types": [],
+          "line": 276
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "Verify_ACC03::obj",
+          "owner": "Verify_ACC03",
+          "types": [],
+          "line": 279
+        },
+        {
+          "kind": "VerificationCaseDefinition",
+          "name": "Verify_ACC04",
+          "short_name": null,
+          "qualified_name": "Verify_ACC04",
+          "owner": null,
+          "types": [],
+          "line": 284
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "Verify_ACC04::obj",
+          "owner": "Verify_ACC04",
+          "types": [],
+          "line": 287
+        },
+        {
+          "kind": "VerificationCaseDefinition",
+          "name": "Verify_ACC05",
+          "short_name": null,
+          "qualified_name": "Verify_ACC05",
+          "owner": null,
+          "types": [],
+          "line": 292
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "Verify_ACC05::obj",
+          "owner": "Verify_ACC05",
+          "types": [],
+          "line": 295
+        },
+        {
+          "kind": "VerificationCaseDefinition",
+          "name": "Verify_ACC06",
+          "short_name": null,
+          "qualified_name": "Verify_ACC06",
+          "owner": null,
+          "types": [],
+          "line": 300
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "Verify_ACC06::obj",
+          "owner": "Verify_ACC06",
+          "types": [],
+          "line": 303
+        },
+        {
+          "kind": "VerificationCaseDefinition",
+          "name": "Verify_ACC07",
+          "short_name": null,
+          "qualified_name": "Verify_ACC07",
+          "owner": null,
+          "types": [],
+          "line": 308
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "Verify_ACC07::obj",
+          "owner": "Verify_ACC07",
+          "types": [],
+          "line": 311
+        },
+        {
+          "kind": "VerificationCaseDefinition",
+          "name": "Verify_ACC08",
+          "short_name": null,
+          "qualified_name": "Verify_ACC08",
+          "owner": null,
+          "types": [],
+          "line": 316
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "Verify_ACC08::obj",
+          "owner": "Verify_ACC08",
+          "types": [],
+          "line": 319
+        },
+        {
+          "kind": "VerificationCaseDefinition",
+          "name": "Verify_ACC09",
+          "short_name": null,
+          "qualified_name": "Verify_ACC09",
+          "owner": null,
+          "types": [],
+          "line": 324
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "Verify_ACC09::obj",
+          "owner": "Verify_ACC09",
+          "types": [],
+          "line": 327
+        },
+        {
+          "kind": "VerificationCaseDefinition",
+          "name": "Verify_ACC10",
+          "short_name": null,
+          "qualified_name": "Verify_ACC10",
+          "owner": null,
+          "types": [],
+          "line": 332
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "Verify_ACC10::obj",
+          "owner": "Verify_ACC10",
+          "types": [],
+          "line": 335
+        }
+      ],
+      "requirements": [
+        {
+          "role": "usage",
+          "name": "acc01_activateAndSetSpeed",
+          "short_name": "ACC-01",
+          "qualified_name": "acc01_activateAndSetSpeed",
+          "req_id": "ACC-01",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The driver shall be able to activate ACC and set a target speed between 30 and 180 km/h. "
+          ],
+          "line": 174
+        },
+        {
+          "role": "usage",
+          "name": "acc02_maintainSetSpeed",
+          "short_name": "ACC-02",
+          "qualified_name": "acc02_maintainSetSpeed",
+          "req_id": "ACC-02",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "ACC shall maintain the set speed when no vehicle is detected ahead. "
+          ],
+          "line": 182
+        },
+        {
+          "role": "usage",
+          "name": "acc03_detectPrecedingVehicle",
+          "short_name": "ACC-03",
+          "qualified_name": "acc03_detectPrecedingVehicle",
+          "req_id": "ACC-03",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "ACC shall detect a preceding vehicle in the same lane up to 150 m ahead. "
+          ],
+          "line": 190
+        },
+        {
+          "role": "usage",
+          "name": "acc04_maintainTimeGap",
+          "short_name": "ACC-04",
+          "qualified_name": "acc04_maintainTimeGap",
+          "req_id": "ACC-04",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "ACC shall adjust the vehicle speed to keep the time gap selected by the driver to the preceding vehicle. "
+          ],
+          "line": 198
+        },
+        {
+          "role": "usage",
+          "name": "acc05_selectTimeGap",
+          "short_name": "ACC-05",
+          "qualified_name": "acc05_selectTimeGap",
+          "req_id": "ACC-05",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The driver shall be able to select one of three time gaps: 1.0 s, 1.5 s or 2.0 s. "
+          ],
+          "line": 206
+        },
+        {
+          "role": "usage",
+          "name": "acc06_deactivateOnBrake",
+          "short_name": "ACC-06",
+          "qualified_name": "acc06_deactivateOnBrake",
+          "req_id": "ACC-06",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "ACC shall deactivate immediately when the driver presses the brake pedal. "
+          ],
+          "line": 216
+        },
+        {
+          "role": "usage",
+          "name": "acc07_decelerationWarning",
+          "short_name": "ACC-07",
+          "qualified_name": "acc07_decelerationWarning",
+          "req_id": "ACC-07",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "ACC shall warn the driver acoustically and visually when the required deceleration exceeds the ACC braking limit. "
+          ],
+          "line": 224
+        },
+        {
+          "role": "usage",
+          "name": "acc08_decelerationLimit",
+          "short_name": "ACC-08",
+          "qualified_name": "acc08_decelerationLimit",
+          "req_id": "ACC-08",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The deceleration commanded by ACC shall not exceed 3.5 m/s². "
+          ],
+          "line": 232
+        },
+        {
+          "role": "usage",
+          "name": "acc09_isoAsilB",
+          "short_name": "ACC-09",
+          "qualified_name": "acc09_isoAsilB",
+          "req_id": "ACC-09",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The ACC function shall be developed according to ISO 26262 ASIL B. "
+          ],
+          "line": 240
+        },
+        {
+          "role": "usage",
+          "name": "acc10_cutInReaction",
+          "short_name": "ACC-10",
+          "qualified_name": "acc10_cutInReaction",
+          "req_id": "ACC-10",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "ACC shall react to a cut-in vehicle within 300 ms of its detection. "
+          ],
+          "line": 248
+        }
+      ],
+      "satisfy": [
+        {
+          "requirement": "acc01_activateAndSetSpeed",
+          "requirement_req_id": "ACC-01",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "acc",
+          "satisfied_by_kind": "ReferenceUsage",
+          "satisfied_by_types": [],
+          "satisfied_by_resolved": true,
+          "owner": "AccVehicle",
+          "source_text": "satisfy acc01_activateAndSetSpeed by acc;",
+          "line": 158
+        },
+        {
+          "requirement": "acc02_maintainSetSpeed",
+          "requirement_req_id": "ACC-02",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "acc",
+          "satisfied_by_kind": "ReferenceUsage",
+          "satisfied_by_types": [],
+          "satisfied_by_resolved": true,
+          "owner": "AccVehicle",
+          "source_text": "satisfy acc02_maintainSetSpeed by acc;",
+          "line": 159
+        },
+        {
+          "requirement": "acc03_detectPrecedingVehicle",
+          "requirement_req_id": "ACC-03",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "acc",
+          "satisfied_by_kind": "ReferenceUsage",
+          "satisfied_by_types": [],
+          "satisfied_by_resolved": true,
+          "owner": "AccVehicle",
+          "source_text": "satisfy acc03_detectPrecedingVehicle by acc;",
+          "line": 160
+        },
+        {
+          "requirement": "acc04_maintainTimeGap",
+          "requirement_req_id": "ACC-04",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "acc",
+          "satisfied_by_kind": "ReferenceUsage",
+          "satisfied_by_types": [],
+          "satisfied_by_resolved": true,
+          "owner": "AccVehicle",
+          "source_text": "satisfy acc04_maintainTimeGap by acc;",
+          "line": 161
+        },
+        {
+          "requirement": "acc05_selectTimeGap",
+          "requirement_req_id": "ACC-05",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "acc",
+          "satisfied_by_kind": "ReferenceUsage",
+          "satisfied_by_types": [],
+          "satisfied_by_resolved": true,
+          "owner": "AccVehicle",
+          "source_text": "satisfy acc05_selectTimeGap by acc;",
+          "line": 162
+        },
+        {
+          "requirement": "acc06_deactivateOnBrake",
+          "requirement_req_id": "ACC-06",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "acc",
+          "satisfied_by_kind": "ReferenceUsage",
+          "satisfied_by_types": [],
+          "satisfied_by_resolved": true,
+          "owner": "AccVehicle",
+          "source_text": "satisfy acc06_deactivateOnBrake by acc;",
+          "line": 163
+        },
+        {
+          "requirement": "acc07_decelerationWarning",
+          "requirement_req_id": "ACC-07",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "acc",
+          "satisfied_by_kind": "ReferenceUsage",
+          "satisfied_by_types": [],
+          "satisfied_by_resolved": true,
+          "owner": "AccVehicle",
+          "source_text": "satisfy acc07_decelerationWarning by acc;",
+          "line": 164
+        },
+        {
+          "requirement": "acc08_decelerationLimit",
+          "requirement_req_id": "ACC-08",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "acc",
+          "satisfied_by_kind": "ReferenceUsage",
+          "satisfied_by_types": [],
+          "satisfied_by_resolved": true,
+          "owner": "AccVehicle",
+          "source_text": "satisfy acc08_decelerationLimit by acc;",
+          "line": 165
+        },
+        {
+          "requirement": "acc09_isoAsilB",
+          "requirement_req_id": "ACC-09",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "acc",
+          "satisfied_by_kind": "ReferenceUsage",
+          "satisfied_by_types": [],
+          "satisfied_by_resolved": true,
+          "owner": "AccVehicle",
+          "source_text": "satisfy acc09_isoAsilB by acc;",
+          "line": 166
+        },
+        {
+          "requirement": "acc10_cutInReaction",
+          "requirement_req_id": "ACC-10",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "acc",
+          "satisfied_by_kind": "ReferenceUsage",
+          "satisfied_by_types": [],
+          "satisfied_by_resolved": true,
+          "owner": "AccVehicle",
+          "source_text": "satisfy acc10_cutInReaction by acc;",
+          "line": 167
+        }
+      ],
+      "verify": [
+        {
+          "verification_case": "Verify_ACC01",
+          "verification_case_kind": "VerificationCaseDefinition",
+          "requirement": "Verify_ACC01::obj::acc01_activateAndSetSpeed",
+          "requirement_req_id": null,
+          "requirement_resolved": true,
+          "source_text": "requirement acc01_activateAndSetSpeed;",
+          "line": 264
+        },
+        {
+          "verification_case": "Verify_ACC02",
+          "verification_case_kind": "VerificationCaseDefinition",
+          "requirement": "Verify_ACC02::obj::acc02_maintainSetSpeed",
+          "requirement_req_id": null,
+          "requirement_resolved": true,
+          "source_text": "requirement acc02_maintainSetSpeed;",
+          "line": 272
+        },
+        {
+          "verification_case": "Verify_ACC03",
+          "verification_case_kind": "VerificationCaseDefinition",
+          "requirement": "Verify_ACC03::obj::acc03_detectPrecedingVehicle",
+          "requirement_req_id": null,
+          "requirement_resolved": true,
+          "source_text": "requirement acc03_detectPrecedingVehicle;",
+          "line": 280
+        },
+        {
+          "verification_case": "Verify_ACC04",
+          "verification_case_kind": "VerificationCaseDefinition",
+          "requirement": "Verify_ACC04::obj::acc04_maintainTimeGap",
+          "requirement_req_id": null,
+          "requirement_resolved": true,
+          "source_text": "requirement acc04_maintainTimeGap;",
+          "line": 288
+        },
+        {
+          "verification_case": "Verify_ACC05",
+          "verification_case_kind": "VerificationCaseDefinition",
+          "requirement": "Verify_ACC05::obj::acc05_selectTimeGap",
+          "requirement_req_id": null,
+          "requirement_resolved": true,
+          "source_text": "requirement acc05_selectTimeGap;",
+          "line": 296
+        },
+        {
+          "verification_case": "Verify_ACC06",
+          "verification_case_kind": "VerificationCaseDefinition",
+          "requirement": "Verify_ACC06::obj::acc06_deactivateOnBrake",
+          "requirement_req_id": null,
+          "requirement_resolved": true,
+          "source_text": "requirement acc06_deactivateOnBrake;",
+          "line": 304
+        },
+        {
+          "verification_case": "Verify_ACC07",
+          "verification_case_kind": "VerificationCaseDefinition",
+          "requirement": "Verify_ACC07::obj::acc07_decelerationWarning",
+          "requirement_req_id": null,
+          "requirement_resolved": true,
+          "source_text": "requirement acc07_decelerationWarning;",
+          "line": 312
+        },
+        {
+          "verification_case": "Verify_ACC08",
+          "verification_case_kind": "VerificationCaseDefinition",
+          "requirement": "Verify_ACC08::obj::acc08_decelerationLimit",
+          "requirement_req_id": null,
+          "requirement_resolved": true,
+          "source_text": "requirement acc08_decelerationLimit;",
+          "line": 320
+        },
+        {
+          "verification_case": "Verify_ACC09",
+          "verification_case_kind": "VerificationCaseDefinition",
+          "requirement": "Verify_ACC09::obj::acc09_isoAsilB",
+          "requirement_req_id": null,
+          "requirement_resolved": true,
+          "source_text": "requirement acc09_isoAsilB;",
+          "line": 328
+        },
+        {
+          "verification_case": "Verify_ACC10",
+          "verification_case_kind": "VerificationCaseDefinition",
+          "requirement": "Verify_ACC10::obj::acc10_cutInReaction",
+          "requirement_req_id": null,
+          "requirement_resolved": true,
+          "source_text": "requirement acc10_cutInReaction;",
+          "line": 336
+        }
+      ]
+    },
+    "exception": null,
+    "elapsed_ms": 487.94601
+  },
+  "repair_attempts": [
+    {
+      "iteration": 0,
+      "model_path": "results/runs/haiku-5.5-noguide/adaptive_cruise_control/rep1/single-shot/models/model_v0.sysml",
+      "diagnostics_path": "results/runs/haiku-5.5-noguide/adaptive_cruise_control/rep1/single-shot/models/model_v0.diagnostics.json",
+      "valid": false,
+      "error_count": 51,
+      "error_signatures": [
+        "semantic|An attribute must be typed by attribute definitions.",
+        "syntax|extraneous input '}' expecting EOF",
+        "syntax|mismatched input 'import' expecting '}'",
+        "syntax|no viable alternative at input '::'",
+        "unresolved_reference|Couldn't resolve reference to Type 'Boolean'.",
+        "unresolved_reference|Couldn't resolve reference to Type 'Real'."
+      ],
+      "unchanged_from_previous": false,
+      "lost_requirement_ids": [],
+      "note": null
+    }
+  ],
+  "repair_count": 0,
+  "repair_stop_reason": "not_attempted",
+  "traceability": {
+    "analysis_basis": "parser_semantic_model",
+    "rows": [
+      {
+        "requirement_id": "ACC-01",
+        "requirement_text": "The driver shall be able to activate ACC and set a target speed between 30 and 180 km/h.",
+        "classification": "functional",
+        "model_element": "acc01_activateAndSetSpeed",
+        "satisfied_by": [
+          "acc"
+        ],
+        "verified_by": [],
+        "satisfaction_status": "linked",
+        "verification_status": "missing",
+        "issues": [
+          "unverified"
+        ]
+      },
+      {
+        "requirement_id": "ACC-02",
+        "requirement_text": "ACC shall maintain the set speed when no vehicle is detected ahead.",
+        "classification": "functional",
+        "model_element": "acc02_maintainSetSpeed",
+        "satisfied_by": [
+          "acc"
+        ],
+        "verified_by": [],
+        "satisfaction_status": "linked",
+        "verification_status": "missing",
+        "issues": [
+          "unverified"
+        ]
+      },
+      {
+        "requirement_id": "ACC-03",
+        "requirement_text": "ACC shall detect a preceding vehicle in the same lane up to 150 m ahead.",
+        "classification": "functional",
+        "model_element": "acc03_detectPrecedingVehicle",
+        "satisfied_by": [
+          "acc"
+        ],
+        "verified_by": [],
+        "satisfaction_status": "linked",
+        "verification_status": "missing",
+        "issues": [
+          "unverified"
+        ]
+      },
+      {
+        "requirement_id": "ACC-04",
+        "requirement_text": "ACC shall adjust the vehicle speed to keep the time gap selected by the driver to the preceding vehicle.",
+        "classification": "functional",
+        "model_element": "acc04_maintainTimeGap",
+        "satisfied_by": [
+          "acc"
+        ],
+        "verified_by": [],
+        "satisfaction_status": "linked",
+        "verification_status": "missing",
+        "issues": [
+          "unverified"
+        ]
+      },
+      {
+        "requirement_id": "ACC-05",
+        "requirement_text": "The driver shall be able to select one of three time gaps: 1.0 s, 1.5 s or 2.0 s.",
+        "classification": "functional",
+        "model_element": "acc05_selectTimeGap",
+        "satisfied_by": [
+          "acc"
+        ],
+        "verified_by": [],
+        "satisfaction_status": "linked",
+        "verification_status": "missing",
+        "issues": [
+          "unverified"
+        ]
+      },
+      {
+        "requirement_id": "ACC-06",
+        "requirement_text": "ACC shall deactivate immediately when the driver presses the brake pedal.",
+        "classification": "functional",
+        "model_element": "acc06_deactivateOnBrake",
+        "satisfied_by": [
+          "acc"
+        ],
+        "verified_by": [],
+        "satisfaction_status": "linked",
+        "verification_status": "missing",
+        "issues": [
+          "unverified"
+        ]
+      },
+      {
+        "requirement_id": "ACC-07",
+        "requirement_text": "ACC shall warn the driver acoustically and visually when the required deceleration exceeds the ACC braking limit.",
+        "classification": "functional",
+        "model_element": "acc07_decelerationWarning",
+        "satisfied_by": [
+          "acc"
+        ],
+        "verified_by": [],
+        "satisfaction_status": "linked",
+        "verification_status": "missing",
+        "issues": [
+          "unverified"
+        ]
+      },
+      {
+        "requirement_id": "ACC-08",
+        "requirement_text": "The deceleration commanded by ACC shall not exceed 3.5 m/s².",
+        "classification": "functional",
+        "model_element": "acc08_decelerationLimit",
+        "satisfied_by": [
+          "acc"
+        ],
+        "verified_by": [],
+        "satisfaction_status": "linked",
+        "verification_status": "missing",
+        "issues": [
+          "unverified"
+        ]
+      },
+      {
+        "requirement_id": "ACC-09",
+        "requirement_text": "The ACC function shall be developed according to ISO 26262 ASIL B.",
+        "classification": "functional",
+        "model_element": "acc09_isoAsilB",
+        "satisfied_by": [
+          "acc"
+        ],
+        "verified_by": [],
+        "satisfaction_status": "linked",
+        "verification_status": "missing",
+        "issues": [
+          "unverified"
+        ]
+      },
+      {
+        "requirement_id": "ACC-10",
+        "requirement_text": "ACC shall react to a cut-in vehicle within 300 ms of its detection.",
+        "classification": "functional",
+        "model_element": "acc10_cutInReaction",
+        "satisfied_by": [
+          "acc"
+        ],
+        "verified_by": [],
+        "satisfaction_status": "linked",
+        "verification_status": "missing",
+        "issues": [
+          "unverified"
+        ]
+      }
+    ],
+    "issues": [
+      {
+        "kind": "unverified_requirement",
+        "requirement_id": "ACC-01",
+        "detail": "no verification case verifies this requirement"
+      },
+      {
+        "kind": "unverified_requirement",
+        "requirement_id": "ACC-02",
+        "detail": "no verification case verifies this requirement"
+      },
+      {
+        "kind": "unverified_requirement",
+        "requirement_id": "ACC-03",
+        "detail": "no verification case verifies this requirement"
+      },
+      {
+        "kind": "unverified_requirement",
+        "requirement_id": "ACC-04",
+        "detail": "no verification case verifies this requirement"
+      },
+      {
+        "kind": "unverified_requirement",
+        "requirement_id": "ACC-05",
+        "detail": "no verification case verifies this requirement"
+      },
+      {
+        "kind": "unverified_requirement",
+        "requirement_id": "ACC-06",
+        "detail": "no verification case verifies this requirement"
+      },
+      {
+        "kind": "unverified_requirement",
+        "requirement_id": "ACC-07",
+        "detail": "no verification case verifies this requirement"
+      },
+      {
+        "kind": "unverified_requirement",
+        "requirement_id": "ACC-08",
+        "detail": "no verification case verifies this requirement"
+      },
+      {
+        "kind": "unverified_requirement",
+        "requirement_id": "ACC-09",
+        "detail": "no verification case verifies this requirement"
+      },
+      {
+        "kind": "unverified_requirement",
+        "requirement_id": "ACC-10",
+        "detail": "no verification case verifies this requirement"
+      }
+    ],
+    "satisfaction_coverage": 1.0,
+    "verification_coverage": 0.0,
+    "requirement_element_coverage": 1.0,
+    "n_requirements": 10,
+    "note": "Coverage measures the *existence* of well-formed, resolved links in the parsed model. It does not establish that a link is semantically correct, and a modeled verification case does not mean the real system has passed verification."
+  },
+  "llm_calls": [
+    {
+      "stage": "single_shot",
+      "provider": "claude-cli",
+      "model": "claude-haiku-5-5",
+      "input_tokens": 2,
+      "output_tokens": 14261,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 1742,
+      "cost_usd": 0.007479099999999999,
+      "latency_s": 56.259,
+      "prompt_path": "results/runs/haiku-5.5-noguide/adaptive_cruise_control/rep1/single-shot/llm/01_single_shot.prompt.md",
+      "response_path": "results/runs/haiku-5.5-noguide/adaptive_cruise_control/rep1/single-shot/llm/01_single_shot.response.md",
+      "error": null
+    }
+  ],
+  "errors": [],
+  "elapsed_s": 57.543
+}

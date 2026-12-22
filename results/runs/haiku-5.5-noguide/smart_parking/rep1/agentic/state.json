@@ -1,0 +1,4328 @@
+{
+  "run_id": "haiku-5.5-noguide/smart_parking/rep1/agentic",
+  "started_at": "2026-12-22T17:39:59.560838+00:00",
+  "finished_at": "2026-12-22T18:42:36+0100",
+  "strategy": "agentic",
+  "config": {
+    "llm": {
+      "provider": "claude-cli",
+      "model": "claude-haiku-5-5",
+      "temperature": 0.0,
+      "max_tokens": 16000,
+      "timeout_s": 900.0,
+      "base_url": null,
+      "max_retries": 2,
+      "input_price_per_mtok": null,
+      "output_price_per_mtok": null
+    },
+    "pipeline": {
+      "strategy": "agentic",
+      "max_repairs": 5,
+      "separate_classification": true,
+      "repeated_error_patience": 2,
+      "max_document_chars": 60000,
+      "syntax_guide": false
+    },
+    "validator": {
+      "kind": "pilot",
+      "pilot_version": "0.64.0",
+      "pilot_release": "2026-10",
+      "home": "~/.cache/req2sysml/pilot-0.64.0",
+      "java": "java",
+      "javac": "javac",
+      "timeout_s": 120.0,
+      "jvm_args": [
+        "-Xmx2g"
+      ]
+    },
+    "output_dir": "results/runs",
+    "log_level": "INFO",
+    "llm_resolved": {
+      "provider": "claude-cli",
+      "model": "claude-haiku-5-5",
+      "temperature": 0.0,
+      "max_tokens": 16000
+    }
+  },
+  "stage": "done",
+  "stage_history": [
+    {
+      "stage": "ingest",
+      "started": 1797961199.5609598,
+      "elapsed_s": 0.0,
+      "blocks": 5
+    },
+    {
+      "stage": "extract",
+      "started": 1797961199.561339,
+      "elapsed_s": 29.135,
+      "requirements": 10
+    },
+    {
+      "stage": "classify",
+      "started": 1797961228.696655,
+      "elapsed_s": 8.32,
+      "separate_pass": true
+    },
+    {
+      "stage": "architect",
+      "started": 1797961237.0175467,
+      "elapsed_s": 43.712,
+      "components": 9
+    },
+    {
+      "stage": "generate",
+      "started": 1797961280.7296362,
+      "elapsed_s": 52.526,
+      "lines": 255
+    },
+    {
+      "stage": "validate",
+      "started": 1797961333.2563956,
+      "elapsed_s": 0.351,
+      "valid": false,
+      "errors": 21
+    },
+    {
+      "stage": "repair",
+      "started": 1797961333.607718,
+      "elapsed_s": 23.269,
+      "repairs": 1,
+      "stop_reason": "valid"
+    },
+    {
+      "stage": "trace",
+      "started": 1797961356.8772151,
+      "elapsed_s": 0.001,
+      "satisfaction": 1.0,
+      "verification": 1.0
+    },
+    {
+      "stage": "report",
+      "started": 1797961356.8796797,
+      "elapsed_s": 0.0
+    }
+  ],
+  "document": {
+    "path": "benchmarks/datasets/smart_parking/requirements.txt",
+    "name": "requirements.txt",
+    "format": "text",
+    "text": "SMART PARKING GUIDANCE SYSTEM - REQUIREMENTS\n\nThis document describes the parking guidance system for a municipal multi-storey car park with 400 spaces on five levels. Payment is handled by the existing city payment platform.\n\n1 Description of the required behaviour\n\nEach parking space shall be equipped with a sensor that detects whether a vehicle occupies it. The car park is open 24 hours a day. The system shall show the number of free spaces per level on the display at the entrance of each level. The system shall read the licence plate of each vehicle entering or leaving the car park.\n\nThe entry barrier shall stay closed when the car park is full, except for vehicles with a valid season ticket. Approximately 3,000 vehicles use the car park on a typical weekday. Drivers shall be able to check the current number of free spaces in a mobile app before arriving. The system shall transmit the parking duration of each vehicle to the city payment platform when the vehicle leaves.\n\nDisplayed occupancy figures shall be updated no later than 5 seconds after a space changes state. Licence plates shall be recognised correctly in at least 98 percent of passages in daylight. Space sensors shall operate at ambient temperatures between -20 °C and 50 °C.\n\nLicence plate data shall be deleted 24 hours after the vehicle has left, unless payment is outstanding.\n",
+    "blocks": [
+      {
+        "text": "This document describes the parking guidance system for a municipal multi-storey car park with 400 spaces on five levels. Payment is handled by the existing city payment platform.",
+        "location": {
+          "document": "requirements.txt",
+          "page": null,
+          "section": "Smart Parking Guidance System - Requirements",
+          "line_start": 3,
+          "line_end": 3
+        },
+        "candidate_id": null
+      },
+      {
+        "text": "Each parking space shall be equipped with a sensor that detects whether a vehicle occupies it. The car park is open 24 hours a day. The system shall show the number of free spaces per level on the display at the entrance of each level. The system shall read the licence plate of each vehicle entering or leaving the car park.",
+        "location": {
+          "document": "requirements.txt",
+          "page": null,
+          "section": "1 Description of the required behaviour",
+          "line_start": 7,
+          "line_end": 7
+        },
+        "candidate_id": null
+      },
+      {
+        "text": "The entry barrier shall stay closed when the car park is full, except for vehicles with a valid season ticket. Approximately 3,000 vehicles use the car park on a typical weekday. Drivers shall be able to check the current number of free spaces in a mobile app before arriving. The system shall transmit the parking duration of each vehicle to the city payment platform when the vehicle leaves.",
+        "location": {
+          "document": "requirements.txt",
+          "page": null,
+          "section": "1 Description of the required behaviour",
+          "line_start": 9,
+          "line_end": 9
+        },
+        "candidate_id": null
+      },
+      {
+        "text": "Displayed occupancy figures shall be updated no later than 5 seconds after a space changes state. Licence plates shall be recognised correctly in at least 98 percent of passages in daylight. Space sensors shall operate at ambient temperatures between -20 °C and 50 °C.",
+        "location": {
+          "document": "requirements.txt",
+          "page": null,
+          "section": "1 Description of the required behaviour",
+          "line_start": 11,
+          "line_end": 11
+        },
+        "candidate_id": null
+      },
+      {
+        "text": "Licence plate data shall be deleted 24 hours after the vehicle has left, unless payment is outstanding.",
+        "location": {
+          "document": "requirements.txt",
+          "page": null,
+          "section": "1 Description of the required behaviour",
+          "line_start": 13,
+          "line_end": 13
+        },
+        "candidate_id": null
+      }
+    ],
+    "page_count": null,
+    "sha256": "261eb9dd1f3a0c1c24b050e87740d5b3a112fa94846ba0582544d37c6c20df52"
+  },
+  "requirements": {
+    "document": "requirements.txt",
+    "requirements": [
+      {
+        "id": "R-001",
+        "id_from_source": false,
+        "original_text": "Each parking space shall be equipped with a sensor that detects whether a vehicle occupies it.",
+        "normalized_text": "The system shall equip each parking space with a sensor that detects whether a vehicle occupies it.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": "requirements.txt",
+          "page": null,
+          "section": "1 Description of the required behaviour",
+          "line_start": 7,
+          "line_end": 7
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [
+          "Sensor detection accuracy and response behaviour are not specified",
+          "Actor responsible for installing the sensors is not stated"
+        ],
+        "confidence": 0.7,
+        "inferred_notes": [
+          "Classified as physical because the statement is about equipment fitted to each space. The occupancy detection it enables could alternatively be treated as functional."
+        ]
+      },
+      {
+        "id": "R-002",
+        "id_from_source": false,
+        "original_text": "The system shall show the number of free spaces per level on the display at the entrance of each level.",
+        "normalized_text": "The system shall show the number of free spaces per level on the display at the entrance of each level.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": "requirements.txt",
+          "page": null,
+          "section": "1 Description of the required behaviour",
+          "line_start": 7,
+          "line_end": 7
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [],
+        "confidence": 0.9,
+        "inferred_notes": []
+      },
+      {
+        "id": "R-003",
+        "id_from_source": false,
+        "original_text": "The system shall read the licence plate of each vehicle entering or leaving the car park.",
+        "normalized_text": "The system shall read the licence plate of each vehicle entering or leaving the car park.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": "requirements.txt",
+          "page": null,
+          "section": "1 Description of the required behaviour",
+          "line_start": 7,
+          "line_end": 7
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [
+          "Recognition accuracy is addressed separately in B4 but the source does not link the two statements"
+        ],
+        "confidence": 0.9,
+        "inferred_notes": []
+      },
+      {
+        "id": "R-004",
+        "id_from_source": false,
+        "original_text": "The entry barrier shall stay closed when the car park is full, except for vehicles with a valid season ticket.",
+        "normalized_text": "The system shall keep the entry barrier closed when the car park is full, except for vehicles with a valid season ticket.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": "requirements.txt",
+          "page": null,
+          "section": "1 Description of the required behaviour",
+          "line_start": 9,
+          "line_end": 9
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [
+          "'full' is not defined (for example, zero free spaces across all levels)",
+          "'valid season ticket' is not defined and the source does not state how validity is checked",
+          "Actor that operates or verifies the entry barrier is not stated"
+        ],
+        "confidence": 0.85,
+        "inferred_notes": []
+      },
+      {
+        "id": "R-005",
+        "id_from_source": false,
+        "original_text": "Drivers shall be able to check the current number of free spaces in a mobile app before arriving.",
+        "normalized_text": "The system shall allow drivers to check the current number of free spaces in a mobile app before arriving.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": "requirements.txt",
+          "page": null,
+          "section": "1 Description of the required behaviour",
+          "line_start": 9,
+          "line_end": 9
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [
+          "'current' has no defined freshness or latency; it is unclear whether B4's 5-second update rule applies",
+          "Ownership of the mobile app (part of this system or a separate application) is not stated",
+          "Stated actor is 'Drivers' but the obligated party is implicitly the system"
+        ],
+        "confidence": 0.85,
+        "inferred_notes": []
+      },
+      {
+        "id": "R-006",
+        "id_from_source": false,
+        "original_text": "The system shall transmit the parking duration of each vehicle to the city payment platform when the vehicle leaves.",
+        "normalized_text": "The system shall transmit the parking duration of each vehicle to the city payment platform when the vehicle leaves.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": "requirements.txt",
+          "page": null,
+          "section": "1 Description of the required behaviour",
+          "line_start": 9,
+          "line_end": 9
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [
+          "Interface, data format and transfer timing to the city payment platform are not specified",
+          "How parking duration is measured (entry time to exit time) is not defined"
+        ],
+        "confidence": 0.9,
+        "inferred_notes": []
+      },
+      {
+        "id": "R-007",
+        "id_from_source": false,
+        "original_text": "Displayed occupancy figures shall be updated no later than 5 seconds after a space changes state.",
+        "normalized_text": "The system shall update displayed occupancy figures no later than 5 seconds after a parking space changes state.",
+        "type": "non-functional",
+        "subtype": "other",
+        "location": {
+          "document": "requirements.txt",
+          "page": null,
+          "section": "1 Description of the required behaviour",
+          "line_start": 11,
+          "line_end": 11
+        },
+        "constraints": [
+          {
+            "parameter": "occupancy display update latency",
+            "operator": "<=",
+            "value": "5",
+            "unit": "s",
+            "source_quote": "no later than 5 seconds after a space changes state",
+            "verified_in_source": true
+          }
+        ],
+        "acceptance_criteria": [
+          "Displayed occupancy figures are updated no later than 5 seconds after a space changes state"
+        ],
+        "ambiguity": [
+          "'Displayed occupancy figures' does not identify which displays are covered (entrance displays only, or the mobile app as well)"
+        ],
+        "confidence": 0.95,
+        "inferred_notes": []
+      },
+      {
+        "id": "R-008",
+        "id_from_source": false,
+        "original_text": "Licence plates shall be recognised correctly in at least 98 percent of passages in daylight.",
+        "normalized_text": "The system shall recognise licence plates correctly in at least 98 percent of passages in daylight.",
+        "type": "non-functional",
+        "subtype": "other",
+        "location": {
+          "document": "requirements.txt",
+          "page": null,
+          "section": "1 Description of the required behaviour",
+          "line_start": 11,
+          "line_end": 11
+        },
+        "constraints": [
+          {
+            "parameter": "licence plate recognition rate",
+            "operator": ">=",
+            "value": "98",
+            "unit": "percent",
+            "source_quote": "recognised correctly in at least 98 percent of passages in daylight",
+            "verified_in_source": true
+          }
+        ],
+        "acceptance_criteria": [
+          "Licence plates are recognised correctly in at least 98 percent of passages in daylight"
+        ],
+        "ambiguity": [
+          "'correctly' is not defined (for example, full plate match or partial match allowed)",
+          "'daylight' is not defined (no lux level or time window)",
+          "Measurement method and sample size for the 98 percent figure are not specified",
+          "No requirement is stated for recognition rate outside daylight"
+        ],
+        "confidence": 0.9,
+        "inferred_notes": []
+      },
+      {
+        "id": "R-009",
+        "id_from_source": false,
+        "original_text": "Space sensors shall operate at ambient temperatures between -20 °C and 50 °C.",
+        "normalized_text": "The system space sensors shall operate at ambient temperatures between -20 °C and 50 °C.",
+        "type": "non-functional",
+        "subtype": "environmental",
+        "location": {
+          "document": "requirements.txt",
+          "page": null,
+          "section": "1 Description of the required behaviour",
+          "line_start": 11,
+          "line_end": 11
+        },
+        "constraints": [
+          {
+            "parameter": "ambient temperature",
+            "operator": ">=",
+            "value": "-20",
+            "unit": "°C",
+            "source_quote": "between -20 °C and 50 °C",
+            "verified_in_source": true
+          },
+          {
+            "parameter": "ambient temperature",
+            "operator": "<=",
+            "value": "50",
+            "unit": "°C",
+            "source_quote": "between -20 °C and 50 °C",
+            "verified_in_source": true
+          }
+        ],
+        "acceptance_criteria": [
+          "Space sensors operate at ambient temperatures between -20 °C and 50 °C"
+        ],
+        "ambiguity": [
+          "'operate' is not defined; the source does not state required sensor performance within this range",
+          "Humidity, ingress protection and other environmental conditions are not stated"
+        ],
+        "confidence": 0.95,
+        "inferred_notes": [
+          "Normalized text reads 'The system space sensors'. Rephrase to 'The space sensors of the system' if a stricter wording is needed."
+        ]
+      },
+      {
+        "id": "R-010",
+        "id_from_source": false,
+        "original_text": "Licence plate data shall be deleted 24 hours after the vehicle has left, unless payment is outstanding.",
+        "normalized_text": "The system shall delete licence plate data 24 hours after the vehicle has left, unless payment is outstanding.",
+        "type": "non-functional",
+        "subtype": "privacy",
+        "location": {
+          "document": "requirements.txt",
+          "page": null,
+          "section": "1 Description of the required behaviour",
+          "line_start": 13,
+          "line_end": 13
+        },
+        "constraints": [
+          {
+            "parameter": "licence plate data deletion time after vehicle departure",
+            "operator": "=",
+            "value": "24",
+            "unit": "hours",
+            "source_quote": "deleted 24 hours after the vehicle has left",
+            "verified_in_source": true
+          }
+        ],
+        "acceptance_criteria": [
+          "Licence plate data is deleted 24 hours after the vehicle has left, unless payment is outstanding"
+        ],
+        "ambiguity": [
+          "'payment is outstanding' is not defined and the source gives no retention rule for that case",
+          "No retention period is stated for data held while payment is outstanding",
+          "Whether the 24 hours is a maximum retention period or an exact deletion time is not clear"
+        ],
+        "confidence": 0.85,
+        "inferred_notes": [
+          "Operator '=' is an interpretation of 'deleted 24 hours after'. The source could also be read as a maximum retention of '<=' 24 hours.",
+          "Data deletion is classified as functional (data handling). It also has a privacy aspect that could be recorded as non-functional/privacy."
+        ]
+      }
+    ],
+    "notes": [
+      "The source has no requirement IDs, so IDs R-001 to R-010 were assigned in document order.",
+      "B1 is context only (400 spaces on five levels; payment handled by the existing city payment platform) and was not extracted as a requirement.",
+      "B2 states 'The car park is open 24 hours a day.' This is a descriptive statement without 'shall', so it was not extracted as a requirement. It may be a candidate operational constraint for the stakeholders to confirm.",
+      "B3 states 'Approximately 3,000 vehicles use the car park on a typical weekday.' This is a descriptive load figure without 'shall' and was not extracted. It has no stated unit of time beyond 'typical weekday' and is not a verifiable constraint on its own.",
+      "Several statements do not name an actor. Where 'The system' is the obligated party, it has been used in normalized_text. The source does not define the system boundary, so the mobile app (R-005) and the payment platform interface (R-006) are ambiguous.",
+      "Vague or undefined terms across the document include 'full' (R-004), 'valid season ticket' (R-004), 'current' (R-005), 'correctly' and 'daylight' (R-008), 'outstanding' (R-010), and 'operate' (R-009).",
+      "No TBD markers appear in the source."
+    ]
+  },
+  "architecture": {
+    "system_name": "CarParkManagementSystem",
+    "description": "The CarParkManagementSystem monitors occupancy of every parking space, presents free-space counts per level at the level entrances and in a mobile app, and controls entry through a licence-plate-based barrier. Each space sensor reports state changes to a central occupancy manager, which aggregates them into per-level free-space counts within the 5-second latency bound. A plate reader at each gate captures licence plates for entering and leaving vehicles; a barrier controller uses the free-space count and season-ticket validity to decide whether to open the barrier. A parking session manager derives each vehicle's parking duration and transmits it to the external city payment platform on departure. A licence-plate retention manager deletes plate data 24 hours after departure unless payment is outstanding.",
+    "boundary": [
+      "INSIDE: spaceSensor (space occupancy sensing and environmental operation)",
+      "INSIDE: occupancyManager (state aggregation and free-space counting)",
+      "INSIDE: levelDisplay (per-level free-space display at level entrances)",
+      "INSIDE: mobileApp (driver access to free-space counts before arrival)",
+      "INSIDE: platereader (licence plate capture at entry and exit gates)",
+      "INSIDE: barrierController (entry barrier control and season-ticket check)",
+      "INSIDE: parkingSessionManager (entry/exit pairing, duration calculation, payment transmission)",
+      "INSIDE: licencePlateRetentionManager (licence plate data deletion)",
+      "OUTSIDE: drivers (human actors who use the mobile app and vehicles)",
+      "OUTSIDE: cityPaymentPlatform (external payment system that receives parking durations)",
+      "OUTSIDE: season ticket register (external source of season ticket validity, assumed queried by barrierController)",
+      "OUTSIDE: physical car park structure, barrier mechanism, and display hardware installation"
+    ],
+    "components": [
+      {
+        "name": "SpaceSensor",
+        "usage_name": "spaceSensor",
+        "description": "Per-space sensor that detects whether a vehicle occupies the parking space and reports state changes. Operates across the ambient temperature range -20 °C to 50 °C.",
+        "parent": null,
+        "ports": [
+          {
+            "name": "spaceStateOut",
+            "port_type": "SpaceStatePort",
+            "direction": "out",
+            "items": [
+              "SpaceStateEvent"
+            ]
+          }
+        ],
+        "attributes": [
+          {
+            "name": "minOperatingTemperature",
+            "type": "Real",
+            "value": "-20",
+            "unit": "°C",
+            "source_requirement": "R-009"
+          },
+          {
+            "name": "maxOperatingTemperature",
+            "type": "Real",
+            "value": "50",
+            "unit": "°C",
+            "source_requirement": "R-009"
+          }
+        ],
+        "multiplicity": "1..*",
+        "external": false
+      },
+      {
+        "name": "OccupancyManager",
+        "usage_name": "occupancyManager",
+        "description": "Aggregates space state events into free-space counts per level and distributes them to the level displays, the mobile app, and the barrier controller. Guarantees that occupancy figures reflect state changes within 5 seconds.",
+        "parent": null,
+        "ports": [
+          {
+            "name": "spaceStateIn",
+            "port_type": "SpaceStatePort",
+            "direction": "in",
+            "items": [
+              "SpaceStateEvent"
+            ]
+          },
+          {
+            "name": "freeCountOut",
+            "port_type": "FreeSpaceCountPort",
+            "direction": "out",
+            "items": [
+              "FreeSpaceCount"
+            ]
+          }
+        ],
+        "attributes": [
+          {
+            "name": "maxDisplayUpdateLatency",
+            "type": "DurationValue",
+            "value": "5",
+            "unit": "s",
+            "source_requirement": "R-007"
+          }
+        ],
+        "multiplicity": null,
+        "external": false
+      },
+      {
+        "name": "LevelDisplay",
+        "usage_name": "levelDisplay",
+        "description": "Display at the entrance of each level showing the number of free spaces on that level.",
+        "parent": null,
+        "ports": [
+          {
+            "name": "freeCountIn",
+            "port_type": "FreeSpaceCountPort",
+            "direction": "in",
+            "items": [
+              "FreeSpaceCount"
+            ]
+          }
+        ],
+        "attributes": [],
+        "multiplicity": "1..*",
+        "external": false
+      },
+      {
+        "name": "MobileApp",
+        "usage_name": "mobileApp",
+        "description": "Mobile application that lets drivers check the current number of free spaces before arriving.",
+        "parent": null,
+        "ports": [
+          {
+            "name": "freeCountIn",
+            "port_type": "FreeSpaceCountPort",
+            "direction": "in",
+            "items": [
+              "FreeSpaceCount"
+            ]
+          }
+        ],
+        "attributes": [],
+        "multiplicity": null,
+        "external": false
+      },
+      {
+        "name": "PlateReader",
+        "usage_name": "plateReader",
+        "description": "Camera-based licence plate reader at each entry and exit gate that captures the plate of each passing vehicle.",
+        "parent": null,
+        "ports": [
+          {
+            "name": "plateOut",
+            "port_type": "PlateReadPort",
+            "direction": "out",
+            "items": [
+              "PlateRead"
+            ]
+          }
+        ],
+        "attributes": [
+          {
+            "name": "minDaylightRecognitionRate",
+            "type": "Real",
+            "value": "98",
+            "unit": "percent",
+            "source_requirement": "R-008"
+          }
+        ],
+        "multiplicity": "1..*",
+        "external": false
+      },
+      {
+        "name": "BarrierController",
+        "usage_name": "barrierController",
+        "description": "Controls the entry barrier. Keeps it closed when the car park is full unless the vehicle holds a valid season ticket. Emits entry and exit events for session tracking.",
+        "parent": null,
+        "ports": [
+          {
+            "name": "plateIn",
+            "port_type": "PlateReadPort",
+            "direction": "in",
+            "items": [
+              "PlateRead"
+            ]
+          },
+          {
+            "name": "freeCountIn",
+            "port_type": "FreeSpaceCountPort",
+            "direction": "in",
+            "items": [
+              "FreeSpaceCount"
+            ]
+          },
+          {
+            "name": "vehicleEventOut",
+            "port_type": "VehicleEventPort",
+            "direction": "out",
+            "items": [
+              "VehicleEvent"
+            ]
+          }
+        ],
+        "attributes": [],
+        "multiplicity": "1..*",
+        "external": false
+      },
+      {
+        "name": "ParkingSessionManager",
+        "usage_name": "parkingSessionManager",
+        "description": "Pairs entry and exit events by licence plate, computes each vehicle's parking duration, transmits the duration to the city payment platform on departure, and maintains session records including payment status.",
+        "parent": null,
+        "ports": [
+          {
+            "name": "plateIn",
+            "port_type": "PlateReadPort",
+            "direction": "in",
+            "items": [
+              "PlateRead"
+            ]
+          },
+          {
+            "name": "vehicleEventIn",
+            "port_type": "VehicleEventPort",
+            "direction": "in",
+            "items": [
+              "VehicleEvent"
+            ]
+          },
+          {
+            "name": "paymentOut",
+            "port_type": "DurationReportPort",
+            "direction": "out",
+            "items": [
+              "ParkingDurationReport"
+            ]
+          },
+          {
+            "name": "sessionRecordInout",
+            "port_type": "SessionRecordPort",
+            "direction": "inout",
+            "items": [
+              "ParkingSession"
+            ]
+          }
+        ],
+        "attributes": [],
+        "multiplicity": null,
+        "external": false
+      },
+      {
+        "name": "LicencePlateRetentionManager",
+        "usage_name": "licencePlateRetentionManager",
+        "description": "Deletes licence plate data 24 hours after a vehicle has left, unless payment is outstanding for that session.",
+        "parent": null,
+        "ports": [
+          {
+            "name": "sessionRecordInout",
+            "port_type": "SessionRecordPort",
+            "direction": "inout",
+            "items": [
+              "ParkingSession"
+            ]
+          }
+        ],
+        "attributes": [
+          {
+            "name": "plateDataRetentionAfterDeparture",
+            "type": "DurationValue",
+            "value": "24",
+            "unit": "hours",
+            "source_requirement": "R-010"
+          }
+        ],
+        "multiplicity": null,
+        "external": false
+      },
+      {
+        "name": "CityPaymentPlatform",
+        "usage_name": "cityPaymentPlatform",
+        "description": "External city payment platform that receives parking durations from the system and determines payment status.",
+        "parent": null,
+        "ports": [
+          {
+            "name": "paymentIn",
+            "port_type": "DurationReportPort",
+            "direction": "in",
+            "items": [
+              "ParkingDurationReport"
+            ]
+          }
+        ],
+        "attributes": [],
+        "multiplicity": null,
+        "external": true
+      }
+    ],
+    "port_types": [
+      "SpaceStatePort",
+      "FreeSpaceCountPort",
+      "PlateReadPort",
+      "VehicleEventPort",
+      "DurationReportPort",
+      "SessionRecordPort"
+    ],
+    "interfaces": [],
+    "connections": [
+      {
+        "name": "spaceStateToOccupancy",
+        "source": "spaceSensor.spaceStateOut",
+        "target": "occupancyManager.spaceStateIn",
+        "interface": null,
+        "description": "Space state change events from all space sensors to the occupancy manager."
+      },
+      {
+        "name": "freeCountToLevelDisplay",
+        "source": "occupancyManager.freeCountOut",
+        "target": "levelDisplay.freeCountIn",
+        "interface": null,
+        "description": "Per-level free-space counts to the level entrance displays."
+      },
+      {
+        "name": "freeCountToMobileApp",
+        "source": "occupancyManager.freeCountOut",
+        "target": "mobileApp.freeCountIn",
+        "interface": null,
+        "description": "Per-level free-space counts to the mobile app."
+      },
+      {
+        "name": "freeCountToBarrier",
+        "source": "occupancyManager.freeCountOut",
+        "target": "barrierController.freeCountIn",
+        "interface": null,
+        "description": "Free-space count used to determine whether the car park is full."
+      },
+      {
+        "name": "plateToBarrier",
+        "source": "plateReader.plateOut",
+        "target": "barrierController.plateIn",
+        "interface": null,
+        "description": "Licence plate reads at the gate, used for season-ticket check and barrier decision."
+      },
+      {
+        "name": "plateToSessionManager",
+        "source": "plateReader.plateOut",
+        "target": "parkingSessionManager.plateIn",
+        "interface": null,
+        "description": "Licence plate reads at the gate, used to identify the vehicle's parking session."
+      },
+      {
+        "name": "vehicleEventToSessionManager",
+        "source": "barrierController.vehicleEventOut",
+        "target": "parkingSessionManager.vehicleEventIn",
+        "interface": null,
+        "description": "Entry and exit events for pairing into parking sessions."
+      },
+      {
+        "name": "durationToPayment",
+        "source": "parkingSessionManager.paymentOut",
+        "target": "cityPaymentPlatform.paymentIn",
+        "interface": null,
+        "description": "Parking duration of each vehicle transmitted on departure."
+      },
+      {
+        "name": "sessionRecordToRetention",
+        "source": "parkingSessionManager.sessionRecordInout",
+        "target": "licencePlateRetentionManager.sessionRecordInout",
+        "interface": null,
+        "description": "Session records, including departure time and outstanding-payment status, shared with the retention manager for deletion decisions."
+      }
+    ],
+    "allocations": [
+      {
+        "requirement_id": "R-001",
+        "components": [
+          "spaceSensor"
+        ],
+        "rationale": "The per-space sensor is the most specific component that detects occupancy of a single space."
+      },
+      {
+        "requirement_id": "R-002",
+        "components": [
+          "levelDisplay"
+        ],
+        "rationale": "The level entrance display is the component that presents the free-space count per level."
+      },
+      {
+        "requirement_id": "R-003",
+        "components": [
+          "plateReader"
+        ],
+        "rationale": "The gate plate reader is the component that reads licence plates of entering and leaving vehicles."
+      },
+      {
+        "requirement_id": "R-004",
+        "components": [
+          "barrierController"
+        ],
+        "rationale": "The barrier controller holds the closed-when-full rule and the season-ticket exception."
+      },
+      {
+        "requirement_id": "R-005",
+        "components": [
+          "mobileApp"
+        ],
+        "rationale": "The mobile app is the component that exposes current free-space counts to drivers before arrival."
+      },
+      {
+        "requirement_id": "R-006",
+        "components": [
+          "parkingSessionManager"
+        ],
+        "rationale": "The session manager computes parking duration on departure and transmits it to the payment platform."
+      },
+      {
+        "requirement_id": "R-007",
+        "components": [
+          "occupancyManager"
+        ],
+        "rationale": "The occupancy manager is the single point that aggregates state changes and propagates counts, so it controls the update latency."
+      },
+      {
+        "requirement_id": "R-008",
+        "components": [
+          "plateReader"
+        ],
+        "rationale": "Plate recognition accuracy is a property of the plate reader."
+      },
+      {
+        "requirement_id": "R-009",
+        "components": [
+          "spaceSensor"
+        ],
+        "rationale": "The temperature operating range applies to the space sensors."
+      },
+      {
+        "requirement_id": "R-010",
+        "components": [
+          "licencePlateRetentionManager"
+        ],
+        "rationale": "The retention manager owns the deletion timing and the outstanding-payment exception for plate data."
+      }
+    ],
+    "verifications": [
+      {
+        "name": "verifySpaceOccupancyDetection",
+        "requirement_ids": [
+          "R-001"
+        ],
+        "method": "test",
+        "description": "Park and remove test vehicles at each space in a sensor test bed and confirm the sensor reports the correct occupancy state."
+      },
+      {
+        "name": "verifyLevelFreeCountDisplay",
+        "requirement_ids": [
+          "R-002"
+        ],
+        "method": "demonstration",
+        "description": "Observe each level entrance display during occupancy changes and confirm it shows the correct free-space count for that level."
+      },
+      {
+        "name": "verifyPlateCapture",
+        "requirement_ids": [
+          "R-003"
+        ],
+        "method": "test",
+        "description": "Drive test vehicles through entry and exit gates and confirm a licence plate read is produced for each passage."
+      },
+      {
+        "name": "verifyBarrierFullPolicy",
+        "requirement_ids": [
+          "R-004"
+        ],
+        "method": "test",
+        "description": "Simulate full and non-full car park states with and without valid season tickets and confirm the barrier opens only when permitted."
+      },
+      {
+        "name": "verifyMobileAppFreeCount",
+        "requirement_ids": [
+          "R-005"
+        ],
+        "method": "demonstration",
+        "description": "Open the mobile app remotely before arrival and confirm the displayed free-space count matches the current system state."
+      },
+      {
+        "name": "verifyDurationTransmission",
+        "requirement_ids": [
+          "R-006"
+        ],
+        "method": "test",
+        "description": "Complete test sessions and confirm the correct parking duration is transmitted to the payment platform on each departure."
+      },
+      {
+        "name": "verifyOccupancyUpdateLatency",
+        "requirement_ids": [
+          "R-007"
+        ],
+        "method": "test",
+        "description": "Trigger space state changes and measure the time until the level display and mobile app reflect the change; confirm it is no more than 5 seconds."
+      },
+      {
+        "name": "verifyDaylightRecognitionRate",
+        "requirement_ids": [
+          "R-008"
+        ],
+        "method": "test",
+        "description": "Run a field trial of at least a statistically significant number of daylight passages and confirm at least 98 percent are recognised correctly."
+      },
+      {
+        "name": "verifySensorEnvironmentalRange",
+        "requirement_ids": [
+          "R-009"
+        ],
+        "method": "test",
+        "description": "Operate space sensors in an environmental chamber at -20 °C and 50 °C and confirm correct occupancy detection at both limits."
+      },
+      {
+        "name": "verifyPlateDataRetention",
+        "requirement_ids": [
+          "R-010"
+        ],
+        "method": "analysis",
+        "description": "Review the retention logic and run tests with departure and outstanding-payment scenarios to confirm plate data is deleted 24 hours after departure unless payment is outstanding."
+      }
+    ],
+    "assumptions": [
+      "The car park has one entry and one exit gate per access point, each equipped with a plate reader and a barrier controller.",
+      "Season ticket validity is determined by querying an external season ticket register; the register is outside the system boundary.",
+      "The mobile app is part of the system boundary; its user account handling and authentication are not specified and are not modelled.",
+      "The occupancy manager is a central backend that serves the level displays, the mobile app, and the barrier controller.",
+      "The 5-second latency bound covers the full path from space state change to display or app update.",
+      "The car park is considered full when the per-level free-space count across all levels is zero.",
+      "Each space sensor is associated with a level so that per-level counts can be derived.",
+      "Parking duration is measured from the entry plate read to the exit plate read for the same licence plate.",
+      "Payment outstanding status is provided by the city payment platform and is carried on the session record.",
+      "Plate data is stored only within the parking session records; no separate image or log store is modelled.",
+      "Daylight is assumed to mean the period of natural daylight at the gate; the exact illuminance threshold is not defined.",
+      "The 98 percent recognition rate applies to passages in daylight only; no requirement is stated for night-time accuracy.",
+      "The -20 °C to 50 °C operating range applies to space sensors only and not to the plate reader or barrier controller.",
+      "Communication links between sensors, gates, and the central backend are assumed to be available; no availability or security requirements are stated.",
+      "Drivers are external actors and are not modelled as components."
+    ]
+  },
+  "current_model": "package CarParkManagement {\n\n    // ---------------------------------------------------------------\n    // Items\n    // ---------------------------------------------------------------\n    item def SpaceStateEvent;\n    item def FreeSpaceCount;\n    item def PlateRead;\n    item def VehicleEvent;\n    item def ParkingDurationReport;\n    item def ParkingSession;\n\n    // ---------------------------------------------------------------\n    // Port definitions (producer side carries the out/inout item)\n    // Consumers use the conjugate (~) port usage.\n    // ---------------------------------------------------------------\n    port def SpaceStatePort { out item spaceStateEvent : SpaceStateEvent; }\n    port def FreeSpaceCountPort { out item freeSpaceCount : FreeSpaceCount; }\n    port def PlateReadPort { out item plateRead : PlateRead; }\n    port def VehicleEventPort { out item vehicleEvent : VehicleEvent; }\n    port def DurationReportPort { out item durationReport : ParkingDurationReport; }\n    port def SessionRecordPort { inout item sessionRecord : ParkingSession; }\n\n    // ---------------------------------------------------------------\n    // Component part definitions\n    // ---------------------------------------------------------------\n    part def SpaceSensor {\n        port spaceStateOut : SpaceStatePort;\n        attribute minOperatingTemperatureCelsius : ScalarValues::Real = -20;\n        attribute maxOperatingTemperatureCelsius : ScalarValues::Real = 50;\n    }\n\n    part def OccupancyManager {\n        port spaceStateIn : ~SpaceStatePort;\n        port freeCountOut : FreeSpaceCountPort;\n        attribute maxDisplayUpdateLatencySeconds : ScalarValues::Real = 5;\n    }\n\n    part def LevelDisplay {\n        port freeCountIn : ~FreeSpaceCountPort;\n    }\n\n    part def MobileApp {\n        port freeCountIn : ~FreeSpaceCountPort;\n    }\n\n    part def PlateReader {\n        port plateOut : PlateReadPort;\n        attribute minDaylightRecognitionRatePercent : ScalarValues::Real = 98;\n    }\n\n    part def BarrierController {\n        port plateIn : ~PlateReadPort;\n        port freeCountIn : ~FreeSpaceCountPort;\n        port vehicleEventOut : VehicleEventPort;\n    }\n\n    part def ParkingSessionManager {\n        port plateIn : ~PlateReadPort;\n        port vehicleEventIn : ~VehicleEventPort;\n        port paymentOut : DurationReportPort;\n        port sessionRecordInout : SessionRecordPort;\n    }\n\n    part def LicencePlateRetentionManager {\n        port sessionRecordInout : SessionRecordPort;\n        attribute plateDataRetentionHours : ScalarValues::Real = 24;\n    }\n\n    // External to the system boundary\n    part def CityPaymentPlatform {\n        port paymentIn : ~DurationReportPort;\n    }\n\n    // ---------------------------------------------------------------\n    // System definition (inside the boundary)\n    // ---------------------------------------------------------------\n    part def CarParkManagementSystem {\n        part spaceSensor : SpaceSensor [1..*];\n        part occupancyManager : OccupancyManager;\n        part levelDisplay : LevelDisplay [1..*];\n        part mobileApp : MobileApp;\n        part plateReader : PlateReader [1..*];\n        part barrierController : BarrierController [1..*];\n        part parkingSessionManager : ParkingSessionManager;\n        part licencePlateRetentionManager : LicencePlateRetentionManager;\n\n        connect spaceSensor.spaceStateOut to occupancyManager.spaceStateIn;\n        connect occupancyManager.freeCountOut to levelDisplay.freeCountIn;\n        connect occupancyManager.freeCountOut to mobileApp.freeCountIn;\n        connect occupancyManager.freeCountOut to barrierController.freeCountIn;\n        connect plateReader.plateOut to barrierController.plateIn;\n        connect plateReader.plateOut to parkingSessionManager.plateIn;\n        connect barrierController.vehicleEventOut to parkingSessionManager.vehicleEventIn;\n        connect parkingSessionManager.sessionRecordInout to licencePlateRetentionManager.sessionRecordInout;\n    }\n\n    // Context: system plus external city payment platform\n    part def CarParkContext {\n        part carParkSystem : CarParkManagementSystem;\n        part cityPaymentPlatform : CityPaymentPlatform; // external\n        connect carParkSystem.parkingSessionManager.paymentOut to cityPaymentPlatform.paymentIn;\n    }\n\n    part carParkContext : CarParkContext;\n\n    // ---------------------------------------------------------------\n    // Requirements (IDs preserved as short names)\n    // ---------------------------------------------------------------\n    requirement <'R-001'> spaceOccupancyDetection {\n        doc /* Each parking space shall be equipped with a sensor that detects whether a vehicle occupies it. */\n    }\n\n    requirement <'R-002'> levelFreeSpaceDisplay {\n        doc /* The system shall show the number of free spaces per level on the display at the entrance of each level. */\n    }\n\n    requirement <'R-003'> licencePlateCapture {\n        doc /* The system shall read the licence plate of each vehicle entering or leaving the car park. */\n    }\n\n    requirement <'R-004'> barrierFullPolicy {\n        doc /* The entry barrier shall stay closed when the car park is full, except for vehicles with a valid season ticket. */\n    }\n\n    requirement <'R-005'> mobileAppFreeSpaceAccess {\n        doc /* Drivers shall be able to check the current number of free spaces in a mobile app before arriving. */\n    }\n\n    requirement <'R-006'> parkingDurationTransmission {\n        doc /* The system shall transmit the parking duration of each vehicle to the city payment platform when the vehicle leaves. */\n    }\n\n    requirement <'R-007'> occupancyUpdateLatency {\n        doc /* Displayed occupancy figures shall be updated no later than 5 seconds after a space changes state. */\n        attribute updateLatencySeconds : ScalarValues::Real;\n        require constraint { updateLatencySeconds <= 5 }\n    }\n\n    requirement <'R-008'> daylightRecognitionRate {\n        doc /* Licence plates shall be recognised correctly in at least 98 percent of passages in daylight. */\n        attribute recognitionRatePercent : ScalarValues::Real;\n        require constraint { recognitionRatePercent >= 98 }\n    }\n\n    requirement <'R-009'> sensorEnvironmentalRange {\n        doc /* Space sensors shall operate at ambient temperatures between -20 °C and 50 °C. */\n        attribute ambientTemperatureCelsius : ScalarValues::Real;\n        require constraint { ambientTemperatureCelsius >= -20 and ambientTemperatureCelsius <= 50 }\n    }\n\n    requirement <'R-010'> plateDataRetention {\n        doc /* Licence plate data shall be deleted 24 hours after the vehicle has left, unless payment is outstanding. */\n        attribute deletionDelayHours : ScalarValues::Real;\n        require constraint { deletionDelayHours == 24 }\n    }\n\n    // ---------------------------------------------------------------\n    // Satisfy relationships (one per architecture allocation)\n    // ---------------------------------------------------------------\n    satisfy spaceOccupancyDetection by carParkContext.carParkSystem.spaceSensor;\n    satisfy levelFreeSpaceDisplay by carParkContext.carParkSystem.levelDisplay;\n    satisfy licencePlateCapture by carParkContext.carParkSystem.plateReader;\n    satisfy barrierFullPolicy by carParkContext.carParkSystem.barrierController;\n    satisfy mobileAppFreeSpaceAccess by carParkContext.carParkSystem.mobileApp;\n    satisfy parkingDurationTransmission by carParkContext.carParkSystem.parkingSessionManager;\n    satisfy occupancyUpdateLatency by carParkContext.carParkSystem.occupancyManager;\n    satisfy daylightRecognitionRate by carParkContext.carParkSystem.plateReader;\n    satisfy sensorEnvironmentalRange by carParkContext.carParkSystem.spaceSensor;\n    satisfy plateDataRetention by carParkContext.carParkSystem.licencePlateRetentionManager;\n\n    // ---------------------------------------------------------------\n    // Verification cases\n    // ---------------------------------------------------------------\n    verification verifySpaceOccupancyDetection {\n        subject sut : CarParkContext;\n        objective {\n            doc /* Method: test. Park and remove test vehicles at each space in a sensor test bed and confirm the sensor reports the correct occupancy state. */\n            verify spaceOccupancyDetection;\n        }\n    }\n\n    verification verifyLevelFreeCountDisplay {\n        subject sut : CarParkContext;\n        objective {\n            doc /* Method: demonstration. Observe each level entrance display during occupancy changes and confirm it shows the correct free-space count for that level. */\n            verify levelFreeSpaceDisplay;\n        }\n    }\n\n    verification verifyPlateCapture {\n        subject sut : CarParkContext;\n        objective {\n            doc /* Method: test. Drive test vehicles through entry and exit gates and confirm a licence plate read is produced for each passage. */\n            verify licencePlateCapture;\n        }\n    }\n\n    verification verifyBarrierFullPolicy {\n        subject sut : CarParkContext;\n        objective {\n            doc /* Method: test. Simulate full and non-full car park states with and without valid season tickets and confirm the barrier opens only when permitted. */\n            verify barrierFullPolicy;\n        }\n    }\n\n    verification verifyMobileAppFreeCount {\n        subject sut : CarParkContext;\n        objective {\n            doc /* Method: demonstration. Open the mobile app remotely before arrival and confirm the displayed free-space count matches the current system state. */\n            verify mobileAppFreeSpaceAccess;\n        }\n    }\n\n    verification verifyDurationTransmission {\n        subject sut : CarParkContext;\n        objective {\n            doc /* Method: test. Complete test sessions and confirm the correct parking duration is transmitted to the payment platform on each departure. */\n            verify parkingDurationTransmission;\n        }\n    }\n\n    verification verifyOccupancyUpdateLatency {\n        subject sut : CarParkContext;\n        objective {\n            doc /* Method: test. Trigger space state changes and measure the time until the level display and mobile app reflect the change; confirm it is no more than 5 seconds. */\n            verify occupancyUpdateLatency;\n        }\n    }\n\n    verification verifyDaylightRecognitionRate {\n        subject sut : CarParkContext;\n        objective {\n            doc /* Method: test. Run a field trial of at least a statistically significant number of daylight passages and confirm at least 98 percent are recognised correctly. */\n            verify daylightRecognitionRate;\n        }\n    }\n\n    verification verifySensorEnvironmentalRange {\n        subject sut : CarParkContext;\n        objective {\n            doc /* Method: test. Operate space sensors in an environmental chamber at -20 °C and 50 °C and confirm correct occupancy detection at both limits. */\n            verify sensorEnvironmentalRange;\n        }\n    }\n\n    verification verifyPlateDataRetention {\n        subject sut : CarParkContext;\n        objective {\n            doc /* Method: analysis. Review the retention logic and run tests with departure and outstanding-payment scenarios to confirm plate data is deleted 24 hours after departure unless payment is outstanding. */\n            verify plateDataRetention;\n        }\n    }\n}\n",
+  "model_versions": [
+    "results/runs/haiku-5.5-noguide/smart_parking/rep1/agentic/models/model_v0.sysml",
+    "results/runs/haiku-5.5-noguide/smart_parking/rep1/agentic/models/model_v1.sysml"
+  ],
+  "validation": {
+    "validator": "sysml-v2-pilot-implementation",
+    "validator_version": "0.64.0",
+    "valid": true,
+    "syntax_ok": true,
+    "diagnostics": [],
+    "model": {
+      "elements": [
+        {
+          "kind": "Package",
+          "name": "CarParkManagement",
+          "short_name": null,
+          "qualified_name": "CarParkManagement",
+          "owner": null,
+          "types": [],
+          "line": 1
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "SpaceStateEvent",
+          "short_name": null,
+          "qualified_name": "CarParkManagement::SpaceStateEvent",
+          "owner": "CarParkManagement",
+          "types": [],
+          "line": 6
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "FreeSpaceCount",
+          "short_name": null,
+          "qualified_name": "CarParkManagement::FreeSpaceCount",
+          "owner": "CarParkManagement",
+          "types": [],
+          "line": 7
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "PlateRead",
+          "short_name": null,
+          "qualified_name": "CarParkManagement::PlateRead",
+          "owner": "CarParkManagement",
+          "types": [],
+          "line": 8
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "VehicleEvent",
+          "short_name": null,
+          "qualified_name": "CarParkManagement::VehicleEvent",
+          "owner": "CarParkManagement",
+          "types": [],
+          "line": 9
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "ParkingDurationReport",
+          "short_name": null,
+          "qualified_name": "CarParkManagement::ParkingDurationReport",
+          "owner": "CarParkManagement",
+          "types": [],
+          "line": 10
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "ParkingSession",
+          "short_name": null,
+          "qualified_name": "CarParkManagement::ParkingSession",
+          "owner": "CarParkManagement",
+          "types": [],
+          "line": 11
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "SpaceStatePort",
+          "short_name": null,
+          "qualified_name": "CarParkManagement::SpaceStatePort",
+          "owner": "CarParkManagement",
+          "types": [],
+          "line": 17
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "spaceStateEvent",
+          "short_name": null,
+          "qualified_name": "CarParkManagement::SpaceStatePort::spaceStateEvent",
+          "owner": "CarParkManagement::SpaceStatePort",
+          "types": [
+            "CarParkManagement::SpaceStateEvent"
+          ],
+          "line": 17
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "FreeSpaceCountPort",
+          "short_name": null,
+          "qualified_name": "CarParkManagement::FreeSpaceCountPort",
+          "owner": "CarParkManagement",
+          "types": [],
+          "line": 18
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "freeSpaceCount",
+          "short_name": null,
+          "qualified_name": "CarParkManagement::FreeSpaceCountPort::freeSpaceCount",
+          "owner": "CarParkManagement::FreeSpaceCountPort",
+          "types": [
+            "CarParkManagement::FreeSpaceCount"
+          ],
+          "line": 18
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "PlateReadPort",
+          "short_name": null,
+          "qualified_name": "CarParkManagement::PlateReadPort",
+          "owner": "CarParkManagement",
+          "types": [],
+          "line": 19
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "plateRead",
+          "short_name": null,
+          "qualified_name": "CarParkManagement::PlateReadPort::plateRead",
+          "owner": "CarParkManagement::PlateReadPort",
+          "types": [
+            "CarParkManagement::PlateRead"
+          ],
+          "line": 19
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "VehicleEventPort",
+          "short_name": null,
+          "qualified_name": "CarParkManagement::VehicleEventPort",
+          "owner": "CarParkManagement",
+          "types": [],
+          "line": 20
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "vehicleEvent",
+          "short_name": null,
+          "qualified_name": "CarParkManagement::VehicleEventPort::vehicleEvent",
+          "owner": "CarParkManagement::VehicleEventPort",
+          "types": [
+            "CarParkManagement::VehicleEvent"
+          ],
+          "line": 20
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "DurationReportPort",
+          "short_name": null,
+          "qualified_name": "CarParkManagement::DurationReportPort",
+          "owner": "CarParkManagement",
+          "types": [],
+          "line": 21
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "durationReport",
+          "short_name": null,
+          "qualified_name": "CarParkManagement::DurationReportPort::durationReport",
+          "owner": "CarParkManagement::DurationReportPort",
+          "types": [
+            "CarParkManagement::ParkingDurationReport"
+          ],
+          "line": 21
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "SessionRecordPort",
+          "short_name": null,
+          "qualified_name": "CarParkManagement::SessionRecordPort",
+          "owner": "CarParkManagement",
+          "types": [],
+          "line": 22
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "sessionRecord",
+          "short_name": null,
+          "qualified_name": "CarParkManagement::SessionRecordPort::sessionRecord",
+          "owner": "CarParkManagement::SessionRecordPort",
+          "types": [
+            "CarParkManagement::ParkingSession"
+          ],
+          "line": 22
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "SpaceSensor",
+          "short_name": null,
+          "qualified_name": "CarParkManagement::SpaceSensor",
+          "owner": "CarParkManagement",
+          "types": [],
+          "line": 27
+        },
+        {
+          "kind": "PortUsage",
+          "name": "spaceStateOut",
+          "short_name": null,
+          "qualified_name": "CarParkManagement::SpaceSensor::spaceStateOut",
+          "owner": "CarParkManagement::SpaceSensor",
+          "types": [
+            "CarParkManagement::SpaceStatePort"
+          ],
+          "line": 28
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "minOperatingTemperatureCelsius",
+          "short_name": null,
+          "qualified_name": "CarParkManagement::SpaceSensor::minOperatingTemperatureCelsius",
+          "owner": "CarParkManagement::SpaceSensor",
+          "types": [
+            "ScalarValues::Real"
+          ],
+          "line": 29
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "maxOperatingTemperatureCelsius",
+          "short_name": null,
+          "qualified_name": "CarParkManagement::SpaceSensor::maxOperatingTemperatureCelsius",
+          "owner": "CarParkManagement::SpaceSensor",
+          "types": [
+            "ScalarValues::Real"
+          ],
+          "line": 30
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "OccupancyManager",
+          "short_name": null,
+          "qualified_name": "CarParkManagement::OccupancyManager",
+          "owner": "CarParkManagement",
+          "types": [],
+          "line": 33
+        },
+        {
+          "kind": "PortUsage",
+          "name": "spaceStateIn",
+          "short_name": null,
+          "qualified_name": "CarParkManagement::OccupancyManager::spaceStateIn",
+          "owner": "CarParkManagement::OccupancyManager",
+          "types": [
+            "CarParkManagement::SpaceStatePort::'~SpaceStatePort'"
+          ],
+          "line": 34
+        },
+        {
+          "kind": "PortUsage",
+          "name": "freeCountOut",
+          "short_name": null,
+          "qualified_name": "CarParkManagement::OccupancyManager::freeCountOut",
+          "owner": "CarParkManagement::OccupancyManager",
+          "types": [
+            "CarParkManagement::FreeSpaceCountPort"
+          ],
+          "line": 35
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "maxDisplayUpdateLatencySeconds",
+          "short_name": null,
+          "qualified_name": "CarParkManagement::OccupancyManager::maxDisplayUpdateLatencySeconds",
+          "owner": "CarParkManagement::OccupancyManager",
+          "types": [
+            "ScalarValues::Real"
+          ],
+          "line": 36
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "LevelDisplay",
+          "short_name": null,
+          "qualified_name": "CarParkManagement::LevelDisplay",
+          "owner": "CarParkManagement",
+          "types": [],
+          "line": 39
+        },
+        {
+          "kind": "PortUsage",
+          "name": "freeCountIn",
+          "short_name": null,
+          "qualified_name": "CarParkManagement::LevelDisplay::freeCountIn",
+          "owner": "CarParkManagement::LevelDisplay",
+          "types": [
+            "CarParkManagement::FreeSpaceCountPort::'~FreeSpaceCountPort'"
+          ],
+          "line": 40
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "MobileApp",
+          "short_name": null,
+          "qualified_name": "CarParkManagement::MobileApp",
+          "owner": "CarParkManagement",
+          "types": [],
+          "line": 43
+        },
+        {
+          "kind": "PortUsage",
+          "name": "freeCountIn",
+          "short_name": null,
+          "qualified_name": "CarParkManagement::MobileApp::freeCountIn",
+          "owner": "CarParkManagement::MobileApp",
+          "types": [
+            "CarParkManagement::FreeSpaceCountPort::'~FreeSpaceCountPort'"
+          ],
+          "line": 44
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "PlateReader",
+          "short_name": null,
+          "qualified_name": "CarParkManagement::PlateReader",
+          "owner": "CarParkManagement",
+          "types": [],
+          "line": 47
+        },
+        {
+          "kind": "PortUsage",
+          "name": "plateOut",
+          "short_name": null,
+          "qualified_name": "CarParkManagement::PlateReader::plateOut",
+          "owner": "CarParkManagement::PlateReader",
+          "types": [
+            "CarParkManagement::PlateReadPort"
+          ],
+          "line": 48
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "minDaylightRecognitionRatePercent",
+          "short_name": null,
+          "qualified_name": "CarParkManagement::PlateReader::minDaylightRecognitionRatePercent",
+          "owner": "CarParkManagement::PlateReader",
+          "types": [
+            "ScalarValues::Real"
+          ],
+          "line": 49
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "BarrierController",
+          "short_name": null,
+          "qualified_name": "CarParkManagement::BarrierController",
+          "owner": "CarParkManagement",
+          "types": [],
+          "line": 52
+        },
+        {
+          "kind": "PortUsage",
+          "name": "plateIn",
+          "short_name": null,
+          "qualified_name": "CarParkManagement::BarrierController::plateIn",
+          "owner": "CarParkManagement::BarrierController",
+          "types": [
+            "CarParkManagement::PlateReadPort::'~PlateReadPort'"
+          ],
+          "line": 53
+        },
+        {
+          "kind": "PortUsage",
+          "name": "freeCountIn",
+          "short_name": null,
+          "qualified_name": "CarParkManagement::BarrierController::freeCountIn",
+          "owner": "CarParkManagement::BarrierController",
+          "types": [
+            "CarParkManagement::FreeSpaceCountPort::'~FreeSpaceCountPort'"
+          ],
+          "line": 54
+        },
+        {
+          "kind": "PortUsage",
+          "name": "vehicleEventOut",
+          "short_name": null,
+          "qualified_name": "CarParkManagement::BarrierController::vehicleEventOut",
+          "owner": "CarParkManagement::BarrierController",
+          "types": [
+            "CarParkManagement::VehicleEventPort"
+          ],
+          "line": 55
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "ParkingSessionManager",
+          "short_name": null,
+          "qualified_name": "CarParkManagement::ParkingSessionManager",
+          "owner": "CarParkManagement",
+          "types": [],
+          "line": 58
+        },
+        {
+          "kind": "PortUsage",
+          "name": "plateIn",
+          "short_name": null,
+          "qualified_name": "CarParkManagement::ParkingSessionManager::plateIn",
+          "owner": "CarParkManagement::ParkingSessionManager",
+          "types": [
+            "CarParkManagement::PlateReadPort::'~PlateReadPort'"
+          ],
+          "line": 59
+        },
+        {
+          "kind": "PortUsage",
+          "name": "vehicleEventIn",
+          "short_name": null,
+          "qualified_name": "CarParkManagement::ParkingSessionManager::vehicleEventIn",
+          "owner": "CarParkManagement::ParkingSessionManager",
+          "types": [
+            "CarParkManagement::VehicleEventPort::'~VehicleEventPort'"
+          ],
+          "line": 60
+        },
+        {
+          "kind": "PortUsage",
+          "name": "paymentOut",
+          "short_name": null,
+          "qualified_name": "CarParkManagement::ParkingSessionManager::paymentOut",
+          "owner": "CarParkManagement::ParkingSessionManager",
+          "types": [
+            "CarParkManagement::DurationReportPort"
+          ],
+          "line": 61
+        },
+        {
+          "kind": "PortUsage",
+          "name": "sessionRecordInout",
+          "short_name": null,
+          "qualified_name": "CarParkManagement::ParkingSessionManager::sessionRecordInout",
+          "owner": "CarParkManagement::ParkingSessionManager",
+          "types": [
+            "CarParkManagement::SessionRecordPort"
+          ],
+          "line": 62
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "LicencePlateRetentionManager",
+          "short_name": null,
+          "qualified_name": "CarParkManagement::LicencePlateRetentionManager",
+          "owner": "CarParkManagement",
+          "types": [],
+          "line": 65
+        },
+        {
+          "kind": "PortUsage",
+          "name": "sessionRecordInout",
+          "short_name": null,
+          "qualified_name": "CarParkManagement::LicencePlateRetentionManager::sessionRecordInout",
+          "owner": "CarParkManagement::LicencePlateRetentionManager",
+          "types": [
+            "CarParkManagement::SessionRecordPort"
+          ],
+          "line": 66
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "plateDataRetentionHours",
+          "short_name": null,
+          "qualified_name": "CarParkManagement::LicencePlateRetentionManager::plateDataRetentionHours",
+          "owner": "CarParkManagement::LicencePlateRetentionManager",
+          "types": [
+            "ScalarValues::Real"
+          ],
+          "line": 67
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "CityPaymentPlatform",
+          "short_name": null,
+          "qualified_name": "CarParkManagement::CityPaymentPlatform",
+          "owner": "CarParkManagement",
+          "types": [],
+          "line": 71
+        },
+        {
+          "kind": "PortUsage",
+          "name": "paymentIn",
+          "short_name": null,
+          "qualified_name": "CarParkManagement::CityPaymentPlatform::paymentIn",
+          "owner": "CarParkManagement::CityPaymentPlatform",
+          "types": [
+            "CarParkManagement::DurationReportPort::'~DurationReportPort'"
+          ],
+          "line": 72
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "CarParkManagementSystem",
+          "short_name": null,
+          "qualified_name": "CarParkManagement::CarParkManagementSystem",
+          "owner": "CarParkManagement",
+          "types": [],
+          "line": 78
+        },
+        {
+          "kind": "PartUsage",
+          "name": "spaceSensor",
+          "short_name": null,
+          "qualified_name": "CarParkManagement::CarParkManagementSystem::spaceSensor",
+          "owner": "CarParkManagement::CarParkManagementSystem",
+          "types": [
+            "CarParkManagement::SpaceSensor"
+          ],
+          "line": 79
+        },
+        {
+          "kind": "PartUsage",
+          "name": "occupancyManager",
+          "short_name": null,
+          "qualified_name": "CarParkManagement::CarParkManagementSystem::occupancyManager",
+          "owner": "CarParkManagement::CarParkManagementSystem",
+          "types": [
+            "CarParkManagement::OccupancyManager"
+          ],
+          "line": 80
+        },
+        {
+          "kind": "PartUsage",
+          "name": "levelDisplay",
+          "short_name": null,
+          "qualified_name": "CarParkManagement::CarParkManagementSystem::levelDisplay",
+          "owner": "CarParkManagement::CarParkManagementSystem",
+          "types": [
+            "CarParkManagement::LevelDisplay"
+          ],
+          "line": 81
+        },
+        {
+          "kind": "PartUsage",
+          "name": "mobileApp",
+          "short_name": null,
+          "qualified_name": "CarParkManagement::CarParkManagementSystem::mobileApp",
+          "owner": "CarParkManagement::CarParkManagementSystem",
+          "types": [
+            "CarParkManagement::MobileApp"
+          ],
+          "line": 82
+        },
+        {
+          "kind": "PartUsage",
+          "name": "plateReader",
+          "short_name": null,
+          "qualified_name": "CarParkManagement::CarParkManagementSystem::plateReader",
+          "owner": "CarParkManagement::CarParkManagementSystem",
+          "types": [
+            "CarParkManagement::PlateReader"
+          ],
+          "line": 83
+        },
+        {
+          "kind": "PartUsage",
+          "name": "barrierController",
+          "short_name": null,
+          "qualified_name": "CarParkManagement::CarParkManagementSystem::barrierController",
+          "owner": "CarParkManagement::CarParkManagementSystem",
+          "types": [
+            "CarParkManagement::BarrierController"
+          ],
+          "line": 84
+        },
+        {
+          "kind": "PartUsage",
+          "name": "parkingSessionManager",
+          "short_name": null,
+          "qualified_name": "CarParkManagement::CarParkManagementSystem::parkingSessionManager",
+          "owner": "CarParkManagement::CarParkManagementSystem",
+          "types": [
+            "CarParkManagement::ParkingSessionManager"
+          ],
+          "line": 85
+        },
+        {
+          "kind": "PartUsage",
+          "name": "licencePlateRetentionManager",
+          "short_name": null,
+          "qualified_name": "CarParkManagement::CarParkManagementSystem::licencePlateRetentionManager",
+          "owner": "CarParkManagement::CarParkManagementSystem",
+          "types": [
+            "CarParkManagement::LicencePlateRetentionManager"
+          ],
+          "line": 86
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "CarParkManagement::CarParkManagementSystem",
+          "types": [],
+          "line": 88
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "CarParkManagement::CarParkManagementSystem",
+          "types": [],
+          "line": 89
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "CarParkManagement::CarParkManagementSystem",
+          "types": [],
+          "line": 90
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "CarParkManagement::CarParkManagementSystem",
+          "types": [],
+          "line": 91
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "CarParkManagement::CarParkManagementSystem",
+          "types": [],
+          "line": 92
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "CarParkManagement::CarParkManagementSystem",
+          "types": [],
+          "line": 93
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "CarParkManagement::CarParkManagementSystem",
+          "types": [],
+          "line": 94
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "CarParkManagement::CarParkManagementSystem",
+          "types": [],
+          "line": 95
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "CarParkContext",
+          "short_name": null,
+          "qualified_name": "CarParkManagement::CarParkContext",
+          "owner": "CarParkManagement",
+          "types": [],
+          "line": 99
+        },
+        {
+          "kind": "PartUsage",
+          "name": "carParkSystem",
+          "short_name": null,
+          "qualified_name": "CarParkManagement::CarParkContext::carParkSystem",
+          "owner": "CarParkManagement::CarParkContext",
+          "types": [
+            "CarParkManagement::CarParkManagementSystem"
+          ],
+          "line": 100
+        },
+        {
+          "kind": "PartUsage",
+          "name": "cityPaymentPlatform",
+          "short_name": null,
+          "qualified_name": "CarParkManagement::CarParkContext::cityPaymentPlatform",
+          "owner": "CarParkManagement::CarParkContext",
+          "types": [
+            "CarParkManagement::CityPaymentPlatform"
+          ],
+          "line": 101
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "CarParkManagement::CarParkContext",
+          "types": [],
+          "line": 102
+        },
+        {
+          "kind": "PartUsage",
+          "name": "carParkContext",
+          "short_name": null,
+          "qualified_name": "CarParkManagement::carParkContext",
+          "owner": "CarParkManagement",
+          "types": [
+            "CarParkManagement::CarParkContext"
+          ],
+          "line": 105
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "spaceOccupancyDetection",
+          "short_name": "R-001",
+          "qualified_name": "CarParkManagement::spaceOccupancyDetection",
+          "owner": "CarParkManagement",
+          "types": [],
+          "line": 110
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "levelFreeSpaceDisplay",
+          "short_name": "R-002",
+          "qualified_name": "CarParkManagement::levelFreeSpaceDisplay",
+          "owner": "CarParkManagement",
+          "types": [],
+          "line": 114
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "licencePlateCapture",
+          "short_name": "R-003",
+          "qualified_name": "CarParkManagement::licencePlateCapture",
+          "owner": "CarParkManagement",
+          "types": [],
+          "line": 118
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "barrierFullPolicy",
+          "short_name": "R-004",
+          "qualified_name": "CarParkManagement::barrierFullPolicy",
+          "owner": "CarParkManagement",
+          "types": [],
+          "line": 122
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "mobileAppFreeSpaceAccess",
+          "short_name": "R-005",
+          "qualified_name": "CarParkManagement::mobileAppFreeSpaceAccess",
+          "owner": "CarParkManagement",
+          "types": [],
+          "line": 126
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "parkingDurationTransmission",
+          "short_name": "R-006",
+          "qualified_name": "CarParkManagement::parkingDurationTransmission",
+          "owner": "CarParkManagement",
+          "types": [],
+          "line": 130
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "occupancyUpdateLatency",
+          "short_name": "R-007",
+          "qualified_name": "CarParkManagement::occupancyUpdateLatency",
+          "owner": "CarParkManagement",
+          "types": [],
+          "line": 134
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "updateLatencySeconds",
+          "short_name": null,
+          "qualified_name": "CarParkManagement::occupancyUpdateLatency::updateLatencySeconds",
+          "owner": "CarParkManagement::occupancyUpdateLatency",
+          "types": [
+            "ScalarValues::Real"
+          ],
+          "line": 136
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "CarParkManagement::occupancyUpdateLatency",
+          "types": [],
+          "line": 137
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "daylightRecognitionRate",
+          "short_name": "R-008",
+          "qualified_name": "CarParkManagement::daylightRecognitionRate",
+          "owner": "CarParkManagement",
+          "types": [],
+          "line": 140
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "recognitionRatePercent",
+          "short_name": null,
+          "qualified_name": "CarParkManagement::daylightRecognitionRate::recognitionRatePercent",
+          "owner": "CarParkManagement::daylightRecognitionRate",
+          "types": [
+            "ScalarValues::Real"
+          ],
+          "line": 142
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "CarParkManagement::daylightRecognitionRate",
+          "types": [],
+          "line": 143
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "sensorEnvironmentalRange",
+          "short_name": "R-009",
+          "qualified_name": "CarParkManagement::sensorEnvironmentalRange",
+          "owner": "CarParkManagement",
+          "types": [],
+          "line": 146
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "ambientTemperatureCelsius",
+          "short_name": null,
+          "qualified_name": "CarParkManagement::sensorEnvironmentalRange::ambientTemperatureCelsius",
+          "owner": "CarParkManagement::sensorEnvironmentalRange",
+          "types": [
+            "ScalarValues::Real"
+          ],
+          "line": 148
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "CarParkManagement::sensorEnvironmentalRange",
+          "types": [],
+          "line": 149
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "plateDataRetention",
+          "short_name": "R-010",
+          "qualified_name": "CarParkManagement::plateDataRetention",
+          "owner": "CarParkManagement",
+          "types": [],
+          "line": 152
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "deletionDelayHours",
+          "short_name": null,
+          "qualified_name": "CarParkManagement::plateDataRetention::deletionDelayHours",
+          "owner": "CarParkManagement::plateDataRetention",
+          "types": [
+            "ScalarValues::Real"
+          ],
+          "line": 154
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "CarParkManagement::plateDataRetention",
+          "types": [],
+          "line": 155
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifySpaceOccupancyDetection",
+          "short_name": null,
+          "qualified_name": "CarParkManagement::verifySpaceOccupancyDetection",
+          "owner": "CarParkManagement",
+          "types": [],
+          "line": 175
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "CarParkManagement::verifySpaceOccupancyDetection::obj",
+          "owner": "CarParkManagement::verifySpaceOccupancyDetection",
+          "types": [],
+          "line": 177
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifyLevelFreeCountDisplay",
+          "short_name": null,
+          "qualified_name": "CarParkManagement::verifyLevelFreeCountDisplay",
+          "owner": "CarParkManagement",
+          "types": [],
+          "line": 183
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "CarParkManagement::verifyLevelFreeCountDisplay::obj",
+          "owner": "CarParkManagement::verifyLevelFreeCountDisplay",
+          "types": [],
+          "line": 185
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifyPlateCapture",
+          "short_name": null,
+          "qualified_name": "CarParkManagement::verifyPlateCapture",
+          "owner": "CarParkManagement",
+          "types": [],
+          "line": 191
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "CarParkManagement::verifyPlateCapture::obj",
+          "owner": "CarParkManagement::verifyPlateCapture",
+          "types": [],
+          "line": 193
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifyBarrierFullPolicy",
+          "short_name": null,
+          "qualified_name": "CarParkManagement::verifyBarrierFullPolicy",
+          "owner": "CarParkManagement",
+          "types": [],
+          "line": 199
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "CarParkManagement::verifyBarrierFullPolicy::obj",
+          "owner": "CarParkManagement::verifyBarrierFullPolicy",
+          "types": [],
+          "line": 201
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifyMobileAppFreeCount",
+          "short_name": null,
+          "qualified_name": "CarParkManagement::verifyMobileAppFreeCount",
+          "owner": "CarParkManagement",
+          "types": [],
+          "line": 207
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "CarParkManagement::verifyMobileAppFreeCount::obj",
+          "owner": "CarParkManagement::verifyMobileAppFreeCount",
+          "types": [],
+          "line": 209
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifyDurationTransmission",
+          "short_name": null,
+          "qualified_name": "CarParkManagement::verifyDurationTransmission",
+          "owner": "CarParkManagement",
+          "types": [],
+          "line": 215
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "CarParkManagement::verifyDurationTransmission::obj",
+          "owner": "CarParkManagement::verifyDurationTransmission",
+          "types": [],
+          "line": 217
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifyOccupancyUpdateLatency",
+          "short_name": null,
+          "qualified_name": "CarParkManagement::verifyOccupancyUpdateLatency",
+          "owner": "CarParkManagement",
+          "types": [],
+          "line": 223
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "CarParkManagement::verifyOccupancyUpdateLatency::obj",
+          "owner": "CarParkManagement::verifyOccupancyUpdateLatency",
+          "types": [],
+          "line": 225
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifyDaylightRecognitionRate",
+          "short_name": null,
+          "qualified_name": "CarParkManagement::verifyDaylightRecognitionRate",
+          "owner": "CarParkManagement",
+          "types": [],
+          "line": 231
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "CarParkManagement::verifyDaylightRecognitionRate::obj",
+          "owner": "CarParkManagement::verifyDaylightRecognitionRate",
+          "types": [],
+          "line": 233
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifySensorEnvironmentalRange",
+          "short_name": null,
+          "qualified_name": "CarParkManagement::verifySensorEnvironmentalRange",
+          "owner": "CarParkManagement",
+          "types": [],
+          "line": 239
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "CarParkManagement::verifySensorEnvironmentalRange::obj",
+          "owner": "CarParkManagement::verifySensorEnvironmentalRange",
+          "types": [],
+          "line": 241
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifyPlateDataRetention",
+          "short_name": null,
+          "qualified_name": "CarParkManagement::verifyPlateDataRetention",
+          "owner": "CarParkManagement",
+          "types": [],
+          "line": 247
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "CarParkManagement::verifyPlateDataRetention::obj",
+          "owner": "CarParkManagement::verifyPlateDataRetention",
+          "types": [],
+          "line": 249
+        }
+      ],
+      "requirements": [
+        {
+          "role": "usage",
+          "name": "spaceOccupancyDetection",
+          "short_name": "R-001",
+          "qualified_name": "CarParkManagement::spaceOccupancyDetection",
+          "req_id": "R-001",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "Each parking space shall be equipped with a sensor that detects whether a vehicle occupies it. "
+          ],
+          "line": 110
+        },
+        {
+          "role": "usage",
+          "name": "levelFreeSpaceDisplay",
+          "short_name": "R-002",
+          "qualified_name": "CarParkManagement::levelFreeSpaceDisplay",
+          "req_id": "R-002",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The system shall show the number of free spaces per level on the display at the entrance of each level. "
+          ],
+          "line": 114
+        },
+        {
+          "role": "usage",
+          "name": "licencePlateCapture",
+          "short_name": "R-003",
+          "qualified_name": "CarParkManagement::licencePlateCapture",
+          "req_id": "R-003",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The system shall read the licence plate of each vehicle entering or leaving the car park. "
+          ],
+          "line": 118
+        },
+        {
+          "role": "usage",
+          "name": "barrierFullPolicy",
+          "short_name": "R-004",
+          "qualified_name": "CarParkManagement::barrierFullPolicy",
+          "req_id": "R-004",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The entry barrier shall stay closed when the car park is full, except for vehicles with a valid season ticket. "
+          ],
+          "line": 122
+        },
+        {
+          "role": "usage",
+          "name": "mobileAppFreeSpaceAccess",
+          "short_name": "R-005",
+          "qualified_name": "CarParkManagement::mobileAppFreeSpaceAccess",
+          "req_id": "R-005",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "Drivers shall be able to check the current number of free spaces in a mobile app before arriving. "
+          ],
+          "line": 126
+        },
+        {
+          "role": "usage",
+          "name": "parkingDurationTransmission",
+          "short_name": "R-006",
+          "qualified_name": "CarParkManagement::parkingDurationTransmission",
+          "req_id": "R-006",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The system shall transmit the parking duration of each vehicle to the city payment platform when the vehicle leaves. "
+          ],
+          "line": 130
+        },
+        {
+          "role": "usage",
+          "name": "occupancyUpdateLatency",
+          "short_name": "R-007",
+          "qualified_name": "CarParkManagement::occupancyUpdateLatency",
+          "req_id": "R-007",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "Displayed occupancy figures shall be updated no later than 5 seconds after a space changes state. "
+          ],
+          "line": 134
+        },
+        {
+          "role": "usage",
+          "name": "daylightRecognitionRate",
+          "short_name": "R-008",
+          "qualified_name": "CarParkManagement::daylightRecognitionRate",
+          "req_id": "R-008",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "Licence plates shall be recognised correctly in at least 98 percent of passages in daylight. "
+          ],
+          "line": 140
+        },
+        {
+          "role": "usage",
+          "name": "sensorEnvironmentalRange",
+          "short_name": "R-009",
+          "qualified_name": "CarParkManagement::sensorEnvironmentalRange",
+          "req_id": "R-009",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "Space sensors shall operate at ambient temperatures between -20 °C and 50 °C. "
+          ],
+          "line": 146
+        },
+        {
+          "role": "usage",
+          "name": "plateDataRetention",
+          "short_name": "R-010",
+          "qualified_name": "CarParkManagement::plateDataRetention",
+          "req_id": "R-010",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "Licence plate data shall be deleted 24 hours after the vehicle has left, unless payment is outstanding. "
+          ],
+          "line": 152
+        }
+      ],
+      "satisfy": [
+        {
+          "requirement": "CarParkManagement::spaceOccupancyDetection",
+          "requirement_req_id": "R-001",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "CarParkManagement::CarParkManagementSystem::spaceSensor",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "CarParkManagement::SpaceSensor"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "CarParkManagement",
+          "source_text": "satisfy spaceOccupancyDetection by carParkContext.carParkSystem.spaceSensor;",
+          "line": 161
+        },
+        {
+          "requirement": "CarParkManagement::levelFreeSpaceDisplay",
+          "requirement_req_id": "R-002",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "CarParkManagement::CarParkManagementSystem::levelDisplay",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "CarParkManagement::LevelDisplay"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "CarParkManagement",
+          "source_text": "satisfy levelFreeSpaceDisplay by carParkContext.carParkSystem.levelDisplay;",
+          "line": 162
+        },
+        {
+          "requirement": "CarParkManagement::licencePlateCapture",
+          "requirement_req_id": "R-003",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "CarParkManagement::CarParkManagementSystem::plateReader",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "CarParkManagement::PlateReader"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "CarParkManagement",
+          "source_text": "satisfy licencePlateCapture by carParkContext.carParkSystem.plateReader;",
+          "line": 163
+        },
+        {
+          "requirement": "CarParkManagement::barrierFullPolicy",
+          "requirement_req_id": "R-004",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "CarParkManagement::CarParkManagementSystem::barrierController",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "CarParkManagement::BarrierController"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "CarParkManagement",
+          "source_text": "satisfy barrierFullPolicy by carParkContext.carParkSystem.barrierController;",
+          "line": 164
+        },
+        {
+          "requirement": "CarParkManagement::mobileAppFreeSpaceAccess",
+          "requirement_req_id": "R-005",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "CarParkManagement::CarParkManagementSystem::mobileApp",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "CarParkManagement::MobileApp"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "CarParkManagement",
+          "source_text": "satisfy mobileAppFreeSpaceAccess by carParkContext.carParkSystem.mobileApp;",
+          "line": 165
+        },
+        {
+          "requirement": "CarParkManagement::parkingDurationTransmission",
+          "requirement_req_id": "R-006",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "CarParkManagement::CarParkManagementSystem::parkingSessionManager",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "CarParkManagement::ParkingSessionManager"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "CarParkManagement",
+          "source_text": "satisfy parkingDurationTransmission by carParkContext.carParkSystem.parkingSessionManager;",
+          "line": 166
+        },
+        {
+          "requirement": "CarParkManagement::occupancyUpdateLatency",
+          "requirement_req_id": "R-007",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "CarParkManagement::CarParkManagementSystem::occupancyManager",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "CarParkManagement::OccupancyManager"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "CarParkManagement",
+          "source_text": "satisfy occupancyUpdateLatency by carParkContext.carParkSystem.occupancyManager;",
+          "line": 167
+        },
+        {
+          "requirement": "CarParkManagement::daylightRecognitionRate",
+          "requirement_req_id": "R-008",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "CarParkManagement::CarParkManagementSystem::plateReader",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "CarParkManagement::PlateReader"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "CarParkManagement",
+          "source_text": "satisfy daylightRecognitionRate by carParkContext.carParkSystem.plateReader;",
+          "line": 168
+        },
+        {
+          "requirement": "CarParkManagement::sensorEnvironmentalRange",
+          "requirement_req_id": "R-009",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "CarParkManagement::CarParkManagementSystem::spaceSensor",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "CarParkManagement::SpaceSensor"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "CarParkManagement",
+          "source_text": "satisfy sensorEnvironmentalRange by carParkContext.carParkSystem.spaceSensor;",
+          "line": 169
+        },
+        {
+          "requirement": "CarParkManagement::plateDataRetention",
+          "requirement_req_id": "R-010",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "CarParkManagement::CarParkManagementSystem::licencePlateRetentionManager",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "CarParkManagement::LicencePlateRetentionManager"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "CarParkManagement",
+          "source_text": "satisfy plateDataRetention by carParkContext.carParkSystem.licencePlateRetentionManager;",
+          "line": 170
+        }
+      ],
+      "verify": [
+        {
+          "verification_case": "CarParkManagement::verifySpaceOccupancyDetection",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "CarParkManagement::spaceOccupancyDetection",
+          "requirement_req_id": "R-001",
+          "requirement_resolved": true,
+          "source_text": "spaceOccupancyDetection;",
+          "line": 179
+        },
+        {
+          "verification_case": "CarParkManagement::verifyLevelFreeCountDisplay",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "CarParkManagement::levelFreeSpaceDisplay",
+          "requirement_req_id": "R-002",
+          "requirement_resolved": true,
+          "source_text": "levelFreeSpaceDisplay;",
+          "line": 187
+        },
+        {
+          "verification_case": "CarParkManagement::verifyPlateCapture",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "CarParkManagement::licencePlateCapture",
+          "requirement_req_id": "R-003",
+          "requirement_resolved": true,
+          "source_text": "licencePlateCapture;",
+          "line": 195
+        },
+        {
+          "verification_case": "CarParkManagement::verifyBarrierFullPolicy",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "CarParkManagement::barrierFullPolicy",
+          "requirement_req_id": "R-004",
+          "requirement_resolved": true,
+          "source_text": "barrierFullPolicy;",
+          "line": 203
+        },
+        {
+          "verification_case": "CarParkManagement::verifyMobileAppFreeCount",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "CarParkManagement::mobileAppFreeSpaceAccess",
+          "requirement_req_id": "R-005",
+          "requirement_resolved": true,
+          "source_text": "mobileAppFreeSpaceAccess;",
+          "line": 211
+        },
+        {
+          "verification_case": "CarParkManagement::verifyDurationTransmission",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "CarParkManagement::parkingDurationTransmission",
+          "requirement_req_id": "R-006",
+          "requirement_resolved": true,
+          "source_text": "parkingDurationTransmission;",
+          "line": 219
+        },
+        {
+          "verification_case": "CarParkManagement::verifyOccupancyUpdateLatency",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "CarParkManagement::occupancyUpdateLatency",
+          "requirement_req_id": "R-007",
+          "requirement_resolved": true,
+          "source_text": "occupancyUpdateLatency;",
+          "line": 227
+        },
+        {
+          "verification_case": "CarParkManagement::verifyDaylightRecognitionRate",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "CarParkManagement::daylightRecognitionRate",
+          "requirement_req_id": "R-008",
+          "requirement_resolved": true,
+          "source_text": "daylightRecognitionRate;",
+          "line": 235
+        },
+        {
+          "verification_case": "CarParkManagement::verifySensorEnvironmentalRange",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "CarParkManagement::sensorEnvironmentalRange",
+          "requirement_req_id": "R-009",
+          "requirement_resolved": true,
+          "source_text": "sensorEnvironmentalRange;",
+          "line": 243
+        },
+        {
+          "verification_case": "CarParkManagement::verifyPlateDataRetention",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "CarParkManagement::plateDataRetention",
+          "requirement_req_id": "R-010",
+          "requirement_resolved": true,
+          "source_text": "plateDataRetention;",
+          "line": 251
+        }
+      ]
+    },
+    "exception": null,
+    "elapsed_ms": 362.975781
+  },
+  "initial_validation": {
+    "validator": "sysml-v2-pilot-implementation",
+    "validator_version": "0.64.0",
+    "valid": false,
+    "syntax_ok": false,
+    "diagnostics": [
+      {
+        "severity": "error",
+        "category": "syntax",
+        "message": "mismatched input 'import' expecting '}'",
+        "line": 2,
+        "column": 5,
+        "end_line": 2,
+        "end_column": 11,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Syntax"
+      },
+      {
+        "severity": "error",
+        "category": "syntax",
+        "message": "no viable alternative at input '::'",
+        "line": 2,
+        "column": 24,
+        "end_line": 2,
+        "end_column": 26,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Syntax"
+      },
+      {
+        "severity": "error",
+        "category": "syntax",
+        "message": "extraneous input '}' expecting EOF",
+        "line": 255,
+        "column": 1,
+        "end_line": 255,
+        "end_column": 2,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Syntax"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Type 'Real'.",
+        "line": 30,
+        "column": 52,
+        "end_line": 30,
+        "end_column": 56,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Type 'Real'.",
+        "line": 31,
+        "column": 52,
+        "end_line": 31,
+        "end_column": 56,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Type 'Real'.",
+        "line": 37,
+        "column": 52,
+        "end_line": 37,
+        "end_column": 56,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Type 'Real'.",
+        "line": 50,
+        "column": 55,
+        "end_line": 50,
+        "end_column": 59,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Type 'Real'.",
+        "line": 68,
+        "column": 45,
+        "end_line": 68,
+        "end_column": 49,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Type 'Real'.",
+        "line": 137,
+        "column": 42,
+        "end_line": 137,
+        "end_column": 46,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Type 'Real'.",
+        "line": 143,
+        "column": 44,
+        "end_line": 143,
+        "end_column": 48,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Type 'Real'.",
+        "line": 149,
+        "column": 47,
+        "end_line": 149,
+        "end_column": 51,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Type 'Real'.",
+        "line": 155,
+        "column": 40,
+        "end_line": 155,
+        "end_column": 44,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "An attribute must be typed by attribute definitions.",
+        "line": 30,
+        "column": 9,
+        "end_line": 30,
+        "end_column": 63,
+        "code": "validateAttributeUsageType_"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "An attribute must be typed by attribute definitions.",
+        "line": 31,
+        "column": 9,
+        "end_line": 31,
+        "end_column": 62,
+        "code": "validateAttributeUsageType_"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "An attribute must be typed by attribute definitions.",
+        "line": 37,
+        "column": 9,
+        "end_line": 37,
+        "end_column": 61,
+        "code": "validateAttributeUsageType_"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "An attribute must be typed by attribute definitions.",
+        "line": 50,
+        "column": 9,
+        "end_line": 50,
+        "end_column": 65,
+        "code": "validateAttributeUsageType_"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "An attribute must be typed by attribute definitions.",
+        "line": 68,
+        "column": 9,
+        "end_line": 68,
+        "end_column": 55,
+        "code": "validateAttributeUsageType_"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "An attribute must be typed by attribute definitions.",
+        "line": 137,
+        "column": 9,
+        "end_line": 137,
+        "end_column": 47,
+        "code": "validateAttributeUsageType_"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "An attribute must be typed by attribute definitions.",
+        "line": 143,
+        "column": 9,
+        "end_line": 143,
+        "end_column": 49,
+        "code": "validateAttributeUsageType_"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "An attribute must be typed by attribute definitions.",
+        "line": 149,
+        "column": 9,
+        "end_line": 149,
+        "end_column": 52,
+        "code": "validateAttributeUsageType_"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "An attribute must be typed by attribute definitions.",
+        "line": 155,
+        "column": 9,
+        "end_line": 155,
+        "end_column": 45,
+        "code": "validateAttributeUsageType_"
+      }
+    ],
+    "model": {
+      "elements": [
+        {
+          "kind": "Package",
+          "name": "CarParkManagement",
+          "short_name": null,
+          "qualified_name": "CarParkManagement",
+          "owner": null,
+          "types": [],
+          "line": 1
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "SpaceStateEvent",
+          "short_name": null,
+          "qualified_name": "SpaceStateEvent",
+          "owner": null,
+          "types": [],
+          "line": 7
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "FreeSpaceCount",
+          "short_name": null,
+          "qualified_name": "FreeSpaceCount",
+          "owner": null,
+          "types": [],
+          "line": 8
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "PlateRead",
+          "short_name": null,
+          "qualified_name": "PlateRead",
+          "owner": null,
+          "types": [],
+          "line": 9
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "VehicleEvent",
+          "short_name": null,
+          "qualified_name": "VehicleEvent",
+          "owner": null,
+          "types": [],
+          "line": 10
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "ParkingDurationReport",
+          "short_name": null,
+          "qualified_name": "ParkingDurationReport",
+          "owner": null,
+          "types": [],
+          "line": 11
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "ParkingSession",
+          "short_name": null,
+          "qualified_name": "ParkingSession",
+          "owner": null,
+          "types": [],
+          "line": 12
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "SpaceStatePort",
+          "short_name": null,
+          "qualified_name": "SpaceStatePort",
+          "owner": null,
+          "types": [],
+          "line": 18
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "spaceStateEvent",
+          "short_name": null,
+          "qualified_name": "SpaceStatePort::spaceStateEvent",
+          "owner": "SpaceStatePort",
+          "types": [
+            "SpaceStateEvent"
+          ],
+          "line": 18
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "FreeSpaceCountPort",
+          "short_name": null,
+          "qualified_name": "FreeSpaceCountPort",
+          "owner": null,
+          "types": [],
+          "line": 19
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "freeSpaceCount",
+          "short_name": null,
+          "qualified_name": "FreeSpaceCountPort::freeSpaceCount",
+          "owner": "FreeSpaceCountPort",
+          "types": [
+            "FreeSpaceCount"
+          ],
+          "line": 19
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "PlateReadPort",
+          "short_name": null,
+          "qualified_name": "PlateReadPort",
+          "owner": null,
+          "types": [],
+          "line": 20
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "plateRead",
+          "short_name": null,
+          "qualified_name": "PlateReadPort::plateRead",
+          "owner": "PlateReadPort",
+          "types": [
+            "PlateRead"
+          ],
+          "line": 20
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "VehicleEventPort",
+          "short_name": null,
+          "qualified_name": "VehicleEventPort",
+          "owner": null,
+          "types": [],
+          "line": 21
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "vehicleEvent",
+          "short_name": null,
+          "qualified_name": "VehicleEventPort::vehicleEvent",
+          "owner": "VehicleEventPort",
+          "types": [
+            "VehicleEvent"
+          ],
+          "line": 21
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "DurationReportPort",
+          "short_name": null,
+          "qualified_name": "DurationReportPort",
+          "owner": null,
+          "types": [],
+          "line": 22
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "durationReport",
+          "short_name": null,
+          "qualified_name": "DurationReportPort::durationReport",
+          "owner": "DurationReportPort",
+          "types": [
+            "ParkingDurationReport"
+          ],
+          "line": 22
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "SessionRecordPort",
+          "short_name": null,
+          "qualified_name": "SessionRecordPort",
+          "owner": null,
+          "types": [],
+          "line": 23
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "sessionRecord",
+          "short_name": null,
+          "qualified_name": "SessionRecordPort::sessionRecord",
+          "owner": "SessionRecordPort",
+          "types": [
+            "ParkingSession"
+          ],
+          "line": 23
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "SpaceSensor",
+          "short_name": null,
+          "qualified_name": "SpaceSensor",
+          "owner": null,
+          "types": [],
+          "line": 28
+        },
+        {
+          "kind": "PortUsage",
+          "name": "spaceStateOut",
+          "short_name": null,
+          "qualified_name": "SpaceSensor::spaceStateOut",
+          "owner": "SpaceSensor",
+          "types": [
+            "SpaceStatePort"
+          ],
+          "line": 29
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "minOperatingTemperatureCelsius",
+          "short_name": null,
+          "qualified_name": "SpaceSensor::minOperatingTemperatureCelsius",
+          "owner": "SpaceSensor",
+          "types": [],
+          "line": 30
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "maxOperatingTemperatureCelsius",
+          "short_name": null,
+          "qualified_name": "SpaceSensor::maxOperatingTemperatureCelsius",
+          "owner": "SpaceSensor",
+          "types": [],
+          "line": 31
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "OccupancyManager",
+          "short_name": null,
+          "qualified_name": "OccupancyManager",
+          "owner": null,
+          "types": [],
+          "line": 34
+        },
+        {
+          "kind": "PortUsage",
+          "name": "spaceStateIn",
+          "short_name": null,
+          "qualified_name": "OccupancyManager::spaceStateIn",
+          "owner": "OccupancyManager",
+          "types": [
+            "SpaceStatePort::'~SpaceStatePort'"
+          ],
+          "line": 35
+        },
+        {
+          "kind": "PortUsage",
+          "name": "freeCountOut",
+          "short_name": null,
+          "qualified_name": "OccupancyManager::freeCountOut",
+          "owner": "OccupancyManager",
+          "types": [
+            "FreeSpaceCountPort"
+          ],
+          "line": 36
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "maxDisplayUpdateLatencySeconds",
+          "short_name": null,
+          "qualified_name": "OccupancyManager::maxDisplayUpdateLatencySeconds",
+          "owner": "OccupancyManager",
+          "types": [],
+          "line": 37
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "LevelDisplay",
+          "short_name": null,
+          "qualified_name": "LevelDisplay",
+          "owner": null,
+          "types": [],
+          "line": 40
+        },
+        {
+          "kind": "PortUsage",
+          "name": "freeCountIn",
+          "short_name": null,
+          "qualified_name": "LevelDisplay::freeCountIn",
+          "owner": "LevelDisplay",
+          "types": [
+            "FreeSpaceCountPort::'~FreeSpaceCountPort'"
+          ],
+          "line": 41
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "MobileApp",
+          "short_name": null,
+          "qualified_name": "MobileApp",
+          "owner": null,
+          "types": [],
+          "line": 44
+        },
+        {
+          "kind": "PortUsage",
+          "name": "freeCountIn",
+          "short_name": null,
+          "qualified_name": "MobileApp::freeCountIn",
+          "owner": "MobileApp",
+          "types": [
+            "FreeSpaceCountPort::'~FreeSpaceCountPort'"
+          ],
+          "line": 45
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "PlateReader",
+          "short_name": null,
+          "qualified_name": "PlateReader",
+          "owner": null,
+          "types": [],
+          "line": 48
+        },
+        {
+          "kind": "PortUsage",
+          "name": "plateOut",
+          "short_name": null,
+          "qualified_name": "PlateReader::plateOut",
+          "owner": "PlateReader",
+          "types": [
+            "PlateReadPort"
+          ],
+          "line": 49
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "minDaylightRecognitionRatePercent",
+          "short_name": null,
+          "qualified_name": "PlateReader::minDaylightRecognitionRatePercent",
+          "owner": "PlateReader",
+          "types": [],
+          "line": 50
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "BarrierController",
+          "short_name": null,
+          "qualified_name": "BarrierController",
+          "owner": null,
+          "types": [],
+          "line": 53
+        },
+        {
+          "kind": "PortUsage",
+          "name": "plateIn",
+          "short_name": null,
+          "qualified_name": "BarrierController::plateIn",
+          "owner": "BarrierController",
+          "types": [
+            "PlateReadPort::'~PlateReadPort'"
+          ],
+          "line": 54
+        },
+        {
+          "kind": "PortUsage",
+          "name": "freeCountIn",
+          "short_name": null,
+          "qualified_name": "BarrierController::freeCountIn",
+          "owner": "BarrierController",
+          "types": [
+            "FreeSpaceCountPort::'~FreeSpaceCountPort'"
+          ],
+          "line": 55
+        },
+        {
+          "kind": "PortUsage",
+          "name": "vehicleEventOut",
+          "short_name": null,
+          "qualified_name": "BarrierController::vehicleEventOut",
+          "owner": "BarrierController",
+          "types": [
+            "VehicleEventPort"
+          ],
+          "line": 56
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "ParkingSessionManager",
+          "short_name": null,
+          "qualified_name": "ParkingSessionManager",
+          "owner": null,
+          "types": [],
+          "line": 59
+        },
+        {
+          "kind": "PortUsage",
+          "name": "plateIn",
+          "short_name": null,
+          "qualified_name": "ParkingSessionManager::plateIn",
+          "owner": "ParkingSessionManager",
+          "types": [
+            "PlateReadPort::'~PlateReadPort'"
+          ],
+          "line": 60
+        },
+        {
+          "kind": "PortUsage",
+          "name": "vehicleEventIn",
+          "short_name": null,
+          "qualified_name": "ParkingSessionManager::vehicleEventIn",
+          "owner": "ParkingSessionManager",
+          "types": [
+            "VehicleEventPort::'~VehicleEventPort'"
+          ],
+          "line": 61
+        },
+        {
+          "kind": "PortUsage",
+          "name": "paymentOut",
+          "short_name": null,
+          "qualified_name": "ParkingSessionManager::paymentOut",
+          "owner": "ParkingSessionManager",
+          "types": [
+            "DurationReportPort"
+          ],
+          "line": 62
+        },
+        {
+          "kind": "PortUsage",
+          "name": "sessionRecordInout",
+          "short_name": null,
+          "qualified_name": "ParkingSessionManager::sessionRecordInout",
+          "owner": "ParkingSessionManager",
+          "types": [
+            "SessionRecordPort"
+          ],
+          "line": 63
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "LicencePlateRetentionManager",
+          "short_name": null,
+          "qualified_name": "LicencePlateRetentionManager",
+          "owner": null,
+          "types": [],
+          "line": 66
+        },
+        {
+          "kind": "PortUsage",
+          "name": "sessionRecordInout",
+          "short_name": null,
+          "qualified_name": "LicencePlateRetentionManager::sessionRecordInout",
+          "owner": "LicencePlateRetentionManager",
+          "types": [
+            "SessionRecordPort"
+          ],
+          "line": 67
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "plateDataRetentionHours",
+          "short_name": null,
+          "qualified_name": "LicencePlateRetentionManager::plateDataRetentionHours",
+          "owner": "LicencePlateRetentionManager",
+          "types": [],
+          "line": 68
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "CityPaymentPlatform",
+          "short_name": null,
+          "qualified_name": "CityPaymentPlatform",
+          "owner": null,
+          "types": [],
+          "line": 72
+        },
+        {
+          "kind": "PortUsage",
+          "name": "paymentIn",
+          "short_name": null,
+          "qualified_name": "CityPaymentPlatform::paymentIn",
+          "owner": "CityPaymentPlatform",
+          "types": [
+            "DurationReportPort::'~DurationReportPort'"
+          ],
+          "line": 73
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "CarParkManagementSystem",
+          "short_name": null,
+          "qualified_name": "CarParkManagementSystem",
+          "owner": null,
+          "types": [],
+          "line": 79
+        },
+        {
+          "kind": "PartUsage",
+          "name": "spaceSensor",
+          "short_name": null,
+          "qualified_name": "CarParkManagementSystem::spaceSensor",
+          "owner": "CarParkManagementSystem",
+          "types": [
+            "SpaceSensor"
+          ],
+          "line": 80
+        },
+        {
+          "kind": "PartUsage",
+          "name": "occupancyManager",
+          "short_name": null,
+          "qualified_name": "CarParkManagementSystem::occupancyManager",
+          "owner": "CarParkManagementSystem",
+          "types": [
+            "OccupancyManager"
+          ],
+          "line": 81
+        },
+        {
+          "kind": "PartUsage",
+          "name": "levelDisplay",
+          "short_name": null,
+          "qualified_name": "CarParkManagementSystem::levelDisplay",
+          "owner": "CarParkManagementSystem",
+          "types": [
+            "LevelDisplay"
+          ],
+          "line": 82
+        },
+        {
+          "kind": "PartUsage",
+          "name": "mobileApp",
+          "short_name": null,
+          "qualified_name": "CarParkManagementSystem::mobileApp",
+          "owner": "CarParkManagementSystem",
+          "types": [
+            "MobileApp"
+          ],
+          "line": 83
+        },
+        {
+          "kind": "PartUsage",
+          "name": "plateReader",
+          "short_name": null,
+          "qualified_name": "CarParkManagementSystem::plateReader",
+          "owner": "CarParkManagementSystem",
+          "types": [
+            "PlateReader"
+          ],
+          "line": 84
+        },
+        {
+          "kind": "PartUsage",
+          "name": "barrierController",
+          "short_name": null,
+          "qualified_name": "CarParkManagementSystem::barrierController",
+          "owner": "CarParkManagementSystem",
+          "types": [
+            "BarrierController"
+          ],
+          "line": 85
+        },
+        {
+          "kind": "PartUsage",
+          "name": "parkingSessionManager",
+          "short_name": null,
+          "qualified_name": "CarParkManagementSystem::parkingSessionManager",
+          "owner": "CarParkManagementSystem",
+          "types": [
+            "ParkingSessionManager"
+          ],
+          "line": 86
+        },
+        {
+          "kind": "PartUsage",
+          "name": "licencePlateRetentionManager",
+          "short_name": null,
+          "qualified_name": "CarParkManagementSystem::licencePlateRetentionManager",
+          "owner": "CarParkManagementSystem",
+          "types": [
+            "LicencePlateRetentionManager"
+          ],
+          "line": 87
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "CarParkManagementSystem",
+          "types": [],
+          "line": 89
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "CarParkManagementSystem",
+          "types": [],
+          "line": 90
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "CarParkManagementSystem",
+          "types": [],
+          "line": 91
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "CarParkManagementSystem",
+          "types": [],
+          "line": 92
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "CarParkManagementSystem",
+          "types": [],
+          "line": 93
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "CarParkManagementSystem",
+          "types": [],
+          "line": 94
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "CarParkManagementSystem",
+          "types": [],
+          "line": 95
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "CarParkManagementSystem",
+          "types": [],
+          "line": 96
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "CarParkContext",
+          "short_name": null,
+          "qualified_name": "CarParkContext",
+          "owner": null,
+          "types": [],
+          "line": 100
+        },
+        {
+          "kind": "PartUsage",
+          "name": "carParkSystem",
+          "short_name": null,
+          "qualified_name": "CarParkContext::carParkSystem",
+          "owner": "CarParkContext",
+          "types": [
+            "CarParkManagementSystem"
+          ],
+          "line": 101
+        },
+        {
+          "kind": "PartUsage",
+          "name": "cityPaymentPlatform",
+          "short_name": null,
+          "qualified_name": "CarParkContext::cityPaymentPlatform",
+          "owner": "CarParkContext",
+          "types": [
+            "CityPaymentPlatform"
+          ],
+          "line": 102
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "CarParkContext",
+          "types": [],
+          "line": 103
+        },
+        {
+          "kind": "PartUsage",
+          "name": "carParkContext",
+          "short_name": null,
+          "qualified_name": "carParkContext",
+          "owner": null,
+          "types": [
+            "CarParkContext"
+          ],
+          "line": 106
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "spaceOccupancyDetection",
+          "short_name": "R-001",
+          "qualified_name": "spaceOccupancyDetection",
+          "owner": null,
+          "types": [],
+          "line": 111
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "levelFreeSpaceDisplay",
+          "short_name": "R-002",
+          "qualified_name": "levelFreeSpaceDisplay",
+          "owner": null,
+          "types": [],
+          "line": 115
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "licencePlateCapture",
+          "short_name": "R-003",
+          "qualified_name": "licencePlateCapture",
+          "owner": null,
+          "types": [],
+          "line": 119
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "barrierFullPolicy",
+          "short_name": "R-004",
+          "qualified_name": "barrierFullPolicy",
+          "owner": null,
+          "types": [],
+          "line": 123
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "mobileAppFreeSpaceAccess",
+          "short_name": "R-005",
+          "qualified_name": "mobileAppFreeSpaceAccess",
+          "owner": null,
+          "types": [],
+          "line": 127
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "parkingDurationTransmission",
+          "short_name": "R-006",
+          "qualified_name": "parkingDurationTransmission",
+          "owner": null,
+          "types": [],
+          "line": 131
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "occupancyUpdateLatency",
+          "short_name": "R-007",
+          "qualified_name": "occupancyUpdateLatency",
+          "owner": null,
+          "types": [],
+          "line": 135
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "updateLatencySeconds",
+          "short_name": null,
+          "qualified_name": "occupancyUpdateLatency::updateLatencySeconds",
+          "owner": "occupancyUpdateLatency",
+          "types": [],
+          "line": 137
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "occupancyUpdateLatency",
+          "types": [],
+          "line": 138
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "daylightRecognitionRate",
+          "short_name": "R-008",
+          "qualified_name": "daylightRecognitionRate",
+          "owner": null,
+          "types": [],
+          "line": 141
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "recognitionRatePercent",
+          "short_name": null,
+          "qualified_name": "daylightRecognitionRate::recognitionRatePercent",
+          "owner": "daylightRecognitionRate",
+          "types": [],
+          "line": 143
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "daylightRecognitionRate",
+          "types": [],
+          "line": 144
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "sensorEnvironmentalRange",
+          "short_name": "R-009",
+          "qualified_name": "sensorEnvironmentalRange",
+          "owner": null,
+          "types": [],
+          "line": 147
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "ambientTemperatureCelsius",
+          "short_name": null,
+          "qualified_name": "sensorEnvironmentalRange::ambientTemperatureCelsius",
+          "owner": "sensorEnvironmentalRange",
+          "types": [],
+          "line": 149
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "sensorEnvironmentalRange",
+          "types": [],
+          "line": 150
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "plateDataRetention",
+          "short_name": "R-010",
+          "qualified_name": "plateDataRetention",
+          "owner": null,
+          "types": [],
+          "line": 153
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "deletionDelayHours",
+          "short_name": null,
+          "qualified_name": "plateDataRetention::deletionDelayHours",
+          "owner": "plateDataRetention",
+          "types": [],
+          "line": 155
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "plateDataRetention",
+          "types": [],
+          "line": 156
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifySpaceOccupancyDetection",
+          "short_name": null,
+          "qualified_name": "verifySpaceOccupancyDetection",
+          "owner": null,
+          "types": [],
+          "line": 176
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "verifySpaceOccupancyDetection::obj",
+          "owner": "verifySpaceOccupancyDetection",
+          "types": [],
+          "line": 178
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifyLevelFreeCountDisplay",
+          "short_name": null,
+          "qualified_name": "verifyLevelFreeCountDisplay",
+          "owner": null,
+          "types": [],
+          "line": 184
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "verifyLevelFreeCountDisplay::obj",
+          "owner": "verifyLevelFreeCountDisplay",
+          "types": [],
+          "line": 186
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifyPlateCapture",
+          "short_name": null,
+          "qualified_name": "verifyPlateCapture",
+          "owner": null,
+          "types": [],
+          "line": 192
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "verifyPlateCapture::obj",
+          "owner": "verifyPlateCapture",
+          "types": [],
+          "line": 194
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifyBarrierFullPolicy",
+          "short_name": null,
+          "qualified_name": "verifyBarrierFullPolicy",
+          "owner": null,
+          "types": [],
+          "line": 200
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "verifyBarrierFullPolicy::obj",
+          "owner": "verifyBarrierFullPolicy",
+          "types": [],
+          "line": 202
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifyMobileAppFreeCount",
+          "short_name": null,
+          "qualified_name": "verifyMobileAppFreeCount",
+          "owner": null,
+          "types": [],
+          "line": 208
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "verifyMobileAppFreeCount::obj",
+          "owner": "verifyMobileAppFreeCount",
+          "types": [],
+          "line": 210
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifyDurationTransmission",
+          "short_name": null,
+          "qualified_name": "verifyDurationTransmission",
+          "owner": null,
+          "types": [],
+          "line": 216
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "verifyDurationTransmission::obj",
+          "owner": "verifyDurationTransmission",
+          "types": [],
+          "line": 218
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifyOccupancyUpdateLatency",
+          "short_name": null,
+          "qualified_name": "verifyOccupancyUpdateLatency",
+          "owner": null,
+          "types": [],
+          "line": 224
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "verifyOccupancyUpdateLatency::obj",
+          "owner": "verifyOccupancyUpdateLatency",
+          "types": [],
+          "line": 226
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifyDaylightRecognitionRate",
+          "short_name": null,
+          "qualified_name": "verifyDaylightRecognitionRate",
+          "owner": null,
+          "types": [],
+          "line": 232
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "verifyDaylightRecognitionRate::obj",
+          "owner": "verifyDaylightRecognitionRate",
+          "types": [],
+          "line": 234
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifySensorEnvironmentalRange",
+          "short_name": null,
+          "qualified_name": "verifySensorEnvironmentalRange",
+          "owner": null,
+          "types": [],
+          "line": 240
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "verifySensorEnvironmentalRange::obj",
+          "owner": "verifySensorEnvironmentalRange",
+          "types": [],
+          "line": 242
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifyPlateDataRetention",
+          "short_name": null,
+          "qualified_name": "verifyPlateDataRetention",
+          "owner": null,
+          "types": [],
+          "line": 248
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "verifyPlateDataRetention::obj",
+          "owner": "verifyPlateDataRetention",
+          "types": [],
+          "line": 250
+        }
+      ],
+      "requirements": [
+        {
+          "role": "usage",
+          "name": "spaceOccupancyDetection",
+          "short_name": "R-001",
+          "qualified_name": "spaceOccupancyDetection",
+          "req_id": "R-001",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "Each parking space shall be equipped with a sensor that detects whether a vehicle occupies it. "
+          ],
+          "line": 111
+        },
+        {
+          "role": "usage",
+          "name": "levelFreeSpaceDisplay",
+          "short_name": "R-002",
+          "qualified_name": "levelFreeSpaceDisplay",
+          "req_id": "R-002",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The system shall show the number of free spaces per level on the display at the entrance of each level. "
+          ],
+          "line": 115
+        },
+        {
+          "role": "usage",
+          "name": "licencePlateCapture",
+          "short_name": "R-003",
+          "qualified_name": "licencePlateCapture",
+          "req_id": "R-003",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The system shall read the licence plate of each vehicle entering or leaving the car park. "
+          ],
+          "line": 119
+        },
+        {
+          "role": "usage",
+          "name": "barrierFullPolicy",
+          "short_name": "R-004",
+          "qualified_name": "barrierFullPolicy",
+          "req_id": "R-004",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The entry barrier shall stay closed when the car park is full, except for vehicles with a valid season ticket. "
+          ],
+          "line": 123
+        },
+        {
+          "role": "usage",
+          "name": "mobileAppFreeSpaceAccess",
+          "short_name": "R-005",
+          "qualified_name": "mobileAppFreeSpaceAccess",
+          "req_id": "R-005",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "Drivers shall be able to check the current number of free spaces in a mobile app before arriving. "
+          ],
+          "line": 127
+        },
+        {
+          "role": "usage",
+          "name": "parkingDurationTransmission",
+          "short_name": "R-006",
+          "qualified_name": "parkingDurationTransmission",
+          "req_id": "R-006",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The system shall transmit the parking duration of each vehicle to the city payment platform when the vehicle leaves. "
+          ],
+          "line": 131
+        },
+        {
+          "role": "usage",
+          "name": "occupancyUpdateLatency",
+          "short_name": "R-007",
+          "qualified_name": "occupancyUpdateLatency",
+          "req_id": "R-007",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "Displayed occupancy figures shall be updated no later than 5 seconds after a space changes state. "
+          ],
+          "line": 135
+        },
+        {
+          "role": "usage",
+          "name": "daylightRecognitionRate",
+          "short_name": "R-008",
+          "qualified_name": "daylightRecognitionRate",
+          "req_id": "R-008",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "Licence plates shall be recognised correctly in at least 98 percent of passages in daylight. "
+          ],
+          "line": 141
+        },
+        {
+          "role": "usage",
+          "name": "sensorEnvironmentalRange",
+          "short_name": "R-009",
+          "qualified_name": "sensorEnvironmentalRange",
+          "req_id": "R-009",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "Space sensors shall operate at ambient temperatures between -20 °C and 50 °C. "
+          ],
+          "line": 147
+        },
+        {
+          "role": "usage",
+          "name": "plateDataRetention",
+          "short_name": "R-010",
+          "qualified_name": "plateDataRetention",
+          "req_id": "R-010",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "Licence plate data shall be deleted 24 hours after the vehicle has left, unless payment is outstanding. "
+          ],
+          "line": 153
+        }
+      ],
+      "satisfy": [
+        {
+          "requirement": "spaceOccupancyDetection",
+          "requirement_req_id": "R-001",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "CarParkManagementSystem::spaceSensor",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "SpaceSensor"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": null,
+          "source_text": "satisfy spaceOccupancyDetection by carParkContext.carParkSystem.spaceSensor;",
+          "line": 162
+        },
+        {
+          "requirement": "levelFreeSpaceDisplay",
+          "requirement_req_id": "R-002",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "CarParkManagementSystem::levelDisplay",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "LevelDisplay"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": null,
+          "source_text": "satisfy levelFreeSpaceDisplay by carParkContext.carParkSystem.levelDisplay;",
+          "line": 163
+        },
+        {
+          "requirement": "licencePlateCapture",
+          "requirement_req_id": "R-003",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "CarParkManagementSystem::plateReader",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "PlateReader"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": null,
+          "source_text": "satisfy licencePlateCapture by carParkContext.carParkSystem.plateReader;",
+          "line": 164
+        },
+        {
+          "requirement": "barrierFullPolicy",
+          "requirement_req_id": "R-004",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "CarParkManagementSystem::barrierController",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "BarrierController"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": null,
+          "source_text": "satisfy barrierFullPolicy by carParkContext.carParkSystem.barrierController;",
+          "line": 165
+        },
+        {
+          "requirement": "mobileAppFreeSpaceAccess",
+          "requirement_req_id": "R-005",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "CarParkManagementSystem::mobileApp",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "MobileApp"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": null,
+          "source_text": "satisfy mobileAppFreeSpaceAccess by carParkContext.carParkSystem.mobileApp;",
+          "line": 166
+        },
+        {
+          "requirement": "parkingDurationTransmission",
+          "requirement_req_id": "R-006",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "CarParkManagementSystem::parkingSessionManager",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "ParkingSessionManager"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": null,
+          "source_text": "satisfy parkingDurationTransmission by carParkContext.carParkSystem.parkingSessionManager;",
+          "line": 167
+        },
+        {
+          "requirement": "occupancyUpdateLatency",
+          "requirement_req_id": "R-007",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "CarParkManagementSystem::occupancyManager",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "OccupancyManager"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": null,
+          "source_text": "satisfy occupancyUpdateLatency by carParkContext.carParkSystem.occupancyManager;",
+          "line": 168
+        },
+        {
+          "requirement": "daylightRecognitionRate",
+          "requirement_req_id": "R-008",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "CarParkManagementSystem::plateReader",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "PlateReader"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": null,
+          "source_text": "satisfy daylightRecognitionRate by carParkContext.carParkSystem.plateReader;",
+          "line": 169
+        },
+        {
+          "requirement": "sensorEnvironmentalRange",
+          "requirement_req_id": "R-009",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "CarParkManagementSystem::spaceSensor",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "SpaceSensor"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": null,
+          "source_text": "satisfy sensorEnvironmentalRange by carParkContext.carParkSystem.spaceSensor;",
+          "line": 170
+        },
+        {
+          "requirement": "plateDataRetention",
+          "requirement_req_id": "R-010",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "CarParkManagementSystem::licencePlateRetentionManager",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "LicencePlateRetentionManager"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": null,
+          "source_text": "satisfy plateDataRetention by carParkContext.carParkSystem.licencePlateRetentionManager;",
+          "line": 171
+        }
+      ],
+      "verify": [
+        {
+          "verification_case": "verifySpaceOccupancyDetection",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "spaceOccupancyDetection",
+          "requirement_req_id": "R-001",
+          "requirement_resolved": true,
+          "source_text": "spaceOccupancyDetection;",
+          "line": 180
+        },
+        {
+          "verification_case": "verifyLevelFreeCountDisplay",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "levelFreeSpaceDisplay",
+          "requirement_req_id": "R-002",
+          "requirement_resolved": true,
+          "source_text": "levelFreeSpaceDisplay;",
+          "line": 188
+        },
+        {
+          "verification_case": "verifyPlateCapture",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "licencePlateCapture",
+          "requirement_req_id": "R-003",
+          "requirement_resolved": true,
+          "source_text": "licencePlateCapture;",
+          "line": 196
+        },
+        {
+          "verification_case": "verifyBarrierFullPolicy",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "barrierFullPolicy",
+          "requirement_req_id": "R-004",
+          "requirement_resolved": true,
+          "source_text": "barrierFullPolicy;",
+          "line": 204
+        },
+        {
+          "verification_case": "verifyMobileAppFreeCount",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "mobileAppFreeSpaceAccess",
+          "requirement_req_id": "R-005",
+          "requirement_resolved": true,
+          "source_text": "mobileAppFreeSpaceAccess;",
+          "line": 212
+        },
+        {
+          "verification_case": "verifyDurationTransmission",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "parkingDurationTransmission",
+          "requirement_req_id": "R-006",
+          "requirement_resolved": true,
+          "source_text": "parkingDurationTransmission;",
+          "line": 220
+        },
+        {
+          "verification_case": "verifyOccupancyUpdateLatency",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "occupancyUpdateLatency",
+          "requirement_req_id": "R-007",
+          "requirement_resolved": true,
+          "source_text": "occupancyUpdateLatency;",
+          "line": 228
+        },
+        {
+          "verification_case": "verifyDaylightRecognitionRate",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "daylightRecognitionRate",
+          "requirement_req_id": "R-008",
+          "requirement_resolved": true,
+          "source_text": "daylightRecognitionRate;",
+          "line": 236
+        },
+        {
+          "verification_case": "verifySensorEnvironmentalRange",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "sensorEnvironmentalRange",
+          "requirement_req_id": "R-009",
+          "requirement_resolved": true,
+          "source_text": "sensorEnvironmentalRange;",
+          "line": 244
+        },
+        {
+          "verification_case": "verifyPlateDataRetention",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "plateDataRetention",
+          "requirement_req_id": "R-010",
+          "requirement_resolved": true,
+          "source_text": "plateDataRetention;",
+          "line": 252
+        }
+      ]
+    },
+    "exception": null,
+    "elapsed_ms": 349.008162
+  },
+  "repair_attempts": [
+    {
+      "iteration": 0,
+      "model_path": "results/runs/haiku-5.5-noguide/smart_parking/rep1/agentic/models/model_v0.sysml",
+      "diagnostics_path": "results/runs/haiku-5.5-noguide/smart_parking/rep1/agentic/models/model_v0.diagnostics.json",
+      "valid": false,
+      "error_count": 21,
+      "error_signatures": [
+        "semantic|An attribute must be typed by attribute definitions.",
+        "syntax|extraneous input '}' expecting EOF",
+        "syntax|mismatched input 'import' expecting '}'",
+        "syntax|no viable alternative at input '::'",
+        "unresolved_reference|Couldn't resolve reference to Type 'Real'."
+      ],
+      "unchanged_from_previous": false,
+      "lost_requirement_ids": [],
+      "note": null
+    },
+    {
+      "iteration": 1,
+      "model_path": "results/runs/haiku-5.5-noguide/smart_parking/rep1/agentic/models/model_v1.sysml",
+      "diagnostics_path": "results/runs/haiku-5.5-noguide/smart_parking/rep1/agentic/models/model_v1.diagnostics.json",
+      "valid": true,
+      "error_count": 0,
+      "error_signatures": [],
+      "unchanged_from_previous": false,
+      "lost_requirement_ids": [],
+      "note": null
+    }
+  ],
+  "repair_count": 1,
+  "repair_stop_reason": "valid",
+  "traceability": {
+    "analysis_basis": "parser_semantic_model",
+    "rows": [
+      {
+        "requirement_id": "R-001",
+        "requirement_text": "The system shall equip each parking space with a sensor that detects whether a vehicle occupies it.",
+        "classification": "functional",
+        "model_element": "spaceOccupancyDetection",
+        "satisfied_by": [
+          "CarParkManagementSystem::spaceSensor"
+        ],
+        "verified_by": [
+          "verifySpaceOccupancyDetection"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "R-002",
+        "requirement_text": "The system shall show the number of free spaces per level on the display at the entrance of each level.",
+        "classification": "functional",
+        "model_element": "levelFreeSpaceDisplay",
+        "satisfied_by": [
+          "CarParkManagementSystem::levelDisplay"
+        ],
+        "verified_by": [
+          "verifyLevelFreeCountDisplay"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "R-003",
+        "requirement_text": "The system shall read the licence plate of each vehicle entering or leaving the car park.",
+        "classification": "functional",
+        "model_element": "licencePlateCapture",
+        "satisfied_by": [
+          "CarParkManagementSystem::plateReader"
+        ],
+        "verified_by": [
+          "verifyPlateCapture"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "R-004",
+        "requirement_text": "The system shall keep the entry barrier closed when the car park is full, except for vehicles with a valid season ticket.",
+        "classification": "functional",
+        "model_element": "barrierFullPolicy",
+        "satisfied_by": [
+          "CarParkManagementSystem::barrierController"
+        ],
+        "verified_by": [
+          "verifyBarrierFullPolicy"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "R-005",
+        "requirement_text": "The system shall allow drivers to check the current number of free spaces in a mobile app before arriving.",
+        "classification": "functional",
+        "model_element": "mobileAppFreeSpaceAccess",
+        "satisfied_by": [
+          "CarParkManagementSystem::mobileApp"
+        ],
+        "verified_by": [
+          "verifyMobileAppFreeCount"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "R-006",
+        "requirement_text": "The system shall transmit the parking duration of each vehicle to the city payment platform when the vehicle leaves.",
+        "classification": "functional",
+        "model_element": "parkingDurationTransmission",
+        "satisfied_by": [
+          "CarParkManagementSystem::parkingSessionManager"
+        ],
+        "verified_by": [
+          "verifyDurationTransmission"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "R-007",
+        "requirement_text": "The system shall update displayed occupancy figures no later than 5 seconds after a parking space changes state.",
+        "classification": "non-functional (other)",
+        "model_element": "occupancyUpdateLatency",
+        "satisfied_by": [
+          "CarParkManagementSystem::occupancyManager"
+        ],
+        "verified_by": [
+          "verifyOccupancyUpdateLatency"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "R-008",
+        "requirement_text": "The system shall recognise licence plates correctly in at least 98 percent of passages in daylight.",
+        "classification": "non-functional (other)",
+        "model_element": "daylightRecognitionRate",
+        "satisfied_by": [
+          "CarParkManagementSystem::plateReader"
+        ],
+        "verified_by": [
+          "verifyDaylightRecognitionRate"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "R-009",
+        "requirement_text": "The system space sensors shall operate at ambient temperatures between -20 °C and 50 °C.",
+        "classification": "non-functional (environmental)",
+        "model_element": "sensorEnvironmentalRange",
+        "satisfied_by": [
+          "CarParkManagementSystem::spaceSensor"
+        ],
+        "verified_by": [
+          "verifySensorEnvironmentalRange"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "R-010",
+        "requirement_text": "The system shall delete licence plate data 24 hours after the vehicle has left, unless payment is outstanding.",
+        "classification": "non-functional (privacy)",
+        "model_element": "plateDataRetention",
+        "satisfied_by": [
+          "CarParkManagementSystem::licencePlateRetentionManager"
+        ],
+        "verified_by": [
+          "verifyPlateDataRetention"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      }
+    ],
+    "issues": [],
+    "satisfaction_coverage": 1.0,
+    "verification_coverage": 1.0,
+    "requirement_element_coverage": 1.0,
+    "n_requirements": 10,
+    "note": "Coverage measures the *existence* of well-formed, resolved links in the parsed model. It does not establish that a link is semantically correct, and a modeled verification case does not mean the real system has passed verification."
+  },
+  "llm_calls": [
+    {
+      "stage": "extract",
+      "provider": "claude-cli",
+      "model": "claude-haiku-5-5",
+      "input_tokens": 2,
+      "output_tokens": 6766,
+      "cache_read_tokens": 1661,
+      "cache_write_tokens": 592,
+      "cost_usd": 0.00351821,
+      "latency_s": 28.395,
+      "prompt_path": "results/runs/haiku-5.5-noguide/smart_parking/rep1/agentic/llm/01_extract.prompt.md",
+      "response_path": "results/runs/haiku-5.5-noguide/smart_parking/rep1/agentic/llm/01_extract.response.md",
+      "error": null
+    },
+    {
+      "stage": "classify",
+      "provider": "claude-cli",
+      "model": "claude-haiku-5-5",
+      "input_tokens": 2,
+      "output_tokens": 1172,
+      "cache_read_tokens": 913,
+      "cache_write_tokens": 592,
+      "cost_usd": 0.0007137300000000001,
+      "latency_s": 7.346,
+      "prompt_path": "results/runs/haiku-5.5-noguide/smart_parking/rep1/agentic/llm/02_classify.prompt.md",
+      "response_path": "results/runs/haiku-5.5-noguide/smart_parking/rep1/agentic/llm/02_classify.response.md",
+      "error": null
+    },
+    {
+      "stage": "architecture",
+      "provider": "claude-cli",
+      "model": "claude-haiku-5-5",
+      "input_tokens": 2,
+      "output_tokens": 10676,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 3047,
+      "cost_usd": 0.005947599999999999,
+      "latency_s": 42.842,
+      "prompt_path": "results/runs/haiku-5.5-noguide/smart_parking/rep1/agentic/llm/03_architecture.prompt.md",
+      "response_path": "results/runs/haiku-5.5-noguide/smart_parking/rep1/agentic/llm/03_architecture.response.md",
+      "error": null
+    },
+    {
+      "stage": "generate",
+      "provider": "claude-cli",
+      "model": "claude-haiku-5-5",
+      "input_tokens": 2,
+      "output_tokens": 13535,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 9409,
+      "cost_usd": 0.008649500000000001,
+      "latency_s": 51.444,
+      "prompt_path": "results/runs/haiku-5.5-noguide/smart_parking/rep1/agentic/llm/04_generate.prompt.md",
+      "response_path": "results/runs/haiku-5.5-noguide/smart_parking/rep1/agentic/llm/04_generate.response.md",
+      "error": null
+    },
+    {
+      "stage": "repair",
+      "provider": "claude-cli",
+      "model": "claude-haiku-5-5",
+      "input_tokens": 2,
+      "output_tokens": 6005,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 7181,
+      "cost_usd": 0.0044389,
+      "latency_s": 22.018,
+      "prompt_path": "results/runs/haiku-5.5-noguide/smart_parking/rep1/agentic/llm/05_repair.prompt.md",
+      "response_path": "results/runs/haiku-5.5-noguide/smart_parking/rep1/agentic/llm/05_repair.response.md",
+      "error": null
+    }
+  ],
+  "errors": [],
+  "elapsed_s": 157.325
+}

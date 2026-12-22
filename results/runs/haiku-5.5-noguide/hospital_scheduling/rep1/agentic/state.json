@@ -1,0 +1,4918 @@
+{
+  "run_id": "haiku-5.5-noguide/hospital_scheduling/rep1/agentic",
+  "started_at": "2026-12-22T17:34:33.374056+00:00",
+  "finished_at": "2026-12-22T18:37:19+0100",
+  "strategy": "agentic",
+  "config": {
+    "llm": {
+      "provider": "claude-cli",
+      "model": "claude-haiku-5-5",
+      "temperature": 0.0,
+      "max_tokens": 16000,
+      "timeout_s": 900.0,
+      "base_url": null,
+      "max_retries": 2,
+      "input_price_per_mtok": null,
+      "output_price_per_mtok": null
+    },
+    "pipeline": {
+      "strategy": "agentic",
+      "max_repairs": 5,
+      "separate_classification": true,
+      "repeated_error_patience": 2,
+      "max_document_chars": 60000,
+      "syntax_guide": false
+    },
+    "validator": {
+      "kind": "pilot",
+      "pilot_version": "0.64.0",
+      "pilot_release": "2026-10",
+      "home": "~/.cache/req2sysml/pilot-0.64.0",
+      "java": "java",
+      "javac": "javac",
+      "timeout_s": 120.0,
+      "jvm_args": [
+        "-Xmx2g"
+      ]
+    },
+    "output_dir": "results/runs",
+    "log_level": "INFO",
+    "llm_resolved": {
+      "provider": "claude-cli",
+      "model": "claude-haiku-5-5",
+      "temperature": 0.0,
+      "max_tokens": 16000
+    }
+  },
+  "stage": "done",
+  "stage_history": [
+    {
+      "stage": "ingest",
+      "started": 1797960873.3747537,
+      "elapsed_s": 0.0,
+      "blocks": 5
+    },
+    {
+      "stage": "extract",
+      "started": 1797960873.3750653,
+      "elapsed_s": 21.151,
+      "requirements": 10
+    },
+    {
+      "stage": "classify",
+      "started": 1797960894.526539,
+      "elapsed_s": 8.337,
+      "separate_pass": true
+    },
+    {
+      "stage": "architect",
+      "started": 1797960902.8640232,
+      "elapsed_s": 50.26,
+      "components": 14
+    },
+    {
+      "stage": "generate",
+      "started": 1797960953.12441,
+      "elapsed_s": 63.397,
+      "lines": 302
+    },
+    {
+      "stage": "validate",
+      "started": 1797961016.5215802,
+      "elapsed_s": 0.401,
+      "valid": false,
+      "errors": 6
+    },
+    {
+      "stage": "repair",
+      "started": 1797961016.9224942,
+      "elapsed_s": 22.932,
+      "repairs": 1,
+      "stop_reason": "valid"
+    },
+    {
+      "stage": "trace",
+      "started": 1797961039.8549368,
+      "elapsed_s": 0.001,
+      "satisfaction": 1.0,
+      "verification": 1.0
+    },
+    {
+      "stage": "report",
+      "started": 1797961039.8575287,
+      "elapsed_s": 0.0
+    }
+  ],
+  "document": {
+    "path": "benchmarks/datasets/hospital_scheduling/requirements.md",
+    "name": "requirements.md",
+    "format": "markdown",
+    "text": "# Outpatient Appointment Scheduling System - Requirements\n\nThe scheduling system manages outpatient appointments for a regional hospital with 14 clinics. The hospital information system (HIS) holds patient records and is external.\n\n## 1. Description of the required behaviour\n\nPatients shall be able to book, reschedule and cancel appointments online. Some clinics currently book appointments by telephone only. The system shall only offer time slots in which the required clinician and examination room are both available. The system shall send an SMS reminder 48 hours before each appointment.\n\nClinic staff shall be able to block time slots for holidays and training. The hospital wants to reduce no-shows. Confirmed appointments shall be transferred to the hospital information system. When an appointment is cancelled, the system shall offer the freed slot to patients on the waiting list.\n\nThe booking pages should load quickly even at peak times. Patient data shall be processed in accordance with the GDPR. Staff users shall log in with two-factor authentication.\n\nThe system should be highly available.\n",
+    "blocks": [
+      {
+        "text": "The scheduling system manages outpatient appointments for a regional hospital with 14 clinics. The hospital information system (HIS) holds patient records and is external.",
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "Outpatient Appointment Scheduling System - Requirements",
+          "line_start": 3,
+          "line_end": 3
+        },
+        "candidate_id": null
+      },
+      {
+        "text": "Patients shall be able to book, reschedule and cancel appointments online. Some clinics currently book appointments by telephone only. The system shall only offer time slots in which the required clinician and examination room are both available. The system shall send an SMS reminder 48 hours before each appointment.",
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "1. Description of the required behaviour",
+          "line_start": 7,
+          "line_end": 7
+        },
+        "candidate_id": null
+      },
+      {
+        "text": "Clinic staff shall be able to block time slots for holidays and training. The hospital wants to reduce no-shows. Confirmed appointments shall be transferred to the hospital information system. When an appointment is cancelled, the system shall offer the freed slot to patients on the waiting list.",
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "1. Description of the required behaviour",
+          "line_start": 9,
+          "line_end": 9
+        },
+        "candidate_id": null
+      },
+      {
+        "text": "The booking pages should load quickly even at peak times. Patient data shall be processed in accordance with the GDPR. Staff users shall log in with two-factor authentication.",
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "1. Description of the required behaviour",
+          "line_start": 11,
+          "line_end": 11
+        },
+        "candidate_id": null
+      },
+      {
+        "text": "The system should be highly available.",
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "1. Description of the required behaviour",
+          "line_start": 13,
+          "line_end": 13
+        },
+        "candidate_id": null
+      }
+    ],
+    "page_count": null,
+    "sha256": "77365daa9f7cfd006c32fa5988436fa25a232bb2ead1d2868385001ece8b8f0a"
+  },
+  "requirements": {
+    "document": "requirements.md",
+    "requirements": [
+      {
+        "id": "R-001",
+        "id_from_source": false,
+        "original_text": "Patients shall be able to book, reschedule and cancel appointments online.",
+        "normalized_text": "The system shall allow patients to book, reschedule and cancel appointments online.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "1. Description of the required behaviour",
+          "line_start": 7,
+          "line_end": 7
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [
+          "Source notes that some clinics currently book by telephone only; it does not state whether telephone booking is to be retained, replaced or out of scope"
+        ],
+        "confidence": 0.9,
+        "inferred_notes": []
+      },
+      {
+        "id": "R-002",
+        "id_from_source": false,
+        "original_text": "The system shall only offer time slots in which the required clinician and examination room are both available.",
+        "normalized_text": "The system shall only offer time slots in which the required clinician and examination room are both available.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "1. Description of the required behaviour",
+          "line_start": 7,
+          "line_end": 7
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [],
+        "confidence": 0.95,
+        "inferred_notes": []
+      },
+      {
+        "id": "R-003",
+        "id_from_source": false,
+        "original_text": "The system shall send an SMS reminder 48 hours before each appointment.",
+        "normalized_text": "The system shall send an SMS reminder 48 hours before each appointment.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "1. Description of the required behaviour",
+          "line_start": 7,
+          "line_end": 7
+        },
+        "constraints": [
+          {
+            "parameter": "reminder lead time",
+            "operator": "=",
+            "value": "48",
+            "unit": "hours",
+            "source_quote": "send an SMS reminder 48 hours before each appointment",
+            "verified_in_source": true
+          }
+        ],
+        "acceptance_criteria": [],
+        "ambiguity": [
+          "Recipient of the SMS (patient) is implied but not stated explicitly",
+          "Behaviour when the appointment is booked less than 48 hours in advance is not defined"
+        ],
+        "confidence": 0.9,
+        "inferred_notes": [
+          "Operator '=' is interpreted from the phrase '48 hours before'; the source does not state a tolerance"
+        ]
+      },
+      {
+        "id": "R-004",
+        "id_from_source": false,
+        "original_text": "Clinic staff shall be able to block time slots for holidays and training.",
+        "normalized_text": "The system shall allow clinic staff to block time slots for holidays and training.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "1. Description of the required behaviour",
+          "line_start": 9,
+          "line_end": 9
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [],
+        "confidence": 0.9,
+        "inferred_notes": []
+      },
+      {
+        "id": "R-005",
+        "id_from_source": false,
+        "original_text": "Confirmed appointments shall be transferred to the hospital information system.",
+        "normalized_text": "The system shall transfer confirmed appointments to the hospital information system (HIS).",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "1. Description of the required behaviour",
+          "line_start": 9,
+          "line_end": 9
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [
+          "Timing of the transfer (e.g. immediate or batch) is not stated",
+          "Transfer mechanism and data content are not stated; the HIS is described as external with no interface defined"
+        ],
+        "confidence": 0.9,
+        "inferred_notes": []
+      },
+      {
+        "id": "R-006",
+        "id_from_source": false,
+        "original_text": "When an appointment is cancelled, the system shall offer the freed slot to patients on the waiting list.",
+        "normalized_text": "When an appointment is cancelled, the system shall offer the freed slot to patients on the waiting list.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "1. Description of the required behaviour",
+          "line_start": 9,
+          "line_end": 9
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [
+          "Order or priority for offering the slot to waiting-list patients is not defined",
+          "Offer method and response time window are not defined"
+        ],
+        "confidence": 0.9,
+        "inferred_notes": []
+      },
+      {
+        "id": "R-007",
+        "id_from_source": false,
+        "original_text": "The booking pages should load quickly even at peak times.",
+        "normalized_text": "The system should load the booking pages quickly, including at peak times.",
+        "type": "non-functional",
+        "subtype": "performance",
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "1. Description of the required behaviour",
+          "line_start": 11,
+          "line_end": 11
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [
+          "Vague term 'quickly' has no measurable value",
+          "'Peak times' is not defined",
+          "No load level or response time limit is stated"
+        ],
+        "confidence": 0.85,
+        "inferred_notes": []
+      },
+      {
+        "id": "R-008",
+        "id_from_source": false,
+        "original_text": "Patient data shall be processed in accordance with the GDPR.",
+        "normalized_text": "The system shall process patient data in accordance with the GDPR.",
+        "type": "non-functional",
+        "subtype": "compliance",
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "1. Description of the required behaviour",
+          "line_start": 11,
+          "line_end": 11
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [
+          "Specific GDPR obligations to be met are not identified",
+          "Scope of 'patient data' (e.g. whether it includes data exchanged with the HIS) is not defined"
+        ],
+        "confidence": 0.85,
+        "inferred_notes": []
+      },
+      {
+        "id": "R-009",
+        "id_from_source": false,
+        "original_text": "Staff users shall log in with two-factor authentication.",
+        "normalized_text": "The system shall require staff users to log in with two-factor authentication.",
+        "type": "non-functional",
+        "subtype": "security",
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "1. Description of the required behaviour",
+          "line_start": 11,
+          "line_end": 11
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [
+          "Second-factor method is not specified"
+        ],
+        "confidence": 0.9,
+        "inferred_notes": []
+      },
+      {
+        "id": "R-010",
+        "id_from_source": false,
+        "original_text": "The system should be highly available.",
+        "normalized_text": "The system should be highly available.",
+        "type": "non-functional",
+        "subtype": "availability",
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "1. Description of the required behaviour",
+          "line_start": 13,
+          "line_end": 13
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [
+          "Vague term 'highly available' has no measurable value",
+          "No uptime percentage, maximum downtime or measurement period is stated"
+        ],
+        "confidence": 0.85,
+        "inferred_notes": []
+      }
+    ],
+    "notes": [
+      "The source has no requirement identifiers, so generated IDs R-001 to R-010 are used with id_from_source set to false.",
+      "Block B1 (system context), the telephone-only booking statement in B2, the rationale 'The hospital wants to reduce no-shows' in B3, and the section heading were treated as context and not extracted as requirements.",
+      "The telephone-only statement in B2 may conflict with the requirement that patients can book online. The source does not say whether telephone booking is a requirement.",
+      "Two non-functional requirements use 'should' (R-007, R-010) rather than 'shall'. Their priority relative to 'shall' requirements is not stated.",
+      "No quantified performance, availability or response-time values appear anywhere in the document, so the constraints arrays for R-007 and R-010 are empty.",
+      "The hospital information system is described as external, but no interface, data format or transfer protocol is specified.",
+      "The document describes 14 clinics but gives no requirements that refer to clinic-specific data or configuration.",
+      "The source contains no acceptance criteria, so all acceptance_criteria arrays are empty.",
+      "The document contains no 'TBD' markers."
+    ]
+  },
+  "architecture": {
+    "system_name": "ClinicAppointmentBookingSystem",
+    "description": "The ClinicAppointmentBookingSystem lets patients book, reschedule and cancel appointments online. It offers only time slots where the required clinician and examination room are both free, and it lets clinic staff block slots for holidays and training. The system sends an SMS reminder 48 hours before each appointment, offers cancelled slots to patients on a waiting list, and transfers confirmed appointments to the hospital information system (HIS). Staff access is protected by two-factor authentication, patient data is processed under the GDPR, booking pages must load quickly at peak times, and the platform must be highly available.",
+    "boundary": [
+      "Inside: patient-facing booking portal, appointment lifecycle management, slot availability and blocking, staff console, staff authentication, reminder scheduling, waiting-list handling, HIS integration gateway, patient data store, platform runtime",
+      "Outside: patients (users of the booking portal), clinic staff (users of the staff console), hospital information system (receives confirmed appointments), SMS provider (delivers reminders and waiting-list offers)"
+    ],
+    "components": [
+      {
+        "name": "PatientBookingPortal",
+        "usage_name": "patientBookingPortal",
+        "description": "Web front end through which patients view offered slots and book, reschedule or cancel appointments. Serves the booking pages that must load quickly.",
+        "parent": null,
+        "ports": [
+          {
+            "name": "patientInteraction",
+            "port_type": "PatientInteractionPort",
+            "direction": "inout",
+            "items": [
+              "BookingRequest",
+              "TimeSlot",
+              "Appointment"
+            ]
+          },
+          {
+            "name": "appointmentCommand",
+            "port_type": "AppointmentCommandPort",
+            "direction": "inout",
+            "items": [
+              "BookingRequest",
+              "TimeSlot",
+              "Appointment"
+            ]
+          }
+        ],
+        "attributes": [],
+        "multiplicity": null,
+        "external": false
+      },
+      {
+        "name": "AppointmentManager",
+        "usage_name": "appointmentManager",
+        "description": "Core service that manages the appointment lifecycle: booking, rescheduling and cancelling. It coordinates slot queries, HIS transfer, reminder scheduling, waiting-list handling and patient data access.",
+        "parent": null,
+        "ports": [
+          {
+            "name": "commandIn",
+            "port_type": "AppointmentCommandPort",
+            "direction": "inout",
+            "items": [
+              "BookingRequest",
+              "TimeSlot",
+              "Appointment"
+            ]
+          },
+          {
+            "name": "slotRequest",
+            "port_type": "SlotQueryPort",
+            "direction": "inout",
+            "items": [
+              "TimeSlot"
+            ]
+          },
+          {
+            "name": "hisTransfer",
+            "port_type": "HisPort",
+            "direction": "out",
+            "items": [
+              "Appointment"
+            ]
+          },
+          {
+            "name": "waitlistRequest",
+            "port_type": "WaitlistPort",
+            "direction": "out",
+            "items": [
+              "WaitlistEntry"
+            ]
+          },
+          {
+            "name": "reminderSchedule",
+            "port_type": "ReminderPort",
+            "direction": "out",
+            "items": [
+              "Appointment"
+            ]
+          },
+          {
+            "name": "patientData",
+            "port_type": "PatientDataPort",
+            "direction": "inout",
+            "items": [
+              "PatientRecord"
+            ]
+          }
+        ],
+        "attributes": [],
+        "multiplicity": null,
+        "external": false
+      },
+      {
+        "name": "SlotAvailabilityService",
+        "usage_name": "slotAvailabilityService",
+        "description": "Computes bookable time slots as the intersection of clinician and examination room availability, and stores staff-defined blocks for holidays and training.",
+        "parent": null,
+        "ports": [
+          {
+            "name": "slotService",
+            "port_type": "SlotQueryPort",
+            "direction": "inout",
+            "items": [
+              "TimeSlot"
+            ]
+          },
+          {
+            "name": "blockInput",
+            "port_type": "SlotBlockPort",
+            "direction": "in",
+            "items": [
+              "SlotBlock"
+            ]
+          }
+        ],
+        "attributes": [],
+        "multiplicity": null,
+        "external": false
+      },
+      {
+        "name": "StaffConsole",
+        "usage_name": "staffConsole",
+        "description": "Web interface for clinic staff to log in and block time slots for holidays and training.",
+        "parent": null,
+        "ports": [
+          {
+            "name": "staffInteraction",
+            "port_type": "StaffInteractionPort",
+            "direction": "inout",
+            "items": [
+              "SlotBlock",
+              "Credentials"
+            ]
+          },
+          {
+            "name": "blockCommand",
+            "port_type": "SlotBlockPort",
+            "direction": "out",
+            "items": [
+              "SlotBlock"
+            ]
+          },
+          {
+            "name": "authRequest",
+            "port_type": "AuthPort",
+            "direction": "out",
+            "items": [
+              "Credentials"
+            ]
+          }
+        ],
+        "attributes": [],
+        "multiplicity": null,
+        "external": false
+      },
+      {
+        "name": "StaffAuthenticationService",
+        "usage_name": "staffAuthenticationService",
+        "description": "Verifies staff credentials and enforces a second authentication factor before granting access to the staff console.",
+        "parent": null,
+        "ports": [
+          {
+            "name": "authService",
+            "port_type": "AuthPort",
+            "direction": "in",
+            "items": [
+              "Credentials"
+            ]
+          }
+        ],
+        "attributes": [],
+        "multiplicity": null,
+        "external": false
+      },
+      {
+        "name": "ReminderService",
+        "usage_name": "reminderService",
+        "description": "Schedules and dispatches SMS reminders 48 hours before each confirmed appointment.",
+        "parent": null,
+        "ports": [
+          {
+            "name": "reminderIn",
+            "port_type": "ReminderPort",
+            "direction": "in",
+            "items": [
+              "Appointment"
+            ]
+          },
+          {
+            "name": "smsOut",
+            "port_type": "SmsPort",
+            "direction": "out",
+            "items": [
+              "Message"
+            ]
+          }
+        ],
+        "attributes": [
+          {
+            "name": "reminderLeadTime",
+            "type": "DurationValue",
+            "value": "48",
+            "unit": "hours",
+            "source_requirement": "R-003"
+          }
+        ],
+        "multiplicity": null,
+        "external": false
+      },
+      {
+        "name": "WaitingListService",
+        "usage_name": "waitingListService",
+        "description": "Maintains the waiting list and, when an appointment is cancelled, offers the freed slot to waiting patients.",
+        "parent": null,
+        "ports": [
+          {
+            "name": "waitlistIn",
+            "port_type": "WaitlistPort",
+            "direction": "in",
+            "items": [
+              "WaitlistEntry"
+            ]
+          },
+          {
+            "name": "offerSms",
+            "port_type": "SmsPort",
+            "direction": "out",
+            "items": [
+              "Message"
+            ]
+          }
+        ],
+        "attributes": [],
+        "multiplicity": null,
+        "external": false
+      },
+      {
+        "name": "HisIntegrationGateway",
+        "usage_name": "hisIntegrationGateway",
+        "description": "Adapter that transfers confirmed appointments to the hospital information system.",
+        "parent": null,
+        "ports": [
+          {
+            "name": "hisTransfer",
+            "port_type": "HisPort",
+            "direction": "in",
+            "items": [
+              "Appointment"
+            ]
+          },
+          {
+            "name": "hisOut",
+            "port_type": "HisPort",
+            "direction": "out",
+            "items": [
+              "Appointment"
+            ]
+          }
+        ],
+        "attributes": [],
+        "multiplicity": null,
+        "external": false
+      },
+      {
+        "name": "PatientDataStore",
+        "usage_name": "patientDataStore",
+        "description": "Persistent store for patient records and appointment data, applying GDPR-compliant handling such as minimisation, access control and retention.",
+        "parent": null,
+        "ports": [
+          {
+            "name": "dataAccess",
+            "port_type": "PatientDataPort",
+            "direction": "inout",
+            "items": [
+              "PatientRecord"
+            ]
+          }
+        ],
+        "attributes": [],
+        "multiplicity": null,
+        "external": false
+      },
+      {
+        "name": "PlatformRuntime",
+        "usage_name": "platformRuntime",
+        "description": "Deployment and runtime environment providing redundancy, failover and load distribution so the system remains highly available.",
+        "parent": null,
+        "ports": [],
+        "attributes": [],
+        "multiplicity": null,
+        "external": false
+      },
+      {
+        "name": "Patient",
+        "usage_name": "patient",
+        "description": "External actor who books, reschedules and cancels appointments through the online portal.",
+        "parent": null,
+        "ports": [
+          {
+            "name": "patientUi",
+            "port_type": "PatientInteractionPort",
+            "direction": "inout",
+            "items": [
+              "BookingRequest",
+              "TimeSlot",
+              "Appointment"
+            ]
+          }
+        ],
+        "attributes": [],
+        "multiplicity": null,
+        "external": true
+      },
+      {
+        "name": "ClinicStaff",
+        "usage_name": "clinicStaff",
+        "description": "External actor who uses the staff console to block time slots.",
+        "parent": null,
+        "ports": [
+          {
+            "name": "staffUi",
+            "port_type": "StaffInteractionPort",
+            "direction": "inout",
+            "items": [
+              "SlotBlock",
+              "Credentials"
+            ]
+          }
+        ],
+        "attributes": [],
+        "multiplicity": null,
+        "external": true
+      },
+      {
+        "name": "HospitalInformationSystem",
+        "usage_name": "hospitalInformationSystem",
+        "description": "External hospital information system that receives confirmed appointments.",
+        "parent": null,
+        "ports": [
+          {
+            "name": "hisIn",
+            "port_type": "HisPort",
+            "direction": "in",
+            "items": [
+              "Appointment"
+            ]
+          }
+        ],
+        "attributes": [],
+        "multiplicity": null,
+        "external": true
+      },
+      {
+        "name": "SmsProvider",
+        "usage_name": "smsProvider",
+        "description": "External SMS delivery service used for reminders and waiting-list offers.",
+        "parent": null,
+        "ports": [
+          {
+            "name": "smsIn",
+            "port_type": "SmsPort",
+            "direction": "in",
+            "items": [
+              "Message"
+            ]
+          }
+        ],
+        "attributes": [],
+        "multiplicity": null,
+        "external": true
+      }
+    ],
+    "port_types": [
+      "PatientInteractionPort",
+      "AppointmentCommandPort",
+      "SlotQueryPort",
+      "SlotBlockPort",
+      "StaffInteractionPort",
+      "AuthPort",
+      "ReminderPort",
+      "SmsPort",
+      "WaitlistPort",
+      "HisPort",
+      "PatientDataPort"
+    ],
+    "interfaces": [],
+    "connections": [
+      {
+        "name": "patientToPortal",
+        "source": "patient.patientUi",
+        "target": "patientBookingPortal.patientInteraction",
+        "interface": null,
+        "description": "Patient interacts with the booking portal."
+      },
+      {
+        "name": "portalToManager",
+        "source": "patientBookingPortal.appointmentCommand",
+        "target": "appointmentManager.commandIn",
+        "interface": null,
+        "description": "Booking, rescheduling and cancellation requests, with slot exchange."
+      },
+      {
+        "name": "managerToSlots",
+        "source": "appointmentManager.slotRequest",
+        "target": "slotAvailabilityService.slotService",
+        "interface": null,
+        "description": "Request for bookable slots that are free for both clinician and room."
+      },
+      {
+        "name": "staffToAuth",
+        "source": "staffConsole.authRequest",
+        "target": "staffAuthenticationService.authService",
+        "interface": null,
+        "description": "Staff login with two-factor verification."
+      },
+      {
+        "name": "staffToBlocks",
+        "source": "staffConsole.blockCommand",
+        "target": "slotAvailabilityService.blockInput",
+        "interface": null,
+        "description": "Staff submit holiday and training slot blocks."
+      },
+      {
+        "name": "managerToReminders",
+        "source": "appointmentManager.reminderSchedule",
+        "target": "reminderService.reminderIn",
+        "interface": null,
+        "description": "Confirmed appointments are scheduled for reminder dispatch."
+      },
+      {
+        "name": "managerToWaitlist",
+        "source": "appointmentManager.waitlistRequest",
+        "target": "waitingListService.waitlistIn",
+        "interface": null,
+        "description": "Waiting-list entries and freed slots after cancellation."
+      },
+      {
+        "name": "managerToHis",
+        "source": "appointmentManager.hisTransfer",
+        "target": "hisIntegrationGateway.hisTransfer",
+        "interface": null,
+        "description": "Confirmed appointments forwarded to the gateway."
+      },
+      {
+        "name": "gatewayToHis",
+        "source": "hisIntegrationGateway.hisOut",
+        "target": "hospitalInformationSystem.hisIn",
+        "interface": null,
+        "description": "Gateway transfers confirmed appointments to the HIS."
+      },
+      {
+        "name": "managerToData",
+        "source": "appointmentManager.patientData",
+        "target": "patientDataStore.dataAccess",
+        "interface": null,
+        "description": "Read and write of patient and appointment records."
+      },
+      {
+        "name": "reminderToSms",
+        "source": "reminderService.smsOut",
+        "target": "smsProvider.smsIn",
+        "interface": null,
+        "description": "Reminder SMS dispatched to the SMS provider."
+      },
+      {
+        "name": "waitlistToSms",
+        "source": "waitingListService.offerSms",
+        "target": "smsProvider.smsIn",
+        "interface": null,
+        "description": "Freed-slot offers sent to waiting patients by SMS."
+      }
+    ],
+    "allocations": [
+      {
+        "requirement_id": "R-001",
+        "components": [
+          "appointmentManager",
+          "patientBookingPortal"
+        ],
+        "rationale": "The appointment manager implements booking, rescheduling and cancellation logic; the portal provides the patient-facing entry point. Shared because both are required for online self-service."
+      },
+      {
+        "requirement_id": "R-002",
+        "components": [
+          "slotAvailabilityService"
+        ],
+        "rationale": "Only this component intersects clinician and room availability to determine bookable slots."
+      },
+      {
+        "requirement_id": "R-003",
+        "components": [
+          "reminderService"
+        ],
+        "rationale": "Only this component schedules and sends reminders at the 48-hour lead time."
+      },
+      {
+        "requirement_id": "R-004",
+        "components": [
+          "staffConsole",
+          "slotAvailabilityService"
+        ],
+        "rationale": "Staff enter blocks through the console; the availability service stores them and excludes blocked time from offered slots. Shared between input and effect."
+      },
+      {
+        "requirement_id": "R-005",
+        "components": [
+          "hisIntegrationGateway"
+        ],
+        "rationale": "Only the gateway adapts and transfers confirmed appointments to the HIS."
+      },
+      {
+        "requirement_id": "R-006",
+        "components": [
+          "waitingListService"
+        ],
+        "rationale": "Only the waiting-list service maintains the queue and offers freed slots on cancellation."
+      },
+      {
+        "requirement_id": "R-007",
+        "components": [
+          "patientBookingPortal"
+        ],
+        "rationale": "Booking page responsiveness, including at peak load, is determined by the portal's delivery of booking pages."
+      },
+      {
+        "requirement_id": "R-008",
+        "components": [
+          "patientDataStore"
+        ],
+        "rationale": "Patient data storage and handling is where GDPR obligations on processing are realised."
+      },
+      {
+        "requirement_id": "R-009",
+        "components": [
+          "staffAuthenticationService"
+        ],
+        "rationale": "Only the authentication service enforces two-factor login for staff."
+      },
+      {
+        "requirement_id": "R-010",
+        "components": [
+          "platformRuntime"
+        ],
+        "rationale": "Redundancy, failover and load distribution are provided by the runtime platform."
+      }
+    ],
+    "verifications": [
+      {
+        "name": "verifyOnlineBookingLifecycle",
+        "requirement_ids": [
+          "R-001"
+        ],
+        "method": "test",
+        "description": "End-to-end tests of booking, rescheduling and cancelling an appointment through the portal."
+      },
+      {
+        "name": "verifySlotIntersection",
+        "requirement_ids": [
+          "R-002"
+        ],
+        "method": "test",
+        "description": "Test cases where clinician or room is busy, confirming no slot is offered unless both are free."
+      },
+      {
+        "name": "verifyReminderLeadTime",
+        "requirement_ids": [
+          "R-003"
+        ],
+        "method": "test",
+        "description": "Schedule appointments and confirm SMS dispatch occurs 48 hours before each appointment."
+      },
+      {
+        "name": "verifyStaffSlotBlocking",
+        "requirement_ids": [
+          "R-004"
+        ],
+        "method": "demonstration",
+        "description": "Staff block holiday and training periods and confirm the blocked slots are not offered to patients."
+      },
+      {
+        "name": "verifyHisTransfer",
+        "requirement_ids": [
+          "R-005"
+        ],
+        "method": "test",
+        "description": "Confirm every confirmed appointment reaches the HIS interface with correct content."
+      },
+      {
+        "name": "verifyWaitingListOffer",
+        "requirement_ids": [
+          "R-006"
+        ],
+        "method": "test",
+        "description": "Cancel an appointment with waiting patients and confirm the freed slot is offered to them."
+      },
+      {
+        "name": "verifyBookingPageLoadTime",
+        "requirement_ids": [
+          "R-007"
+        ],
+        "method": "test",
+        "description": "Load testing at projected peak concurrency, measuring booking page load time against the agreed target."
+      },
+      {
+        "name": "verifyGdprCompliance",
+        "requirement_ids": [
+          "R-008"
+        ],
+        "method": "inspection",
+        "description": "Review of data processing records, lawful basis, retention, access control and data subject rights handling."
+      },
+      {
+        "name": "verifyTwoFactorStaffLogin",
+        "requirement_ids": [
+          "R-009"
+        ],
+        "method": "test",
+        "description": "Confirm staff login fails without the second factor and succeeds with both factors."
+      },
+      {
+        "name": "verifyHighAvailability",
+        "requirement_ids": [
+          "R-010"
+        ],
+        "method": "analysis",
+        "description": "Availability modelling of the redundant deployment and failover, checked against an agreed availability target."
+      }
+    ],
+    "assumptions": [
+      "A single clinic or site is in scope; multi-site resource scheduling is not considered.",
+      "Patients authenticate or are identified before booking; the identification method is not specified in the requirements.",
+      "Staff two-factor authentication uses a password plus a one-time code; the specific second factor is not specified.",
+      "SMS is delivered through an external SMS provider; the provider and delivery protocol are not specified.",
+      "Reminder timing is relative to the appointment start time in the clinic's local time zone.",
+      "The waiting list is served first-come, first-served, and a freed slot is offered to the next eligible patient(s).",
+      "Confirmed appointments are transferred to the HIS in near real time; the transfer protocol and message format are determined by the HIS interface, which is not specified.",
+      "Rescheduling and cancellation are treated as cancel-then-book, so a cancellation during rescheduling can trigger a waiting-list offer.",
+      "Patients may cancel or reschedule until a clinic-defined cut-off; the cut-off is not specified.",
+      "Quantitative targets for booking page load time and availability (for example, a percentile response time and an uptime percentage) are not specified and must be agreed with stakeholders.",
+      "Patient data is stored within the EU or an adequate jurisdiction, and the lawful basis for processing is health-care provision; these are assumed to satisfy GDPR.",
+      "The system does not handle payments, insurance or clinical records beyond appointment data.",
+      "Audit logging of staff actions and patient data access is required for GDPR accountability; it is assumed but not stated in the requirements.",
+      "The platform runtime provides redundant instances and failover; the specific cloud or hosting topology is not decided at the logical level."
+    ]
+  },
+  "current_model": "package ClinicAppointmentBookingModel {\n\n    // ---------------------------------------------------------------\n    // Item definitions\n    // ---------------------------------------------------------------\n    item def BookingRequest;\n    item def TimeSlot;\n    item def Appointment;\n    item def WaitlistEntry;\n    item def SlotBlock;\n    item def Credentials;\n    item def PatientRecord;\n    item def Message;\n\n    // ---------------------------------------------------------------\n    // Port definitions\n    // ---------------------------------------------------------------\n    port def PatientInteractionPort {\n        inout item bookingRequest : BookingRequest;\n        inout item timeSlot : TimeSlot;\n        inout item appointment : Appointment;\n    }\n\n    port def AppointmentCommandPort {\n        inout item bookingRequest : BookingRequest;\n        inout item timeSlot : TimeSlot;\n        inout item appointment : Appointment;\n    }\n\n    port def SlotQueryPort {\n        inout item timeSlot : TimeSlot;\n    }\n\n    port def SlotBlockPort {\n        inout item slotBlock : SlotBlock;\n    }\n\n    port def StaffInteractionPort {\n        inout item slotBlock : SlotBlock;\n        inout item credentials : Credentials;\n    }\n\n    port def AuthPort {\n        inout item credentials : Credentials;\n    }\n\n    port def ReminderPort {\n        inout item appointment : Appointment;\n    }\n\n    port def SmsPort {\n        inout item smsMessage : Message;\n    }\n\n    port def WaitlistPort {\n        inout item waitlistEntry : WaitlistEntry;\n    }\n\n    port def HisPort {\n        inout item appointment : Appointment;\n    }\n\n    port def PatientDataPort {\n        inout item patientRecord : PatientRecord;\n    }\n\n    // ---------------------------------------------------------------\n    // Requirements (IDs preserved as short names)\n    // ---------------------------------------------------------------\n    requirement <'R-001'> bookOnlineAppointments {\n        doc /* Patients shall be able to book, reschedule and cancel appointments online. */\n    }\n\n    requirement <'R-002'> offerOnlyJointlyAvailableSlots {\n        doc /* The system shall only offer time slots in which the required clinician and examination room are both available. */\n    }\n\n    requirement <'R-003'> sendSmsReminder48h {\n        doc /* The system shall send an SMS reminder 48 hours before each appointment. */\n        subject reminderSubject : ReminderService;\n        require constraint { reminderSubject.reminderLeadTimeHours == 48 }\n    }\n\n    requirement <'R-004'> staffBlockTimeSlots {\n        doc /* Clinic staff shall be able to block time slots for holidays and training. */\n    }\n\n    requirement <'R-005'> transferConfirmedAppointmentsToHis {\n        doc /* Confirmed appointments shall be transferred to the hospital information system. */\n    }\n\n    requirement <'R-006'> offerFreedSlotToWaitlist {\n        doc /* When an appointment is cancelled, the system shall offer the freed slot to patients on the waiting list. */\n    }\n\n    requirement <'R-007'> bookingPagesLoadQuickly {\n        doc /* The booking pages should load quickly even at peak times. */\n    }\n\n    requirement <'R-008'> processPatientDataGdpr {\n        doc /* Patient data shall be processed in accordance with the GDPR. */\n    }\n\n    requirement <'R-009'> staffTwoFactorLogin {\n        doc /* Staff users shall log in with two-factor authentication. */\n    }\n\n    requirement <'R-010'> highAvailability {\n        doc /* The system should be highly available. */\n    }\n\n    // ---------------------------------------------------------------\n    // Component part definitions\n    // ---------------------------------------------------------------\n    part def PatientBookingPortal {\n        port patientInteraction : ~PatientInteractionPort;\n        port appointmentCommand : AppointmentCommandPort;\n    }\n\n    part def AppointmentManager {\n        port commandIn : ~AppointmentCommandPort;\n        port slotRequest : SlotQueryPort;\n        port hisTransfer : HisPort;\n        port waitlistRequest : WaitlistPort;\n        port reminderSchedule : ReminderPort;\n        port patientData : PatientDataPort;\n    }\n\n    part def SlotAvailabilityService {\n        port slotService : ~SlotQueryPort;\n        port blockInput : ~SlotBlockPort;\n    }\n\n    part def StaffConsole {\n        port staffInteraction : ~StaffInteractionPort;\n        port blockCommand : SlotBlockPort;\n        port authRequest : AuthPort;\n    }\n\n    part def StaffAuthenticationService {\n        port authService : ~AuthPort;\n    }\n\n    part def ReminderService {\n        port reminderIn : ~ReminderPort;\n        port smsOut : SmsPort;\n        attribute reminderLeadTimeHours : ScalarValues::Real = 48; // hours, relative to appointment start\n    }\n\n    part def WaitingListService {\n        port waitlistIn : ~WaitlistPort;\n        port offerSms : SmsPort;\n    }\n\n    part def HisIntegrationGateway {\n        port hisTransfer : ~HisPort;\n        port hisOut : HisPort;\n    }\n\n    part def PatientDataStore {\n        port dataAccess : ~PatientDataPort;\n    }\n\n    part def PlatformRuntime {\n    }\n\n    // ---------------------------------------------------------------\n    // External actor and system part definitions\n    // ---------------------------------------------------------------\n    part def Patient {\n        port patientUi : PatientInteractionPort;\n    }\n\n    part def ClinicStaff {\n        port staffUi : StaffInteractionPort;\n    }\n\n    part def HospitalInformationSystem {\n        port hisIn : ~HisPort;\n    }\n\n    part def SmsProvider {\n        port smsIn : ~SmsPort;\n    }\n\n    part def ClinicAppointmentBookingSystem {\n        part patientBookingPortal : PatientBookingPortal;\n        part appointmentManager : AppointmentManager;\n        part slotAvailabilityService : SlotAvailabilityService;\n        part staffConsole : StaffConsole;\n        part staffAuthenticationService : StaffAuthenticationService;\n        part reminderService : ReminderService;\n        part waitingListService : WaitingListService;\n        part hisIntegrationGateway : HisIntegrationGateway;\n        part patientDataStore : PatientDataStore;\n        part platformRuntime : PlatformRuntime;\n\n        connect patientBookingPortal.appointmentCommand to appointmentManager.commandIn;\n        connect appointmentManager.slotRequest to slotAvailabilityService.slotService;\n        connect staffConsole.authRequest to staffAuthenticationService.authService;\n        connect staffConsole.blockCommand to slotAvailabilityService.blockInput;\n        connect appointmentManager.reminderSchedule to reminderService.reminderIn;\n        connect appointmentManager.waitlistRequest to waitingListService.waitlistIn;\n        connect appointmentManager.hisTransfer to hisIntegrationGateway.hisTransfer;\n        connect appointmentManager.patientData to patientDataStore.dataAccess;\n    }\n\n    // ---------------------------------------------------------------\n    // System context: system, actors, external connections, allocations\n    // ---------------------------------------------------------------\n    part def ClinicBookingContext {\n        part clinicSystem : ClinicAppointmentBookingSystem;\n        part patient : Patient;\n        part clinicStaff : ClinicStaff;\n        part hospitalInformationSystem : HospitalInformationSystem;\n        part smsProvider : SmsProvider;\n\n        connect patient.patientUi to clinicSystem.patientBookingPortal.patientInteraction;\n        connect clinicStaff.staffUi to clinicSystem.staffConsole.staffInteraction;\n        connect clinicSystem.hisIntegrationGateway.hisOut to hospitalInformationSystem.hisIn;\n        connect clinicSystem.reminderService.smsOut to smsProvider.smsIn;\n        connect clinicSystem.waitingListService.offerSms to smsProvider.smsIn;\n\n        satisfy bookOnlineAppointments by clinicSystem.appointmentManager;\n        satisfy bookOnlineAppointments by clinicSystem.patientBookingPortal;\n        satisfy offerOnlyJointlyAvailableSlots by clinicSystem.slotAvailabilityService;\n        satisfy sendSmsReminder48h by clinicSystem.reminderService;\n        satisfy staffBlockTimeSlots by clinicSystem.staffConsole;\n        satisfy staffBlockTimeSlots by clinicSystem.slotAvailabilityService;\n        satisfy transferConfirmedAppointmentsToHis by clinicSystem.hisIntegrationGateway;\n        satisfy offerFreedSlotToWaitlist by clinicSystem.waitingListService;\n        satisfy bookingPagesLoadQuickly by clinicSystem.patientBookingPortal;\n        satisfy processPatientDataGdpr by clinicSystem.patientDataStore;\n        satisfy staffTwoFactorLogin by clinicSystem.staffAuthenticationService;\n        satisfy highAvailability by clinicSystem.platformRuntime;\n    }\n\n    // ---------------------------------------------------------------\n    // Verification cases\n    // ---------------------------------------------------------------\n    verification verifyOnlineBookingLifecycle {\n        doc /* Method: test. End-to-end tests of booking, rescheduling and cancelling an appointment through the portal. */\n        subject sut : ClinicAppointmentBookingSystem;\n        objective { verify bookOnlineAppointments; }\n    }\n\n    verification verifySlotIntersection {\n        doc /* Method: test. Test cases where clinician or room is busy, confirming no slot is offered unless both are free. */\n        subject sut : ClinicAppointmentBookingSystem;\n        objective { verify offerOnlyJointlyAvailableSlots; }\n    }\n\n    verification verifyReminderLeadTime {\n        doc /* Method: test. Schedule appointments and confirm SMS dispatch occurs 48 hours before each appointment. */\n        subject sut : ClinicAppointmentBookingSystem;\n        objective { verify sendSmsReminder48h; }\n    }\n\n    verification verifyStaffSlotBlocking {\n        doc /* Method: demonstration. Staff block holiday and training periods and confirm the blocked slots are not offered to patients. */\n        subject sut : ClinicAppointmentBookingSystem;\n        objective { verify staffBlockTimeSlots; }\n    }\n\n    verification verifyHisTransfer {\n        doc /* Method: test. Confirm every confirmed appointment reaches the HIS interface with correct content. */\n        subject sut : ClinicAppointmentBookingSystem;\n        objective { verify transferConfirmedAppointmentsToHis; }\n    }\n\n    verification verifyWaitingListOffer {\n        doc /* Method: test. Cancel an appointment with waiting patients and confirm the freed slot is offered to them. */\n        subject sut : ClinicAppointmentBookingSystem;\n        objective { verify offerFreedSlotToWaitlist; }\n    }\n\n    verification verifyBookingPageLoadTime {\n        doc /* Method: test. Load testing at projected peak concurrency, measuring booking page load time against the agreed target. */\n        subject sut : ClinicAppointmentBookingSystem;\n        objective { verify bookingPagesLoadQuickly; }\n    }\n\n    verification verifyGdprCompliance {\n        doc /* Method: inspection. Review of data processing records, lawful basis, retention, access control and data subject rights handling. */\n        subject sut : ClinicAppointmentBookingSystem;\n        objective { verify processPatientDataGdpr; }\n    }\n\n    verification verifyTwoFactorStaffLogin {\n        doc /* Method: test. Confirm staff login fails without the second factor and succeeds with both factors. */\n        subject sut : ClinicAppointmentBookingSystem;\n        objective { verify staffTwoFactorLogin; }\n    }\n\n    verification verifyHighAvailability {\n        doc /* Method: analysis. Availability modelling of the redundant deployment and failover, checked against an agreed availability target. */\n        subject sut : ClinicAppointmentBookingSystem;\n        objective { verify highAvailability; }\n    }\n}\n",
+  "model_versions": [
+    "results/runs/haiku-5.5-noguide/hospital_scheduling/rep1/agentic/models/model_v0.sysml",
+    "results/runs/haiku-5.5-noguide/hospital_scheduling/rep1/agentic/models/model_v1.sysml"
+  ],
+  "validation": {
+    "validator": "sysml-v2-pilot-implementation",
+    "validator_version": "0.64.0",
+    "valid": true,
+    "syntax_ok": true,
+    "diagnostics": [],
+    "model": {
+      "elements": [
+        {
+          "kind": "Package",
+          "name": "ClinicAppointmentBookingModel",
+          "short_name": null,
+          "qualified_name": "ClinicAppointmentBookingModel",
+          "owner": null,
+          "types": [],
+          "line": 1
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "BookingRequest",
+          "short_name": null,
+          "qualified_name": "ClinicAppointmentBookingModel::BookingRequest",
+          "owner": "ClinicAppointmentBookingModel",
+          "types": [],
+          "line": 6
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "TimeSlot",
+          "short_name": null,
+          "qualified_name": "ClinicAppointmentBookingModel::TimeSlot",
+          "owner": "ClinicAppointmentBookingModel",
+          "types": [],
+          "line": 7
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "Appointment",
+          "short_name": null,
+          "qualified_name": "ClinicAppointmentBookingModel::Appointment",
+          "owner": "ClinicAppointmentBookingModel",
+          "types": [],
+          "line": 8
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "WaitlistEntry",
+          "short_name": null,
+          "qualified_name": "ClinicAppointmentBookingModel::WaitlistEntry",
+          "owner": "ClinicAppointmentBookingModel",
+          "types": [],
+          "line": 9
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "SlotBlock",
+          "short_name": null,
+          "qualified_name": "ClinicAppointmentBookingModel::SlotBlock",
+          "owner": "ClinicAppointmentBookingModel",
+          "types": [],
+          "line": 10
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "Credentials",
+          "short_name": null,
+          "qualified_name": "ClinicAppointmentBookingModel::Credentials",
+          "owner": "ClinicAppointmentBookingModel",
+          "types": [],
+          "line": 11
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "PatientRecord",
+          "short_name": null,
+          "qualified_name": "ClinicAppointmentBookingModel::PatientRecord",
+          "owner": "ClinicAppointmentBookingModel",
+          "types": [],
+          "line": 12
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "Message",
+          "short_name": null,
+          "qualified_name": "ClinicAppointmentBookingModel::Message",
+          "owner": "ClinicAppointmentBookingModel",
+          "types": [],
+          "line": 13
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "PatientInteractionPort",
+          "short_name": null,
+          "qualified_name": "ClinicAppointmentBookingModel::PatientInteractionPort",
+          "owner": "ClinicAppointmentBookingModel",
+          "types": [],
+          "line": 18
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "bookingRequest",
+          "short_name": null,
+          "qualified_name": "ClinicAppointmentBookingModel::PatientInteractionPort::bookingRequest",
+          "owner": "ClinicAppointmentBookingModel::PatientInteractionPort",
+          "types": [
+            "ClinicAppointmentBookingModel::BookingRequest"
+          ],
+          "line": 19
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "timeSlot",
+          "short_name": null,
+          "qualified_name": "ClinicAppointmentBookingModel::PatientInteractionPort::timeSlot",
+          "owner": "ClinicAppointmentBookingModel::PatientInteractionPort",
+          "types": [
+            "ClinicAppointmentBookingModel::TimeSlot"
+          ],
+          "line": 20
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "appointment",
+          "short_name": null,
+          "qualified_name": "ClinicAppointmentBookingModel::PatientInteractionPort::appointment",
+          "owner": "ClinicAppointmentBookingModel::PatientInteractionPort",
+          "types": [
+            "ClinicAppointmentBookingModel::Appointment"
+          ],
+          "line": 21
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "AppointmentCommandPort",
+          "short_name": null,
+          "qualified_name": "ClinicAppointmentBookingModel::AppointmentCommandPort",
+          "owner": "ClinicAppointmentBookingModel",
+          "types": [],
+          "line": 24
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "bookingRequest",
+          "short_name": null,
+          "qualified_name": "ClinicAppointmentBookingModel::AppointmentCommandPort::bookingRequest",
+          "owner": "ClinicAppointmentBookingModel::AppointmentCommandPort",
+          "types": [
+            "ClinicAppointmentBookingModel::BookingRequest"
+          ],
+          "line": 25
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "timeSlot",
+          "short_name": null,
+          "qualified_name": "ClinicAppointmentBookingModel::AppointmentCommandPort::timeSlot",
+          "owner": "ClinicAppointmentBookingModel::AppointmentCommandPort",
+          "types": [
+            "ClinicAppointmentBookingModel::TimeSlot"
+          ],
+          "line": 26
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "appointment",
+          "short_name": null,
+          "qualified_name": "ClinicAppointmentBookingModel::AppointmentCommandPort::appointment",
+          "owner": "ClinicAppointmentBookingModel::AppointmentCommandPort",
+          "types": [
+            "ClinicAppointmentBookingModel::Appointment"
+          ],
+          "line": 27
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "SlotQueryPort",
+          "short_name": null,
+          "qualified_name": "ClinicAppointmentBookingModel::SlotQueryPort",
+          "owner": "ClinicAppointmentBookingModel",
+          "types": [],
+          "line": 30
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "timeSlot",
+          "short_name": null,
+          "qualified_name": "ClinicAppointmentBookingModel::SlotQueryPort::timeSlot",
+          "owner": "ClinicAppointmentBookingModel::SlotQueryPort",
+          "types": [
+            "ClinicAppointmentBookingModel::TimeSlot"
+          ],
+          "line": 31
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "SlotBlockPort",
+          "short_name": null,
+          "qualified_name": "ClinicAppointmentBookingModel::SlotBlockPort",
+          "owner": "ClinicAppointmentBookingModel",
+          "types": [],
+          "line": 34
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "slotBlock",
+          "short_name": null,
+          "qualified_name": "ClinicAppointmentBookingModel::SlotBlockPort::slotBlock",
+          "owner": "ClinicAppointmentBookingModel::SlotBlockPort",
+          "types": [
+            "ClinicAppointmentBookingModel::SlotBlock"
+          ],
+          "line": 35
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "StaffInteractionPort",
+          "short_name": null,
+          "qualified_name": "ClinicAppointmentBookingModel::StaffInteractionPort",
+          "owner": "ClinicAppointmentBookingModel",
+          "types": [],
+          "line": 38
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "slotBlock",
+          "short_name": null,
+          "qualified_name": "ClinicAppointmentBookingModel::StaffInteractionPort::slotBlock",
+          "owner": "ClinicAppointmentBookingModel::StaffInteractionPort",
+          "types": [
+            "ClinicAppointmentBookingModel::SlotBlock"
+          ],
+          "line": 39
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "credentials",
+          "short_name": null,
+          "qualified_name": "ClinicAppointmentBookingModel::StaffInteractionPort::credentials",
+          "owner": "ClinicAppointmentBookingModel::StaffInteractionPort",
+          "types": [
+            "ClinicAppointmentBookingModel::Credentials"
+          ],
+          "line": 40
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "AuthPort",
+          "short_name": null,
+          "qualified_name": "ClinicAppointmentBookingModel::AuthPort",
+          "owner": "ClinicAppointmentBookingModel",
+          "types": [],
+          "line": 43
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "credentials",
+          "short_name": null,
+          "qualified_name": "ClinicAppointmentBookingModel::AuthPort::credentials",
+          "owner": "ClinicAppointmentBookingModel::AuthPort",
+          "types": [
+            "ClinicAppointmentBookingModel::Credentials"
+          ],
+          "line": 44
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "ReminderPort",
+          "short_name": null,
+          "qualified_name": "ClinicAppointmentBookingModel::ReminderPort",
+          "owner": "ClinicAppointmentBookingModel",
+          "types": [],
+          "line": 47
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "appointment",
+          "short_name": null,
+          "qualified_name": "ClinicAppointmentBookingModel::ReminderPort::appointment",
+          "owner": "ClinicAppointmentBookingModel::ReminderPort",
+          "types": [
+            "ClinicAppointmentBookingModel::Appointment"
+          ],
+          "line": 48
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "SmsPort",
+          "short_name": null,
+          "qualified_name": "ClinicAppointmentBookingModel::SmsPort",
+          "owner": "ClinicAppointmentBookingModel",
+          "types": [],
+          "line": 51
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "smsMessage",
+          "short_name": null,
+          "qualified_name": "ClinicAppointmentBookingModel::SmsPort::smsMessage",
+          "owner": "ClinicAppointmentBookingModel::SmsPort",
+          "types": [
+            "ClinicAppointmentBookingModel::Message"
+          ],
+          "line": 52
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "WaitlistPort",
+          "short_name": null,
+          "qualified_name": "ClinicAppointmentBookingModel::WaitlistPort",
+          "owner": "ClinicAppointmentBookingModel",
+          "types": [],
+          "line": 55
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "waitlistEntry",
+          "short_name": null,
+          "qualified_name": "ClinicAppointmentBookingModel::WaitlistPort::waitlistEntry",
+          "owner": "ClinicAppointmentBookingModel::WaitlistPort",
+          "types": [
+            "ClinicAppointmentBookingModel::WaitlistEntry"
+          ],
+          "line": 56
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "HisPort",
+          "short_name": null,
+          "qualified_name": "ClinicAppointmentBookingModel::HisPort",
+          "owner": "ClinicAppointmentBookingModel",
+          "types": [],
+          "line": 59
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "appointment",
+          "short_name": null,
+          "qualified_name": "ClinicAppointmentBookingModel::HisPort::appointment",
+          "owner": "ClinicAppointmentBookingModel::HisPort",
+          "types": [
+            "ClinicAppointmentBookingModel::Appointment"
+          ],
+          "line": 60
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "PatientDataPort",
+          "short_name": null,
+          "qualified_name": "ClinicAppointmentBookingModel::PatientDataPort",
+          "owner": "ClinicAppointmentBookingModel",
+          "types": [],
+          "line": 63
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "patientRecord",
+          "short_name": null,
+          "qualified_name": "ClinicAppointmentBookingModel::PatientDataPort::patientRecord",
+          "owner": "ClinicAppointmentBookingModel::PatientDataPort",
+          "types": [
+            "ClinicAppointmentBookingModel::PatientRecord"
+          ],
+          "line": 64
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "bookOnlineAppointments",
+          "short_name": "R-001",
+          "qualified_name": "ClinicAppointmentBookingModel::bookOnlineAppointments",
+          "owner": "ClinicAppointmentBookingModel",
+          "types": [],
+          "line": 70
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "offerOnlyJointlyAvailableSlots",
+          "short_name": "R-002",
+          "qualified_name": "ClinicAppointmentBookingModel::offerOnlyJointlyAvailableSlots",
+          "owner": "ClinicAppointmentBookingModel",
+          "types": [],
+          "line": 74
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "sendSmsReminder48h",
+          "short_name": "R-003",
+          "qualified_name": "ClinicAppointmentBookingModel::sendSmsReminder48h",
+          "owner": "ClinicAppointmentBookingModel",
+          "types": [],
+          "line": 78
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "ClinicAppointmentBookingModel::sendSmsReminder48h",
+          "types": [],
+          "line": 81
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "staffBlockTimeSlots",
+          "short_name": "R-004",
+          "qualified_name": "ClinicAppointmentBookingModel::staffBlockTimeSlots",
+          "owner": "ClinicAppointmentBookingModel",
+          "types": [],
+          "line": 84
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "transferConfirmedAppointmentsToHis",
+          "short_name": "R-005",
+          "qualified_name": "ClinicAppointmentBookingModel::transferConfirmedAppointmentsToHis",
+          "owner": "ClinicAppointmentBookingModel",
+          "types": [],
+          "line": 88
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "offerFreedSlotToWaitlist",
+          "short_name": "R-006",
+          "qualified_name": "ClinicAppointmentBookingModel::offerFreedSlotToWaitlist",
+          "owner": "ClinicAppointmentBookingModel",
+          "types": [],
+          "line": 92
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "bookingPagesLoadQuickly",
+          "short_name": "R-007",
+          "qualified_name": "ClinicAppointmentBookingModel::bookingPagesLoadQuickly",
+          "owner": "ClinicAppointmentBookingModel",
+          "types": [],
+          "line": 96
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "processPatientDataGdpr",
+          "short_name": "R-008",
+          "qualified_name": "ClinicAppointmentBookingModel::processPatientDataGdpr",
+          "owner": "ClinicAppointmentBookingModel",
+          "types": [],
+          "line": 100
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "staffTwoFactorLogin",
+          "short_name": "R-009",
+          "qualified_name": "ClinicAppointmentBookingModel::staffTwoFactorLogin",
+          "owner": "ClinicAppointmentBookingModel",
+          "types": [],
+          "line": 104
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "highAvailability",
+          "short_name": "R-010",
+          "qualified_name": "ClinicAppointmentBookingModel::highAvailability",
+          "owner": "ClinicAppointmentBookingModel",
+          "types": [],
+          "line": 108
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "PatientBookingPortal",
+          "short_name": null,
+          "qualified_name": "ClinicAppointmentBookingModel::PatientBookingPortal",
+          "owner": "ClinicAppointmentBookingModel",
+          "types": [],
+          "line": 115
+        },
+        {
+          "kind": "PortUsage",
+          "name": "patientInteraction",
+          "short_name": null,
+          "qualified_name": "ClinicAppointmentBookingModel::PatientBookingPortal::patientInteraction",
+          "owner": "ClinicAppointmentBookingModel::PatientBookingPortal",
+          "types": [
+            "ClinicAppointmentBookingModel::PatientInteractionPort::'~PatientInteractionPort'"
+          ],
+          "line": 116
+        },
+        {
+          "kind": "PortUsage",
+          "name": "appointmentCommand",
+          "short_name": null,
+          "qualified_name": "ClinicAppointmentBookingModel::PatientBookingPortal::appointmentCommand",
+          "owner": "ClinicAppointmentBookingModel::PatientBookingPortal",
+          "types": [
+            "ClinicAppointmentBookingModel::AppointmentCommandPort"
+          ],
+          "line": 117
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "AppointmentManager",
+          "short_name": null,
+          "qualified_name": "ClinicAppointmentBookingModel::AppointmentManager",
+          "owner": "ClinicAppointmentBookingModel",
+          "types": [],
+          "line": 120
+        },
+        {
+          "kind": "PortUsage",
+          "name": "commandIn",
+          "short_name": null,
+          "qualified_name": "ClinicAppointmentBookingModel::AppointmentManager::commandIn",
+          "owner": "ClinicAppointmentBookingModel::AppointmentManager",
+          "types": [
+            "ClinicAppointmentBookingModel::AppointmentCommandPort::'~AppointmentCommandPort'"
+          ],
+          "line": 121
+        },
+        {
+          "kind": "PortUsage",
+          "name": "slotRequest",
+          "short_name": null,
+          "qualified_name": "ClinicAppointmentBookingModel::AppointmentManager::slotRequest",
+          "owner": "ClinicAppointmentBookingModel::AppointmentManager",
+          "types": [
+            "ClinicAppointmentBookingModel::SlotQueryPort"
+          ],
+          "line": 122
+        },
+        {
+          "kind": "PortUsage",
+          "name": "hisTransfer",
+          "short_name": null,
+          "qualified_name": "ClinicAppointmentBookingModel::AppointmentManager::hisTransfer",
+          "owner": "ClinicAppointmentBookingModel::AppointmentManager",
+          "types": [
+            "ClinicAppointmentBookingModel::HisPort"
+          ],
+          "line": 123
+        },
+        {
+          "kind": "PortUsage",
+          "name": "waitlistRequest",
+          "short_name": null,
+          "qualified_name": "ClinicAppointmentBookingModel::AppointmentManager::waitlistRequest",
+          "owner": "ClinicAppointmentBookingModel::AppointmentManager",
+          "types": [
+            "ClinicAppointmentBookingModel::WaitlistPort"
+          ],
+          "line": 124
+        },
+        {
+          "kind": "PortUsage",
+          "name": "reminderSchedule",
+          "short_name": null,
+          "qualified_name": "ClinicAppointmentBookingModel::AppointmentManager::reminderSchedule",
+          "owner": "ClinicAppointmentBookingModel::AppointmentManager",
+          "types": [
+            "ClinicAppointmentBookingModel::ReminderPort"
+          ],
+          "line": 125
+        },
+        {
+          "kind": "PortUsage",
+          "name": "patientData",
+          "short_name": null,
+          "qualified_name": "ClinicAppointmentBookingModel::AppointmentManager::patientData",
+          "owner": "ClinicAppointmentBookingModel::AppointmentManager",
+          "types": [
+            "ClinicAppointmentBookingModel::PatientDataPort"
+          ],
+          "line": 126
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "SlotAvailabilityService",
+          "short_name": null,
+          "qualified_name": "ClinicAppointmentBookingModel::SlotAvailabilityService",
+          "owner": "ClinicAppointmentBookingModel",
+          "types": [],
+          "line": 129
+        },
+        {
+          "kind": "PortUsage",
+          "name": "slotService",
+          "short_name": null,
+          "qualified_name": "ClinicAppointmentBookingModel::SlotAvailabilityService::slotService",
+          "owner": "ClinicAppointmentBookingModel::SlotAvailabilityService",
+          "types": [
+            "ClinicAppointmentBookingModel::SlotQueryPort::'~SlotQueryPort'"
+          ],
+          "line": 130
+        },
+        {
+          "kind": "PortUsage",
+          "name": "blockInput",
+          "short_name": null,
+          "qualified_name": "ClinicAppointmentBookingModel::SlotAvailabilityService::blockInput",
+          "owner": "ClinicAppointmentBookingModel::SlotAvailabilityService",
+          "types": [
+            "ClinicAppointmentBookingModel::SlotBlockPort::'~SlotBlockPort'"
+          ],
+          "line": 131
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "StaffConsole",
+          "short_name": null,
+          "qualified_name": "ClinicAppointmentBookingModel::StaffConsole",
+          "owner": "ClinicAppointmentBookingModel",
+          "types": [],
+          "line": 134
+        },
+        {
+          "kind": "PortUsage",
+          "name": "staffInteraction",
+          "short_name": null,
+          "qualified_name": "ClinicAppointmentBookingModel::StaffConsole::staffInteraction",
+          "owner": "ClinicAppointmentBookingModel::StaffConsole",
+          "types": [
+            "ClinicAppointmentBookingModel::StaffInteractionPort::'~StaffInteractionPort'"
+          ],
+          "line": 135
+        },
+        {
+          "kind": "PortUsage",
+          "name": "blockCommand",
+          "short_name": null,
+          "qualified_name": "ClinicAppointmentBookingModel::StaffConsole::blockCommand",
+          "owner": "ClinicAppointmentBookingModel::StaffConsole",
+          "types": [
+            "ClinicAppointmentBookingModel::SlotBlockPort"
+          ],
+          "line": 136
+        },
+        {
+          "kind": "PortUsage",
+          "name": "authRequest",
+          "short_name": null,
+          "qualified_name": "ClinicAppointmentBookingModel::StaffConsole::authRequest",
+          "owner": "ClinicAppointmentBookingModel::StaffConsole",
+          "types": [
+            "ClinicAppointmentBookingModel::AuthPort"
+          ],
+          "line": 137
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "StaffAuthenticationService",
+          "short_name": null,
+          "qualified_name": "ClinicAppointmentBookingModel::StaffAuthenticationService",
+          "owner": "ClinicAppointmentBookingModel",
+          "types": [],
+          "line": 140
+        },
+        {
+          "kind": "PortUsage",
+          "name": "authService",
+          "short_name": null,
+          "qualified_name": "ClinicAppointmentBookingModel::StaffAuthenticationService::authService",
+          "owner": "ClinicAppointmentBookingModel::StaffAuthenticationService",
+          "types": [
+            "ClinicAppointmentBookingModel::AuthPort::'~AuthPort'"
+          ],
+          "line": 141
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "ReminderService",
+          "short_name": null,
+          "qualified_name": "ClinicAppointmentBookingModel::ReminderService",
+          "owner": "ClinicAppointmentBookingModel",
+          "types": [],
+          "line": 144
+        },
+        {
+          "kind": "PortUsage",
+          "name": "reminderIn",
+          "short_name": null,
+          "qualified_name": "ClinicAppointmentBookingModel::ReminderService::reminderIn",
+          "owner": "ClinicAppointmentBookingModel::ReminderService",
+          "types": [
+            "ClinicAppointmentBookingModel::ReminderPort::'~ReminderPort'"
+          ],
+          "line": 145
+        },
+        {
+          "kind": "PortUsage",
+          "name": "smsOut",
+          "short_name": null,
+          "qualified_name": "ClinicAppointmentBookingModel::ReminderService::smsOut",
+          "owner": "ClinicAppointmentBookingModel::ReminderService",
+          "types": [
+            "ClinicAppointmentBookingModel::SmsPort"
+          ],
+          "line": 146
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "reminderLeadTimeHours",
+          "short_name": null,
+          "qualified_name": "ClinicAppointmentBookingModel::ReminderService::reminderLeadTimeHours",
+          "owner": "ClinicAppointmentBookingModel::ReminderService",
+          "types": [
+            "ScalarValues::Real"
+          ],
+          "line": 147
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "WaitingListService",
+          "short_name": null,
+          "qualified_name": "ClinicAppointmentBookingModel::WaitingListService",
+          "owner": "ClinicAppointmentBookingModel",
+          "types": [],
+          "line": 150
+        },
+        {
+          "kind": "PortUsage",
+          "name": "waitlistIn",
+          "short_name": null,
+          "qualified_name": "ClinicAppointmentBookingModel::WaitingListService::waitlistIn",
+          "owner": "ClinicAppointmentBookingModel::WaitingListService",
+          "types": [
+            "ClinicAppointmentBookingModel::WaitlistPort::'~WaitlistPort'"
+          ],
+          "line": 151
+        },
+        {
+          "kind": "PortUsage",
+          "name": "offerSms",
+          "short_name": null,
+          "qualified_name": "ClinicAppointmentBookingModel::WaitingListService::offerSms",
+          "owner": "ClinicAppointmentBookingModel::WaitingListService",
+          "types": [
+            "ClinicAppointmentBookingModel::SmsPort"
+          ],
+          "line": 152
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "HisIntegrationGateway",
+          "short_name": null,
+          "qualified_name": "ClinicAppointmentBookingModel::HisIntegrationGateway",
+          "owner": "ClinicAppointmentBookingModel",
+          "types": [],
+          "line": 155
+        },
+        {
+          "kind": "PortUsage",
+          "name": "hisTransfer",
+          "short_name": null,
+          "qualified_name": "ClinicAppointmentBookingModel::HisIntegrationGateway::hisTransfer",
+          "owner": "ClinicAppointmentBookingModel::HisIntegrationGateway",
+          "types": [
+            "ClinicAppointmentBookingModel::HisPort::'~HisPort'"
+          ],
+          "line": 156
+        },
+        {
+          "kind": "PortUsage",
+          "name": "hisOut",
+          "short_name": null,
+          "qualified_name": "ClinicAppointmentBookingModel::HisIntegrationGateway::hisOut",
+          "owner": "ClinicAppointmentBookingModel::HisIntegrationGateway",
+          "types": [
+            "ClinicAppointmentBookingModel::HisPort"
+          ],
+          "line": 157
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "PatientDataStore",
+          "short_name": null,
+          "qualified_name": "ClinicAppointmentBookingModel::PatientDataStore",
+          "owner": "ClinicAppointmentBookingModel",
+          "types": [],
+          "line": 160
+        },
+        {
+          "kind": "PortUsage",
+          "name": "dataAccess",
+          "short_name": null,
+          "qualified_name": "ClinicAppointmentBookingModel::PatientDataStore::dataAccess",
+          "owner": "ClinicAppointmentBookingModel::PatientDataStore",
+          "types": [
+            "ClinicAppointmentBookingModel::PatientDataPort::'~PatientDataPort'"
+          ],
+          "line": 161
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "PlatformRuntime",
+          "short_name": null,
+          "qualified_name": "ClinicAppointmentBookingModel::PlatformRuntime",
+          "owner": "ClinicAppointmentBookingModel",
+          "types": [],
+          "line": 164
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "Patient",
+          "short_name": null,
+          "qualified_name": "ClinicAppointmentBookingModel::Patient",
+          "owner": "ClinicAppointmentBookingModel",
+          "types": [],
+          "line": 170
+        },
+        {
+          "kind": "PortUsage",
+          "name": "patientUi",
+          "short_name": null,
+          "qualified_name": "ClinicAppointmentBookingModel::Patient::patientUi",
+          "owner": "ClinicAppointmentBookingModel::Patient",
+          "types": [
+            "ClinicAppointmentBookingModel::PatientInteractionPort"
+          ],
+          "line": 171
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "ClinicStaff",
+          "short_name": null,
+          "qualified_name": "ClinicAppointmentBookingModel::ClinicStaff",
+          "owner": "ClinicAppointmentBookingModel",
+          "types": [],
+          "line": 174
+        },
+        {
+          "kind": "PortUsage",
+          "name": "staffUi",
+          "short_name": null,
+          "qualified_name": "ClinicAppointmentBookingModel::ClinicStaff::staffUi",
+          "owner": "ClinicAppointmentBookingModel::ClinicStaff",
+          "types": [
+            "ClinicAppointmentBookingModel::StaffInteractionPort"
+          ],
+          "line": 175
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "HospitalInformationSystem",
+          "short_name": null,
+          "qualified_name": "ClinicAppointmentBookingModel::HospitalInformationSystem",
+          "owner": "ClinicAppointmentBookingModel",
+          "types": [],
+          "line": 178
+        },
+        {
+          "kind": "PortUsage",
+          "name": "hisIn",
+          "short_name": null,
+          "qualified_name": "ClinicAppointmentBookingModel::HospitalInformationSystem::hisIn",
+          "owner": "ClinicAppointmentBookingModel::HospitalInformationSystem",
+          "types": [
+            "ClinicAppointmentBookingModel::HisPort::'~HisPort'"
+          ],
+          "line": 179
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "SmsProvider",
+          "short_name": null,
+          "qualified_name": "ClinicAppointmentBookingModel::SmsProvider",
+          "owner": "ClinicAppointmentBookingModel",
+          "types": [],
+          "line": 182
+        },
+        {
+          "kind": "PortUsage",
+          "name": "smsIn",
+          "short_name": null,
+          "qualified_name": "ClinicAppointmentBookingModel::SmsProvider::smsIn",
+          "owner": "ClinicAppointmentBookingModel::SmsProvider",
+          "types": [
+            "ClinicAppointmentBookingModel::SmsPort::'~SmsPort'"
+          ],
+          "line": 183
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "ClinicAppointmentBookingSystem",
+          "short_name": null,
+          "qualified_name": "ClinicAppointmentBookingModel::ClinicAppointmentBookingSystem",
+          "owner": "ClinicAppointmentBookingModel",
+          "types": [],
+          "line": 186
+        },
+        {
+          "kind": "PartUsage",
+          "name": "patientBookingPortal",
+          "short_name": null,
+          "qualified_name": "ClinicAppointmentBookingModel::ClinicAppointmentBookingSystem::patientBookingPortal",
+          "owner": "ClinicAppointmentBookingModel::ClinicAppointmentBookingSystem",
+          "types": [
+            "ClinicAppointmentBookingModel::PatientBookingPortal"
+          ],
+          "line": 187
+        },
+        {
+          "kind": "PartUsage",
+          "name": "appointmentManager",
+          "short_name": null,
+          "qualified_name": "ClinicAppointmentBookingModel::ClinicAppointmentBookingSystem::appointmentManager",
+          "owner": "ClinicAppointmentBookingModel::ClinicAppointmentBookingSystem",
+          "types": [
+            "ClinicAppointmentBookingModel::AppointmentManager"
+          ],
+          "line": 188
+        },
+        {
+          "kind": "PartUsage",
+          "name": "slotAvailabilityService",
+          "short_name": null,
+          "qualified_name": "ClinicAppointmentBookingModel::ClinicAppointmentBookingSystem::slotAvailabilityService",
+          "owner": "ClinicAppointmentBookingModel::ClinicAppointmentBookingSystem",
+          "types": [
+            "ClinicAppointmentBookingModel::SlotAvailabilityService"
+          ],
+          "line": 189
+        },
+        {
+          "kind": "PartUsage",
+          "name": "staffConsole",
+          "short_name": null,
+          "qualified_name": "ClinicAppointmentBookingModel::ClinicAppointmentBookingSystem::staffConsole",
+          "owner": "ClinicAppointmentBookingModel::ClinicAppointmentBookingSystem",
+          "types": [
+            "ClinicAppointmentBookingModel::StaffConsole"
+          ],
+          "line": 190
+        },
+        {
+          "kind": "PartUsage",
+          "name": "staffAuthenticationService",
+          "short_name": null,
+          "qualified_name": "ClinicAppointmentBookingModel::ClinicAppointmentBookingSystem::staffAuthenticationService",
+          "owner": "ClinicAppointmentBookingModel::ClinicAppointmentBookingSystem",
+          "types": [
+            "ClinicAppointmentBookingModel::StaffAuthenticationService"
+          ],
+          "line": 191
+        },
+        {
+          "kind": "PartUsage",
+          "name": "reminderService",
+          "short_name": null,
+          "qualified_name": "ClinicAppointmentBookingModel::ClinicAppointmentBookingSystem::reminderService",
+          "owner": "ClinicAppointmentBookingModel::ClinicAppointmentBookingSystem",
+          "types": [
+            "ClinicAppointmentBookingModel::ReminderService"
+          ],
+          "line": 192
+        },
+        {
+          "kind": "PartUsage",
+          "name": "waitingListService",
+          "short_name": null,
+          "qualified_name": "ClinicAppointmentBookingModel::ClinicAppointmentBookingSystem::waitingListService",
+          "owner": "ClinicAppointmentBookingModel::ClinicAppointmentBookingSystem",
+          "types": [
+            "ClinicAppointmentBookingModel::WaitingListService"
+          ],
+          "line": 193
+        },
+        {
+          "kind": "PartUsage",
+          "name": "hisIntegrationGateway",
+          "short_name": null,
+          "qualified_name": "ClinicAppointmentBookingModel::ClinicAppointmentBookingSystem::hisIntegrationGateway",
+          "owner": "ClinicAppointmentBookingModel::ClinicAppointmentBookingSystem",
+          "types": [
+            "ClinicAppointmentBookingModel::HisIntegrationGateway"
+          ],
+          "line": 194
+        },
+        {
+          "kind": "PartUsage",
+          "name": "patientDataStore",
+          "short_name": null,
+          "qualified_name": "ClinicAppointmentBookingModel::ClinicAppointmentBookingSystem::patientDataStore",
+          "owner": "ClinicAppointmentBookingModel::ClinicAppointmentBookingSystem",
+          "types": [
+            "ClinicAppointmentBookingModel::PatientDataStore"
+          ],
+          "line": 195
+        },
+        {
+          "kind": "PartUsage",
+          "name": "platformRuntime",
+          "short_name": null,
+          "qualified_name": "ClinicAppointmentBookingModel::ClinicAppointmentBookingSystem::platformRuntime",
+          "owner": "ClinicAppointmentBookingModel::ClinicAppointmentBookingSystem",
+          "types": [
+            "ClinicAppointmentBookingModel::PlatformRuntime"
+          ],
+          "line": 196
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "ClinicAppointmentBookingModel::ClinicAppointmentBookingSystem",
+          "types": [],
+          "line": 198
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "ClinicAppointmentBookingModel::ClinicAppointmentBookingSystem",
+          "types": [],
+          "line": 199
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "ClinicAppointmentBookingModel::ClinicAppointmentBookingSystem",
+          "types": [],
+          "line": 200
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "ClinicAppointmentBookingModel::ClinicAppointmentBookingSystem",
+          "types": [],
+          "line": 201
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "ClinicAppointmentBookingModel::ClinicAppointmentBookingSystem",
+          "types": [],
+          "line": 202
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "ClinicAppointmentBookingModel::ClinicAppointmentBookingSystem",
+          "types": [],
+          "line": 203
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "ClinicAppointmentBookingModel::ClinicAppointmentBookingSystem",
+          "types": [],
+          "line": 204
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "ClinicAppointmentBookingModel::ClinicAppointmentBookingSystem",
+          "types": [],
+          "line": 205
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "ClinicBookingContext",
+          "short_name": null,
+          "qualified_name": "ClinicAppointmentBookingModel::ClinicBookingContext",
+          "owner": "ClinicAppointmentBookingModel",
+          "types": [],
+          "line": 211
+        },
+        {
+          "kind": "PartUsage",
+          "name": "clinicSystem",
+          "short_name": null,
+          "qualified_name": "ClinicAppointmentBookingModel::ClinicBookingContext::clinicSystem",
+          "owner": "ClinicAppointmentBookingModel::ClinicBookingContext",
+          "types": [
+            "ClinicAppointmentBookingModel::ClinicAppointmentBookingSystem"
+          ],
+          "line": 212
+        },
+        {
+          "kind": "PartUsage",
+          "name": "patient",
+          "short_name": null,
+          "qualified_name": "ClinicAppointmentBookingModel::ClinicBookingContext::patient",
+          "owner": "ClinicAppointmentBookingModel::ClinicBookingContext",
+          "types": [
+            "ClinicAppointmentBookingModel::Patient"
+          ],
+          "line": 213
+        },
+        {
+          "kind": "PartUsage",
+          "name": "clinicStaff",
+          "short_name": null,
+          "qualified_name": "ClinicAppointmentBookingModel::ClinicBookingContext::clinicStaff",
+          "owner": "ClinicAppointmentBookingModel::ClinicBookingContext",
+          "types": [
+            "ClinicAppointmentBookingModel::ClinicStaff"
+          ],
+          "line": 214
+        },
+        {
+          "kind": "PartUsage",
+          "name": "hospitalInformationSystem",
+          "short_name": null,
+          "qualified_name": "ClinicAppointmentBookingModel::ClinicBookingContext::hospitalInformationSystem",
+          "owner": "ClinicAppointmentBookingModel::ClinicBookingContext",
+          "types": [
+            "ClinicAppointmentBookingModel::HospitalInformationSystem"
+          ],
+          "line": 215
+        },
+        {
+          "kind": "PartUsage",
+          "name": "smsProvider",
+          "short_name": null,
+          "qualified_name": "ClinicAppointmentBookingModel::ClinicBookingContext::smsProvider",
+          "owner": "ClinicAppointmentBookingModel::ClinicBookingContext",
+          "types": [
+            "ClinicAppointmentBookingModel::SmsProvider"
+          ],
+          "line": 216
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "ClinicAppointmentBookingModel::ClinicBookingContext",
+          "types": [],
+          "line": 218
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "ClinicAppointmentBookingModel::ClinicBookingContext",
+          "types": [],
+          "line": 219
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "ClinicAppointmentBookingModel::ClinicBookingContext",
+          "types": [],
+          "line": 220
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "ClinicAppointmentBookingModel::ClinicBookingContext",
+          "types": [],
+          "line": 221
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "ClinicAppointmentBookingModel::ClinicBookingContext",
+          "types": [],
+          "line": 222
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifyOnlineBookingLifecycle",
+          "short_name": null,
+          "qualified_name": "ClinicAppointmentBookingModel::verifyOnlineBookingLifecycle",
+          "owner": "ClinicAppointmentBookingModel",
+          "types": [],
+          "line": 241
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "ClinicAppointmentBookingModel::verifyOnlineBookingLifecycle::obj",
+          "owner": "ClinicAppointmentBookingModel::verifyOnlineBookingLifecycle",
+          "types": [],
+          "line": 244
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifySlotIntersection",
+          "short_name": null,
+          "qualified_name": "ClinicAppointmentBookingModel::verifySlotIntersection",
+          "owner": "ClinicAppointmentBookingModel",
+          "types": [],
+          "line": 247
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "ClinicAppointmentBookingModel::verifySlotIntersection::obj",
+          "owner": "ClinicAppointmentBookingModel::verifySlotIntersection",
+          "types": [],
+          "line": 250
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifyReminderLeadTime",
+          "short_name": null,
+          "qualified_name": "ClinicAppointmentBookingModel::verifyReminderLeadTime",
+          "owner": "ClinicAppointmentBookingModel",
+          "types": [],
+          "line": 253
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "ClinicAppointmentBookingModel::verifyReminderLeadTime::obj",
+          "owner": "ClinicAppointmentBookingModel::verifyReminderLeadTime",
+          "types": [],
+          "line": 256
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifyStaffSlotBlocking",
+          "short_name": null,
+          "qualified_name": "ClinicAppointmentBookingModel::verifyStaffSlotBlocking",
+          "owner": "ClinicAppointmentBookingModel",
+          "types": [],
+          "line": 259
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "ClinicAppointmentBookingModel::verifyStaffSlotBlocking::obj",
+          "owner": "ClinicAppointmentBookingModel::verifyStaffSlotBlocking",
+          "types": [],
+          "line": 262
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifyHisTransfer",
+          "short_name": null,
+          "qualified_name": "ClinicAppointmentBookingModel::verifyHisTransfer",
+          "owner": "ClinicAppointmentBookingModel",
+          "types": [],
+          "line": 265
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "ClinicAppointmentBookingModel::verifyHisTransfer::obj",
+          "owner": "ClinicAppointmentBookingModel::verifyHisTransfer",
+          "types": [],
+          "line": 268
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifyWaitingListOffer",
+          "short_name": null,
+          "qualified_name": "ClinicAppointmentBookingModel::verifyWaitingListOffer",
+          "owner": "ClinicAppointmentBookingModel",
+          "types": [],
+          "line": 271
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "ClinicAppointmentBookingModel::verifyWaitingListOffer::obj",
+          "owner": "ClinicAppointmentBookingModel::verifyWaitingListOffer",
+          "types": [],
+          "line": 274
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifyBookingPageLoadTime",
+          "short_name": null,
+          "qualified_name": "ClinicAppointmentBookingModel::verifyBookingPageLoadTime",
+          "owner": "ClinicAppointmentBookingModel",
+          "types": [],
+          "line": 277
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "ClinicAppointmentBookingModel::verifyBookingPageLoadTime::obj",
+          "owner": "ClinicAppointmentBookingModel::verifyBookingPageLoadTime",
+          "types": [],
+          "line": 280
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifyGdprCompliance",
+          "short_name": null,
+          "qualified_name": "ClinicAppointmentBookingModel::verifyGdprCompliance",
+          "owner": "ClinicAppointmentBookingModel",
+          "types": [],
+          "line": 283
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "ClinicAppointmentBookingModel::verifyGdprCompliance::obj",
+          "owner": "ClinicAppointmentBookingModel::verifyGdprCompliance",
+          "types": [],
+          "line": 286
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifyTwoFactorStaffLogin",
+          "short_name": null,
+          "qualified_name": "ClinicAppointmentBookingModel::verifyTwoFactorStaffLogin",
+          "owner": "ClinicAppointmentBookingModel",
+          "types": [],
+          "line": 289
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "ClinicAppointmentBookingModel::verifyTwoFactorStaffLogin::obj",
+          "owner": "ClinicAppointmentBookingModel::verifyTwoFactorStaffLogin",
+          "types": [],
+          "line": 292
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifyHighAvailability",
+          "short_name": null,
+          "qualified_name": "ClinicAppointmentBookingModel::verifyHighAvailability",
+          "owner": "ClinicAppointmentBookingModel",
+          "types": [],
+          "line": 295
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "ClinicAppointmentBookingModel::verifyHighAvailability::obj",
+          "owner": "ClinicAppointmentBookingModel::verifyHighAvailability",
+          "types": [],
+          "line": 298
+        }
+      ],
+      "requirements": [
+        {
+          "role": "usage",
+          "name": "bookOnlineAppointments",
+          "short_name": "R-001",
+          "qualified_name": "ClinicAppointmentBookingModel::bookOnlineAppointments",
+          "req_id": "R-001",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "Patients shall be able to book, reschedule and cancel appointments online. "
+          ],
+          "line": 70
+        },
+        {
+          "role": "usage",
+          "name": "offerOnlyJointlyAvailableSlots",
+          "short_name": "R-002",
+          "qualified_name": "ClinicAppointmentBookingModel::offerOnlyJointlyAvailableSlots",
+          "req_id": "R-002",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The system shall only offer time slots in which the required clinician and examination room are both available. "
+          ],
+          "line": 74
+        },
+        {
+          "role": "usage",
+          "name": "sendSmsReminder48h",
+          "short_name": "R-003",
+          "qualified_name": "ClinicAppointmentBookingModel::sendSmsReminder48h",
+          "req_id": "R-003",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The system shall send an SMS reminder 48 hours before each appointment. "
+          ],
+          "line": 78
+        },
+        {
+          "role": "usage",
+          "name": "staffBlockTimeSlots",
+          "short_name": "R-004",
+          "qualified_name": "ClinicAppointmentBookingModel::staffBlockTimeSlots",
+          "req_id": "R-004",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "Clinic staff shall be able to block time slots for holidays and training. "
+          ],
+          "line": 84
+        },
+        {
+          "role": "usage",
+          "name": "transferConfirmedAppointmentsToHis",
+          "short_name": "R-005",
+          "qualified_name": "ClinicAppointmentBookingModel::transferConfirmedAppointmentsToHis",
+          "req_id": "R-005",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "Confirmed appointments shall be transferred to the hospital information system. "
+          ],
+          "line": 88
+        },
+        {
+          "role": "usage",
+          "name": "offerFreedSlotToWaitlist",
+          "short_name": "R-006",
+          "qualified_name": "ClinicAppointmentBookingModel::offerFreedSlotToWaitlist",
+          "req_id": "R-006",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "When an appointment is cancelled, the system shall offer the freed slot to patients on the waiting list. "
+          ],
+          "line": 92
+        },
+        {
+          "role": "usage",
+          "name": "bookingPagesLoadQuickly",
+          "short_name": "R-007",
+          "qualified_name": "ClinicAppointmentBookingModel::bookingPagesLoadQuickly",
+          "req_id": "R-007",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The booking pages should load quickly even at peak times. "
+          ],
+          "line": 96
+        },
+        {
+          "role": "usage",
+          "name": "processPatientDataGdpr",
+          "short_name": "R-008",
+          "qualified_name": "ClinicAppointmentBookingModel::processPatientDataGdpr",
+          "req_id": "R-008",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "Patient data shall be processed in accordance with the GDPR. "
+          ],
+          "line": 100
+        },
+        {
+          "role": "usage",
+          "name": "staffTwoFactorLogin",
+          "short_name": "R-009",
+          "qualified_name": "ClinicAppointmentBookingModel::staffTwoFactorLogin",
+          "req_id": "R-009",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "Staff users shall log in with two-factor authentication. "
+          ],
+          "line": 104
+        },
+        {
+          "role": "usage",
+          "name": "highAvailability",
+          "short_name": "R-010",
+          "qualified_name": "ClinicAppointmentBookingModel::highAvailability",
+          "req_id": "R-010",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The system should be highly available. "
+          ],
+          "line": 108
+        }
+      ],
+      "satisfy": [
+        {
+          "requirement": "ClinicAppointmentBookingModel::bookOnlineAppointments",
+          "requirement_req_id": "R-001",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "ClinicAppointmentBookingModel::ClinicAppointmentBookingSystem::appointmentManager",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "ClinicAppointmentBookingModel::AppointmentManager"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "ClinicAppointmentBookingModel::ClinicBookingContext",
+          "source_text": "satisfy bookOnlineAppointments by clinicSystem.appointmentManager;",
+          "line": 224
+        },
+        {
+          "requirement": "ClinicAppointmentBookingModel::bookOnlineAppointments",
+          "requirement_req_id": "R-001",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "ClinicAppointmentBookingModel::ClinicAppointmentBookingSystem::patientBookingPortal",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "ClinicAppointmentBookingModel::PatientBookingPortal"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "ClinicAppointmentBookingModel::ClinicBookingContext",
+          "source_text": "satisfy bookOnlineAppointments by clinicSystem.patientBookingPortal;",
+          "line": 225
+        },
+        {
+          "requirement": "ClinicAppointmentBookingModel::offerOnlyJointlyAvailableSlots",
+          "requirement_req_id": "R-002",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "ClinicAppointmentBookingModel::ClinicAppointmentBookingSystem::slotAvailabilityService",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "ClinicAppointmentBookingModel::SlotAvailabilityService"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "ClinicAppointmentBookingModel::ClinicBookingContext",
+          "source_text": "satisfy offerOnlyJointlyAvailableSlots by clinicSystem.slotAvailabilityService;",
+          "line": 226
+        },
+        {
+          "requirement": "ClinicAppointmentBookingModel::sendSmsReminder48h",
+          "requirement_req_id": "R-003",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "ClinicAppointmentBookingModel::ClinicAppointmentBookingSystem::reminderService",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "ClinicAppointmentBookingModel::ReminderService"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "ClinicAppointmentBookingModel::ClinicBookingContext",
+          "source_text": "satisfy sendSmsReminder48h by clinicSystem.reminderService;",
+          "line": 227
+        },
+        {
+          "requirement": "ClinicAppointmentBookingModel::staffBlockTimeSlots",
+          "requirement_req_id": "R-004",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "ClinicAppointmentBookingModel::ClinicAppointmentBookingSystem::staffConsole",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "ClinicAppointmentBookingModel::StaffConsole"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "ClinicAppointmentBookingModel::ClinicBookingContext",
+          "source_text": "satisfy staffBlockTimeSlots by clinicSystem.staffConsole;",
+          "line": 228
+        },
+        {
+          "requirement": "ClinicAppointmentBookingModel::staffBlockTimeSlots",
+          "requirement_req_id": "R-004",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "ClinicAppointmentBookingModel::ClinicAppointmentBookingSystem::slotAvailabilityService",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "ClinicAppointmentBookingModel::SlotAvailabilityService"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "ClinicAppointmentBookingModel::ClinicBookingContext",
+          "source_text": "satisfy staffBlockTimeSlots by clinicSystem.slotAvailabilityService;",
+          "line": 229
+        },
+        {
+          "requirement": "ClinicAppointmentBookingModel::transferConfirmedAppointmentsToHis",
+          "requirement_req_id": "R-005",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "ClinicAppointmentBookingModel::ClinicAppointmentBookingSystem::hisIntegrationGateway",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "ClinicAppointmentBookingModel::HisIntegrationGateway"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "ClinicAppointmentBookingModel::ClinicBookingContext",
+          "source_text": "satisfy transferConfirmedAppointmentsToHis by clinicSystem.hisIntegrationGateway;",
+          "line": 230
+        },
+        {
+          "requirement": "ClinicAppointmentBookingModel::offerFreedSlotToWaitlist",
+          "requirement_req_id": "R-006",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "ClinicAppointmentBookingModel::ClinicAppointmentBookingSystem::waitingListService",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "ClinicAppointmentBookingModel::WaitingListService"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "ClinicAppointmentBookingModel::ClinicBookingContext",
+          "source_text": "satisfy offerFreedSlotToWaitlist by clinicSystem.waitingListService;",
+          "line": 231
+        },
+        {
+          "requirement": "ClinicAppointmentBookingModel::bookingPagesLoadQuickly",
+          "requirement_req_id": "R-007",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "ClinicAppointmentBookingModel::ClinicAppointmentBookingSystem::patientBookingPortal",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "ClinicAppointmentBookingModel::PatientBookingPortal"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "ClinicAppointmentBookingModel::ClinicBookingContext",
+          "source_text": "satisfy bookingPagesLoadQuickly by clinicSystem.patientBookingPortal;",
+          "line": 232
+        },
+        {
+          "requirement": "ClinicAppointmentBookingModel::processPatientDataGdpr",
+          "requirement_req_id": "R-008",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "ClinicAppointmentBookingModel::ClinicAppointmentBookingSystem::patientDataStore",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "ClinicAppointmentBookingModel::PatientDataStore"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "ClinicAppointmentBookingModel::ClinicBookingContext",
+          "source_text": "satisfy processPatientDataGdpr by clinicSystem.patientDataStore;",
+          "line": 233
+        },
+        {
+          "requirement": "ClinicAppointmentBookingModel::staffTwoFactorLogin",
+          "requirement_req_id": "R-009",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "ClinicAppointmentBookingModel::ClinicAppointmentBookingSystem::staffAuthenticationService",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "ClinicAppointmentBookingModel::StaffAuthenticationService"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "ClinicAppointmentBookingModel::ClinicBookingContext",
+          "source_text": "satisfy staffTwoFactorLogin by clinicSystem.staffAuthenticationService;",
+          "line": 234
+        },
+        {
+          "requirement": "ClinicAppointmentBookingModel::highAvailability",
+          "requirement_req_id": "R-010",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "ClinicAppointmentBookingModel::ClinicAppointmentBookingSystem::platformRuntime",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "ClinicAppointmentBookingModel::PlatformRuntime"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "ClinicAppointmentBookingModel::ClinicBookingContext",
+          "source_text": "satisfy highAvailability by clinicSystem.platformRuntime;",
+          "line": 235
+        }
+      ],
+      "verify": [
+        {
+          "verification_case": "ClinicAppointmentBookingModel::verifyOnlineBookingLifecycle",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "ClinicAppointmentBookingModel::bookOnlineAppointments",
+          "requirement_req_id": "R-001",
+          "requirement_resolved": true,
+          "source_text": "bookOnlineAppointments;",
+          "line": 244
+        },
+        {
+          "verification_case": "ClinicAppointmentBookingModel::verifySlotIntersection",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "ClinicAppointmentBookingModel::offerOnlyJointlyAvailableSlots",
+          "requirement_req_id": "R-002",
+          "requirement_resolved": true,
+          "source_text": "offerOnlyJointlyAvailableSlots;",
+          "line": 250
+        },
+        {
+          "verification_case": "ClinicAppointmentBookingModel::verifyReminderLeadTime",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "ClinicAppointmentBookingModel::sendSmsReminder48h",
+          "requirement_req_id": "R-003",
+          "requirement_resolved": true,
+          "source_text": "sendSmsReminder48h;",
+          "line": 256
+        },
+        {
+          "verification_case": "ClinicAppointmentBookingModel::verifyStaffSlotBlocking",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "ClinicAppointmentBookingModel::staffBlockTimeSlots",
+          "requirement_req_id": "R-004",
+          "requirement_resolved": true,
+          "source_text": "staffBlockTimeSlots;",
+          "line": 262
+        },
+        {
+          "verification_case": "ClinicAppointmentBookingModel::verifyHisTransfer",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "ClinicAppointmentBookingModel::transferConfirmedAppointmentsToHis",
+          "requirement_req_id": "R-005",
+          "requirement_resolved": true,
+          "source_text": "transferConfirmedAppointmentsToHis;",
+          "line": 268
+        },
+        {
+          "verification_case": "ClinicAppointmentBookingModel::verifyWaitingListOffer",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "ClinicAppointmentBookingModel::offerFreedSlotToWaitlist",
+          "requirement_req_id": "R-006",
+          "requirement_resolved": true,
+          "source_text": "offerFreedSlotToWaitlist;",
+          "line": 274
+        },
+        {
+          "verification_case": "ClinicAppointmentBookingModel::verifyBookingPageLoadTime",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "ClinicAppointmentBookingModel::bookingPagesLoadQuickly",
+          "requirement_req_id": "R-007",
+          "requirement_resolved": true,
+          "source_text": "bookingPagesLoadQuickly;",
+          "line": 280
+        },
+        {
+          "verification_case": "ClinicAppointmentBookingModel::verifyGdprCompliance",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "ClinicAppointmentBookingModel::processPatientDataGdpr",
+          "requirement_req_id": "R-008",
+          "requirement_resolved": true,
+          "source_text": "processPatientDataGdpr;",
+          "line": 286
+        },
+        {
+          "verification_case": "ClinicAppointmentBookingModel::verifyTwoFactorStaffLogin",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "ClinicAppointmentBookingModel::staffTwoFactorLogin",
+          "requirement_req_id": "R-009",
+          "requirement_resolved": true,
+          "source_text": "staffTwoFactorLogin;",
+          "line": 292
+        },
+        {
+          "verification_case": "ClinicAppointmentBookingModel::verifyHighAvailability",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "ClinicAppointmentBookingModel::highAvailability",
+          "requirement_req_id": "R-010",
+          "requirement_resolved": true,
+          "source_text": "highAvailability;",
+          "line": 298
+        }
+      ]
+    },
+    "exception": null,
+    "elapsed_ms": 435.427116
+  },
+  "initial_validation": {
+    "validator": "sysml-v2-pilot-implementation",
+    "validator_version": "0.64.0",
+    "valid": false,
+    "syntax_ok": false,
+    "diagnostics": [
+      {
+        "severity": "error",
+        "category": "syntax",
+        "message": "mismatched input 'import' expecting '}'",
+        "line": 3,
+        "column": 5,
+        "end_line": 3,
+        "end_column": 11,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Syntax"
+      },
+      {
+        "severity": "error",
+        "category": "syntax",
+        "message": "no viable alternative at input '::'",
+        "line": 3,
+        "column": 24,
+        "end_line": 3,
+        "end_column": 26,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Syntax"
+      },
+      {
+        "severity": "error",
+        "category": "syntax",
+        "message": "no viable alternative at input 'message'",
+        "line": 54,
+        "column": 20,
+        "end_line": 54,
+        "end_column": 27,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Syntax"
+      },
+      {
+        "severity": "error",
+        "category": "syntax",
+        "message": "extraneous input '}' expecting EOF",
+        "line": 302,
+        "column": 1,
+        "end_line": 302,
+        "end_column": 2,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Syntax"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Type 'Real'.",
+        "line": 149,
+        "column": 43,
+        "end_line": 149,
+        "end_column": 47,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "An attribute must be typed by attribute definitions.",
+        "line": 149,
+        "column": 9,
+        "end_line": 149,
+        "end_column": 53,
+        "code": "validateAttributeUsageType_"
+      }
+    ],
+    "model": {
+      "elements": [
+        {
+          "kind": "Package",
+          "name": "ClinicAppointmentBookingModel",
+          "short_name": null,
+          "qualified_name": "ClinicAppointmentBookingModel",
+          "owner": null,
+          "types": [],
+          "line": 1
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "BookingRequest",
+          "short_name": null,
+          "qualified_name": "BookingRequest",
+          "owner": null,
+          "types": [],
+          "line": 8
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "TimeSlot",
+          "short_name": null,
+          "qualified_name": "TimeSlot",
+          "owner": null,
+          "types": [],
+          "line": 9
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "Appointment",
+          "short_name": null,
+          "qualified_name": "Appointment",
+          "owner": null,
+          "types": [],
+          "line": 10
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "WaitlistEntry",
+          "short_name": null,
+          "qualified_name": "WaitlistEntry",
+          "owner": null,
+          "types": [],
+          "line": 11
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "SlotBlock",
+          "short_name": null,
+          "qualified_name": "SlotBlock",
+          "owner": null,
+          "types": [],
+          "line": 12
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "Credentials",
+          "short_name": null,
+          "qualified_name": "Credentials",
+          "owner": null,
+          "types": [],
+          "line": 13
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "PatientRecord",
+          "short_name": null,
+          "qualified_name": "PatientRecord",
+          "owner": null,
+          "types": [],
+          "line": 14
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "Message",
+          "short_name": null,
+          "qualified_name": "Message",
+          "owner": null,
+          "types": [],
+          "line": 15
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "PatientInteractionPort",
+          "short_name": null,
+          "qualified_name": "PatientInteractionPort",
+          "owner": null,
+          "types": [],
+          "line": 20
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "bookingRequest",
+          "short_name": null,
+          "qualified_name": "PatientInteractionPort::bookingRequest",
+          "owner": "PatientInteractionPort",
+          "types": [
+            "BookingRequest"
+          ],
+          "line": 21
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "timeSlot",
+          "short_name": null,
+          "qualified_name": "PatientInteractionPort::timeSlot",
+          "owner": "PatientInteractionPort",
+          "types": [
+            "TimeSlot"
+          ],
+          "line": 22
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "appointment",
+          "short_name": null,
+          "qualified_name": "PatientInteractionPort::appointment",
+          "owner": "PatientInteractionPort",
+          "types": [
+            "Appointment"
+          ],
+          "line": 23
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "AppointmentCommandPort",
+          "short_name": null,
+          "qualified_name": "AppointmentCommandPort",
+          "owner": null,
+          "types": [],
+          "line": 26
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "bookingRequest",
+          "short_name": null,
+          "qualified_name": "AppointmentCommandPort::bookingRequest",
+          "owner": "AppointmentCommandPort",
+          "types": [
+            "BookingRequest"
+          ],
+          "line": 27
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "timeSlot",
+          "short_name": null,
+          "qualified_name": "AppointmentCommandPort::timeSlot",
+          "owner": "AppointmentCommandPort",
+          "types": [
+            "TimeSlot"
+          ],
+          "line": 28
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "appointment",
+          "short_name": null,
+          "qualified_name": "AppointmentCommandPort::appointment",
+          "owner": "AppointmentCommandPort",
+          "types": [
+            "Appointment"
+          ],
+          "line": 29
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "SlotQueryPort",
+          "short_name": null,
+          "qualified_name": "SlotQueryPort",
+          "owner": null,
+          "types": [],
+          "line": 32
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "timeSlot",
+          "short_name": null,
+          "qualified_name": "SlotQueryPort::timeSlot",
+          "owner": "SlotQueryPort",
+          "types": [
+            "TimeSlot"
+          ],
+          "line": 33
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "SlotBlockPort",
+          "short_name": null,
+          "qualified_name": "SlotBlockPort",
+          "owner": null,
+          "types": [],
+          "line": 36
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "slotBlock",
+          "short_name": null,
+          "qualified_name": "SlotBlockPort::slotBlock",
+          "owner": "SlotBlockPort",
+          "types": [
+            "SlotBlock"
+          ],
+          "line": 37
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "StaffInteractionPort",
+          "short_name": null,
+          "qualified_name": "StaffInteractionPort",
+          "owner": null,
+          "types": [],
+          "line": 40
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "slotBlock",
+          "short_name": null,
+          "qualified_name": "StaffInteractionPort::slotBlock",
+          "owner": "StaffInteractionPort",
+          "types": [
+            "SlotBlock"
+          ],
+          "line": 41
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "credentials",
+          "short_name": null,
+          "qualified_name": "StaffInteractionPort::credentials",
+          "owner": "StaffInteractionPort",
+          "types": [
+            "Credentials"
+          ],
+          "line": 42
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "AuthPort",
+          "short_name": null,
+          "qualified_name": "AuthPort",
+          "owner": null,
+          "types": [],
+          "line": 45
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "credentials",
+          "short_name": null,
+          "qualified_name": "AuthPort::credentials",
+          "owner": "AuthPort",
+          "types": [
+            "Credentials"
+          ],
+          "line": 46
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "ReminderPort",
+          "short_name": null,
+          "qualified_name": "ReminderPort",
+          "owner": null,
+          "types": [],
+          "line": 49
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "appointment",
+          "short_name": null,
+          "qualified_name": "ReminderPort::appointment",
+          "owner": "ReminderPort",
+          "types": [
+            "Appointment"
+          ],
+          "line": 50
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "SmsPort",
+          "short_name": null,
+          "qualified_name": "SmsPort",
+          "owner": null,
+          "types": [],
+          "line": 53
+        },
+        {
+          "kind": "ItemUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "SmsPort",
+          "types": [],
+          "line": 54
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "WaitlistPort",
+          "short_name": null,
+          "qualified_name": "WaitlistPort",
+          "owner": null,
+          "types": [],
+          "line": 57
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "waitlistEntry",
+          "short_name": null,
+          "qualified_name": "WaitlistPort::waitlistEntry",
+          "owner": "WaitlistPort",
+          "types": [
+            "WaitlistEntry"
+          ],
+          "line": 58
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "HisPort",
+          "short_name": null,
+          "qualified_name": "HisPort",
+          "owner": null,
+          "types": [],
+          "line": 61
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "appointment",
+          "short_name": null,
+          "qualified_name": "HisPort::appointment",
+          "owner": "HisPort",
+          "types": [
+            "Appointment"
+          ],
+          "line": 62
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "PatientDataPort",
+          "short_name": null,
+          "qualified_name": "PatientDataPort",
+          "owner": null,
+          "types": [],
+          "line": 65
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "patientRecord",
+          "short_name": null,
+          "qualified_name": "PatientDataPort::patientRecord",
+          "owner": "PatientDataPort",
+          "types": [
+            "PatientRecord"
+          ],
+          "line": 66
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "bookOnlineAppointments",
+          "short_name": "R-001",
+          "qualified_name": "bookOnlineAppointments",
+          "owner": null,
+          "types": [],
+          "line": 72
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "offerOnlyJointlyAvailableSlots",
+          "short_name": "R-002",
+          "qualified_name": "offerOnlyJointlyAvailableSlots",
+          "owner": null,
+          "types": [],
+          "line": 76
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "sendSmsReminder48h",
+          "short_name": "R-003",
+          "qualified_name": "sendSmsReminder48h",
+          "owner": null,
+          "types": [],
+          "line": 80
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "sendSmsReminder48h",
+          "types": [],
+          "line": 83
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "staffBlockTimeSlots",
+          "short_name": "R-004",
+          "qualified_name": "staffBlockTimeSlots",
+          "owner": null,
+          "types": [],
+          "line": 86
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "transferConfirmedAppointmentsToHis",
+          "short_name": "R-005",
+          "qualified_name": "transferConfirmedAppointmentsToHis",
+          "owner": null,
+          "types": [],
+          "line": 90
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "offerFreedSlotToWaitlist",
+          "short_name": "R-006",
+          "qualified_name": "offerFreedSlotToWaitlist",
+          "owner": null,
+          "types": [],
+          "line": 94
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "bookingPagesLoadQuickly",
+          "short_name": "R-007",
+          "qualified_name": "bookingPagesLoadQuickly",
+          "owner": null,
+          "types": [],
+          "line": 98
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "processPatientDataGdpr",
+          "short_name": "R-008",
+          "qualified_name": "processPatientDataGdpr",
+          "owner": null,
+          "types": [],
+          "line": 102
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "staffTwoFactorLogin",
+          "short_name": "R-009",
+          "qualified_name": "staffTwoFactorLogin",
+          "owner": null,
+          "types": [],
+          "line": 106
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "highAvailability",
+          "short_name": "R-010",
+          "qualified_name": "highAvailability",
+          "owner": null,
+          "types": [],
+          "line": 110
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "PatientBookingPortal",
+          "short_name": null,
+          "qualified_name": "PatientBookingPortal",
+          "owner": null,
+          "types": [],
+          "line": 117
+        },
+        {
+          "kind": "PortUsage",
+          "name": "patientInteraction",
+          "short_name": null,
+          "qualified_name": "PatientBookingPortal::patientInteraction",
+          "owner": "PatientBookingPortal",
+          "types": [
+            "PatientInteractionPort::'~PatientInteractionPort'"
+          ],
+          "line": 118
+        },
+        {
+          "kind": "PortUsage",
+          "name": "appointmentCommand",
+          "short_name": null,
+          "qualified_name": "PatientBookingPortal::appointmentCommand",
+          "owner": "PatientBookingPortal",
+          "types": [
+            "AppointmentCommandPort"
+          ],
+          "line": 119
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "AppointmentManager",
+          "short_name": null,
+          "qualified_name": "AppointmentManager",
+          "owner": null,
+          "types": [],
+          "line": 122
+        },
+        {
+          "kind": "PortUsage",
+          "name": "commandIn",
+          "short_name": null,
+          "qualified_name": "AppointmentManager::commandIn",
+          "owner": "AppointmentManager",
+          "types": [
+            "AppointmentCommandPort::'~AppointmentCommandPort'"
+          ],
+          "line": 123
+        },
+        {
+          "kind": "PortUsage",
+          "name": "slotRequest",
+          "short_name": null,
+          "qualified_name": "AppointmentManager::slotRequest",
+          "owner": "AppointmentManager",
+          "types": [
+            "SlotQueryPort"
+          ],
+          "line": 124
+        },
+        {
+          "kind": "PortUsage",
+          "name": "hisTransfer",
+          "short_name": null,
+          "qualified_name": "AppointmentManager::hisTransfer",
+          "owner": "AppointmentManager",
+          "types": [
+            "HisPort"
+          ],
+          "line": 125
+        },
+        {
+          "kind": "PortUsage",
+          "name": "waitlistRequest",
+          "short_name": null,
+          "qualified_name": "AppointmentManager::waitlistRequest",
+          "owner": "AppointmentManager",
+          "types": [
+            "WaitlistPort"
+          ],
+          "line": 126
+        },
+        {
+          "kind": "PortUsage",
+          "name": "reminderSchedule",
+          "short_name": null,
+          "qualified_name": "AppointmentManager::reminderSchedule",
+          "owner": "AppointmentManager",
+          "types": [
+            "ReminderPort"
+          ],
+          "line": 127
+        },
+        {
+          "kind": "PortUsage",
+          "name": "patientData",
+          "short_name": null,
+          "qualified_name": "AppointmentManager::patientData",
+          "owner": "AppointmentManager",
+          "types": [
+            "PatientDataPort"
+          ],
+          "line": 128
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "SlotAvailabilityService",
+          "short_name": null,
+          "qualified_name": "SlotAvailabilityService",
+          "owner": null,
+          "types": [],
+          "line": 131
+        },
+        {
+          "kind": "PortUsage",
+          "name": "slotService",
+          "short_name": null,
+          "qualified_name": "SlotAvailabilityService::slotService",
+          "owner": "SlotAvailabilityService",
+          "types": [
+            "SlotQueryPort::'~SlotQueryPort'"
+          ],
+          "line": 132
+        },
+        {
+          "kind": "PortUsage",
+          "name": "blockInput",
+          "short_name": null,
+          "qualified_name": "SlotAvailabilityService::blockInput",
+          "owner": "SlotAvailabilityService",
+          "types": [
+            "SlotBlockPort::'~SlotBlockPort'"
+          ],
+          "line": 133
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "StaffConsole",
+          "short_name": null,
+          "qualified_name": "StaffConsole",
+          "owner": null,
+          "types": [],
+          "line": 136
+        },
+        {
+          "kind": "PortUsage",
+          "name": "staffInteraction",
+          "short_name": null,
+          "qualified_name": "StaffConsole::staffInteraction",
+          "owner": "StaffConsole",
+          "types": [
+            "StaffInteractionPort::'~StaffInteractionPort'"
+          ],
+          "line": 137
+        },
+        {
+          "kind": "PortUsage",
+          "name": "blockCommand",
+          "short_name": null,
+          "qualified_name": "StaffConsole::blockCommand",
+          "owner": "StaffConsole",
+          "types": [
+            "SlotBlockPort"
+          ],
+          "line": 138
+        },
+        {
+          "kind": "PortUsage",
+          "name": "authRequest",
+          "short_name": null,
+          "qualified_name": "StaffConsole::authRequest",
+          "owner": "StaffConsole",
+          "types": [
+            "AuthPort"
+          ],
+          "line": 139
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "StaffAuthenticationService",
+          "short_name": null,
+          "qualified_name": "StaffAuthenticationService",
+          "owner": null,
+          "types": [],
+          "line": 142
+        },
+        {
+          "kind": "PortUsage",
+          "name": "authService",
+          "short_name": null,
+          "qualified_name": "StaffAuthenticationService::authService",
+          "owner": "StaffAuthenticationService",
+          "types": [
+            "AuthPort::'~AuthPort'"
+          ],
+          "line": 143
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "ReminderService",
+          "short_name": null,
+          "qualified_name": "ReminderService",
+          "owner": null,
+          "types": [],
+          "line": 146
+        },
+        {
+          "kind": "PortUsage",
+          "name": "reminderIn",
+          "short_name": null,
+          "qualified_name": "ReminderService::reminderIn",
+          "owner": "ReminderService",
+          "types": [
+            "ReminderPort::'~ReminderPort'"
+          ],
+          "line": 147
+        },
+        {
+          "kind": "PortUsage",
+          "name": "smsOut",
+          "short_name": null,
+          "qualified_name": "ReminderService::smsOut",
+          "owner": "ReminderService",
+          "types": [
+            "SmsPort"
+          ],
+          "line": 148
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "reminderLeadTimeHours",
+          "short_name": null,
+          "qualified_name": "ReminderService::reminderLeadTimeHours",
+          "owner": "ReminderService",
+          "types": [],
+          "line": 149
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "WaitingListService",
+          "short_name": null,
+          "qualified_name": "WaitingListService",
+          "owner": null,
+          "types": [],
+          "line": 152
+        },
+        {
+          "kind": "PortUsage",
+          "name": "waitlistIn",
+          "short_name": null,
+          "qualified_name": "WaitingListService::waitlistIn",
+          "owner": "WaitingListService",
+          "types": [
+            "WaitlistPort::'~WaitlistPort'"
+          ],
+          "line": 153
+        },
+        {
+          "kind": "PortUsage",
+          "name": "offerSms",
+          "short_name": null,
+          "qualified_name": "WaitingListService::offerSms",
+          "owner": "WaitingListService",
+          "types": [
+            "SmsPort"
+          ],
+          "line": 154
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "HisIntegrationGateway",
+          "short_name": null,
+          "qualified_name": "HisIntegrationGateway",
+          "owner": null,
+          "types": [],
+          "line": 157
+        },
+        {
+          "kind": "PortUsage",
+          "name": "hisTransfer",
+          "short_name": null,
+          "qualified_name": "HisIntegrationGateway::hisTransfer",
+          "owner": "HisIntegrationGateway",
+          "types": [
+            "HisPort::'~HisPort'"
+          ],
+          "line": 158
+        },
+        {
+          "kind": "PortUsage",
+          "name": "hisOut",
+          "short_name": null,
+          "qualified_name": "HisIntegrationGateway::hisOut",
+          "owner": "HisIntegrationGateway",
+          "types": [
+            "HisPort"
+          ],
+          "line": 159
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "PatientDataStore",
+          "short_name": null,
+          "qualified_name": "PatientDataStore",
+          "owner": null,
+          "types": [],
+          "line": 162
+        },
+        {
+          "kind": "PortUsage",
+          "name": "dataAccess",
+          "short_name": null,
+          "qualified_name": "PatientDataStore::dataAccess",
+          "owner": "PatientDataStore",
+          "types": [
+            "PatientDataPort::'~PatientDataPort'"
+          ],
+          "line": 163
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "PlatformRuntime",
+          "short_name": null,
+          "qualified_name": "PlatformRuntime",
+          "owner": null,
+          "types": [],
+          "line": 166
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "Patient",
+          "short_name": null,
+          "qualified_name": "Patient",
+          "owner": null,
+          "types": [],
+          "line": 172
+        },
+        {
+          "kind": "PortUsage",
+          "name": "patientUi",
+          "short_name": null,
+          "qualified_name": "Patient::patientUi",
+          "owner": "Patient",
+          "types": [
+            "PatientInteractionPort"
+          ],
+          "line": 173
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "ClinicStaff",
+          "short_name": null,
+          "qualified_name": "ClinicStaff",
+          "owner": null,
+          "types": [],
+          "line": 176
+        },
+        {
+          "kind": "PortUsage",
+          "name": "staffUi",
+          "short_name": null,
+          "qualified_name": "ClinicStaff::staffUi",
+          "owner": "ClinicStaff",
+          "types": [
+            "StaffInteractionPort"
+          ],
+          "line": 177
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "HospitalInformationSystem",
+          "short_name": null,
+          "qualified_name": "HospitalInformationSystem",
+          "owner": null,
+          "types": [],
+          "line": 180
+        },
+        {
+          "kind": "PortUsage",
+          "name": "hisIn",
+          "short_name": null,
+          "qualified_name": "HospitalInformationSystem::hisIn",
+          "owner": "HospitalInformationSystem",
+          "types": [
+            "HisPort::'~HisPort'"
+          ],
+          "line": 181
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "SmsProvider",
+          "short_name": null,
+          "qualified_name": "SmsProvider",
+          "owner": null,
+          "types": [],
+          "line": 184
+        },
+        {
+          "kind": "PortUsage",
+          "name": "smsIn",
+          "short_name": null,
+          "qualified_name": "SmsProvider::smsIn",
+          "owner": "SmsProvider",
+          "types": [
+            "SmsPort::'~SmsPort'"
+          ],
+          "line": 185
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "ClinicAppointmentBookingSystem",
+          "short_name": null,
+          "qualified_name": "ClinicAppointmentBookingSystem",
+          "owner": null,
+          "types": [],
+          "line": 188
+        },
+        {
+          "kind": "PartUsage",
+          "name": "patientBookingPortal",
+          "short_name": null,
+          "qualified_name": "ClinicAppointmentBookingSystem::patientBookingPortal",
+          "owner": "ClinicAppointmentBookingSystem",
+          "types": [
+            "PatientBookingPortal"
+          ],
+          "line": 189
+        },
+        {
+          "kind": "PartUsage",
+          "name": "appointmentManager",
+          "short_name": null,
+          "qualified_name": "ClinicAppointmentBookingSystem::appointmentManager",
+          "owner": "ClinicAppointmentBookingSystem",
+          "types": [
+            "AppointmentManager"
+          ],
+          "line": 190
+        },
+        {
+          "kind": "PartUsage",
+          "name": "slotAvailabilityService",
+          "short_name": null,
+          "qualified_name": "ClinicAppointmentBookingSystem::slotAvailabilityService",
+          "owner": "ClinicAppointmentBookingSystem",
+          "types": [
+            "SlotAvailabilityService"
+          ],
+          "line": 191
+        },
+        {
+          "kind": "PartUsage",
+          "name": "staffConsole",
+          "short_name": null,
+          "qualified_name": "ClinicAppointmentBookingSystem::staffConsole",
+          "owner": "ClinicAppointmentBookingSystem",
+          "types": [
+            "StaffConsole"
+          ],
+          "line": 192
+        },
+        {
+          "kind": "PartUsage",
+          "name": "staffAuthenticationService",
+          "short_name": null,
+          "qualified_name": "ClinicAppointmentBookingSystem::staffAuthenticationService",
+          "owner": "ClinicAppointmentBookingSystem",
+          "types": [
+            "StaffAuthenticationService"
+          ],
+          "line": 193
+        },
+        {
+          "kind": "PartUsage",
+          "name": "reminderService",
+          "short_name": null,
+          "qualified_name": "ClinicAppointmentBookingSystem::reminderService",
+          "owner": "ClinicAppointmentBookingSystem",
+          "types": [
+            "ReminderService"
+          ],
+          "line": 194
+        },
+        {
+          "kind": "PartUsage",
+          "name": "waitingListService",
+          "short_name": null,
+          "qualified_name": "ClinicAppointmentBookingSystem::waitingListService",
+          "owner": "ClinicAppointmentBookingSystem",
+          "types": [
+            "WaitingListService"
+          ],
+          "line": 195
+        },
+        {
+          "kind": "PartUsage",
+          "name": "hisIntegrationGateway",
+          "short_name": null,
+          "qualified_name": "ClinicAppointmentBookingSystem::hisIntegrationGateway",
+          "owner": "ClinicAppointmentBookingSystem",
+          "types": [
+            "HisIntegrationGateway"
+          ],
+          "line": 196
+        },
+        {
+          "kind": "PartUsage",
+          "name": "patientDataStore",
+          "short_name": null,
+          "qualified_name": "ClinicAppointmentBookingSystem::patientDataStore",
+          "owner": "ClinicAppointmentBookingSystem",
+          "types": [
+            "PatientDataStore"
+          ],
+          "line": 197
+        },
+        {
+          "kind": "PartUsage",
+          "name": "platformRuntime",
+          "short_name": null,
+          "qualified_name": "ClinicAppointmentBookingSystem::platformRuntime",
+          "owner": "ClinicAppointmentBookingSystem",
+          "types": [
+            "PlatformRuntime"
+          ],
+          "line": 198
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "ClinicAppointmentBookingSystem",
+          "types": [],
+          "line": 200
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "ClinicAppointmentBookingSystem",
+          "types": [],
+          "line": 201
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "ClinicAppointmentBookingSystem",
+          "types": [],
+          "line": 202
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "ClinicAppointmentBookingSystem",
+          "types": [],
+          "line": 203
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "ClinicAppointmentBookingSystem",
+          "types": [],
+          "line": 204
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "ClinicAppointmentBookingSystem",
+          "types": [],
+          "line": 205
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "ClinicAppointmentBookingSystem",
+          "types": [],
+          "line": 206
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "ClinicAppointmentBookingSystem",
+          "types": [],
+          "line": 207
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "ClinicBookingContext",
+          "short_name": null,
+          "qualified_name": "ClinicBookingContext",
+          "owner": null,
+          "types": [],
+          "line": 213
+        },
+        {
+          "kind": "PartUsage",
+          "name": "clinicSystem",
+          "short_name": null,
+          "qualified_name": "ClinicBookingContext::clinicSystem",
+          "owner": "ClinicBookingContext",
+          "types": [
+            "ClinicAppointmentBookingSystem"
+          ],
+          "line": 214
+        },
+        {
+          "kind": "PartUsage",
+          "name": "patient",
+          "short_name": null,
+          "qualified_name": "ClinicBookingContext::patient",
+          "owner": "ClinicBookingContext",
+          "types": [
+            "Patient"
+          ],
+          "line": 215
+        },
+        {
+          "kind": "PartUsage",
+          "name": "clinicStaff",
+          "short_name": null,
+          "qualified_name": "ClinicBookingContext::clinicStaff",
+          "owner": "ClinicBookingContext",
+          "types": [
+            "ClinicStaff"
+          ],
+          "line": 216
+        },
+        {
+          "kind": "PartUsage",
+          "name": "hospitalInformationSystem",
+          "short_name": null,
+          "qualified_name": "ClinicBookingContext::hospitalInformationSystem",
+          "owner": "ClinicBookingContext",
+          "types": [
+            "HospitalInformationSystem"
+          ],
+          "line": 217
+        },
+        {
+          "kind": "PartUsage",
+          "name": "smsProvider",
+          "short_name": null,
+          "qualified_name": "ClinicBookingContext::smsProvider",
+          "owner": "ClinicBookingContext",
+          "types": [
+            "SmsProvider"
+          ],
+          "line": 218
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "ClinicBookingContext",
+          "types": [],
+          "line": 220
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "ClinicBookingContext",
+          "types": [],
+          "line": 221
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "ClinicBookingContext",
+          "types": [],
+          "line": 222
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "ClinicBookingContext",
+          "types": [],
+          "line": 223
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "ClinicBookingContext",
+          "types": [],
+          "line": 224
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifyOnlineBookingLifecycle",
+          "short_name": null,
+          "qualified_name": "verifyOnlineBookingLifecycle",
+          "owner": null,
+          "types": [],
+          "line": 243
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "verifyOnlineBookingLifecycle::obj",
+          "owner": "verifyOnlineBookingLifecycle",
+          "types": [],
+          "line": 246
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifySlotIntersection",
+          "short_name": null,
+          "qualified_name": "verifySlotIntersection",
+          "owner": null,
+          "types": [],
+          "line": 249
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "verifySlotIntersection::obj",
+          "owner": "verifySlotIntersection",
+          "types": [],
+          "line": 252
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifyReminderLeadTime",
+          "short_name": null,
+          "qualified_name": "verifyReminderLeadTime",
+          "owner": null,
+          "types": [],
+          "line": 255
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "verifyReminderLeadTime::obj",
+          "owner": "verifyReminderLeadTime",
+          "types": [],
+          "line": 258
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifyStaffSlotBlocking",
+          "short_name": null,
+          "qualified_name": "verifyStaffSlotBlocking",
+          "owner": null,
+          "types": [],
+          "line": 261
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "verifyStaffSlotBlocking::obj",
+          "owner": "verifyStaffSlotBlocking",
+          "types": [],
+          "line": 264
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifyHisTransfer",
+          "short_name": null,
+          "qualified_name": "verifyHisTransfer",
+          "owner": null,
+          "types": [],
+          "line": 267
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "verifyHisTransfer::obj",
+          "owner": "verifyHisTransfer",
+          "types": [],
+          "line": 270
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifyWaitingListOffer",
+          "short_name": null,
+          "qualified_name": "verifyWaitingListOffer",
+          "owner": null,
+          "types": [],
+          "line": 273
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "verifyWaitingListOffer::obj",
+          "owner": "verifyWaitingListOffer",
+          "types": [],
+          "line": 276
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifyBookingPageLoadTime",
+          "short_name": null,
+          "qualified_name": "verifyBookingPageLoadTime",
+          "owner": null,
+          "types": [],
+          "line": 279
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "verifyBookingPageLoadTime::obj",
+          "owner": "verifyBookingPageLoadTime",
+          "types": [],
+          "line": 282
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifyGdprCompliance",
+          "short_name": null,
+          "qualified_name": "verifyGdprCompliance",
+          "owner": null,
+          "types": [],
+          "line": 285
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "verifyGdprCompliance::obj",
+          "owner": "verifyGdprCompliance",
+          "types": [],
+          "line": 288
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifyTwoFactorStaffLogin",
+          "short_name": null,
+          "qualified_name": "verifyTwoFactorStaffLogin",
+          "owner": null,
+          "types": [],
+          "line": 291
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "verifyTwoFactorStaffLogin::obj",
+          "owner": "verifyTwoFactorStaffLogin",
+          "types": [],
+          "line": 294
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifyHighAvailability",
+          "short_name": null,
+          "qualified_name": "verifyHighAvailability",
+          "owner": null,
+          "types": [],
+          "line": 297
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "verifyHighAvailability::obj",
+          "owner": "verifyHighAvailability",
+          "types": [],
+          "line": 300
+        }
+      ],
+      "requirements": [
+        {
+          "role": "usage",
+          "name": "bookOnlineAppointments",
+          "short_name": "R-001",
+          "qualified_name": "bookOnlineAppointments",
+          "req_id": "R-001",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "Patients shall be able to book, reschedule and cancel appointments online. "
+          ],
+          "line": 72
+        },
+        {
+          "role": "usage",
+          "name": "offerOnlyJointlyAvailableSlots",
+          "short_name": "R-002",
+          "qualified_name": "offerOnlyJointlyAvailableSlots",
+          "req_id": "R-002",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The system shall only offer time slots in which the required clinician and examination room are both available. "
+          ],
+          "line": 76
+        },
+        {
+          "role": "usage",
+          "name": "sendSmsReminder48h",
+          "short_name": "R-003",
+          "qualified_name": "sendSmsReminder48h",
+          "req_id": "R-003",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The system shall send an SMS reminder 48 hours before each appointment. "
+          ],
+          "line": 80
+        },
+        {
+          "role": "usage",
+          "name": "staffBlockTimeSlots",
+          "short_name": "R-004",
+          "qualified_name": "staffBlockTimeSlots",
+          "req_id": "R-004",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "Clinic staff shall be able to block time slots for holidays and training. "
+          ],
+          "line": 86
+        },
+        {
+          "role": "usage",
+          "name": "transferConfirmedAppointmentsToHis",
+          "short_name": "R-005",
+          "qualified_name": "transferConfirmedAppointmentsToHis",
+          "req_id": "R-005",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "Confirmed appointments shall be transferred to the hospital information system. "
+          ],
+          "line": 90
+        },
+        {
+          "role": "usage",
+          "name": "offerFreedSlotToWaitlist",
+          "short_name": "R-006",
+          "qualified_name": "offerFreedSlotToWaitlist",
+          "req_id": "R-006",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "When an appointment is cancelled, the system shall offer the freed slot to patients on the waiting list. "
+          ],
+          "line": 94
+        },
+        {
+          "role": "usage",
+          "name": "bookingPagesLoadQuickly",
+          "short_name": "R-007",
+          "qualified_name": "bookingPagesLoadQuickly",
+          "req_id": "R-007",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The booking pages should load quickly even at peak times. "
+          ],
+          "line": 98
+        },
+        {
+          "role": "usage",
+          "name": "processPatientDataGdpr",
+          "short_name": "R-008",
+          "qualified_name": "processPatientDataGdpr",
+          "req_id": "R-008",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "Patient data shall be processed in accordance with the GDPR. "
+          ],
+          "line": 102
+        },
+        {
+          "role": "usage",
+          "name": "staffTwoFactorLogin",
+          "short_name": "R-009",
+          "qualified_name": "staffTwoFactorLogin",
+          "req_id": "R-009",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "Staff users shall log in with two-factor authentication. "
+          ],
+          "line": 106
+        },
+        {
+          "role": "usage",
+          "name": "highAvailability",
+          "short_name": "R-010",
+          "qualified_name": "highAvailability",
+          "req_id": "R-010",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The system should be highly available. "
+          ],
+          "line": 110
+        }
+      ],
+      "satisfy": [
+        {
+          "requirement": "bookOnlineAppointments",
+          "requirement_req_id": "R-001",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "ClinicAppointmentBookingSystem::appointmentManager",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "AppointmentManager"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "ClinicBookingContext",
+          "source_text": "satisfy bookOnlineAppointments by clinicSystem.appointmentManager;",
+          "line": 226
+        },
+        {
+          "requirement": "bookOnlineAppointments",
+          "requirement_req_id": "R-001",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "ClinicAppointmentBookingSystem::patientBookingPortal",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "PatientBookingPortal"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "ClinicBookingContext",
+          "source_text": "satisfy bookOnlineAppointments by clinicSystem.patientBookingPortal;",
+          "line": 227
+        },
+        {
+          "requirement": "offerOnlyJointlyAvailableSlots",
+          "requirement_req_id": "R-002",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "ClinicAppointmentBookingSystem::slotAvailabilityService",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "SlotAvailabilityService"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "ClinicBookingContext",
+          "source_text": "satisfy offerOnlyJointlyAvailableSlots by clinicSystem.slotAvailabilityService;",
+          "line": 228
+        },
+        {
+          "requirement": "sendSmsReminder48h",
+          "requirement_req_id": "R-003",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "ClinicAppointmentBookingSystem::reminderService",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "ReminderService"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "ClinicBookingContext",
+          "source_text": "satisfy sendSmsReminder48h by clinicSystem.reminderService;",
+          "line": 229
+        },
+        {
+          "requirement": "staffBlockTimeSlots",
+          "requirement_req_id": "R-004",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "ClinicAppointmentBookingSystem::staffConsole",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "StaffConsole"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "ClinicBookingContext",
+          "source_text": "satisfy staffBlockTimeSlots by clinicSystem.staffConsole;",
+          "line": 230
+        },
+        {
+          "requirement": "staffBlockTimeSlots",
+          "requirement_req_id": "R-004",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "ClinicAppointmentBookingSystem::slotAvailabilityService",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "SlotAvailabilityService"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "ClinicBookingContext",
+          "source_text": "satisfy staffBlockTimeSlots by clinicSystem.slotAvailabilityService;",
+          "line": 231
+        },
+        {
+          "requirement": "transferConfirmedAppointmentsToHis",
+          "requirement_req_id": "R-005",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "ClinicAppointmentBookingSystem::hisIntegrationGateway",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "HisIntegrationGateway"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "ClinicBookingContext",
+          "source_text": "satisfy transferConfirmedAppointmentsToHis by clinicSystem.hisIntegrationGateway;",
+          "line": 232
+        },
+        {
+          "requirement": "offerFreedSlotToWaitlist",
+          "requirement_req_id": "R-006",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "ClinicAppointmentBookingSystem::waitingListService",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "WaitingListService"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "ClinicBookingContext",
+          "source_text": "satisfy offerFreedSlotToWaitlist by clinicSystem.waitingListService;",
+          "line": 233
+        },
+        {
+          "requirement": "bookingPagesLoadQuickly",
+          "requirement_req_id": "R-007",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "ClinicAppointmentBookingSystem::patientBookingPortal",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "PatientBookingPortal"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "ClinicBookingContext",
+          "source_text": "satisfy bookingPagesLoadQuickly by clinicSystem.patientBookingPortal;",
+          "line": 234
+        },
+        {
+          "requirement": "processPatientDataGdpr",
+          "requirement_req_id": "R-008",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "ClinicAppointmentBookingSystem::patientDataStore",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "PatientDataStore"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "ClinicBookingContext",
+          "source_text": "satisfy processPatientDataGdpr by clinicSystem.patientDataStore;",
+          "line": 235
+        },
+        {
+          "requirement": "staffTwoFactorLogin",
+          "requirement_req_id": "R-009",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "ClinicAppointmentBookingSystem::staffAuthenticationService",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "StaffAuthenticationService"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "ClinicBookingContext",
+          "source_text": "satisfy staffTwoFactorLogin by clinicSystem.staffAuthenticationService;",
+          "line": 236
+        },
+        {
+          "requirement": "highAvailability",
+          "requirement_req_id": "R-010",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "ClinicAppointmentBookingSystem::platformRuntime",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "PlatformRuntime"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "ClinicBookingContext",
+          "source_text": "satisfy highAvailability by clinicSystem.platformRuntime;",
+          "line": 237
+        }
+      ],
+      "verify": [
+        {
+          "verification_case": "verifyOnlineBookingLifecycle",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "bookOnlineAppointments",
+          "requirement_req_id": "R-001",
+          "requirement_resolved": true,
+          "source_text": "bookOnlineAppointments;",
+          "line": 246
+        },
+        {
+          "verification_case": "verifySlotIntersection",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "offerOnlyJointlyAvailableSlots",
+          "requirement_req_id": "R-002",
+          "requirement_resolved": true,
+          "source_text": "offerOnlyJointlyAvailableSlots;",
+          "line": 252
+        },
+        {
+          "verification_case": "verifyReminderLeadTime",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "sendSmsReminder48h",
+          "requirement_req_id": "R-003",
+          "requirement_resolved": true,
+          "source_text": "sendSmsReminder48h;",
+          "line": 258
+        },
+        {
+          "verification_case": "verifyStaffSlotBlocking",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "staffBlockTimeSlots",
+          "requirement_req_id": "R-004",
+          "requirement_resolved": true,
+          "source_text": "staffBlockTimeSlots;",
+          "line": 264
+        },
+        {
+          "verification_case": "verifyHisTransfer",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "transferConfirmedAppointmentsToHis",
+          "requirement_req_id": "R-005",
+          "requirement_resolved": true,
+          "source_text": "transferConfirmedAppointmentsToHis;",
+          "line": 270
+        },
+        {
+          "verification_case": "verifyWaitingListOffer",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "offerFreedSlotToWaitlist",
+          "requirement_req_id": "R-006",
+          "requirement_resolved": true,
+          "source_text": "offerFreedSlotToWaitlist;",
+          "line": 276
+        },
+        {
+          "verification_case": "verifyBookingPageLoadTime",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "bookingPagesLoadQuickly",
+          "requirement_req_id": "R-007",
+          "requirement_resolved": true,
+          "source_text": "bookingPagesLoadQuickly;",
+          "line": 282
+        },
+        {
+          "verification_case": "verifyGdprCompliance",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "processPatientDataGdpr",
+          "requirement_req_id": "R-008",
+          "requirement_resolved": true,
+          "source_text": "processPatientDataGdpr;",
+          "line": 288
+        },
+        {
+          "verification_case": "verifyTwoFactorStaffLogin",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "staffTwoFactorLogin",
+          "requirement_req_id": "R-009",
+          "requirement_resolved": true,
+          "source_text": "staffTwoFactorLogin;",
+          "line": 294
+        },
+        {
+          "verification_case": "verifyHighAvailability",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "highAvailability",
+          "requirement_req_id": "R-010",
+          "requirement_resolved": true,
+          "source_text": "highAvailability;",
+          "line": 300
+        }
+      ]
+    },
+    "exception": null,
+    "elapsed_ms": 398.850916
+  },
+  "repair_attempts": [
+    {
+      "iteration": 0,
+      "model_path": "results/runs/haiku-5.5-noguide/hospital_scheduling/rep1/agentic/models/model_v0.sysml",
+      "diagnostics_path": "results/runs/haiku-5.5-noguide/hospital_scheduling/rep1/agentic/models/model_v0.diagnostics.json",
+      "valid": false,
+      "error_count": 6,
+      "error_signatures": [
+        "semantic|An attribute must be typed by attribute definitions.",
+        "syntax|extraneous input '}' expecting EOF",
+        "syntax|mismatched input 'import' expecting '}'",
+        "syntax|no viable alternative at input '::'",
+        "syntax|no viable alternative at input 'message'",
+        "unresolved_reference|Couldn't resolve reference to Type 'Real'."
+      ],
+      "unchanged_from_previous": false,
+      "lost_requirement_ids": [],
+      "note": null
+    },
+    {
+      "iteration": 1,
+      "model_path": "results/runs/haiku-5.5-noguide/hospital_scheduling/rep1/agentic/models/model_v1.sysml",
+      "diagnostics_path": "results/runs/haiku-5.5-noguide/hospital_scheduling/rep1/agentic/models/model_v1.diagnostics.json",
+      "valid": true,
+      "error_count": 0,
+      "error_signatures": [],
+      "unchanged_from_previous": false,
+      "lost_requirement_ids": [],
+      "note": null
+    }
+  ],
+  "repair_count": 1,
+  "repair_stop_reason": "valid",
+  "traceability": {
+    "analysis_basis": "parser_semantic_model",
+    "rows": [
+      {
+        "requirement_id": "R-001",
+        "requirement_text": "The system shall allow patients to book, reschedule and cancel appointments online.",
+        "classification": "functional",
+        "model_element": "bookOnlineAppointments",
+        "satisfied_by": [
+          "ClinicAppointmentBookingSystem::appointmentManager",
+          "ClinicAppointmentBookingSystem::patientBookingPortal"
+        ],
+        "verified_by": [
+          "verifyOnlineBookingLifecycle"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "R-002",
+        "requirement_text": "The system shall only offer time slots in which the required clinician and examination room are both available.",
+        "classification": "functional",
+        "model_element": "offerOnlyJointlyAvailableSlots",
+        "satisfied_by": [
+          "ClinicAppointmentBookingSystem::slotAvailabilityService"
+        ],
+        "verified_by": [
+          "verifySlotIntersection"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "R-003",
+        "requirement_text": "The system shall send an SMS reminder 48 hours before each appointment.",
+        "classification": "functional",
+        "model_element": "sendSmsReminder48h",
+        "satisfied_by": [
+          "ClinicAppointmentBookingSystem::reminderService"
+        ],
+        "verified_by": [
+          "verifyReminderLeadTime"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "R-004",
+        "requirement_text": "The system shall allow clinic staff to block time slots for holidays and training.",
+        "classification": "functional",
+        "model_element": "staffBlockTimeSlots",
+        "satisfied_by": [
+          "ClinicAppointmentBookingSystem::slotAvailabilityService",
+          "ClinicAppointmentBookingSystem::staffConsole"
+        ],
+        "verified_by": [
+          "verifyStaffSlotBlocking"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "R-005",
+        "requirement_text": "The system shall transfer confirmed appointments to the hospital information system (HIS).",
+        "classification": "functional",
+        "model_element": "transferConfirmedAppointmentsToHis",
+        "satisfied_by": [
+          "ClinicAppointmentBookingSystem::hisIntegrationGateway"
+        ],
+        "verified_by": [
+          "verifyHisTransfer"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "R-006",
+        "requirement_text": "When an appointment is cancelled, the system shall offer the freed slot to patients on the waiting list.",
+        "classification": "functional",
+        "model_element": "offerFreedSlotToWaitlist",
+        "satisfied_by": [
+          "ClinicAppointmentBookingSystem::waitingListService"
+        ],
+        "verified_by": [
+          "verifyWaitingListOffer"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "R-007",
+        "requirement_text": "The system should load the booking pages quickly, including at peak times.",
+        "classification": "non-functional (performance)",
+        "model_element": "bookingPagesLoadQuickly",
+        "satisfied_by": [
+          "ClinicAppointmentBookingSystem::patientBookingPortal"
+        ],
+        "verified_by": [
+          "verifyBookingPageLoadTime"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "R-008",
+        "requirement_text": "The system shall process patient data in accordance with the GDPR.",
+        "classification": "non-functional (compliance)",
+        "model_element": "processPatientDataGdpr",
+        "satisfied_by": [
+          "ClinicAppointmentBookingSystem::patientDataStore"
+        ],
+        "verified_by": [
+          "verifyGdprCompliance"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "R-009",
+        "requirement_text": "The system shall require staff users to log in with two-factor authentication.",
+        "classification": "non-functional (security)",
+        "model_element": "staffTwoFactorLogin",
+        "satisfied_by": [
+          "ClinicAppointmentBookingSystem::staffAuthenticationService"
+        ],
+        "verified_by": [
+          "verifyTwoFactorStaffLogin"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "R-010",
+        "requirement_text": "The system should be highly available.",
+        "classification": "non-functional (availability)",
+        "model_element": "highAvailability",
+        "satisfied_by": [
+          "ClinicAppointmentBookingSystem::platformRuntime"
+        ],
+        "verified_by": [
+          "verifyHighAvailability"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      }
+    ],
+    "issues": [],
+    "satisfaction_coverage": 1.0,
+    "verification_coverage": 1.0,
+    "requirement_element_coverage": 1.0,
+    "n_requirements": 10,
+    "note": "Coverage measures the *existence* of well-formed, resolved links in the parsed model. It does not establish that a link is semantically correct, and a modeled verification case does not mean the real system has passed verification."
+  },
+  "llm_calls": [
+    {
+      "stage": "extract",
+      "provider": "claude-cli",
+      "model": "claude-haiku-5-5",
+      "input_tokens": 2,
+      "output_tokens": 4579,
+      "cache_read_tokens": 1557,
+      "cache_write_tokens": 590,
+      "cost_usd": 0.00242327,
+      "latency_s": 20.327,
+      "prompt_path": "results/runs/haiku-5.5-noguide/hospital_scheduling/rep1/agentic/llm/01_extract.prompt.md",
+      "response_path": "results/runs/haiku-5.5-noguide/hospital_scheduling/rep1/agentic/llm/01_extract.response.md",
+      "error": null
+    },
+    {
+      "stage": "classify",
+      "provider": "claude-cli",
+      "model": "claude-haiku-5-5",
+      "input_tokens": 2,
+      "output_tokens": 1210,
+      "cache_read_tokens": 813,
+      "cache_write_tokens": 589,
+      "cost_usd": 0.00073113,
+      "latency_s": 7.368,
+      "prompt_path": "results/runs/haiku-5.5-noguide/hospital_scheduling/rep1/agentic/llm/02_classify.prompt.md",
+      "response_path": "results/runs/haiku-5.5-noguide/hospital_scheduling/rep1/agentic/llm/02_classify.response.md",
+      "error": null
+    },
+    {
+      "stage": "architecture",
+      "provider": "claude-cli",
+      "model": "claude-haiku-5-5",
+      "input_tokens": 2,
+      "output_tokens": 12864,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 2564,
+      "cost_usd": 0.006945,
+      "latency_s": 49.481,
+      "prompt_path": "results/runs/haiku-5.5-noguide/hospital_scheduling/rep1/agentic/llm/03_architecture.prompt.md",
+      "response_path": "results/runs/haiku-5.5-noguide/hospital_scheduling/rep1/agentic/llm/03_architecture.response.md",
+      "error": null
+    },
+    {
+      "stage": "generate",
+      "provider": "claude-cli",
+      "model": "claude-haiku-5-5",
+      "input_tokens": 2,
+      "output_tokens": 16535,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 9462,
+      "cost_usd": 0.010160100000000002,
+      "latency_s": 62.557,
+      "prompt_path": "results/runs/haiku-5.5-noguide/hospital_scheduling/rep1/agentic/llm/04_generate.prompt.md",
+      "response_path": "results/runs/haiku-5.5-noguide/hospital_scheduling/rep1/agentic/llm/04_generate.response.md",
+      "error": null
+    },
+    {
+      "stage": "repair",
+      "provider": "claude-cli",
+      "model": "claude-haiku-5-5",
+      "input_tokens": 2,
+      "output_tokens": 6003,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 7095,
+      "cost_usd": 0.0044207,
+      "latency_s": 21.703,
+      "prompt_path": "results/runs/haiku-5.5-noguide/hospital_scheduling/rep1/agentic/llm/05_repair.prompt.md",
+      "response_path": "results/runs/haiku-5.5-noguide/hospital_scheduling/rep1/agentic/llm/05_repair.response.md",
+      "error": null
+    }
+  ],
+  "errors": [],
+  "elapsed_s": 166.489
+}

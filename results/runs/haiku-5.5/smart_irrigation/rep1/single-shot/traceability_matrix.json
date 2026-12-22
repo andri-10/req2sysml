@@ -1,0 +1,152 @@
+{
+  "analysis_basis": "parser_semantic_model",
+  "rows": [
+    {
+      "requirement_id": "R-001",
+      "requirement_text": "The system shall measure the soil moisture in each zone.",
+      "classification": "functional",
+      "model_element": "measureSoilMoisture",
+      "satisfied_by": [
+        "IrrigationZone::moistureSensor"
+      ],
+      "verified_by": [
+        "moistureAndValveTest"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "R-002",
+      "requirement_text": "The system shall open the valve of a zone when its soil moisture falls below the configured threshold.",
+      "classification": "functional",
+      "model_element": "openValveOnDryness",
+      "satisfied_by": [
+        "IrrigationSystem::control",
+        "IrrigationZone::valve"
+      ],
+      "verified_by": [
+        "moistureAndValveTest"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "R-003",
+      "requirement_text": "The system shall skip scheduled irrigation if the weather forecast predicts more than 5 mm of rain in the next 24 hours.",
+      "classification": "functional",
+      "model_element": "skipIrrigationOnRainForecast",
+      "satisfied_by": [
+        "IrrigationSystem::control",
+        "IrrigationSystem::weather"
+      ],
+      "verified_by": [
+        "irrigationScheduleTest"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "R-004",
+      "requirement_text": "The pump shall only run while at least one zone valve is open.",
+      "classification": "functional",
+      "model_element": "pumpOnlyWithOpenValve",
+      "satisfied_by": [
+        "IrrigationSystem::control",
+        "IrrigationSystem::pump"
+      ],
+      "verified_by": [
+        "irrigationScheduleTest"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "R-005",
+      "requirement_text": "The system shall record the water volume used per zone and per day.",
+      "classification": "functional",
+      "model_element": "recordWaterVolume",
+      "satisfied_by": [
+        "IrrigationSystem::logger"
+      ],
+      "verified_by": [
+        "consumptionRecordTest"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "R-006",
+      "requirement_text": "The farmer shall be able to view moisture levels and water consumption on a web dashboard.",
+      "classification": "functional",
+      "model_element": "dashboardViewing",
+      "satisfied_by": [
+        "IrrigationSystem::dashboard",
+        "IrrigationSystem::logger"
+      ],
+      "verified_by": [
+        "dashboardTest"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "R-007",
+      "requirement_text": "The system shall stop the pump and raise an alarm if the measured flow indicates a burst pipe.",
+      "classification": "functional",
+      "model_element": "burstPipeDetection",
+      "satisfied_by": [
+        "IrrigationSystem::control",
+        "IrrigationSystem::flowSensor",
+        "IrrigationSystem::pump"
+      ],
+      "verified_by": [
+        "burstAlarmTest"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "R-008",
+      "requirement_text": "Sensor nodes shall operate for at least two years on one battery set.",
+      "classification": "functional",
+      "model_element": "sensorBatteryLife",
+      "satisfied_by": [
+        "IrrigationZone::moistureSensor"
+      ],
+      "verified_by": [
+        "batteryEnduranceTest"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "R-009",
+      "requirement_text": "The dashboard should be simple enough for farmers with little computer experience.",
+      "classification": "functional",
+      "model_element": "dashboardUsability",
+      "satisfied_by": [
+        "IrrigationSystem::dashboard"
+      ],
+      "verified_by": [
+        "dashboardTest"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    }
+  ],
+  "issues": [],
+  "satisfaction_coverage": 1.0,
+  "verification_coverage": 1.0,
+  "requirement_element_coverage": 1.0,
+  "n_requirements": 9,
+  "note": "Coverage measures the *existence* of well-formed, resolved links in the parsed model. It does not establish that a link is semantically correct, and a modeled verification case does not mean the real system has passed verification."
+}

@@ -1,0 +1,4833 @@
+{
+  "run_id": "sonnet-5.5-noguide/hospital_scheduling/rep1/single-shot",
+  "started_at": "2026-12-22T17:51:45.457322+00:00",
+  "finished_at": "2026-12-22T18:52:22+0100",
+  "strategy": "single-shot",
+  "config": {
+    "llm": {
+      "provider": "claude-cli",
+      "model": "claude-sonnet-5-5",
+      "temperature": 0.0,
+      "max_tokens": 16000,
+      "timeout_s": 900.0,
+      "base_url": null,
+      "max_retries": 2,
+      "input_price_per_mtok": null,
+      "output_price_per_mtok": null
+    },
+    "pipeline": {
+      "strategy": "single-shot",
+      "max_repairs": 5,
+      "separate_classification": true,
+      "repeated_error_patience": 2,
+      "max_document_chars": 60000,
+      "syntax_guide": false
+    },
+    "validator": {
+      "kind": "pilot",
+      "pilot_version": "0.64.0",
+      "pilot_release": "2026-10",
+      "home": "~/.cache/req2sysml/pilot-0.64.0",
+      "java": "java",
+      "javac": "javac",
+      "timeout_s": 120.0,
+      "jvm_args": [
+        "-Xmx2g"
+      ]
+    },
+    "output_dir": "results/runs",
+    "log_level": "INFO",
+    "llm_resolved": {
+      "provider": "claude-cli",
+      "model": "claude-sonnet-5-5",
+      "temperature": 0.0,
+      "max_tokens": 16000
+    }
+  },
+  "stage": "done",
+  "stage_history": [
+    {
+      "stage": "ingest",
+      "started": 1797961905.4573877,
+      "elapsed_s": 0.0,
+      "blocks": 5
+    },
+    {
+      "stage": "generate_single_shot",
+      "started": 1797961905.4576254,
+      "elapsed_s": 37.001,
+      "lines": 215
+    },
+    {
+      "stage": "validate",
+      "started": 1797961942.4587538,
+      "elapsed_s": 0.395,
+      "valid": false,
+      "errors": 67
+    },
+    {
+      "stage": "trace",
+      "started": 1797961942.8536627,
+      "elapsed_s": 0.001,
+      "satisfaction": 0.0,
+      "verification": 0.0
+    },
+    {
+      "stage": "report",
+      "started": 1797961942.8551705,
+      "elapsed_s": 0.0
+    }
+  ],
+  "document": {
+    "path": "benchmarks/datasets/hospital_scheduling/requirements.md",
+    "name": "requirements.md",
+    "format": "markdown",
+    "text": "# Outpatient Appointment Scheduling System - Requirements\n\nThe scheduling system manages outpatient appointments for a regional hospital with 14 clinics. The hospital information system (HIS) holds patient records and is external.\n\n## 1. Description of the required behaviour\n\nPatients shall be able to book, reschedule and cancel appointments online. Some clinics currently book appointments by telephone only. The system shall only offer time slots in which the required clinician and examination room are both available. The system shall send an SMS reminder 48 hours before each appointment.\n\nClinic staff shall be able to block time slots for holidays and training. The hospital wants to reduce no-shows. Confirmed appointments shall be transferred to the hospital information system. When an appointment is cancelled, the system shall offer the freed slot to patients on the waiting list.\n\nThe booking pages should load quickly even at peak times. Patient data shall be processed in accordance with the GDPR. Staff users shall log in with two-factor authentication.\n\nThe system should be highly available.\n",
+    "blocks": [
+      {
+        "text": "The scheduling system manages outpatient appointments for a regional hospital with 14 clinics. The hospital information system (HIS) holds patient records and is external.",
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "Outpatient Appointment Scheduling System - Requirements",
+          "line_start": 3,
+          "line_end": 3
+        },
+        "candidate_id": null
+      },
+      {
+        "text": "Patients shall be able to book, reschedule and cancel appointments online. Some clinics currently book appointments by telephone only. The system shall only offer time slots in which the required clinician and examination room are both available. The system shall send an SMS reminder 48 hours before each appointment.",
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "1. Description of the required behaviour",
+          "line_start": 7,
+          "line_end": 7
+        },
+        "candidate_id": null
+      },
+      {
+        "text": "Clinic staff shall be able to block time slots for holidays and training. The hospital wants to reduce no-shows. Confirmed appointments shall be transferred to the hospital information system. When an appointment is cancelled, the system shall offer the freed slot to patients on the waiting list.",
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "1. Description of the required behaviour",
+          "line_start": 9,
+          "line_end": 9
+        },
+        "candidate_id": null
+      },
+      {
+        "text": "The booking pages should load quickly even at peak times. Patient data shall be processed in accordance with the GDPR. Staff users shall log in with two-factor authentication.",
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "1. Description of the required behaviour",
+          "line_start": 11,
+          "line_end": 11
+        },
+        "candidate_id": null
+      },
+      {
+        "text": "The system should be highly available.",
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "1. Description of the required behaviour",
+          "line_start": 13,
+          "line_end": 13
+        },
+        "candidate_id": null
+      }
+    ],
+    "page_count": null,
+    "sha256": "77365daa9f7cfd006c32fa5988436fa25a232bb2ead1d2868385001ece8b8f0a"
+  },
+  "requirements": {
+    "document": "requirements.md",
+    "requirements": [
+      {
+        "id": "R-001",
+        "id_from_source": false,
+        "original_text": "Patients shall be able to book, reschedule and cancel appointments online.",
+        "normalized_text": "Patients shall be able to book, reschedule and cancel appointments online.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": null,
+          "page": null,
+          "section": null,
+          "line_start": null,
+          "line_end": null
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [],
+        "confidence": null,
+        "inferred_notes": [
+          "recovered from the generated model (single-shot); type not classified"
+        ]
+      },
+      {
+        "id": "R-002",
+        "id_from_source": false,
+        "original_text": "The system shall only offer time slots in which the required clinician and examination room are both available.",
+        "normalized_text": "The system shall only offer time slots in which the required clinician and examination room are both available.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": null,
+          "page": null,
+          "section": null,
+          "line_start": null,
+          "line_end": null
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [],
+        "confidence": null,
+        "inferred_notes": [
+          "recovered from the generated model (single-shot); type not classified"
+        ]
+      },
+      {
+        "id": "R-003",
+        "id_from_source": false,
+        "original_text": "The system shall send an SMS reminder 48 hours before each appointment.",
+        "normalized_text": "The system shall send an SMS reminder 48 hours before each appointment.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": null,
+          "page": null,
+          "section": null,
+          "line_start": null,
+          "line_end": null
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [],
+        "confidence": null,
+        "inferred_notes": [
+          "recovered from the generated model (single-shot); type not classified"
+        ]
+      },
+      {
+        "id": "R-004",
+        "id_from_source": false,
+        "original_text": "Clinic staff shall be able to block time slots for holidays and training.",
+        "normalized_text": "Clinic staff shall be able to block time slots for holidays and training.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": null,
+          "page": null,
+          "section": null,
+          "line_start": null,
+          "line_end": null
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [],
+        "confidence": null,
+        "inferred_notes": [
+          "recovered from the generated model (single-shot); type not classified"
+        ]
+      },
+      {
+        "id": "R-005",
+        "id_from_source": false,
+        "original_text": "Confirmed appointments shall be transferred to the hospital information system.",
+        "normalized_text": "Confirmed appointments shall be transferred to the hospital information system.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": null,
+          "page": null,
+          "section": null,
+          "line_start": null,
+          "line_end": null
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [],
+        "confidence": null,
+        "inferred_notes": [
+          "recovered from the generated model (single-shot); type not classified"
+        ]
+      },
+      {
+        "id": "R-006",
+        "id_from_source": false,
+        "original_text": "When an appointment is cancelled, the system shall offer the freed slot to patients on the waiting list.",
+        "normalized_text": "When an appointment is cancelled, the system shall offer the freed slot to patients on the waiting list.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": null,
+          "page": null,
+          "section": null,
+          "line_start": null,
+          "line_end": null
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [],
+        "confidence": null,
+        "inferred_notes": [
+          "recovered from the generated model (single-shot); type not classified"
+        ]
+      },
+      {
+        "id": "R-007",
+        "id_from_source": false,
+        "original_text": "The booking pages should load quickly even at peak times.\nAssumption: 95th percentile load time of at most 2 s at peak load.",
+        "normalized_text": "The booking pages should load quickly even at peak times.\nAssumption: 95th percentile load time of at most 2 s at peak load.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": null,
+          "page": null,
+          "section": null,
+          "line_start": null,
+          "line_end": null
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [],
+        "confidence": null,
+        "inferred_notes": [
+          "recovered from the generated model (single-shot); type not classified"
+        ]
+      },
+      {
+        "id": "R-008",
+        "id_from_source": false,
+        "original_text": "Patient data shall be processed in accordance with the GDPR.",
+        "normalized_text": "Patient data shall be processed in accordance with the GDPR.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": null,
+          "page": null,
+          "section": null,
+          "line_start": null,
+          "line_end": null
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [],
+        "confidence": null,
+        "inferred_notes": [
+          "recovered from the generated model (single-shot); type not classified"
+        ]
+      },
+      {
+        "id": "R-009",
+        "id_from_source": false,
+        "original_text": "Staff users shall log in with two-factor authentication.",
+        "normalized_text": "Staff users shall log in with two-factor authentication.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": null,
+          "page": null,
+          "section": null,
+          "line_start": null,
+          "line_end": null
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [],
+        "confidence": null,
+        "inferred_notes": [
+          "recovered from the generated model (single-shot); type not classified"
+        ]
+      },
+      {
+        "id": "R-010",
+        "id_from_source": false,
+        "original_text": "The system should be highly available.\nAssumption: availability of at least 99.9 %.",
+        "normalized_text": "The system should be highly available.\nAssumption: availability of at least 99.9 %.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": null,
+          "page": null,
+          "section": null,
+          "line_start": null,
+          "line_end": null
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [],
+        "confidence": null,
+        "inferred_notes": [
+          "recovered from the generated model (single-shot); type not classified"
+        ]
+      }
+    ],
+    "notes": [
+      "requirements recovered from the parsed single-shot model"
+    ]
+  },
+  "architecture": null,
+  "current_model": "package OutpatientSchedulingModel {\n    import ScalarValues::*;\n\n    // Requirement IDs are not given in the source, so R-001..R-010 follow document order.\n    // Not modelled as requirements:\n    //  - \"Some clinics currently book by telephone only\": context statement.\n    //  - \"The hospital wants to reduce no-shows\": goal, addressed by the SMS reminder (R-003) and waiting-list reuse (R-006).\n\n    // ---------- Basic types ----------\n    item def AppointmentRecord;\n    item def SmsMessage;\n    item def SlotOffer;\n    item def BookingRequest;\n    item def StaffCredentials;\n\n    // ---------- Ports ----------\n    port def OnlineBookingPort {\n        out item offers : SlotOffer;\n        in item requests : BookingRequest;\n    }\n    port def StaffPort {\n        in item credentials : StaffCredentials;\n        in item blockRequests : BookingRequest;\n    }\n    port def HisPort {\n        out item confirmedAppointments : AppointmentRecord;\n    }\n    port def SmsPort {\n        out item reminders : SmsMessage;\n    }\n\n    // ---------- Domain parts ----------\n    part def Clinic;\n    part def Clinician;\n    part def ExaminationRoom;\n    part def Patient {\n        port booking : ~OnlineBookingPort;\n        port phone : ~SmsPort;\n    }\n    part def ClinicStaff {\n        port staffAccess : ~StaffPort;\n    }\n    part def SmsGateway {\n        port smsIn : ~SmsPort;\n    }\n    part def HospitalInformationSystem {\n        doc /* External system holding patient records. */\n        port hisIn : ~HisPort;\n    }\n\n    part def SchedulingSystem {\n        attribute supportsOnlineBooking : Boolean = true;\n        attribute supportsOnlineReschedule : Boolean = true;\n        attribute supportsOnlineCancel : Boolean = true;\n        attribute offersOnlyAvailableSlots : Boolean = true;\n        attribute reminderLeadTimeHours : Real = 48;\n        attribute supportsSlotBlocking : Boolean = true;\n        attribute transfersConfirmedToHis : Boolean = true;\n        attribute offersFreedSlotToWaitingList : Boolean = true;\n        attribute pageLoadTimeP95Seconds : Real = 2.0;   // assumed target for \"quickly\"\n        attribute gdprCompliant : Boolean = true;\n        attribute staffTwoFactorRequired : Boolean = true;\n        attribute availabilityPercent : Real = 99.9;     // assumed target for \"highly available\"\n\n        port booking : OnlineBookingPort;\n        port staffAccess : StaffPort;\n        port his : HisPort;\n        port sms : SmsPort;\n\n        constraint reminderTiming { reminderLeadTimeHours == 48 }\n        constraint slotOfferRule { offersOnlyAvailableSlots }\n    }\n\n    // ---------- Requirements ----------\n    package Requirements {\n\n        requirement <'R-001'> onlineBookingManagement {\n            doc /* Patients shall be able to book, reschedule and cancel appointments online. */\n            subject sys : SchedulingSystem;\n            require constraint { sys.supportsOnlineBooking and sys.supportsOnlineReschedule and sys.supportsOnlineCancel }\n        }\n        requirement <'R-002'> offerOnlyAvailableSlots {\n            doc /* The system shall only offer time slots in which the required clinician and examination room are both available. */\n            subject sys : SchedulingSystem;\n            require constraint { sys.offersOnlyAvailableSlots }\n        }\n        requirement <'R-003'> smsReminder {\n            doc /* The system shall send an SMS reminder 48 hours before each appointment. */\n            subject sys : SchedulingSystem;\n            require constraint { sys.reminderLeadTimeHours == 48 }\n        }\n        requirement <'R-004'> blockTimeSlots {\n            doc /* Clinic staff shall be able to block time slots for holidays and training. */\n            subject sys : SchedulingSystem;\n            require constraint { sys.supportsSlotBlocking }\n        }\n        requirement <'R-005'> transferToHis {\n            doc /* Confirmed appointments shall be transferred to the hospital information system. */\n            subject sys : SchedulingSystem;\n            require constraint { sys.transfersConfirmedToHis }\n        }\n        requirement <'R-006'> offerFreedSlot {\n            doc /* When an appointment is cancelled, the system shall offer the freed slot to patients on the waiting list. */\n            subject sys : SchedulingSystem;\n            require constraint { sys.offersFreedSlotToWaitingList }\n        }\n        requirement <'R-007'> fastBookingPages {\n            doc /* The booking pages should load quickly even at peak times.\n                   Assumption: 95th percentile load time of at most 2 s at peak load. */\n            subject sys : SchedulingSystem;\n            require constraint { sys.pageLoadTimeP95Seconds <= 2.0 }\n        }\n        requirement <'R-008'> gdprCompliance {\n            doc /* Patient data shall be processed in accordance with the GDPR. */\n            subject sys : SchedulingSystem;\n            require constraint { sys.gdprCompliant }\n        }\n        requirement <'R-009'> staffTwoFactor {\n            doc /* Staff users shall log in with two-factor authentication. */\n            subject sys : SchedulingSystem;\n            require constraint { sys.staffTwoFactorRequired }\n        }\n        requirement <'R-010'> highAvailability {\n            doc /* The system should be highly available.\n                   Assumption: availability of at least 99.9 %. */\n            subject sys : SchedulingSystem;\n            require constraint { sys.availabilityPercent >= 99.9 }\n        }\n    }\n\n    // ---------- System context ----------\n    part def HospitalContext {\n        part scheduler : SchedulingSystem;\n        part his : HospitalInformationSystem;\n        part smsGateway : SmsGateway;\n        part patient : Patient;\n        part staff : ClinicStaff;\n        part clinics : Clinic[14];\n        part clinicians : Clinician[1..*];\n        part rooms : ExaminationRoom[1..*];\n\n        connect scheduler.booking to patient.booking;\n        connect scheduler.staffAccess to staff.staffAccess;\n        connect scheduler.his to his.hisIn;\n        connect scheduler.sms to smsGateway.smsIn;\n\n        satisfy Requirements::onlineBookingManagement by scheduler;\n        satisfy Requirements::offerOnlyAvailableSlots by scheduler;\n        satisfy Requirements::smsReminder by scheduler;\n        satisfy Requirements::blockTimeSlots by scheduler;\n        satisfy Requirements::transferToHis by scheduler;\n        satisfy Requirements::offerFreedSlot by scheduler;\n        satisfy Requirements::fastBookingPages by scheduler;\n        satisfy Requirements::gdprCompliance by scheduler;\n        satisfy Requirements::staffTwoFactor by scheduler;\n        satisfy Requirements::highAvailability by scheduler;\n    }\n\n    part hospitalContext : HospitalContext;\n\n    // ---------- Verification cases ----------\n    package Verification {\n\n        verification def VerifyOnlineBookingManagement {\n            doc /* Test: book, reschedule and cancel an appointment through the online interface. */\n            subject sut : SchedulingSystem;\n            objective { verify Requirements::onlineBookingManagement; }\n        }\n        verification def VerifyOfferOnlyAvailableSlots {\n            doc /* Test: with clinician or room unavailable, the slot must not be offered. */\n            subject sut : SchedulingSystem;\n            objective { verify Requirements::offerOnlyAvailableSlots; }\n        }\n        verification def VerifySmsReminder {\n            doc /* Test: confirm an appointment and check that an SMS is sent 48 h before it. */\n            subject sut : SchedulingSystem;\n            objective { verify Requirements::smsReminder; }\n        }\n        verification def VerifyBlockTimeSlots {\n            doc /* Test: staff block a slot for a holiday or training and the slot is no longer offered. */\n            subject sut : SchedulingSystem;\n            objective { verify Requirements::blockTimeSlots; }\n        }\n        verification def VerifyTransferToHis {\n            doc /* Test: a confirmed appointment appears in the HIS interface. */\n            subject sut : SchedulingSystem;\n            objective { verify Requirements::transferToHis; }\n        }\n        verification def VerifyOfferFreedSlot {\n            doc /* Test: cancel an appointment and check that waiting-list patients receive the offer. */\n            subject sut : SchedulingSystem;\n            objective { verify Requirements::offerFreedSlot; }\n        }\n        verification def VerifyFastBookingPages {\n            doc /* Load test: p95 page load time at most 2 s under peak load. */\n            subject sut : SchedulingSystem;\n            objective { verify Requirements::fastBookingPages; }\n        }\n        verification def VerifyGdprCompliance {\n            doc /* Review and audit: data protection impact assessment, consent, retention and access controls. */\n            subject sut : SchedulingSystem;\n            objective { verify Requirements::gdprCompliance; }\n        }\n        verification def VerifyStaffTwoFactor {\n            doc /* Test: staff login without a second factor is rejected. */\n            subject sut : SchedulingSystem;\n            objective { verify Requirements::staffTwoFactor; }\n        }\n        verification def VerifyHighAvailability {\n            doc /* Analysis and failover test: demonstrate at least 99.9 % availability. */\n            subject sut : SchedulingSystem;\n            objective { verify Requirements::highAvailability; }\n        }\n    }\n}\n",
+  "model_versions": [
+    "results/runs/sonnet-5.5-noguide/hospital_scheduling/rep1/single-shot/models/model_v0.sysml"
+  ],
+  "validation": {
+    "validator": "sysml-v2-pilot-implementation",
+    "validator_version": "0.64.0",
+    "valid": false,
+    "syntax_ok": false,
+    "diagnostics": [
+      {
+        "severity": "error",
+        "category": "syntax",
+        "message": "mismatched input 'import' expecting '}'",
+        "line": 2,
+        "column": 5,
+        "end_line": 2,
+        "end_column": 11,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Syntax"
+      },
+      {
+        "severity": "error",
+        "category": "syntax",
+        "message": "no viable alternative at input '::'",
+        "line": 2,
+        "column": 24,
+        "end_line": 2,
+        "end_column": 26,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Syntax"
+      },
+      {
+        "severity": "error",
+        "category": "syntax",
+        "message": "extraneous input '}' expecting EOF",
+        "line": 215,
+        "column": 1,
+        "end_line": 215,
+        "end_column": 2,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Syntax"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Type 'Boolean'.",
+        "line": 52,
+        "column": 43,
+        "end_line": 52,
+        "end_column": 50,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Type 'Boolean'.",
+        "line": 53,
+        "column": 46,
+        "end_line": 53,
+        "end_column": 53,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Type 'Boolean'.",
+        "line": 54,
+        "column": 42,
+        "end_line": 54,
+        "end_column": 49,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Type 'Boolean'.",
+        "line": 55,
+        "column": 46,
+        "end_line": 55,
+        "end_column": 53,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Type 'Real'.",
+        "line": 56,
+        "column": 43,
+        "end_line": 56,
+        "end_column": 47,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Type 'Boolean'.",
+        "line": 57,
+        "column": 42,
+        "end_line": 57,
+        "end_column": 49,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Type 'Boolean'.",
+        "line": 58,
+        "column": 45,
+        "end_line": 58,
+        "end_column": 52,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Type 'Boolean'.",
+        "line": 59,
+        "column": 50,
+        "end_line": 59,
+        "end_column": 57,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Type 'Real'.",
+        "line": 60,
+        "column": 44,
+        "end_line": 60,
+        "end_column": 48,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Type 'Boolean'.",
+        "line": 61,
+        "column": 35,
+        "end_line": 61,
+        "end_column": 42,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Type 'Boolean'.",
+        "line": 62,
+        "column": 44,
+        "end_line": 62,
+        "end_column": 51,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Type 'Real'.",
+        "line": 63,
+        "column": 41,
+        "end_line": 63,
+        "end_column": 45,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Feature 'Requirements::onlineBookingManagement'.",
+        "line": 147,
+        "column": 17,
+        "end_line": 147,
+        "end_column": 54,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Feature 'Requirements::offerOnlyAvailableSlots'.",
+        "line": 148,
+        "column": 17,
+        "end_line": 148,
+        "end_column": 54,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Feature 'Requirements::smsReminder'.",
+        "line": 149,
+        "column": 17,
+        "end_line": 149,
+        "end_column": 42,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Feature 'Requirements::blockTimeSlots'.",
+        "line": 150,
+        "column": 17,
+        "end_line": 150,
+        "end_column": 45,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Feature 'Requirements::transferToHis'.",
+        "line": 151,
+        "column": 17,
+        "end_line": 151,
+        "end_column": 44,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Feature 'Requirements::offerFreedSlot'.",
+        "line": 152,
+        "column": 17,
+        "end_line": 152,
+        "end_column": 45,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Feature 'Requirements::fastBookingPages'.",
+        "line": 153,
+        "column": 17,
+        "end_line": 153,
+        "end_column": 47,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Feature 'Requirements::gdprCompliance'.",
+        "line": 154,
+        "column": 17,
+        "end_line": 154,
+        "end_column": 45,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Feature 'Requirements::staffTwoFactor'.",
+        "line": 155,
+        "column": 17,
+        "end_line": 155,
+        "end_column": 45,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Feature 'Requirements::highAvailability'.",
+        "line": 156,
+        "column": 17,
+        "end_line": 156,
+        "end_column": 47,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Feature 'Requirements::onlineBookingManagement'.",
+        "line": 167,
+        "column": 32,
+        "end_line": 167,
+        "end_column": 69,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Feature 'Requirements::offerOnlyAvailableSlots'.",
+        "line": 172,
+        "column": 32,
+        "end_line": 172,
+        "end_column": 69,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Feature 'Requirements::smsReminder'.",
+        "line": 177,
+        "column": 32,
+        "end_line": 177,
+        "end_column": 57,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Feature 'Requirements::blockTimeSlots'.",
+        "line": 182,
+        "column": 32,
+        "end_line": 182,
+        "end_column": 60,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Feature 'Requirements::transferToHis'.",
+        "line": 187,
+        "column": 32,
+        "end_line": 187,
+        "end_column": 59,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Feature 'Requirements::offerFreedSlot'.",
+        "line": 192,
+        "column": 32,
+        "end_line": 192,
+        "end_column": 60,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Feature 'Requirements::fastBookingPages'.",
+        "line": 197,
+        "column": 32,
+        "end_line": 197,
+        "end_column": 62,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Feature 'Requirements::gdprCompliance'.",
+        "line": 202,
+        "column": 32,
+        "end_line": 202,
+        "end_column": 60,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Feature 'Requirements::staffTwoFactor'.",
+        "line": 207,
+        "column": 32,
+        "end_line": 207,
+        "end_column": 60,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Feature 'Requirements::highAvailability'.",
+        "line": 212,
+        "column": 32,
+        "end_line": 212,
+        "end_column": 62,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "An attribute must be typed by attribute definitions.",
+        "line": 52,
+        "column": 9,
+        "end_line": 52,
+        "end_column": 58,
+        "code": "validateAttributeUsageType_"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "An attribute must be typed by attribute definitions.",
+        "line": 53,
+        "column": 9,
+        "end_line": 53,
+        "end_column": 61,
+        "code": "validateAttributeUsageType_"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "An attribute must be typed by attribute definitions.",
+        "line": 54,
+        "column": 9,
+        "end_line": 54,
+        "end_column": 57,
+        "code": "validateAttributeUsageType_"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "An attribute must be typed by attribute definitions.",
+        "line": 55,
+        "column": 9,
+        "end_line": 55,
+        "end_column": 61,
+        "code": "validateAttributeUsageType_"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "An attribute must be typed by attribute definitions.",
+        "line": 56,
+        "column": 9,
+        "end_line": 56,
+        "end_column": 53,
+        "code": "validateAttributeUsageType_"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "An attribute must be typed by attribute definitions.",
+        "line": 57,
+        "column": 9,
+        "end_line": 57,
+        "end_column": 57,
+        "code": "validateAttributeUsageType_"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "An attribute must be typed by attribute definitions.",
+        "line": 58,
+        "column": 9,
+        "end_line": 58,
+        "end_column": 60,
+        "code": "validateAttributeUsageType_"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "An attribute must be typed by attribute definitions.",
+        "line": 59,
+        "column": 9,
+        "end_line": 59,
+        "end_column": 65,
+        "code": "validateAttributeUsageType_"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "An attribute must be typed by attribute definitions.",
+        "line": 60,
+        "column": 9,
+        "end_line": 60,
+        "end_column": 55,
+        "code": "validateAttributeUsageType_"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "An attribute must be typed by attribute definitions.",
+        "line": 61,
+        "column": 9,
+        "end_line": 61,
+        "end_column": 50,
+        "code": "validateAttributeUsageType_"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "An attribute must be typed by attribute definitions.",
+        "line": 62,
+        "column": 9,
+        "end_line": 62,
+        "end_column": 59,
+        "code": "validateAttributeUsageType_"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "An attribute must be typed by attribute definitions.",
+        "line": 63,
+        "column": 9,
+        "end_line": 63,
+        "end_column": 53,
+        "code": "validateAttributeUsageType_"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "Must reference a constraint.",
+        "line": 147,
+        "column": 17,
+        "end_line": 147,
+        "end_column": 54,
+        "code": "validateAssertConstraintUsageReference"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "Must reference a requirement.",
+        "line": 147,
+        "column": 17,
+        "end_line": 147,
+        "end_column": 54,
+        "code": "validateSatisfyRequirementUsageReference"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "Must reference a constraint.",
+        "line": 148,
+        "column": 17,
+        "end_line": 148,
+        "end_column": 54,
+        "code": "validateAssertConstraintUsageReference"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "Must reference a requirement.",
+        "line": 148,
+        "column": 17,
+        "end_line": 148,
+        "end_column": 54,
+        "code": "validateSatisfyRequirementUsageReference"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "Must reference a constraint.",
+        "line": 149,
+        "column": 17,
+        "end_line": 149,
+        "end_column": 42,
+        "code": "validateAssertConstraintUsageReference"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "Must reference a requirement.",
+        "line": 149,
+        "column": 17,
+        "end_line": 149,
+        "end_column": 42,
+        "code": "validateSatisfyRequirementUsageReference"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "Must reference a constraint.",
+        "line": 150,
+        "column": 17,
+        "end_line": 150,
+        "end_column": 45,
+        "code": "validateAssertConstraintUsageReference"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "Must reference a requirement.",
+        "line": 150,
+        "column": 17,
+        "end_line": 150,
+        "end_column": 45,
+        "code": "validateSatisfyRequirementUsageReference"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "Must reference a constraint.",
+        "line": 151,
+        "column": 17,
+        "end_line": 151,
+        "end_column": 44,
+        "code": "validateAssertConstraintUsageReference"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "Must reference a requirement.",
+        "line": 151,
+        "column": 17,
+        "end_line": 151,
+        "end_column": 44,
+        "code": "validateSatisfyRequirementUsageReference"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "Must reference a constraint.",
+        "line": 152,
+        "column": 17,
+        "end_line": 152,
+        "end_column": 45,
+        "code": "validateAssertConstraintUsageReference"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "Must reference a requirement.",
+        "line": 152,
+        "column": 17,
+        "end_line": 152,
+        "end_column": 45,
+        "code": "validateSatisfyRequirementUsageReference"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "Must reference a constraint.",
+        "line": 153,
+        "column": 17,
+        "end_line": 153,
+        "end_column": 47,
+        "code": "validateAssertConstraintUsageReference"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "Must reference a requirement.",
+        "line": 153,
+        "column": 17,
+        "end_line": 153,
+        "end_column": 47,
+        "code": "validateSatisfyRequirementUsageReference"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "Must reference a constraint.",
+        "line": 154,
+        "column": 17,
+        "end_line": 154,
+        "end_column": 45,
+        "code": "validateAssertConstraintUsageReference"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "Must reference a requirement.",
+        "line": 154,
+        "column": 17,
+        "end_line": 154,
+        "end_column": 45,
+        "code": "validateSatisfyRequirementUsageReference"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "Must reference a constraint.",
+        "line": 155,
+        "column": 17,
+        "end_line": 155,
+        "end_column": 45,
+        "code": "validateAssertConstraintUsageReference"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "Must reference a requirement.",
+        "line": 155,
+        "column": 17,
+        "end_line": 155,
+        "end_column": 45,
+        "code": "validateSatisfyRequirementUsageReference"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "Must reference a constraint.",
+        "line": 156,
+        "column": 17,
+        "end_line": 156,
+        "end_column": 47,
+        "code": "validateAssertConstraintUsageReference"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "Must reference a requirement.",
+        "line": 156,
+        "column": 17,
+        "end_line": 156,
+        "end_column": 47,
+        "code": "validateSatisfyRequirementUsageReference"
+      }
+    ],
+    "model": {
+      "elements": [
+        {
+          "kind": "Package",
+          "name": "OutpatientSchedulingModel",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel",
+          "owner": null,
+          "types": [],
+          "line": 1
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "AppointmentRecord",
+          "short_name": null,
+          "qualified_name": "AppointmentRecord",
+          "owner": null,
+          "types": [],
+          "line": 10
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "SmsMessage",
+          "short_name": null,
+          "qualified_name": "SmsMessage",
+          "owner": null,
+          "types": [],
+          "line": 11
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "SlotOffer",
+          "short_name": null,
+          "qualified_name": "SlotOffer",
+          "owner": null,
+          "types": [],
+          "line": 12
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "BookingRequest",
+          "short_name": null,
+          "qualified_name": "BookingRequest",
+          "owner": null,
+          "types": [],
+          "line": 13
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "StaffCredentials",
+          "short_name": null,
+          "qualified_name": "StaffCredentials",
+          "owner": null,
+          "types": [],
+          "line": 14
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "OnlineBookingPort",
+          "short_name": null,
+          "qualified_name": "OnlineBookingPort",
+          "owner": null,
+          "types": [],
+          "line": 17
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "offers",
+          "short_name": null,
+          "qualified_name": "OnlineBookingPort::offers",
+          "owner": "OnlineBookingPort",
+          "types": [
+            "SlotOffer"
+          ],
+          "line": 18
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "requests",
+          "short_name": null,
+          "qualified_name": "OnlineBookingPort::requests",
+          "owner": "OnlineBookingPort",
+          "types": [
+            "BookingRequest"
+          ],
+          "line": 19
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "StaffPort",
+          "short_name": null,
+          "qualified_name": "StaffPort",
+          "owner": null,
+          "types": [],
+          "line": 21
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "credentials",
+          "short_name": null,
+          "qualified_name": "StaffPort::credentials",
+          "owner": "StaffPort",
+          "types": [
+            "StaffCredentials"
+          ],
+          "line": 22
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "blockRequests",
+          "short_name": null,
+          "qualified_name": "StaffPort::blockRequests",
+          "owner": "StaffPort",
+          "types": [
+            "BookingRequest"
+          ],
+          "line": 23
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "HisPort",
+          "short_name": null,
+          "qualified_name": "HisPort",
+          "owner": null,
+          "types": [],
+          "line": 25
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "confirmedAppointments",
+          "short_name": null,
+          "qualified_name": "HisPort::confirmedAppointments",
+          "owner": "HisPort",
+          "types": [
+            "AppointmentRecord"
+          ],
+          "line": 26
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "SmsPort",
+          "short_name": null,
+          "qualified_name": "SmsPort",
+          "owner": null,
+          "types": [],
+          "line": 28
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "reminders",
+          "short_name": null,
+          "qualified_name": "SmsPort::reminders",
+          "owner": "SmsPort",
+          "types": [
+            "SmsMessage"
+          ],
+          "line": 29
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "Clinic",
+          "short_name": null,
+          "qualified_name": "Clinic",
+          "owner": null,
+          "types": [],
+          "line": 33
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "Clinician",
+          "short_name": null,
+          "qualified_name": "Clinician",
+          "owner": null,
+          "types": [],
+          "line": 34
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "ExaminationRoom",
+          "short_name": null,
+          "qualified_name": "ExaminationRoom",
+          "owner": null,
+          "types": [],
+          "line": 35
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "Patient",
+          "short_name": null,
+          "qualified_name": "Patient",
+          "owner": null,
+          "types": [],
+          "line": 36
+        },
+        {
+          "kind": "PortUsage",
+          "name": "booking",
+          "short_name": null,
+          "qualified_name": "Patient::booking",
+          "owner": "Patient",
+          "types": [
+            "OnlineBookingPort::'~OnlineBookingPort'"
+          ],
+          "line": 37
+        },
+        {
+          "kind": "PortUsage",
+          "name": "phone",
+          "short_name": null,
+          "qualified_name": "Patient::phone",
+          "owner": "Patient",
+          "types": [
+            "SmsPort::'~SmsPort'"
+          ],
+          "line": 38
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "ClinicStaff",
+          "short_name": null,
+          "qualified_name": "ClinicStaff",
+          "owner": null,
+          "types": [],
+          "line": 40
+        },
+        {
+          "kind": "PortUsage",
+          "name": "staffAccess",
+          "short_name": null,
+          "qualified_name": "ClinicStaff::staffAccess",
+          "owner": "ClinicStaff",
+          "types": [
+            "StaffPort::'~StaffPort'"
+          ],
+          "line": 41
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "SmsGateway",
+          "short_name": null,
+          "qualified_name": "SmsGateway",
+          "owner": null,
+          "types": [],
+          "line": 43
+        },
+        {
+          "kind": "PortUsage",
+          "name": "smsIn",
+          "short_name": null,
+          "qualified_name": "SmsGateway::smsIn",
+          "owner": "SmsGateway",
+          "types": [
+            "SmsPort::'~SmsPort'"
+          ],
+          "line": 44
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "HospitalInformationSystem",
+          "short_name": null,
+          "qualified_name": "HospitalInformationSystem",
+          "owner": null,
+          "types": [],
+          "line": 46
+        },
+        {
+          "kind": "PortUsage",
+          "name": "hisIn",
+          "short_name": null,
+          "qualified_name": "HospitalInformationSystem::hisIn",
+          "owner": "HospitalInformationSystem",
+          "types": [
+            "HisPort::'~HisPort'"
+          ],
+          "line": 48
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "SchedulingSystem",
+          "short_name": null,
+          "qualified_name": "SchedulingSystem",
+          "owner": null,
+          "types": [],
+          "line": 51
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "supportsOnlineBooking",
+          "short_name": null,
+          "qualified_name": "SchedulingSystem::supportsOnlineBooking",
+          "owner": "SchedulingSystem",
+          "types": [],
+          "line": 52
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "supportsOnlineReschedule",
+          "short_name": null,
+          "qualified_name": "SchedulingSystem::supportsOnlineReschedule",
+          "owner": "SchedulingSystem",
+          "types": [],
+          "line": 53
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "supportsOnlineCancel",
+          "short_name": null,
+          "qualified_name": "SchedulingSystem::supportsOnlineCancel",
+          "owner": "SchedulingSystem",
+          "types": [],
+          "line": 54
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "offersOnlyAvailableSlots",
+          "short_name": null,
+          "qualified_name": "SchedulingSystem::offersOnlyAvailableSlots",
+          "owner": "SchedulingSystem",
+          "types": [],
+          "line": 55
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "reminderLeadTimeHours",
+          "short_name": null,
+          "qualified_name": "SchedulingSystem::reminderLeadTimeHours",
+          "owner": "SchedulingSystem",
+          "types": [],
+          "line": 56
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "supportsSlotBlocking",
+          "short_name": null,
+          "qualified_name": "SchedulingSystem::supportsSlotBlocking",
+          "owner": "SchedulingSystem",
+          "types": [],
+          "line": 57
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "transfersConfirmedToHis",
+          "short_name": null,
+          "qualified_name": "SchedulingSystem::transfersConfirmedToHis",
+          "owner": "SchedulingSystem",
+          "types": [],
+          "line": 58
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "offersFreedSlotToWaitingList",
+          "short_name": null,
+          "qualified_name": "SchedulingSystem::offersFreedSlotToWaitingList",
+          "owner": "SchedulingSystem",
+          "types": [],
+          "line": 59
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "pageLoadTimeP95Seconds",
+          "short_name": null,
+          "qualified_name": "SchedulingSystem::pageLoadTimeP95Seconds",
+          "owner": "SchedulingSystem",
+          "types": [],
+          "line": 60
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "gdprCompliant",
+          "short_name": null,
+          "qualified_name": "SchedulingSystem::gdprCompliant",
+          "owner": "SchedulingSystem",
+          "types": [],
+          "line": 61
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "staffTwoFactorRequired",
+          "short_name": null,
+          "qualified_name": "SchedulingSystem::staffTwoFactorRequired",
+          "owner": "SchedulingSystem",
+          "types": [],
+          "line": 62
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "availabilityPercent",
+          "short_name": null,
+          "qualified_name": "SchedulingSystem::availabilityPercent",
+          "owner": "SchedulingSystem",
+          "types": [],
+          "line": 63
+        },
+        {
+          "kind": "PortUsage",
+          "name": "booking",
+          "short_name": null,
+          "qualified_name": "SchedulingSystem::booking",
+          "owner": "SchedulingSystem",
+          "types": [
+            "OnlineBookingPort"
+          ],
+          "line": 65
+        },
+        {
+          "kind": "PortUsage",
+          "name": "staffAccess",
+          "short_name": null,
+          "qualified_name": "SchedulingSystem::staffAccess",
+          "owner": "SchedulingSystem",
+          "types": [
+            "StaffPort"
+          ],
+          "line": 66
+        },
+        {
+          "kind": "PortUsage",
+          "name": "his",
+          "short_name": null,
+          "qualified_name": "SchedulingSystem::his",
+          "owner": "SchedulingSystem",
+          "types": [
+            "HisPort"
+          ],
+          "line": 67
+        },
+        {
+          "kind": "PortUsage",
+          "name": "sms",
+          "short_name": null,
+          "qualified_name": "SchedulingSystem::sms",
+          "owner": "SchedulingSystem",
+          "types": [
+            "SmsPort"
+          ],
+          "line": 68
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": "reminderTiming",
+          "short_name": null,
+          "qualified_name": "SchedulingSystem::reminderTiming",
+          "owner": "SchedulingSystem",
+          "types": [],
+          "line": 70
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": "slotOfferRule",
+          "short_name": null,
+          "qualified_name": "SchedulingSystem::slotOfferRule",
+          "owner": "SchedulingSystem",
+          "types": [],
+          "line": 71
+        },
+        {
+          "kind": "Package",
+          "name": "Requirements",
+          "short_name": null,
+          "qualified_name": "Requirements",
+          "owner": null,
+          "types": [],
+          "line": 75
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "onlineBookingManagement",
+          "short_name": "R-001",
+          "qualified_name": "Requirements::onlineBookingManagement",
+          "owner": "Requirements",
+          "types": [],
+          "line": 77
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "Requirements::onlineBookingManagement",
+          "types": [],
+          "line": 80
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "offerOnlyAvailableSlots",
+          "short_name": "R-002",
+          "qualified_name": "Requirements::offerOnlyAvailableSlots",
+          "owner": "Requirements",
+          "types": [],
+          "line": 82
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "Requirements::offerOnlyAvailableSlots",
+          "types": [],
+          "line": 85
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "smsReminder",
+          "short_name": "R-003",
+          "qualified_name": "Requirements::smsReminder",
+          "owner": "Requirements",
+          "types": [],
+          "line": 87
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "Requirements::smsReminder",
+          "types": [],
+          "line": 90
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "blockTimeSlots",
+          "short_name": "R-004",
+          "qualified_name": "Requirements::blockTimeSlots",
+          "owner": "Requirements",
+          "types": [],
+          "line": 92
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "Requirements::blockTimeSlots",
+          "types": [],
+          "line": 95
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "transferToHis",
+          "short_name": "R-005",
+          "qualified_name": "Requirements::transferToHis",
+          "owner": "Requirements",
+          "types": [],
+          "line": 97
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "Requirements::transferToHis",
+          "types": [],
+          "line": 100
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "offerFreedSlot",
+          "short_name": "R-006",
+          "qualified_name": "Requirements::offerFreedSlot",
+          "owner": "Requirements",
+          "types": [],
+          "line": 102
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "Requirements::offerFreedSlot",
+          "types": [],
+          "line": 105
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "fastBookingPages",
+          "short_name": "R-007",
+          "qualified_name": "Requirements::fastBookingPages",
+          "owner": "Requirements",
+          "types": [],
+          "line": 107
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "Requirements::fastBookingPages",
+          "types": [],
+          "line": 111
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "gdprCompliance",
+          "short_name": "R-008",
+          "qualified_name": "Requirements::gdprCompliance",
+          "owner": "Requirements",
+          "types": [],
+          "line": 113
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "Requirements::gdprCompliance",
+          "types": [],
+          "line": 116
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "staffTwoFactor",
+          "short_name": "R-009",
+          "qualified_name": "Requirements::staffTwoFactor",
+          "owner": "Requirements",
+          "types": [],
+          "line": 118
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "Requirements::staffTwoFactor",
+          "types": [],
+          "line": 121
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "highAvailability",
+          "short_name": "R-010",
+          "qualified_name": "Requirements::highAvailability",
+          "owner": "Requirements",
+          "types": [],
+          "line": 123
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "Requirements::highAvailability",
+          "types": [],
+          "line": 127
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "HospitalContext",
+          "short_name": null,
+          "qualified_name": "HospitalContext",
+          "owner": null,
+          "types": [],
+          "line": 132
+        },
+        {
+          "kind": "PartUsage",
+          "name": "scheduler",
+          "short_name": null,
+          "qualified_name": "HospitalContext::scheduler",
+          "owner": "HospitalContext",
+          "types": [
+            "SchedulingSystem"
+          ],
+          "line": 133
+        },
+        {
+          "kind": "PartUsage",
+          "name": "his",
+          "short_name": null,
+          "qualified_name": "HospitalContext::his",
+          "owner": "HospitalContext",
+          "types": [
+            "HospitalInformationSystem"
+          ],
+          "line": 134
+        },
+        {
+          "kind": "PartUsage",
+          "name": "smsGateway",
+          "short_name": null,
+          "qualified_name": "HospitalContext::smsGateway",
+          "owner": "HospitalContext",
+          "types": [
+            "SmsGateway"
+          ],
+          "line": 135
+        },
+        {
+          "kind": "PartUsage",
+          "name": "patient",
+          "short_name": null,
+          "qualified_name": "HospitalContext::patient",
+          "owner": "HospitalContext",
+          "types": [
+            "Patient"
+          ],
+          "line": 136
+        },
+        {
+          "kind": "PartUsage",
+          "name": "staff",
+          "short_name": null,
+          "qualified_name": "HospitalContext::staff",
+          "owner": "HospitalContext",
+          "types": [
+            "ClinicStaff"
+          ],
+          "line": 137
+        },
+        {
+          "kind": "PartUsage",
+          "name": "clinics",
+          "short_name": null,
+          "qualified_name": "HospitalContext::clinics",
+          "owner": "HospitalContext",
+          "types": [
+            "Clinic"
+          ],
+          "line": 138
+        },
+        {
+          "kind": "PartUsage",
+          "name": "clinicians",
+          "short_name": null,
+          "qualified_name": "HospitalContext::clinicians",
+          "owner": "HospitalContext",
+          "types": [
+            "Clinician"
+          ],
+          "line": 139
+        },
+        {
+          "kind": "PartUsage",
+          "name": "rooms",
+          "short_name": null,
+          "qualified_name": "HospitalContext::rooms",
+          "owner": "HospitalContext",
+          "types": [
+            "ExaminationRoom"
+          ],
+          "line": 140
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "HospitalContext",
+          "types": [],
+          "line": 142
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "HospitalContext",
+          "types": [],
+          "line": 143
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "HospitalContext",
+          "types": [],
+          "line": 144
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "HospitalContext",
+          "types": [],
+          "line": 145
+        },
+        {
+          "kind": "PartUsage",
+          "name": "hospitalContext",
+          "short_name": null,
+          "qualified_name": "hospitalContext",
+          "owner": null,
+          "types": [
+            "HospitalContext"
+          ],
+          "line": 159
+        },
+        {
+          "kind": "Package",
+          "name": "Verification",
+          "short_name": null,
+          "qualified_name": "Verification",
+          "owner": null,
+          "types": [],
+          "line": 162
+        },
+        {
+          "kind": "VerificationCaseDefinition",
+          "name": "VerifyOnlineBookingManagement",
+          "short_name": null,
+          "qualified_name": "Verification::VerifyOnlineBookingManagement",
+          "owner": "Verification",
+          "types": [],
+          "line": 164
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "Verification::VerifyOnlineBookingManagement::obj",
+          "owner": "Verification::VerifyOnlineBookingManagement",
+          "types": [],
+          "line": 167
+        },
+        {
+          "kind": "VerificationCaseDefinition",
+          "name": "VerifyOfferOnlyAvailableSlots",
+          "short_name": null,
+          "qualified_name": "Verification::VerifyOfferOnlyAvailableSlots",
+          "owner": "Verification",
+          "types": [],
+          "line": 169
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "Verification::VerifyOfferOnlyAvailableSlots::obj",
+          "owner": "Verification::VerifyOfferOnlyAvailableSlots",
+          "types": [],
+          "line": 172
+        },
+        {
+          "kind": "VerificationCaseDefinition",
+          "name": "VerifySmsReminder",
+          "short_name": null,
+          "qualified_name": "Verification::VerifySmsReminder",
+          "owner": "Verification",
+          "types": [],
+          "line": 174
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "Verification::VerifySmsReminder::obj",
+          "owner": "Verification::VerifySmsReminder",
+          "types": [],
+          "line": 177
+        },
+        {
+          "kind": "VerificationCaseDefinition",
+          "name": "VerifyBlockTimeSlots",
+          "short_name": null,
+          "qualified_name": "Verification::VerifyBlockTimeSlots",
+          "owner": "Verification",
+          "types": [],
+          "line": 179
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "Verification::VerifyBlockTimeSlots::obj",
+          "owner": "Verification::VerifyBlockTimeSlots",
+          "types": [],
+          "line": 182
+        },
+        {
+          "kind": "VerificationCaseDefinition",
+          "name": "VerifyTransferToHis",
+          "short_name": null,
+          "qualified_name": "Verification::VerifyTransferToHis",
+          "owner": "Verification",
+          "types": [],
+          "line": 184
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "Verification::VerifyTransferToHis::obj",
+          "owner": "Verification::VerifyTransferToHis",
+          "types": [],
+          "line": 187
+        },
+        {
+          "kind": "VerificationCaseDefinition",
+          "name": "VerifyOfferFreedSlot",
+          "short_name": null,
+          "qualified_name": "Verification::VerifyOfferFreedSlot",
+          "owner": "Verification",
+          "types": [],
+          "line": 189
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "Verification::VerifyOfferFreedSlot::obj",
+          "owner": "Verification::VerifyOfferFreedSlot",
+          "types": [],
+          "line": 192
+        },
+        {
+          "kind": "VerificationCaseDefinition",
+          "name": "VerifyFastBookingPages",
+          "short_name": null,
+          "qualified_name": "Verification::VerifyFastBookingPages",
+          "owner": "Verification",
+          "types": [],
+          "line": 194
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "Verification::VerifyFastBookingPages::obj",
+          "owner": "Verification::VerifyFastBookingPages",
+          "types": [],
+          "line": 197
+        },
+        {
+          "kind": "VerificationCaseDefinition",
+          "name": "VerifyGdprCompliance",
+          "short_name": null,
+          "qualified_name": "Verification::VerifyGdprCompliance",
+          "owner": "Verification",
+          "types": [],
+          "line": 199
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "Verification::VerifyGdprCompliance::obj",
+          "owner": "Verification::VerifyGdprCompliance",
+          "types": [],
+          "line": 202
+        },
+        {
+          "kind": "VerificationCaseDefinition",
+          "name": "VerifyStaffTwoFactor",
+          "short_name": null,
+          "qualified_name": "Verification::VerifyStaffTwoFactor",
+          "owner": "Verification",
+          "types": [],
+          "line": 204
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "Verification::VerifyStaffTwoFactor::obj",
+          "owner": "Verification::VerifyStaffTwoFactor",
+          "types": [],
+          "line": 207
+        },
+        {
+          "kind": "VerificationCaseDefinition",
+          "name": "VerifyHighAvailability",
+          "short_name": null,
+          "qualified_name": "Verification::VerifyHighAvailability",
+          "owner": "Verification",
+          "types": [],
+          "line": 209
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "Verification::VerifyHighAvailability::obj",
+          "owner": "Verification::VerifyHighAvailability",
+          "types": [],
+          "line": 212
+        }
+      ],
+      "requirements": [
+        {
+          "role": "usage",
+          "name": "onlineBookingManagement",
+          "short_name": "R-001",
+          "qualified_name": "Requirements::onlineBookingManagement",
+          "req_id": "R-001",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "Patients shall be able to book, reschedule and cancel appointments online. "
+          ],
+          "line": 77
+        },
+        {
+          "role": "usage",
+          "name": "offerOnlyAvailableSlots",
+          "short_name": "R-002",
+          "qualified_name": "Requirements::offerOnlyAvailableSlots",
+          "req_id": "R-002",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The system shall only offer time slots in which the required clinician and examination room are both available. "
+          ],
+          "line": 82
+        },
+        {
+          "role": "usage",
+          "name": "smsReminder",
+          "short_name": "R-003",
+          "qualified_name": "Requirements::smsReminder",
+          "req_id": "R-003",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The system shall send an SMS reminder 48 hours before each appointment. "
+          ],
+          "line": 87
+        },
+        {
+          "role": "usage",
+          "name": "blockTimeSlots",
+          "short_name": "R-004",
+          "qualified_name": "Requirements::blockTimeSlots",
+          "req_id": "R-004",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "Clinic staff shall be able to block time slots for holidays and training. "
+          ],
+          "line": 92
+        },
+        {
+          "role": "usage",
+          "name": "transferToHis",
+          "short_name": "R-005",
+          "qualified_name": "Requirements::transferToHis",
+          "req_id": "R-005",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "Confirmed appointments shall be transferred to the hospital information system. "
+          ],
+          "line": 97
+        },
+        {
+          "role": "usage",
+          "name": "offerFreedSlot",
+          "short_name": "R-006",
+          "qualified_name": "Requirements::offerFreedSlot",
+          "req_id": "R-006",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "When an appointment is cancelled, the system shall offer the freed slot to patients on the waiting list. "
+          ],
+          "line": 102
+        },
+        {
+          "role": "usage",
+          "name": "fastBookingPages",
+          "short_name": "R-007",
+          "qualified_name": "Requirements::fastBookingPages",
+          "req_id": "R-007",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The booking pages should load quickly even at peak times.\nAssumption: 95th percentile load time of at most 2 s at peak load. "
+          ],
+          "line": 107
+        },
+        {
+          "role": "usage",
+          "name": "gdprCompliance",
+          "short_name": "R-008",
+          "qualified_name": "Requirements::gdprCompliance",
+          "req_id": "R-008",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "Patient data shall be processed in accordance with the GDPR. "
+          ],
+          "line": 113
+        },
+        {
+          "role": "usage",
+          "name": "staffTwoFactor",
+          "short_name": "R-009",
+          "qualified_name": "Requirements::staffTwoFactor",
+          "req_id": "R-009",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "Staff users shall log in with two-factor authentication. "
+          ],
+          "line": 118
+        },
+        {
+          "role": "usage",
+          "name": "highAvailability",
+          "short_name": "R-010",
+          "qualified_name": "Requirements::highAvailability",
+          "req_id": "R-010",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The system should be highly available.\nAssumption: availability of at least 99.9 %. "
+          ],
+          "line": 123
+        }
+      ],
+      "satisfy": [
+        {
+          "requirement": null,
+          "requirement_req_id": null,
+          "requirement_resolved": false,
+          "declares_new_requirement": true,
+          "satisfied_by": "HospitalContext::scheduler",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "SchedulingSystem"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "HospitalContext",
+          "source_text": "satisfy Requirements::onlineBookingManagement by scheduler;",
+          "line": 147
+        },
+        {
+          "requirement": null,
+          "requirement_req_id": null,
+          "requirement_resolved": false,
+          "declares_new_requirement": true,
+          "satisfied_by": "HospitalContext::scheduler",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "SchedulingSystem"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "HospitalContext",
+          "source_text": "satisfy Requirements::offerOnlyAvailableSlots by scheduler;",
+          "line": 148
+        },
+        {
+          "requirement": null,
+          "requirement_req_id": null,
+          "requirement_resolved": false,
+          "declares_new_requirement": true,
+          "satisfied_by": "HospitalContext::scheduler",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "SchedulingSystem"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "HospitalContext",
+          "source_text": "satisfy Requirements::smsReminder by scheduler;",
+          "line": 149
+        },
+        {
+          "requirement": null,
+          "requirement_req_id": null,
+          "requirement_resolved": false,
+          "declares_new_requirement": true,
+          "satisfied_by": "HospitalContext::scheduler",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "SchedulingSystem"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "HospitalContext",
+          "source_text": "satisfy Requirements::blockTimeSlots by scheduler;",
+          "line": 150
+        },
+        {
+          "requirement": null,
+          "requirement_req_id": null,
+          "requirement_resolved": false,
+          "declares_new_requirement": true,
+          "satisfied_by": "HospitalContext::scheduler",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "SchedulingSystem"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "HospitalContext",
+          "source_text": "satisfy Requirements::transferToHis by scheduler;",
+          "line": 151
+        },
+        {
+          "requirement": null,
+          "requirement_req_id": null,
+          "requirement_resolved": false,
+          "declares_new_requirement": true,
+          "satisfied_by": "HospitalContext::scheduler",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "SchedulingSystem"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "HospitalContext",
+          "source_text": "satisfy Requirements::offerFreedSlot by scheduler;",
+          "line": 152
+        },
+        {
+          "requirement": null,
+          "requirement_req_id": null,
+          "requirement_resolved": false,
+          "declares_new_requirement": true,
+          "satisfied_by": "HospitalContext::scheduler",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "SchedulingSystem"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "HospitalContext",
+          "source_text": "satisfy Requirements::fastBookingPages by scheduler;",
+          "line": 153
+        },
+        {
+          "requirement": null,
+          "requirement_req_id": null,
+          "requirement_resolved": false,
+          "declares_new_requirement": true,
+          "satisfied_by": "HospitalContext::scheduler",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "SchedulingSystem"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "HospitalContext",
+          "source_text": "satisfy Requirements::gdprCompliance by scheduler;",
+          "line": 154
+        },
+        {
+          "requirement": null,
+          "requirement_req_id": null,
+          "requirement_resolved": false,
+          "declares_new_requirement": true,
+          "satisfied_by": "HospitalContext::scheduler",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "SchedulingSystem"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "HospitalContext",
+          "source_text": "satisfy Requirements::staffTwoFactor by scheduler;",
+          "line": 155
+        },
+        {
+          "requirement": null,
+          "requirement_req_id": null,
+          "requirement_resolved": false,
+          "declares_new_requirement": true,
+          "satisfied_by": "HospitalContext::scheduler",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "SchedulingSystem"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "HospitalContext",
+          "source_text": "satisfy Requirements::highAvailability by scheduler;",
+          "line": 156
+        }
+      ],
+      "verify": [
+        {
+          "verification_case": "Verification::VerifyOnlineBookingManagement",
+          "verification_case_kind": "VerificationCaseDefinition",
+          "requirement": null,
+          "requirement_req_id": null,
+          "requirement_resolved": true,
+          "source_text": "Requirements::onlineBookingManagement;",
+          "line": 167
+        },
+        {
+          "verification_case": "Verification::VerifyOfferOnlyAvailableSlots",
+          "verification_case_kind": "VerificationCaseDefinition",
+          "requirement": null,
+          "requirement_req_id": null,
+          "requirement_resolved": true,
+          "source_text": "Requirements::offerOnlyAvailableSlots;",
+          "line": 172
+        },
+        {
+          "verification_case": "Verification::VerifySmsReminder",
+          "verification_case_kind": "VerificationCaseDefinition",
+          "requirement": null,
+          "requirement_req_id": null,
+          "requirement_resolved": true,
+          "source_text": "Requirements::smsReminder;",
+          "line": 177
+        },
+        {
+          "verification_case": "Verification::VerifyBlockTimeSlots",
+          "verification_case_kind": "VerificationCaseDefinition",
+          "requirement": null,
+          "requirement_req_id": null,
+          "requirement_resolved": true,
+          "source_text": "Requirements::blockTimeSlots;",
+          "line": 182
+        },
+        {
+          "verification_case": "Verification::VerifyTransferToHis",
+          "verification_case_kind": "VerificationCaseDefinition",
+          "requirement": null,
+          "requirement_req_id": null,
+          "requirement_resolved": true,
+          "source_text": "Requirements::transferToHis;",
+          "line": 187
+        },
+        {
+          "verification_case": "Verification::VerifyOfferFreedSlot",
+          "verification_case_kind": "VerificationCaseDefinition",
+          "requirement": null,
+          "requirement_req_id": null,
+          "requirement_resolved": true,
+          "source_text": "Requirements::offerFreedSlot;",
+          "line": 192
+        },
+        {
+          "verification_case": "Verification::VerifyFastBookingPages",
+          "verification_case_kind": "VerificationCaseDefinition",
+          "requirement": null,
+          "requirement_req_id": null,
+          "requirement_resolved": true,
+          "source_text": "Requirements::fastBookingPages;",
+          "line": 197
+        },
+        {
+          "verification_case": "Verification::VerifyGdprCompliance",
+          "verification_case_kind": "VerificationCaseDefinition",
+          "requirement": null,
+          "requirement_req_id": null,
+          "requirement_resolved": true,
+          "source_text": "Requirements::gdprCompliance;",
+          "line": 202
+        },
+        {
+          "verification_case": "Verification::VerifyStaffTwoFactor",
+          "verification_case_kind": "VerificationCaseDefinition",
+          "requirement": null,
+          "requirement_req_id": null,
+          "requirement_resolved": true,
+          "source_text": "Requirements::staffTwoFactor;",
+          "line": 207
+        },
+        {
+          "verification_case": "Verification::VerifyHighAvailability",
+          "verification_case_kind": "VerificationCaseDefinition",
+          "requirement": null,
+          "requirement_req_id": null,
+          "requirement_resolved": true,
+          "source_text": "Requirements::highAvailability;",
+          "line": 212
+        }
+      ]
+    },
+    "exception": null,
+    "elapsed_ms": 392.587122
+  },
+  "initial_validation": {
+    "validator": "sysml-v2-pilot-implementation",
+    "validator_version": "0.64.0",
+    "valid": false,
+    "syntax_ok": false,
+    "diagnostics": [
+      {
+        "severity": "error",
+        "category": "syntax",
+        "message": "mismatched input 'import' expecting '}'",
+        "line": 2,
+        "column": 5,
+        "end_line": 2,
+        "end_column": 11,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Syntax"
+      },
+      {
+        "severity": "error",
+        "category": "syntax",
+        "message": "no viable alternative at input '::'",
+        "line": 2,
+        "column": 24,
+        "end_line": 2,
+        "end_column": 26,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Syntax"
+      },
+      {
+        "severity": "error",
+        "category": "syntax",
+        "message": "extraneous input '}' expecting EOF",
+        "line": 215,
+        "column": 1,
+        "end_line": 215,
+        "end_column": 2,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Syntax"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Type 'Boolean'.",
+        "line": 52,
+        "column": 43,
+        "end_line": 52,
+        "end_column": 50,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Type 'Boolean'.",
+        "line": 53,
+        "column": 46,
+        "end_line": 53,
+        "end_column": 53,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Type 'Boolean'.",
+        "line": 54,
+        "column": 42,
+        "end_line": 54,
+        "end_column": 49,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Type 'Boolean'.",
+        "line": 55,
+        "column": 46,
+        "end_line": 55,
+        "end_column": 53,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Type 'Real'.",
+        "line": 56,
+        "column": 43,
+        "end_line": 56,
+        "end_column": 47,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Type 'Boolean'.",
+        "line": 57,
+        "column": 42,
+        "end_line": 57,
+        "end_column": 49,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Type 'Boolean'.",
+        "line": 58,
+        "column": 45,
+        "end_line": 58,
+        "end_column": 52,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Type 'Boolean'.",
+        "line": 59,
+        "column": 50,
+        "end_line": 59,
+        "end_column": 57,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Type 'Real'.",
+        "line": 60,
+        "column": 44,
+        "end_line": 60,
+        "end_column": 48,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Type 'Boolean'.",
+        "line": 61,
+        "column": 35,
+        "end_line": 61,
+        "end_column": 42,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Type 'Boolean'.",
+        "line": 62,
+        "column": 44,
+        "end_line": 62,
+        "end_column": 51,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Type 'Real'.",
+        "line": 63,
+        "column": 41,
+        "end_line": 63,
+        "end_column": 45,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Feature 'Requirements::onlineBookingManagement'.",
+        "line": 147,
+        "column": 17,
+        "end_line": 147,
+        "end_column": 54,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Feature 'Requirements::offerOnlyAvailableSlots'.",
+        "line": 148,
+        "column": 17,
+        "end_line": 148,
+        "end_column": 54,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Feature 'Requirements::smsReminder'.",
+        "line": 149,
+        "column": 17,
+        "end_line": 149,
+        "end_column": 42,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Feature 'Requirements::blockTimeSlots'.",
+        "line": 150,
+        "column": 17,
+        "end_line": 150,
+        "end_column": 45,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Feature 'Requirements::transferToHis'.",
+        "line": 151,
+        "column": 17,
+        "end_line": 151,
+        "end_column": 44,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Feature 'Requirements::offerFreedSlot'.",
+        "line": 152,
+        "column": 17,
+        "end_line": 152,
+        "end_column": 45,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Feature 'Requirements::fastBookingPages'.",
+        "line": 153,
+        "column": 17,
+        "end_line": 153,
+        "end_column": 47,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Feature 'Requirements::gdprCompliance'.",
+        "line": 154,
+        "column": 17,
+        "end_line": 154,
+        "end_column": 45,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Feature 'Requirements::staffTwoFactor'.",
+        "line": 155,
+        "column": 17,
+        "end_line": 155,
+        "end_column": 45,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Feature 'Requirements::highAvailability'.",
+        "line": 156,
+        "column": 17,
+        "end_line": 156,
+        "end_column": 47,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Feature 'Requirements::onlineBookingManagement'.",
+        "line": 167,
+        "column": 32,
+        "end_line": 167,
+        "end_column": 69,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Feature 'Requirements::offerOnlyAvailableSlots'.",
+        "line": 172,
+        "column": 32,
+        "end_line": 172,
+        "end_column": 69,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Feature 'Requirements::smsReminder'.",
+        "line": 177,
+        "column": 32,
+        "end_line": 177,
+        "end_column": 57,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Feature 'Requirements::blockTimeSlots'.",
+        "line": 182,
+        "column": 32,
+        "end_line": 182,
+        "end_column": 60,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Feature 'Requirements::transferToHis'.",
+        "line": 187,
+        "column": 32,
+        "end_line": 187,
+        "end_column": 59,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Feature 'Requirements::offerFreedSlot'.",
+        "line": 192,
+        "column": 32,
+        "end_line": 192,
+        "end_column": 60,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Feature 'Requirements::fastBookingPages'.",
+        "line": 197,
+        "column": 32,
+        "end_line": 197,
+        "end_column": 62,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Feature 'Requirements::gdprCompliance'.",
+        "line": 202,
+        "column": 32,
+        "end_line": 202,
+        "end_column": 60,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Feature 'Requirements::staffTwoFactor'.",
+        "line": 207,
+        "column": 32,
+        "end_line": 207,
+        "end_column": 60,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Feature 'Requirements::highAvailability'.",
+        "line": 212,
+        "column": 32,
+        "end_line": 212,
+        "end_column": 62,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "An attribute must be typed by attribute definitions.",
+        "line": 52,
+        "column": 9,
+        "end_line": 52,
+        "end_column": 58,
+        "code": "validateAttributeUsageType_"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "An attribute must be typed by attribute definitions.",
+        "line": 53,
+        "column": 9,
+        "end_line": 53,
+        "end_column": 61,
+        "code": "validateAttributeUsageType_"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "An attribute must be typed by attribute definitions.",
+        "line": 54,
+        "column": 9,
+        "end_line": 54,
+        "end_column": 57,
+        "code": "validateAttributeUsageType_"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "An attribute must be typed by attribute definitions.",
+        "line": 55,
+        "column": 9,
+        "end_line": 55,
+        "end_column": 61,
+        "code": "validateAttributeUsageType_"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "An attribute must be typed by attribute definitions.",
+        "line": 56,
+        "column": 9,
+        "end_line": 56,
+        "end_column": 53,
+        "code": "validateAttributeUsageType_"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "An attribute must be typed by attribute definitions.",
+        "line": 57,
+        "column": 9,
+        "end_line": 57,
+        "end_column": 57,
+        "code": "validateAttributeUsageType_"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "An attribute must be typed by attribute definitions.",
+        "line": 58,
+        "column": 9,
+        "end_line": 58,
+        "end_column": 60,
+        "code": "validateAttributeUsageType_"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "An attribute must be typed by attribute definitions.",
+        "line": 59,
+        "column": 9,
+        "end_line": 59,
+        "end_column": 65,
+        "code": "validateAttributeUsageType_"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "An attribute must be typed by attribute definitions.",
+        "line": 60,
+        "column": 9,
+        "end_line": 60,
+        "end_column": 55,
+        "code": "validateAttributeUsageType_"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "An attribute must be typed by attribute definitions.",
+        "line": 61,
+        "column": 9,
+        "end_line": 61,
+        "end_column": 50,
+        "code": "validateAttributeUsageType_"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "An attribute must be typed by attribute definitions.",
+        "line": 62,
+        "column": 9,
+        "end_line": 62,
+        "end_column": 59,
+        "code": "validateAttributeUsageType_"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "An attribute must be typed by attribute definitions.",
+        "line": 63,
+        "column": 9,
+        "end_line": 63,
+        "end_column": 53,
+        "code": "validateAttributeUsageType_"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "Must reference a constraint.",
+        "line": 147,
+        "column": 17,
+        "end_line": 147,
+        "end_column": 54,
+        "code": "validateAssertConstraintUsageReference"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "Must reference a requirement.",
+        "line": 147,
+        "column": 17,
+        "end_line": 147,
+        "end_column": 54,
+        "code": "validateSatisfyRequirementUsageReference"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "Must reference a constraint.",
+        "line": 148,
+        "column": 17,
+        "end_line": 148,
+        "end_column": 54,
+        "code": "validateAssertConstraintUsageReference"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "Must reference a requirement.",
+        "line": 148,
+        "column": 17,
+        "end_line": 148,
+        "end_column": 54,
+        "code": "validateSatisfyRequirementUsageReference"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "Must reference a constraint.",
+        "line": 149,
+        "column": 17,
+        "end_line": 149,
+        "end_column": 42,
+        "code": "validateAssertConstraintUsageReference"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "Must reference a requirement.",
+        "line": 149,
+        "column": 17,
+        "end_line": 149,
+        "end_column": 42,
+        "code": "validateSatisfyRequirementUsageReference"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "Must reference a constraint.",
+        "line": 150,
+        "column": 17,
+        "end_line": 150,
+        "end_column": 45,
+        "code": "validateAssertConstraintUsageReference"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "Must reference a requirement.",
+        "line": 150,
+        "column": 17,
+        "end_line": 150,
+        "end_column": 45,
+        "code": "validateSatisfyRequirementUsageReference"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "Must reference a constraint.",
+        "line": 151,
+        "column": 17,
+        "end_line": 151,
+        "end_column": 44,
+        "code": "validateAssertConstraintUsageReference"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "Must reference a requirement.",
+        "line": 151,
+        "column": 17,
+        "end_line": 151,
+        "end_column": 44,
+        "code": "validateSatisfyRequirementUsageReference"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "Must reference a constraint.",
+        "line": 152,
+        "column": 17,
+        "end_line": 152,
+        "end_column": 45,
+        "code": "validateAssertConstraintUsageReference"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "Must reference a requirement.",
+        "line": 152,
+        "column": 17,
+        "end_line": 152,
+        "end_column": 45,
+        "code": "validateSatisfyRequirementUsageReference"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "Must reference a constraint.",
+        "line": 153,
+        "column": 17,
+        "end_line": 153,
+        "end_column": 47,
+        "code": "validateAssertConstraintUsageReference"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "Must reference a requirement.",
+        "line": 153,
+        "column": 17,
+        "end_line": 153,
+        "end_column": 47,
+        "code": "validateSatisfyRequirementUsageReference"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "Must reference a constraint.",
+        "line": 154,
+        "column": 17,
+        "end_line": 154,
+        "end_column": 45,
+        "code": "validateAssertConstraintUsageReference"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "Must reference a requirement.",
+        "line": 154,
+        "column": 17,
+        "end_line": 154,
+        "end_column": 45,
+        "code": "validateSatisfyRequirementUsageReference"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "Must reference a constraint.",
+        "line": 155,
+        "column": 17,
+        "end_line": 155,
+        "end_column": 45,
+        "code": "validateAssertConstraintUsageReference"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "Must reference a requirement.",
+        "line": 155,
+        "column": 17,
+        "end_line": 155,
+        "end_column": 45,
+        "code": "validateSatisfyRequirementUsageReference"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "Must reference a constraint.",
+        "line": 156,
+        "column": 17,
+        "end_line": 156,
+        "end_column": 47,
+        "code": "validateAssertConstraintUsageReference"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "Must reference a requirement.",
+        "line": 156,
+        "column": 17,
+        "end_line": 156,
+        "end_column": 47,
+        "code": "validateSatisfyRequirementUsageReference"
+      }
+    ],
+    "model": {
+      "elements": [
+        {
+          "kind": "Package",
+          "name": "OutpatientSchedulingModel",
+          "short_name": null,
+          "qualified_name": "OutpatientSchedulingModel",
+          "owner": null,
+          "types": [],
+          "line": 1
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "AppointmentRecord",
+          "short_name": null,
+          "qualified_name": "AppointmentRecord",
+          "owner": null,
+          "types": [],
+          "line": 10
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "SmsMessage",
+          "short_name": null,
+          "qualified_name": "SmsMessage",
+          "owner": null,
+          "types": [],
+          "line": 11
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "SlotOffer",
+          "short_name": null,
+          "qualified_name": "SlotOffer",
+          "owner": null,
+          "types": [],
+          "line": 12
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "BookingRequest",
+          "short_name": null,
+          "qualified_name": "BookingRequest",
+          "owner": null,
+          "types": [],
+          "line": 13
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "StaffCredentials",
+          "short_name": null,
+          "qualified_name": "StaffCredentials",
+          "owner": null,
+          "types": [],
+          "line": 14
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "OnlineBookingPort",
+          "short_name": null,
+          "qualified_name": "OnlineBookingPort",
+          "owner": null,
+          "types": [],
+          "line": 17
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "offers",
+          "short_name": null,
+          "qualified_name": "OnlineBookingPort::offers",
+          "owner": "OnlineBookingPort",
+          "types": [
+            "SlotOffer"
+          ],
+          "line": 18
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "requests",
+          "short_name": null,
+          "qualified_name": "OnlineBookingPort::requests",
+          "owner": "OnlineBookingPort",
+          "types": [
+            "BookingRequest"
+          ],
+          "line": 19
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "StaffPort",
+          "short_name": null,
+          "qualified_name": "StaffPort",
+          "owner": null,
+          "types": [],
+          "line": 21
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "credentials",
+          "short_name": null,
+          "qualified_name": "StaffPort::credentials",
+          "owner": "StaffPort",
+          "types": [
+            "StaffCredentials"
+          ],
+          "line": 22
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "blockRequests",
+          "short_name": null,
+          "qualified_name": "StaffPort::blockRequests",
+          "owner": "StaffPort",
+          "types": [
+            "BookingRequest"
+          ],
+          "line": 23
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "HisPort",
+          "short_name": null,
+          "qualified_name": "HisPort",
+          "owner": null,
+          "types": [],
+          "line": 25
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "confirmedAppointments",
+          "short_name": null,
+          "qualified_name": "HisPort::confirmedAppointments",
+          "owner": "HisPort",
+          "types": [
+            "AppointmentRecord"
+          ],
+          "line": 26
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "SmsPort",
+          "short_name": null,
+          "qualified_name": "SmsPort",
+          "owner": null,
+          "types": [],
+          "line": 28
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "reminders",
+          "short_name": null,
+          "qualified_name": "SmsPort::reminders",
+          "owner": "SmsPort",
+          "types": [
+            "SmsMessage"
+          ],
+          "line": 29
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "Clinic",
+          "short_name": null,
+          "qualified_name": "Clinic",
+          "owner": null,
+          "types": [],
+          "line": 33
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "Clinician",
+          "short_name": null,
+          "qualified_name": "Clinician",
+          "owner": null,
+          "types": [],
+          "line": 34
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "ExaminationRoom",
+          "short_name": null,
+          "qualified_name": "ExaminationRoom",
+          "owner": null,
+          "types": [],
+          "line": 35
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "Patient",
+          "short_name": null,
+          "qualified_name": "Patient",
+          "owner": null,
+          "types": [],
+          "line": 36
+        },
+        {
+          "kind": "PortUsage",
+          "name": "booking",
+          "short_name": null,
+          "qualified_name": "Patient::booking",
+          "owner": "Patient",
+          "types": [
+            "OnlineBookingPort::'~OnlineBookingPort'"
+          ],
+          "line": 37
+        },
+        {
+          "kind": "PortUsage",
+          "name": "phone",
+          "short_name": null,
+          "qualified_name": "Patient::phone",
+          "owner": "Patient",
+          "types": [
+            "SmsPort::'~SmsPort'"
+          ],
+          "line": 38
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "ClinicStaff",
+          "short_name": null,
+          "qualified_name": "ClinicStaff",
+          "owner": null,
+          "types": [],
+          "line": 40
+        },
+        {
+          "kind": "PortUsage",
+          "name": "staffAccess",
+          "short_name": null,
+          "qualified_name": "ClinicStaff::staffAccess",
+          "owner": "ClinicStaff",
+          "types": [
+            "StaffPort::'~StaffPort'"
+          ],
+          "line": 41
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "SmsGateway",
+          "short_name": null,
+          "qualified_name": "SmsGateway",
+          "owner": null,
+          "types": [],
+          "line": 43
+        },
+        {
+          "kind": "PortUsage",
+          "name": "smsIn",
+          "short_name": null,
+          "qualified_name": "SmsGateway::smsIn",
+          "owner": "SmsGateway",
+          "types": [
+            "SmsPort::'~SmsPort'"
+          ],
+          "line": 44
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "HospitalInformationSystem",
+          "short_name": null,
+          "qualified_name": "HospitalInformationSystem",
+          "owner": null,
+          "types": [],
+          "line": 46
+        },
+        {
+          "kind": "PortUsage",
+          "name": "hisIn",
+          "short_name": null,
+          "qualified_name": "HospitalInformationSystem::hisIn",
+          "owner": "HospitalInformationSystem",
+          "types": [
+            "HisPort::'~HisPort'"
+          ],
+          "line": 48
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "SchedulingSystem",
+          "short_name": null,
+          "qualified_name": "SchedulingSystem",
+          "owner": null,
+          "types": [],
+          "line": 51
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "supportsOnlineBooking",
+          "short_name": null,
+          "qualified_name": "SchedulingSystem::supportsOnlineBooking",
+          "owner": "SchedulingSystem",
+          "types": [],
+          "line": 52
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "supportsOnlineReschedule",
+          "short_name": null,
+          "qualified_name": "SchedulingSystem::supportsOnlineReschedule",
+          "owner": "SchedulingSystem",
+          "types": [],
+          "line": 53
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "supportsOnlineCancel",
+          "short_name": null,
+          "qualified_name": "SchedulingSystem::supportsOnlineCancel",
+          "owner": "SchedulingSystem",
+          "types": [],
+          "line": 54
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "offersOnlyAvailableSlots",
+          "short_name": null,
+          "qualified_name": "SchedulingSystem::offersOnlyAvailableSlots",
+          "owner": "SchedulingSystem",
+          "types": [],
+          "line": 55
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "reminderLeadTimeHours",
+          "short_name": null,
+          "qualified_name": "SchedulingSystem::reminderLeadTimeHours",
+          "owner": "SchedulingSystem",
+          "types": [],
+          "line": 56
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "supportsSlotBlocking",
+          "short_name": null,
+          "qualified_name": "SchedulingSystem::supportsSlotBlocking",
+          "owner": "SchedulingSystem",
+          "types": [],
+          "line": 57
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "transfersConfirmedToHis",
+          "short_name": null,
+          "qualified_name": "SchedulingSystem::transfersConfirmedToHis",
+          "owner": "SchedulingSystem",
+          "types": [],
+          "line": 58
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "offersFreedSlotToWaitingList",
+          "short_name": null,
+          "qualified_name": "SchedulingSystem::offersFreedSlotToWaitingList",
+          "owner": "SchedulingSystem",
+          "types": [],
+          "line": 59
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "pageLoadTimeP95Seconds",
+          "short_name": null,
+          "qualified_name": "SchedulingSystem::pageLoadTimeP95Seconds",
+          "owner": "SchedulingSystem",
+          "types": [],
+          "line": 60
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "gdprCompliant",
+          "short_name": null,
+          "qualified_name": "SchedulingSystem::gdprCompliant",
+          "owner": "SchedulingSystem",
+          "types": [],
+          "line": 61
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "staffTwoFactorRequired",
+          "short_name": null,
+          "qualified_name": "SchedulingSystem::staffTwoFactorRequired",
+          "owner": "SchedulingSystem",
+          "types": [],
+          "line": 62
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "availabilityPercent",
+          "short_name": null,
+          "qualified_name": "SchedulingSystem::availabilityPercent",
+          "owner": "SchedulingSystem",
+          "types": [],
+          "line": 63
+        },
+        {
+          "kind": "PortUsage",
+          "name": "booking",
+          "short_name": null,
+          "qualified_name": "SchedulingSystem::booking",
+          "owner": "SchedulingSystem",
+          "types": [
+            "OnlineBookingPort"
+          ],
+          "line": 65
+        },
+        {
+          "kind": "PortUsage",
+          "name": "staffAccess",
+          "short_name": null,
+          "qualified_name": "SchedulingSystem::staffAccess",
+          "owner": "SchedulingSystem",
+          "types": [
+            "StaffPort"
+          ],
+          "line": 66
+        },
+        {
+          "kind": "PortUsage",
+          "name": "his",
+          "short_name": null,
+          "qualified_name": "SchedulingSystem::his",
+          "owner": "SchedulingSystem",
+          "types": [
+            "HisPort"
+          ],
+          "line": 67
+        },
+        {
+          "kind": "PortUsage",
+          "name": "sms",
+          "short_name": null,
+          "qualified_name": "SchedulingSystem::sms",
+          "owner": "SchedulingSystem",
+          "types": [
+            "SmsPort"
+          ],
+          "line": 68
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": "reminderTiming",
+          "short_name": null,
+          "qualified_name": "SchedulingSystem::reminderTiming",
+          "owner": "SchedulingSystem",
+          "types": [],
+          "line": 70
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": "slotOfferRule",
+          "short_name": null,
+          "qualified_name": "SchedulingSystem::slotOfferRule",
+          "owner": "SchedulingSystem",
+          "types": [],
+          "line": 71
+        },
+        {
+          "kind": "Package",
+          "name": "Requirements",
+          "short_name": null,
+          "qualified_name": "Requirements",
+          "owner": null,
+          "types": [],
+          "line": 75
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "onlineBookingManagement",
+          "short_name": "R-001",
+          "qualified_name": "Requirements::onlineBookingManagement",
+          "owner": "Requirements",
+          "types": [],
+          "line": 77
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "Requirements::onlineBookingManagement",
+          "types": [],
+          "line": 80
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "offerOnlyAvailableSlots",
+          "short_name": "R-002",
+          "qualified_name": "Requirements::offerOnlyAvailableSlots",
+          "owner": "Requirements",
+          "types": [],
+          "line": 82
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "Requirements::offerOnlyAvailableSlots",
+          "types": [],
+          "line": 85
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "smsReminder",
+          "short_name": "R-003",
+          "qualified_name": "Requirements::smsReminder",
+          "owner": "Requirements",
+          "types": [],
+          "line": 87
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "Requirements::smsReminder",
+          "types": [],
+          "line": 90
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "blockTimeSlots",
+          "short_name": "R-004",
+          "qualified_name": "Requirements::blockTimeSlots",
+          "owner": "Requirements",
+          "types": [],
+          "line": 92
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "Requirements::blockTimeSlots",
+          "types": [],
+          "line": 95
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "transferToHis",
+          "short_name": "R-005",
+          "qualified_name": "Requirements::transferToHis",
+          "owner": "Requirements",
+          "types": [],
+          "line": 97
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "Requirements::transferToHis",
+          "types": [],
+          "line": 100
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "offerFreedSlot",
+          "short_name": "R-006",
+          "qualified_name": "Requirements::offerFreedSlot",
+          "owner": "Requirements",
+          "types": [],
+          "line": 102
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "Requirements::offerFreedSlot",
+          "types": [],
+          "line": 105
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "fastBookingPages",
+          "short_name": "R-007",
+          "qualified_name": "Requirements::fastBookingPages",
+          "owner": "Requirements",
+          "types": [],
+          "line": 107
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "Requirements::fastBookingPages",
+          "types": [],
+          "line": 111
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "gdprCompliance",
+          "short_name": "R-008",
+          "qualified_name": "Requirements::gdprCompliance",
+          "owner": "Requirements",
+          "types": [],
+          "line": 113
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "Requirements::gdprCompliance",
+          "types": [],
+          "line": 116
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "staffTwoFactor",
+          "short_name": "R-009",
+          "qualified_name": "Requirements::staffTwoFactor",
+          "owner": "Requirements",
+          "types": [],
+          "line": 118
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "Requirements::staffTwoFactor",
+          "types": [],
+          "line": 121
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "highAvailability",
+          "short_name": "R-010",
+          "qualified_name": "Requirements::highAvailability",
+          "owner": "Requirements",
+          "types": [],
+          "line": 123
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "Requirements::highAvailability",
+          "types": [],
+          "line": 127
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "HospitalContext",
+          "short_name": null,
+          "qualified_name": "HospitalContext",
+          "owner": null,
+          "types": [],
+          "line": 132
+        },
+        {
+          "kind": "PartUsage",
+          "name": "scheduler",
+          "short_name": null,
+          "qualified_name": "HospitalContext::scheduler",
+          "owner": "HospitalContext",
+          "types": [
+            "SchedulingSystem"
+          ],
+          "line": 133
+        },
+        {
+          "kind": "PartUsage",
+          "name": "his",
+          "short_name": null,
+          "qualified_name": "HospitalContext::his",
+          "owner": "HospitalContext",
+          "types": [
+            "HospitalInformationSystem"
+          ],
+          "line": 134
+        },
+        {
+          "kind": "PartUsage",
+          "name": "smsGateway",
+          "short_name": null,
+          "qualified_name": "HospitalContext::smsGateway",
+          "owner": "HospitalContext",
+          "types": [
+            "SmsGateway"
+          ],
+          "line": 135
+        },
+        {
+          "kind": "PartUsage",
+          "name": "patient",
+          "short_name": null,
+          "qualified_name": "HospitalContext::patient",
+          "owner": "HospitalContext",
+          "types": [
+            "Patient"
+          ],
+          "line": 136
+        },
+        {
+          "kind": "PartUsage",
+          "name": "staff",
+          "short_name": null,
+          "qualified_name": "HospitalContext::staff",
+          "owner": "HospitalContext",
+          "types": [
+            "ClinicStaff"
+          ],
+          "line": 137
+        },
+        {
+          "kind": "PartUsage",
+          "name": "clinics",
+          "short_name": null,
+          "qualified_name": "HospitalContext::clinics",
+          "owner": "HospitalContext",
+          "types": [
+            "Clinic"
+          ],
+          "line": 138
+        },
+        {
+          "kind": "PartUsage",
+          "name": "clinicians",
+          "short_name": null,
+          "qualified_name": "HospitalContext::clinicians",
+          "owner": "HospitalContext",
+          "types": [
+            "Clinician"
+          ],
+          "line": 139
+        },
+        {
+          "kind": "PartUsage",
+          "name": "rooms",
+          "short_name": null,
+          "qualified_name": "HospitalContext::rooms",
+          "owner": "HospitalContext",
+          "types": [
+            "ExaminationRoom"
+          ],
+          "line": 140
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "HospitalContext",
+          "types": [],
+          "line": 142
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "HospitalContext",
+          "types": [],
+          "line": 143
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "HospitalContext",
+          "types": [],
+          "line": 144
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "HospitalContext",
+          "types": [],
+          "line": 145
+        },
+        {
+          "kind": "PartUsage",
+          "name": "hospitalContext",
+          "short_name": null,
+          "qualified_name": "hospitalContext",
+          "owner": null,
+          "types": [
+            "HospitalContext"
+          ],
+          "line": 159
+        },
+        {
+          "kind": "Package",
+          "name": "Verification",
+          "short_name": null,
+          "qualified_name": "Verification",
+          "owner": null,
+          "types": [],
+          "line": 162
+        },
+        {
+          "kind": "VerificationCaseDefinition",
+          "name": "VerifyOnlineBookingManagement",
+          "short_name": null,
+          "qualified_name": "Verification::VerifyOnlineBookingManagement",
+          "owner": "Verification",
+          "types": [],
+          "line": 164
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "Verification::VerifyOnlineBookingManagement::obj",
+          "owner": "Verification::VerifyOnlineBookingManagement",
+          "types": [],
+          "line": 167
+        },
+        {
+          "kind": "VerificationCaseDefinition",
+          "name": "VerifyOfferOnlyAvailableSlots",
+          "short_name": null,
+          "qualified_name": "Verification::VerifyOfferOnlyAvailableSlots",
+          "owner": "Verification",
+          "types": [],
+          "line": 169
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "Verification::VerifyOfferOnlyAvailableSlots::obj",
+          "owner": "Verification::VerifyOfferOnlyAvailableSlots",
+          "types": [],
+          "line": 172
+        },
+        {
+          "kind": "VerificationCaseDefinition",
+          "name": "VerifySmsReminder",
+          "short_name": null,
+          "qualified_name": "Verification::VerifySmsReminder",
+          "owner": "Verification",
+          "types": [],
+          "line": 174
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "Verification::VerifySmsReminder::obj",
+          "owner": "Verification::VerifySmsReminder",
+          "types": [],
+          "line": 177
+        },
+        {
+          "kind": "VerificationCaseDefinition",
+          "name": "VerifyBlockTimeSlots",
+          "short_name": null,
+          "qualified_name": "Verification::VerifyBlockTimeSlots",
+          "owner": "Verification",
+          "types": [],
+          "line": 179
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "Verification::VerifyBlockTimeSlots::obj",
+          "owner": "Verification::VerifyBlockTimeSlots",
+          "types": [],
+          "line": 182
+        },
+        {
+          "kind": "VerificationCaseDefinition",
+          "name": "VerifyTransferToHis",
+          "short_name": null,
+          "qualified_name": "Verification::VerifyTransferToHis",
+          "owner": "Verification",
+          "types": [],
+          "line": 184
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "Verification::VerifyTransferToHis::obj",
+          "owner": "Verification::VerifyTransferToHis",
+          "types": [],
+          "line": 187
+        },
+        {
+          "kind": "VerificationCaseDefinition",
+          "name": "VerifyOfferFreedSlot",
+          "short_name": null,
+          "qualified_name": "Verification::VerifyOfferFreedSlot",
+          "owner": "Verification",
+          "types": [],
+          "line": 189
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "Verification::VerifyOfferFreedSlot::obj",
+          "owner": "Verification::VerifyOfferFreedSlot",
+          "types": [],
+          "line": 192
+        },
+        {
+          "kind": "VerificationCaseDefinition",
+          "name": "VerifyFastBookingPages",
+          "short_name": null,
+          "qualified_name": "Verification::VerifyFastBookingPages",
+          "owner": "Verification",
+          "types": [],
+          "line": 194
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "Verification::VerifyFastBookingPages::obj",
+          "owner": "Verification::VerifyFastBookingPages",
+          "types": [],
+          "line": 197
+        },
+        {
+          "kind": "VerificationCaseDefinition",
+          "name": "VerifyGdprCompliance",
+          "short_name": null,
+          "qualified_name": "Verification::VerifyGdprCompliance",
+          "owner": "Verification",
+          "types": [],
+          "line": 199
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "Verification::VerifyGdprCompliance::obj",
+          "owner": "Verification::VerifyGdprCompliance",
+          "types": [],
+          "line": 202
+        },
+        {
+          "kind": "VerificationCaseDefinition",
+          "name": "VerifyStaffTwoFactor",
+          "short_name": null,
+          "qualified_name": "Verification::VerifyStaffTwoFactor",
+          "owner": "Verification",
+          "types": [],
+          "line": 204
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "Verification::VerifyStaffTwoFactor::obj",
+          "owner": "Verification::VerifyStaffTwoFactor",
+          "types": [],
+          "line": 207
+        },
+        {
+          "kind": "VerificationCaseDefinition",
+          "name": "VerifyHighAvailability",
+          "short_name": null,
+          "qualified_name": "Verification::VerifyHighAvailability",
+          "owner": "Verification",
+          "types": [],
+          "line": 209
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "Verification::VerifyHighAvailability::obj",
+          "owner": "Verification::VerifyHighAvailability",
+          "types": [],
+          "line": 212
+        }
+      ],
+      "requirements": [
+        {
+          "role": "usage",
+          "name": "onlineBookingManagement",
+          "short_name": "R-001",
+          "qualified_name": "Requirements::onlineBookingManagement",
+          "req_id": "R-001",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "Patients shall be able to book, reschedule and cancel appointments online. "
+          ],
+          "line": 77
+        },
+        {
+          "role": "usage",
+          "name": "offerOnlyAvailableSlots",
+          "short_name": "R-002",
+          "qualified_name": "Requirements::offerOnlyAvailableSlots",
+          "req_id": "R-002",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The system shall only offer time slots in which the required clinician and examination room are both available. "
+          ],
+          "line": 82
+        },
+        {
+          "role": "usage",
+          "name": "smsReminder",
+          "short_name": "R-003",
+          "qualified_name": "Requirements::smsReminder",
+          "req_id": "R-003",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The system shall send an SMS reminder 48 hours before each appointment. "
+          ],
+          "line": 87
+        },
+        {
+          "role": "usage",
+          "name": "blockTimeSlots",
+          "short_name": "R-004",
+          "qualified_name": "Requirements::blockTimeSlots",
+          "req_id": "R-004",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "Clinic staff shall be able to block time slots for holidays and training. "
+          ],
+          "line": 92
+        },
+        {
+          "role": "usage",
+          "name": "transferToHis",
+          "short_name": "R-005",
+          "qualified_name": "Requirements::transferToHis",
+          "req_id": "R-005",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "Confirmed appointments shall be transferred to the hospital information system. "
+          ],
+          "line": 97
+        },
+        {
+          "role": "usage",
+          "name": "offerFreedSlot",
+          "short_name": "R-006",
+          "qualified_name": "Requirements::offerFreedSlot",
+          "req_id": "R-006",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "When an appointment is cancelled, the system shall offer the freed slot to patients on the waiting list. "
+          ],
+          "line": 102
+        },
+        {
+          "role": "usage",
+          "name": "fastBookingPages",
+          "short_name": "R-007",
+          "qualified_name": "Requirements::fastBookingPages",
+          "req_id": "R-007",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The booking pages should load quickly even at peak times.\nAssumption: 95th percentile load time of at most 2 s at peak load. "
+          ],
+          "line": 107
+        },
+        {
+          "role": "usage",
+          "name": "gdprCompliance",
+          "short_name": "R-008",
+          "qualified_name": "Requirements::gdprCompliance",
+          "req_id": "R-008",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "Patient data shall be processed in accordance with the GDPR. "
+          ],
+          "line": 113
+        },
+        {
+          "role": "usage",
+          "name": "staffTwoFactor",
+          "short_name": "R-009",
+          "qualified_name": "Requirements::staffTwoFactor",
+          "req_id": "R-009",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "Staff users shall log in with two-factor authentication. "
+          ],
+          "line": 118
+        },
+        {
+          "role": "usage",
+          "name": "highAvailability",
+          "short_name": "R-010",
+          "qualified_name": "Requirements::highAvailability",
+          "req_id": "R-010",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The system should be highly available.\nAssumption: availability of at least 99.9 %. "
+          ],
+          "line": 123
+        }
+      ],
+      "satisfy": [
+        {
+          "requirement": null,
+          "requirement_req_id": null,
+          "requirement_resolved": false,
+          "declares_new_requirement": true,
+          "satisfied_by": "HospitalContext::scheduler",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "SchedulingSystem"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "HospitalContext",
+          "source_text": "satisfy Requirements::onlineBookingManagement by scheduler;",
+          "line": 147
+        },
+        {
+          "requirement": null,
+          "requirement_req_id": null,
+          "requirement_resolved": false,
+          "declares_new_requirement": true,
+          "satisfied_by": "HospitalContext::scheduler",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "SchedulingSystem"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "HospitalContext",
+          "source_text": "satisfy Requirements::offerOnlyAvailableSlots by scheduler;",
+          "line": 148
+        },
+        {
+          "requirement": null,
+          "requirement_req_id": null,
+          "requirement_resolved": false,
+          "declares_new_requirement": true,
+          "satisfied_by": "HospitalContext::scheduler",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "SchedulingSystem"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "HospitalContext",
+          "source_text": "satisfy Requirements::smsReminder by scheduler;",
+          "line": 149
+        },
+        {
+          "requirement": null,
+          "requirement_req_id": null,
+          "requirement_resolved": false,
+          "declares_new_requirement": true,
+          "satisfied_by": "HospitalContext::scheduler",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "SchedulingSystem"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "HospitalContext",
+          "source_text": "satisfy Requirements::blockTimeSlots by scheduler;",
+          "line": 150
+        },
+        {
+          "requirement": null,
+          "requirement_req_id": null,
+          "requirement_resolved": false,
+          "declares_new_requirement": true,
+          "satisfied_by": "HospitalContext::scheduler",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "SchedulingSystem"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "HospitalContext",
+          "source_text": "satisfy Requirements::transferToHis by scheduler;",
+          "line": 151
+        },
+        {
+          "requirement": null,
+          "requirement_req_id": null,
+          "requirement_resolved": false,
+          "declares_new_requirement": true,
+          "satisfied_by": "HospitalContext::scheduler",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "SchedulingSystem"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "HospitalContext",
+          "source_text": "satisfy Requirements::offerFreedSlot by scheduler;",
+          "line": 152
+        },
+        {
+          "requirement": null,
+          "requirement_req_id": null,
+          "requirement_resolved": false,
+          "declares_new_requirement": true,
+          "satisfied_by": "HospitalContext::scheduler",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "SchedulingSystem"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "HospitalContext",
+          "source_text": "satisfy Requirements::fastBookingPages by scheduler;",
+          "line": 153
+        },
+        {
+          "requirement": null,
+          "requirement_req_id": null,
+          "requirement_resolved": false,
+          "declares_new_requirement": true,
+          "satisfied_by": "HospitalContext::scheduler",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "SchedulingSystem"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "HospitalContext",
+          "source_text": "satisfy Requirements::gdprCompliance by scheduler;",
+          "line": 154
+        },
+        {
+          "requirement": null,
+          "requirement_req_id": null,
+          "requirement_resolved": false,
+          "declares_new_requirement": true,
+          "satisfied_by": "HospitalContext::scheduler",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "SchedulingSystem"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "HospitalContext",
+          "source_text": "satisfy Requirements::staffTwoFactor by scheduler;",
+          "line": 155
+        },
+        {
+          "requirement": null,
+          "requirement_req_id": null,
+          "requirement_resolved": false,
+          "declares_new_requirement": true,
+          "satisfied_by": "HospitalContext::scheduler",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "SchedulingSystem"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "HospitalContext",
+          "source_text": "satisfy Requirements::highAvailability by scheduler;",
+          "line": 156
+        }
+      ],
+      "verify": [
+        {
+          "verification_case": "Verification::VerifyOnlineBookingManagement",
+          "verification_case_kind": "VerificationCaseDefinition",
+          "requirement": null,
+          "requirement_req_id": null,
+          "requirement_resolved": true,
+          "source_text": "Requirements::onlineBookingManagement;",
+          "line": 167
+        },
+        {
+          "verification_case": "Verification::VerifyOfferOnlyAvailableSlots",
+          "verification_case_kind": "VerificationCaseDefinition",
+          "requirement": null,
+          "requirement_req_id": null,
+          "requirement_resolved": true,
+          "source_text": "Requirements::offerOnlyAvailableSlots;",
+          "line": 172
+        },
+        {
+          "verification_case": "Verification::VerifySmsReminder",
+          "verification_case_kind": "VerificationCaseDefinition",
+          "requirement": null,
+          "requirement_req_id": null,
+          "requirement_resolved": true,
+          "source_text": "Requirements::smsReminder;",
+          "line": 177
+        },
+        {
+          "verification_case": "Verification::VerifyBlockTimeSlots",
+          "verification_case_kind": "VerificationCaseDefinition",
+          "requirement": null,
+          "requirement_req_id": null,
+          "requirement_resolved": true,
+          "source_text": "Requirements::blockTimeSlots;",
+          "line": 182
+        },
+        {
+          "verification_case": "Verification::VerifyTransferToHis",
+          "verification_case_kind": "VerificationCaseDefinition",
+          "requirement": null,
+          "requirement_req_id": null,
+          "requirement_resolved": true,
+          "source_text": "Requirements::transferToHis;",
+          "line": 187
+        },
+        {
+          "verification_case": "Verification::VerifyOfferFreedSlot",
+          "verification_case_kind": "VerificationCaseDefinition",
+          "requirement": null,
+          "requirement_req_id": null,
+          "requirement_resolved": true,
+          "source_text": "Requirements::offerFreedSlot;",
+          "line": 192
+        },
+        {
+          "verification_case": "Verification::VerifyFastBookingPages",
+          "verification_case_kind": "VerificationCaseDefinition",
+          "requirement": null,
+          "requirement_req_id": null,
+          "requirement_resolved": true,
+          "source_text": "Requirements::fastBookingPages;",
+          "line": 197
+        },
+        {
+          "verification_case": "Verification::VerifyGdprCompliance",
+          "verification_case_kind": "VerificationCaseDefinition",
+          "requirement": null,
+          "requirement_req_id": null,
+          "requirement_resolved": true,
+          "source_text": "Requirements::gdprCompliance;",
+          "line": 202
+        },
+        {
+          "verification_case": "Verification::VerifyStaffTwoFactor",
+          "verification_case_kind": "VerificationCaseDefinition",
+          "requirement": null,
+          "requirement_req_id": null,
+          "requirement_resolved": true,
+          "source_text": "Requirements::staffTwoFactor;",
+          "line": 207
+        },
+        {
+          "verification_case": "Verification::VerifyHighAvailability",
+          "verification_case_kind": "VerificationCaseDefinition",
+          "requirement": null,
+          "requirement_req_id": null,
+          "requirement_resolved": true,
+          "source_text": "Requirements::highAvailability;",
+          "line": 212
+        }
+      ]
+    },
+    "exception": null,
+    "elapsed_ms": 392.587122
+  },
+  "repair_attempts": [
+    {
+      "iteration": 0,
+      "model_path": "results/runs/sonnet-5.5-noguide/hospital_scheduling/rep1/single-shot/models/model_v0.sysml",
+      "diagnostics_path": "results/runs/sonnet-5.5-noguide/hospital_scheduling/rep1/single-shot/models/model_v0.diagnostics.json",
+      "valid": false,
+      "error_count": 67,
+      "error_signatures": [
+        "semantic|An attribute must be typed by attribute definitions.",
+        "semantic|Must reference a constraint.",
+        "semantic|Must reference a requirement.",
+        "syntax|extraneous input '}' expecting EOF",
+        "syntax|mismatched input 'import' expecting '}'",
+        "syntax|no viable alternative at input '::'",
+        "unresolved_reference|Couldn't resolve reference to Feature 'Requirements::blockTimeSlots'.",
+        "unresolved_reference|Couldn't resolve reference to Feature 'Requirements::fastBookingPages'.",
+        "unresolved_reference|Couldn't resolve reference to Feature 'Requirements::gdprCompliance'.",
+        "unresolved_reference|Couldn't resolve reference to Feature 'Requirements::highAvailability'.",
+        "unresolved_reference|Couldn't resolve reference to Feature 'Requirements::offerFreedSlot'.",
+        "unresolved_reference|Couldn't resolve reference to Feature 'Requirements::offerOnlyAvailableSlots'.",
+        "unresolved_reference|Couldn't resolve reference to Feature 'Requirements::onlineBookingManagement'.",
+        "unresolved_reference|Couldn't resolve reference to Feature 'Requirements::smsReminder'.",
+        "unresolved_reference|Couldn't resolve reference to Feature 'Requirements::staffTwoFactor'.",
+        "unresolved_reference|Couldn't resolve reference to Feature 'Requirements::transferToHis'.",
+        "unresolved_reference|Couldn't resolve reference to Type 'Boolean'.",
+        "unresolved_reference|Couldn't resolve reference to Type 'Real'."
+      ],
+      "unchanged_from_previous": false,
+      "lost_requirement_ids": [],
+      "note": null
+    }
+  ],
+  "repair_count": 0,
+  "repair_stop_reason": "not_attempted",
+  "traceability": {
+    "analysis_basis": "parser_semantic_model",
+    "rows": [
+      {
+        "requirement_id": "R-001",
+        "requirement_text": "Patients shall be able to book, reschedule and cancel appointments online.",
+        "classification": "functional",
+        "model_element": "onlineBookingManagement",
+        "satisfied_by": [],
+        "verified_by": [],
+        "satisfaction_status": "missing",
+        "verification_status": "missing",
+        "issues": [
+          "unsatisfied",
+          "unverified"
+        ]
+      },
+      {
+        "requirement_id": "R-002",
+        "requirement_text": "The system shall only offer time slots in which the required clinician and examination room are both available.",
+        "classification": "functional",
+        "model_element": "offerOnlyAvailableSlots",
+        "satisfied_by": [],
+        "verified_by": [],
+        "satisfaction_status": "missing",
+        "verification_status": "missing",
+        "issues": [
+          "unsatisfied",
+          "unverified"
+        ]
+      },
+      {
+        "requirement_id": "R-003",
+        "requirement_text": "The system shall send an SMS reminder 48 hours before each appointment.",
+        "classification": "functional",
+        "model_element": "smsReminder",
+        "satisfied_by": [],
+        "verified_by": [],
+        "satisfaction_status": "missing",
+        "verification_status": "missing",
+        "issues": [
+          "unsatisfied",
+          "unverified"
+        ]
+      },
+      {
+        "requirement_id": "R-004",
+        "requirement_text": "Clinic staff shall be able to block time slots for holidays and training.",
+        "classification": "functional",
+        "model_element": "blockTimeSlots",
+        "satisfied_by": [],
+        "verified_by": [],
+        "satisfaction_status": "missing",
+        "verification_status": "missing",
+        "issues": [
+          "unsatisfied",
+          "unverified"
+        ]
+      },
+      {
+        "requirement_id": "R-005",
+        "requirement_text": "Confirmed appointments shall be transferred to the hospital information system.",
+        "classification": "functional",
+        "model_element": "transferToHis",
+        "satisfied_by": [],
+        "verified_by": [],
+        "satisfaction_status": "missing",
+        "verification_status": "missing",
+        "issues": [
+          "unsatisfied",
+          "unverified"
+        ]
+      },
+      {
+        "requirement_id": "R-006",
+        "requirement_text": "When an appointment is cancelled, the system shall offer the freed slot to patients on the waiting list.",
+        "classification": "functional",
+        "model_element": "offerFreedSlot",
+        "satisfied_by": [],
+        "verified_by": [],
+        "satisfaction_status": "missing",
+        "verification_status": "missing",
+        "issues": [
+          "unsatisfied",
+          "unverified"
+        ]
+      },
+      {
+        "requirement_id": "R-007",
+        "requirement_text": "The booking pages should load quickly even at peak times.\nAssumption: 95th percentile load time of at most 2 s at peak load.",
+        "classification": "functional",
+        "model_element": "fastBookingPages",
+        "satisfied_by": [],
+        "verified_by": [],
+        "satisfaction_status": "missing",
+        "verification_status": "missing",
+        "issues": [
+          "unsatisfied",
+          "unverified"
+        ]
+      },
+      {
+        "requirement_id": "R-008",
+        "requirement_text": "Patient data shall be processed in accordance with the GDPR.",
+        "classification": "functional",
+        "model_element": "gdprCompliance",
+        "satisfied_by": [],
+        "verified_by": [],
+        "satisfaction_status": "missing",
+        "verification_status": "missing",
+        "issues": [
+          "unsatisfied",
+          "unverified"
+        ]
+      },
+      {
+        "requirement_id": "R-009",
+        "requirement_text": "Staff users shall log in with two-factor authentication.",
+        "classification": "functional",
+        "model_element": "staffTwoFactor",
+        "satisfied_by": [],
+        "verified_by": [],
+        "satisfaction_status": "missing",
+        "verification_status": "missing",
+        "issues": [
+          "unsatisfied",
+          "unverified"
+        ]
+      },
+      {
+        "requirement_id": "R-010",
+        "requirement_text": "The system should be highly available.\nAssumption: availability of at least 99.9 %.",
+        "classification": "functional",
+        "model_element": "highAvailability",
+        "satisfied_by": [],
+        "verified_by": [],
+        "satisfaction_status": "missing",
+        "verification_status": "missing",
+        "issues": [
+          "unsatisfied",
+          "unverified"
+        ]
+      }
+    ],
+    "issues": [
+      {
+        "kind": "satisfy_declares_new_requirement",
+        "requirement_id": null,
+        "detail": "line 147: 'satisfy Requirements::onlineBookingManagement by scheduler;' declares a new requirement instead of referencing an existing one"
+      },
+      {
+        "kind": "satisfy_declares_new_requirement",
+        "requirement_id": null,
+        "detail": "line 148: 'satisfy Requirements::offerOnlyAvailableSlots by scheduler;' declares a new requirement instead of referencing an existing one"
+      },
+      {
+        "kind": "satisfy_declares_new_requirement",
+        "requirement_id": null,
+        "detail": "line 149: 'satisfy Requirements::smsReminder by scheduler;' declares a new requirement instead of referencing an existing one"
+      },
+      {
+        "kind": "satisfy_declares_new_requirement",
+        "requirement_id": null,
+        "detail": "line 150: 'satisfy Requirements::blockTimeSlots by scheduler;' declares a new requirement instead of referencing an existing one"
+      },
+      {
+        "kind": "satisfy_declares_new_requirement",
+        "requirement_id": null,
+        "detail": "line 151: 'satisfy Requirements::transferToHis by scheduler;' declares a new requirement instead of referencing an existing one"
+      },
+      {
+        "kind": "satisfy_declares_new_requirement",
+        "requirement_id": null,
+        "detail": "line 152: 'satisfy Requirements::offerFreedSlot by scheduler;' declares a new requirement instead of referencing an existing one"
+      },
+      {
+        "kind": "satisfy_declares_new_requirement",
+        "requirement_id": null,
+        "detail": "line 153: 'satisfy Requirements::fastBookingPages by scheduler;' declares a new requirement instead of referencing an existing one"
+      },
+      {
+        "kind": "satisfy_declares_new_requirement",
+        "requirement_id": null,
+        "detail": "line 154: 'satisfy Requirements::gdprCompliance by scheduler;' declares a new requirement instead of referencing an existing one"
+      },
+      {
+        "kind": "satisfy_declares_new_requirement",
+        "requirement_id": null,
+        "detail": "line 155: 'satisfy Requirements::staffTwoFactor by scheduler;' declares a new requirement instead of referencing an existing one"
+      },
+      {
+        "kind": "satisfy_declares_new_requirement",
+        "requirement_id": null,
+        "detail": "line 156: 'satisfy Requirements::highAvailability by scheduler;' declares a new requirement instead of referencing an existing one"
+      },
+      {
+        "kind": "dangling_verify",
+        "requirement_id": null,
+        "detail": "line 167: verify 'Requirements::onlineBookingManagement;' does not resolve to a requirement"
+      },
+      {
+        "kind": "dangling_verify",
+        "requirement_id": null,
+        "detail": "line 172: verify 'Requirements::offerOnlyAvailableSlots;' does not resolve to a requirement"
+      },
+      {
+        "kind": "dangling_verify",
+        "requirement_id": null,
+        "detail": "line 177: verify 'Requirements::smsReminder;' does not resolve to a requirement"
+      },
+      {
+        "kind": "dangling_verify",
+        "requirement_id": null,
+        "detail": "line 182: verify 'Requirements::blockTimeSlots;' does not resolve to a requirement"
+      },
+      {
+        "kind": "dangling_verify",
+        "requirement_id": null,
+        "detail": "line 187: verify 'Requirements::transferToHis;' does not resolve to a requirement"
+      },
+      {
+        "kind": "dangling_verify",
+        "requirement_id": null,
+        "detail": "line 192: verify 'Requirements::offerFreedSlot;' does not resolve to a requirement"
+      },
+      {
+        "kind": "dangling_verify",
+        "requirement_id": null,
+        "detail": "line 197: verify 'Requirements::fastBookingPages;' does not resolve to a requirement"
+      },
+      {
+        "kind": "dangling_verify",
+        "requirement_id": null,
+        "detail": "line 202: verify 'Requirements::gdprCompliance;' does not resolve to a requirement"
+      },
+      {
+        "kind": "dangling_verify",
+        "requirement_id": null,
+        "detail": "line 207: verify 'Requirements::staffTwoFactor;' does not resolve to a requirement"
+      },
+      {
+        "kind": "dangling_verify",
+        "requirement_id": null,
+        "detail": "line 212: verify 'Requirements::highAvailability;' does not resolve to a requirement"
+      },
+      {
+        "kind": "unsatisfied_requirement",
+        "requirement_id": "R-001",
+        "detail": "no resolved satisfy relationship"
+      },
+      {
+        "kind": "unverified_requirement",
+        "requirement_id": "R-001",
+        "detail": "no verification case verifies this requirement"
+      },
+      {
+        "kind": "unsatisfied_requirement",
+        "requirement_id": "R-002",
+        "detail": "no resolved satisfy relationship"
+      },
+      {
+        "kind": "unverified_requirement",
+        "requirement_id": "R-002",
+        "detail": "no verification case verifies this requirement"
+      },
+      {
+        "kind": "unsatisfied_requirement",
+        "requirement_id": "R-003",
+        "detail": "no resolved satisfy relationship"
+      },
+      {
+        "kind": "unverified_requirement",
+        "requirement_id": "R-003",
+        "detail": "no verification case verifies this requirement"
+      },
+      {
+        "kind": "unsatisfied_requirement",
+        "requirement_id": "R-004",
+        "detail": "no resolved satisfy relationship"
+      },
+      {
+        "kind": "unverified_requirement",
+        "requirement_id": "R-004",
+        "detail": "no verification case verifies this requirement"
+      },
+      {
+        "kind": "unsatisfied_requirement",
+        "requirement_id": "R-005",
+        "detail": "no resolved satisfy relationship"
+      },
+      {
+        "kind": "unverified_requirement",
+        "requirement_id": "R-005",
+        "detail": "no verification case verifies this requirement"
+      },
+      {
+        "kind": "unsatisfied_requirement",
+        "requirement_id": "R-006",
+        "detail": "no resolved satisfy relationship"
+      },
+      {
+        "kind": "unverified_requirement",
+        "requirement_id": "R-006",
+        "detail": "no verification case verifies this requirement"
+      },
+      {
+        "kind": "unsatisfied_requirement",
+        "requirement_id": "R-007",
+        "detail": "no resolved satisfy relationship"
+      },
+      {
+        "kind": "unverified_requirement",
+        "requirement_id": "R-007",
+        "detail": "no verification case verifies this requirement"
+      },
+      {
+        "kind": "unsatisfied_requirement",
+        "requirement_id": "R-008",
+        "detail": "no resolved satisfy relationship"
+      },
+      {
+        "kind": "unverified_requirement",
+        "requirement_id": "R-008",
+        "detail": "no verification case verifies this requirement"
+      },
+      {
+        "kind": "unsatisfied_requirement",
+        "requirement_id": "R-009",
+        "detail": "no resolved satisfy relationship"
+      },
+      {
+        "kind": "unverified_requirement",
+        "requirement_id": "R-009",
+        "detail": "no verification case verifies this requirement"
+      },
+      {
+        "kind": "unsatisfied_requirement",
+        "requirement_id": "R-010",
+        "detail": "no resolved satisfy relationship"
+      },
+      {
+        "kind": "unverified_requirement",
+        "requirement_id": "R-010",
+        "detail": "no verification case verifies this requirement"
+      }
+    ],
+    "satisfaction_coverage": 0.0,
+    "verification_coverage": 0.0,
+    "requirement_element_coverage": 1.0,
+    "n_requirements": 10,
+    "note": "Coverage measures the *existence* of well-formed, resolved links in the parsed model. It does not establish that a link is semantically correct, and a modeled verification case does not mean the real system has passed verification."
+  },
+  "llm_calls": [
+    {
+      "stage": "single_shot",
+      "provider": "claude-cli",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "output_tokens": 5482,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 1512,
+      "cost_usd": 0.060871999999999996,
+      "latency_s": 36.258,
+      "prompt_path": "results/runs/sonnet-5.5-noguide/hospital_scheduling/rep1/single-shot/llm/01_single_shot.prompt.md",
+      "response_path": "results/runs/sonnet-5.5-noguide/hospital_scheduling/rep1/single-shot/llm/01_single_shot.response.md",
+      "error": null
+    }
+  ],
+  "errors": [],
+  "elapsed_s": 37.405
+}

@@ -1,0 +1,4779 @@
+{
+  "run_id": "haiku-5.5/themas_excerpt/rep1/agentic",
+  "started_at": "2026-12-22T17:10:45.026840+00:00",
+  "finished_at": "2026-12-22T18:13:07+0100",
+  "strategy": "agentic",
+  "config": {
+    "llm": {
+      "provider": "claude-cli",
+      "model": "claude-haiku-5-5",
+      "temperature": 0.0,
+      "max_tokens": 16000,
+      "timeout_s": 900.0,
+      "base_url": null,
+      "max_retries": 2,
+      "input_price_per_mtok": null,
+      "output_price_per_mtok": null
+    },
+    "pipeline": {
+      "strategy": "agentic",
+      "max_repairs": 5,
+      "separate_classification": true,
+      "repeated_error_patience": 2,
+      "max_document_chars": 60000,
+      "syntax_guide": true
+    },
+    "validator": {
+      "kind": "pilot",
+      "pilot_version": "0.64.0",
+      "pilot_release": "2026-10",
+      "home": "~/.cache/req2sysml/pilot-0.64.0",
+      "java": "java",
+      "javac": "javac",
+      "timeout_s": 120.0,
+      "jvm_args": [
+        "-Xmx2g"
+      ]
+    },
+    "output_dir": "results/runs",
+    "log_level": "INFO",
+    "llm_resolved": {
+      "provider": "claude-cli",
+      "model": "claude-haiku-5-5",
+      "temperature": 0.0,
+      "max_tokens": 16000
+    }
+  },
+  "stage": "done",
+  "stage_history": [
+    {
+      "stage": "ingest",
+      "started": 1797959445.0269182,
+      "elapsed_s": 0.0,
+      "blocks": 15
+    },
+    {
+      "stage": "extract",
+      "started": 1797959445.027265,
+      "elapsed_s": 38.569,
+      "requirements": 14
+    },
+    {
+      "stage": "classify",
+      "started": 1797959483.5967035,
+      "elapsed_s": 10.652,
+      "separate_pass": true
+    },
+    {
+      "stage": "architect",
+      "started": 1797959494.2486637,
+      "elapsed_s": 58.178,
+      "components": 9
+    },
+    {
+      "stage": "generate",
+      "started": 1797959552.426529,
+      "elapsed_s": 14.862,
+      "lines": 302
+    },
+    {
+      "stage": "validate",
+      "started": 1797959567.2893558,
+      "elapsed_s": 0.155,
+      "valid": false,
+      "errors": 7
+    },
+    {
+      "stage": "repair",
+      "started": 1797959567.4445465,
+      "elapsed_s": 20.494,
+      "repairs": 1,
+      "stop_reason": "valid"
+    },
+    {
+      "stage": "trace",
+      "started": 1797959587.9390726,
+      "elapsed_s": 0.001,
+      "satisfaction": 1.0,
+      "verification": 1.0
+    },
+    {
+      "stage": "report",
+      "started": 1797959587.940694,
+      "elapsed_s": 0.0
+    }
+  ],
+  "document": {
+    "path": "benchmarks/datasets/themas_excerpt/requirements.txt",
+    "name": "requirements.txt",
+    "format": "text",
+    "text": "THEMAS - THE ENERGY MANAGEMENT SYSTEM\nSOFTWARE REQUIREMENTS SPECIFICATION - EXCERPT\n\nSource: THEMAS Software Requirements Specification (D_THEMAS_SRS_001, 1998-10-14) as included in\nthe PURE dataset (Ferrari, Spagnolo and Gnesi, 2017; Zenodo record 1414117, CC BY 4.0). Excerpt\nprepared for the Req2SysML benchmark: selected paragraphs only, sentences verbatim except for the\nrepair of broken words caused by text extraction (e.g. \"t he\" -> \"the\").\n\nThe THEMAS system controls the heating and cooling units of a building with four quadrants on each\nfloor. Only those conditions expressed with the imperative \"shall\" are to be interpreted as binding\nrequirements.\n\n2.5.1 Operating System Assumptions\n\nThe THEMAS system shall be designed to run on the Microsoft Windows NT operating system.\n\n3.1.1 Initialization\n\nThe THEMAS system shall control the heating and cooling units that are defined as part of the THEMAS system. The definitions of the individual heating and cooling systems reside in an initialization file.\n\nEach thermostat shall have a unique identifier by which that thermostat is identified in the THEMAS system.\n\nThere shall be a maximum number of heating or cooling units that can be on at any given time.\n\nThe THEMAS system shall ensure the temperature reported by a given thermostat shall not exceed a maximum deviation value of 3 degrees Fahrenheit.\n\n3.1.2 Initialize System\n\nWhen the THEMAS system is initialized, it shall first turn off all the heating and cooling units. Then, it shall check all the thermostats and determine if any thermostat's settings require a heating or cooling unit to be turned on back on.\n\n3.1.3 Validate Temperature\n\nThe THEMAS system shall only respond to temperatures from the thermostats that are within the specified valid range.\n\n3.1.4 Monitor Temperature\n\nThe THEMAS system shall determine when a reported temperature or a changed temperature setting exceeds the limits set by the overtemperature values.\n\nWhen the current temperature value exceeds the current temperature setting by a pre-defined amount, the THEMAS system shall activate the appropriate heating or cooling unit.\n\n3.1.5 Determine Utilization\n\nWhen a request for a heating unit or cooling to be turned is denied, an event shall be generated and the THEMAS system shall record that event. The information in these events will be used for creating statistical reports.\n\n3.1.7 Generate Alarm\n\nThere are two events that shall result in an alarm condition: 1) an invalid temperature value is reported from a thermostat, or 2) the reported temperature has exceeded the defined limits.\n\n3.1.9 Change Thermostat Setting\n\nThe THEMAS system shall provide the supervisor a mechanism to change the temperature setting of any of the thermostats in the system.\n\n3.1.10 Generate Reports\n\nThe THEMAS shall provide the ability for the supervisor to select between two different types of reports: 1) the operational history of the THEMAS system for the past twelve months and 2) a statistical summary for any selected month.\n",
+    "blocks": [
+      {
+        "text": "Source: THEMAS Software Requirements Specification (D_THEMAS_SRS_001, 1998-10-14) as included in the PURE dataset (Ferrari, Spagnolo and Gnesi, 2017; Zenodo record 1414117, CC BY 4.0). Excerpt prepared for the Req2SysML benchmark: selected paragraphs only, sentences verbatim except for the repair of broken words caused by text extraction (e.g. \"t he\" -> \"the\").",
+        "location": {
+          "document": "requirements.txt",
+          "page": null,
+          "section": "Software Requirements Specification - Excerpt",
+          "line_start": 4,
+          "line_end": 7
+        },
+        "candidate_id": null
+      },
+      {
+        "text": "The THEMAS system controls the heating and cooling units of a building with four quadrants on each floor. Only those conditions expressed with the imperative \"shall\" are to be interpreted as binding requirements.",
+        "location": {
+          "document": "requirements.txt",
+          "page": null,
+          "section": "Software Requirements Specification - Excerpt",
+          "line_start": 9,
+          "line_end": 11
+        },
+        "candidate_id": null
+      },
+      {
+        "text": "The THEMAS system shall be designed to run on the Microsoft Windows NT operating system.",
+        "location": {
+          "document": "requirements.txt",
+          "page": null,
+          "section": "2.5.1 Operating System Assumptions",
+          "line_start": 15,
+          "line_end": 15
+        },
+        "candidate_id": null
+      },
+      {
+        "text": "The THEMAS system shall control the heating and cooling units that are defined as part of the THEMAS system. The definitions of the individual heating and cooling systems reside in an initialization file.",
+        "location": {
+          "document": "requirements.txt",
+          "page": null,
+          "section": "3.1.1 Initialization",
+          "line_start": 19,
+          "line_end": 19
+        },
+        "candidate_id": null
+      },
+      {
+        "text": "Each thermostat shall have a unique identifier by which that thermostat is identified in the THEMAS system.",
+        "location": {
+          "document": "requirements.txt",
+          "page": null,
+          "section": "3.1.1 Initialization",
+          "line_start": 21,
+          "line_end": 21
+        },
+        "candidate_id": null
+      },
+      {
+        "text": "There shall be a maximum number of heating or cooling units that can be on at any given time.",
+        "location": {
+          "document": "requirements.txt",
+          "page": null,
+          "section": "3.1.1 Initialization",
+          "line_start": 23,
+          "line_end": 23
+        },
+        "candidate_id": null
+      },
+      {
+        "text": "The THEMAS system shall ensure the temperature reported by a given thermostat shall not exceed a maximum deviation value of 3 degrees Fahrenheit.",
+        "location": {
+          "document": "requirements.txt",
+          "page": null,
+          "section": "3.1.1 Initialization",
+          "line_start": 25,
+          "line_end": 25
+        },
+        "candidate_id": null
+      },
+      {
+        "text": "When the THEMAS system is initialized, it shall first turn off all the heating and cooling units. Then, it shall check all the thermostats and determine if any thermostat's settings require a heating or cooling unit to be turned on back on.",
+        "location": {
+          "document": "requirements.txt",
+          "page": null,
+          "section": "3.1.2 Initialize System",
+          "line_start": 29,
+          "line_end": 29
+        },
+        "candidate_id": null
+      },
+      {
+        "text": "The THEMAS system shall only respond to temperatures from the thermostats that are within the specified valid range.",
+        "location": {
+          "document": "requirements.txt",
+          "page": null,
+          "section": "3.1.3 Validate Temperature",
+          "line_start": 33,
+          "line_end": 33
+        },
+        "candidate_id": null
+      },
+      {
+        "text": "The THEMAS system shall determine when a reported temperature or a changed temperature setting exceeds the limits set by the overtemperature values.",
+        "location": {
+          "document": "requirements.txt",
+          "page": null,
+          "section": "3.1.4 Monitor Temperature",
+          "line_start": 37,
+          "line_end": 37
+        },
+        "candidate_id": null
+      },
+      {
+        "text": "When the current temperature value exceeds the current temperature setting by a pre-defined amount, the THEMAS system shall activate the appropriate heating or cooling unit.",
+        "location": {
+          "document": "requirements.txt",
+          "page": null,
+          "section": "3.1.4 Monitor Temperature",
+          "line_start": 39,
+          "line_end": 39
+        },
+        "candidate_id": null
+      },
+      {
+        "text": "When a request for a heating unit or cooling to be turned is denied, an event shall be generated and the THEMAS system shall record that event. The information in these events will be used for creating statistical reports.",
+        "location": {
+          "document": "requirements.txt",
+          "page": null,
+          "section": "3.1.5 Determine Utilization",
+          "line_start": 43,
+          "line_end": 43
+        },
+        "candidate_id": null
+      },
+      {
+        "text": "There are two events that shall result in an alarm condition: 1) an invalid temperature value is reported from a thermostat, or 2) the reported temperature has exceeded the defined limits.",
+        "location": {
+          "document": "requirements.txt",
+          "page": null,
+          "section": "3.1.7 Generate Alarm",
+          "line_start": 47,
+          "line_end": 47
+        },
+        "candidate_id": null
+      },
+      {
+        "text": "The THEMAS system shall provide the supervisor a mechanism to change the temperature setting of any of the thermostats in the system.",
+        "location": {
+          "document": "requirements.txt",
+          "page": null,
+          "section": "3.1.9 Change Thermostat Setting",
+          "line_start": 51,
+          "line_end": 51
+        },
+        "candidate_id": null
+      },
+      {
+        "text": "The THEMAS shall provide the ability for the supervisor to select between two different types of reports: 1) the operational history of the THEMAS system for the past twelve months and 2) a statistical summary for any selected month.",
+        "location": {
+          "document": "requirements.txt",
+          "page": null,
+          "section": "3.1.10 Generate Reports",
+          "line_start": 55,
+          "line_end": 55
+        },
+        "candidate_id": null
+      }
+    ],
+    "page_count": null,
+    "sha256": "586ac2c9dfb6d8b96658e221cb1a0acca9e1f92e74febadeb43fee2fd37bab23"
+  },
+  "requirements": {
+    "document": "requirements.txt",
+    "requirements": [
+      {
+        "id": "R-001",
+        "id_from_source": false,
+        "original_text": "The THEMAS system shall be designed to run on the Microsoft Windows NT operating system.",
+        "normalized_text": "The THEMAS system shall be designed to run on the Microsoft Windows NT operating system.",
+        "type": "non-functional",
+        "subtype": "portability",
+        "location": {
+          "document": "requirements.txt",
+          "page": null,
+          "section": "2.5.1 Operating System Assumptions",
+          "line_start": 15,
+          "line_end": 15
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [
+          "No Windows NT version or service pack is specified",
+          "Section title refers to 'Operating System Assumptions', which may indicate this is an assumption rather than a binding requirement"
+        ],
+        "confidence": 0.85,
+        "inferred_notes": [
+          "Classified as portability because it constrains the target platform."
+        ]
+      },
+      {
+        "id": "R-002",
+        "id_from_source": false,
+        "original_text": "The THEMAS system shall control the heating and cooling units that are defined as part of the THEMAS system.",
+        "normalized_text": "The THEMAS system shall control the heating and cooling units that are defined as part of the THEMAS system.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": "requirements.txt",
+          "page": null,
+          "section": "3.1.1 Initialization",
+          "line_start": 19,
+          "line_end": 19
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [
+          "'defined as part of the THEMAS system' does not state how units are defined or who defines them"
+        ],
+        "confidence": 0.9,
+        "inferred_notes": [
+          "The second sentence of B4 ('The definitions of the individual heating and cooling systems reside in an initialization file.') has no 'shall' and is descriptive, so it was not extracted as a requirement."
+        ]
+      },
+      {
+        "id": "R-003",
+        "id_from_source": false,
+        "original_text": "Each thermostat shall have a unique identifier by which that thermostat is identified in the THEMAS system.",
+        "normalized_text": "The THEMAS system shall ensure that each thermostat has a unique identifier by which that thermostat is identified in the THEMAS system.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": "requirements.txt",
+          "page": null,
+          "section": "3.1.1 Initialization",
+          "line_start": 21,
+          "line_end": 21
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [
+          "Format or length of the identifier is not specified",
+          "Source places 'each thermostat' as the subject; the system is named as the actor in normalization"
+        ],
+        "confidence": 0.85,
+        "inferred_notes": [
+          "Actor changed to the THEMAS system for consistency with the template."
+        ]
+      },
+      {
+        "id": "R-004",
+        "id_from_source": false,
+        "original_text": "There shall be a maximum number of heating or cooling units that can be on at any given time.",
+        "normalized_text": "The THEMAS system shall enforce a maximum number of heating or cooling units that can be on at any given time.",
+        "type": "non-functional",
+        "subtype": "other",
+        "location": {
+          "document": "requirements.txt",
+          "page": null,
+          "section": "3.1.1 Initialization",
+          "line_start": 23,
+          "line_end": 23
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [
+          "The maximum number is not given (no value or unit)",
+          "No actor is stated; 'There shall be' does not say what enforces the limit",
+          "Unclear whether the limit is fixed or configurable"
+        ],
+        "confidence": 0.7,
+        "inferred_notes": [
+          "The THEMAS system is assumed to be the actor that enforces the limit. The subtype 'other' is used because this is an operational capacity limit."
+        ]
+      },
+      {
+        "id": "R-005",
+        "id_from_source": false,
+        "original_text": "The THEMAS system shall ensure the temperature reported by a given thermostat shall not exceed a maximum deviation value of 3 degrees Fahrenheit.",
+        "normalized_text": "The THEMAS system shall ensure that the temperature reported by a given thermostat does not exceed a maximum deviation of 3 degrees Fahrenheit.",
+        "type": "non-functional",
+        "subtype": "other",
+        "location": {
+          "document": "requirements.txt",
+          "page": null,
+          "section": "3.1.1 Initialization",
+          "line_start": 25,
+          "line_end": 25
+        },
+        "constraints": [
+          {
+            "parameter": "maximum deviation of reported temperature",
+            "operator": "<=",
+            "value": "3",
+            "unit": "degrees Fahrenheit",
+            "source_quote": "shall not exceed a maximum deviation value of 3 degrees Fahrenheit",
+            "verified_in_source": true
+          }
+        ],
+        "acceptance_criteria": [],
+        "ambiguity": [
+          "The reference against which the deviation is measured is not stated (e.g., actual temperature, setpoint, or another thermostat)",
+          "How deviation is measured over time or under which conditions is not stated"
+        ],
+        "confidence": 0.8,
+        "inferred_notes": [
+          "Subtype 'performance' is chosen because the constraint concerns measurement accuracy. 'reliability' could also be argued."
+        ]
+      },
+      {
+        "id": "R-006",
+        "id_from_source": false,
+        "original_text": "When the THEMAS system is initialized, it shall first turn off all the heating and cooling units. Then, it shall check all the thermostats and determine if any thermostat's settings require a heating or cooling unit to be turned on back on.",
+        "normalized_text": "When the THEMAS system is initialized, it shall first turn off all heating and cooling units, and then check all thermostats and determine whether any thermostat setting requires a heating or cooling unit to be turned on.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": "requirements.txt",
+          "page": null,
+          "section": "3.1.2 Initialize System",
+          "line_start": 29,
+          "line_end": 29
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [
+          "The phrase 'turned on back on' is garbled in the source; normalization assumes 'turned on'",
+          "'Settings require' is not defined (no rule for what triggers activation)"
+        ],
+        "confidence": 0.8,
+        "inferred_notes": [
+          "Kept as one requirement because the two shall clauses form a single ordered initialization sequence."
+        ]
+      },
+      {
+        "id": "R-007",
+        "id_from_source": false,
+        "original_text": "The THEMAS system shall only respond to temperatures from the thermostats that are within the specified valid range.",
+        "normalized_text": "The THEMAS system shall respond only to temperatures reported by thermostats that are within the specified valid range.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": "requirements.txt",
+          "page": null,
+          "section": "3.1.3 Validate Temperature",
+          "line_start": 33,
+          "line_end": 33
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [
+          "'the specified valid range' is not defined anywhere in the excerpt (no values or units)",
+          "It is not stated how or by whom the valid range is specified"
+        ],
+        "confidence": 0.85,
+        "inferred_notes": []
+      },
+      {
+        "id": "R-008",
+        "id_from_source": false,
+        "original_text": "The THEMAS system shall determine when a reported temperature or a changed temperature setting exceeds the limits set by the overtemperature values.",
+        "normalized_text": "The THEMAS system shall determine when a reported temperature or a changed temperature setting exceeds the limits set by the overtemperature values.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": "requirements.txt",
+          "page": null,
+          "section": "3.1.4 Monitor Temperature",
+          "line_start": 37,
+          "line_end": 37
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [
+          "'overtemperature values' is undefined and has no values or units",
+          "The source of the limits (initialization file, supervisor, or other) is not stated",
+          "Requirement does not state what happens after the determination (this is covered by R-011/R-012 only indirectly)"
+        ],
+        "confidence": 0.8,
+        "inferred_notes": []
+      },
+      {
+        "id": "R-009",
+        "id_from_source": false,
+        "original_text": "When the current temperature value exceeds the current temperature setting by a pre-defined amount, the THEMAS system shall activate the appropriate heating or cooling unit.",
+        "normalized_text": "When the current temperature value exceeds the current temperature setting by a pre-defined amount, the THEMAS system shall activate the appropriate heating or cooling unit.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": "requirements.txt",
+          "page": null,
+          "section": "3.1.4 Monitor Temperature",
+          "line_start": 39,
+          "line_end": 39
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [
+          "'pre-defined amount' is not quantified and it is not stated where it is defined",
+          "'appropriate' heating or cooling unit is not defined (selection rule missing)",
+          "Behaviour when the temperature is below the setting is not addressed"
+        ],
+        "confidence": 0.85,
+        "inferred_notes": []
+      },
+      {
+        "id": "R-010",
+        "id_from_source": false,
+        "original_text": "When a request for a heating unit or cooling to be turned is denied, an event shall be generated and the THEMAS system shall record that event.",
+        "normalized_text": "When a request to turn on a heating unit or cooling unit is denied, the THEMAS system shall generate an event and record that event.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": "requirements.txt",
+          "page": null,
+          "section": "3.1.5 Determine Utilization",
+          "line_start": 43,
+          "line_end": 43
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [
+          "The trigger sentence is garbled ('a request for a heating unit or cooling to be turned is denied'); normalization assumes a turn-on request",
+          "Actor denying the request is not stated",
+          "Content of the event is not defined",
+          "Actor for 'an event shall be generated' is not stated"
+        ],
+        "confidence": 0.75,
+        "inferred_notes": [
+          "Two shall clauses ('generated' and 'record') are joined by 'and' in one sentence and were kept as one requirement.",
+          "The second sentence of B12 ('The information in these events will be used for creating statistical reports.') uses 'will', not 'shall', and describes intended use, so it was not extracted."
+        ]
+      },
+      {
+        "id": "R-011",
+        "id_from_source": false,
+        "original_text": "There are two events that shall result in an alarm condition: 1) an invalid temperature value is reported from a thermostat, or 2) the reported temperature has exceeded the defined limits.",
+        "normalized_text": "The THEMAS system shall generate an alarm condition when an invalid temperature value is reported from a thermostat.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": "requirements.txt",
+          "page": null,
+          "section": "3.1.7 Generate Alarm",
+          "line_start": 47,
+          "line_end": 47
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [
+          "'invalid temperature value' is not defined",
+          "'alarm condition' is not defined (no behaviour, recipient or clearing rule)",
+          "Actor is implicit ('There are two events that shall result...')"
+        ],
+        "confidence": 0.8,
+        "inferred_notes": [
+          "Split from the numbered list in the source (item 1). The lead-in sentence is quoted as the original text."
+        ]
+      },
+      {
+        "id": "R-012",
+        "id_from_source": false,
+        "original_text": "There are two events that shall result in an alarm condition: 1) an invalid temperature value is reported from a thermostat, or 2) the reported temperature has exceeded the defined limits.",
+        "normalized_text": "The THEMAS system shall generate an alarm condition when the reported temperature has exceeded the defined limits.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": "requirements.txt",
+          "page": null,
+          "section": "3.1.7 Generate Alarm",
+          "line_start": 47,
+          "line_end": 47
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [
+          "'the defined limits' is not defined in this excerpt (see R-008 'overtemperature values')",
+          "'alarm condition' is not defined",
+          "Actor is implicit ('There are two events that shall result...')"
+        ],
+        "confidence": 0.8,
+        "inferred_notes": [
+          "Split from the numbered list in the source (item 2). The lead-in sentence is quoted as the original text."
+        ]
+      },
+      {
+        "id": "R-013",
+        "id_from_source": false,
+        "original_text": "The THEMAS system shall provide the supervisor a mechanism to change the temperature setting of any of the thermostats in the system.",
+        "normalized_text": "The THEMAS system shall provide the supervisor with a mechanism to change the temperature setting of any thermostat in the system.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": "requirements.txt",
+          "page": null,
+          "section": "3.1.9 Change Thermostat Setting",
+          "line_start": 51,
+          "line_end": 51
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [
+          "The 'mechanism' (user interface, command, or other) is not specified",
+          "The 'supervisor' role is not defined in the excerpt",
+          "No authorization or validation rules for the new setting are stated"
+        ],
+        "confidence": 0.85,
+        "inferred_notes": []
+      },
+      {
+        "id": "R-014",
+        "id_from_source": false,
+        "original_text": "The THEMAS shall provide the ability for the supervisor to select between two different types of reports: 1) the operational history of the THEMAS system for the past twelve months and 2) a statistical summary for any selected month.",
+        "normalized_text": "The THEMAS system shall provide the supervisor with the ability to select between two types of reports: (1) the operational history of the THEMAS system for the past twelve months and (2) a statistical summary for any selected month.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": "requirements.txt",
+          "page": null,
+          "section": "3.1.10 Generate Reports",
+          "line_start": 55,
+          "line_end": 55
+        },
+        "constraints": [
+          {
+            "parameter": "operational history period",
+            "operator": "=",
+            "value": "twelve",
+            "unit": "months",
+            "source_quote": "the operational history of the THEMAS system for the past twelve months",
+            "verified_in_source": true
+          }
+        ],
+        "acceptance_criteria": [],
+        "ambiguity": [
+          "'operational history' is not defined (content, granularity and retention are not stated)",
+          "The actor is written as 'THEMAS' (missing 'system') in the source",
+          "Operator for 'past twelve months' is interpreted as a fixed window; it is unclear whether it is a maximum, minimum or exact range"
+        ],
+        "confidence": 0.8,
+        "inferred_notes": [
+          "Kept as one requirement because the two report types are listed as the content of a single 'select between' capability."
+        ]
+      }
+    ],
+    "notes": [
+      "Source is an excerpt from the THEMAS SRS (D_THEMAS_SRS_001, 1998-10-14) prepared for the Req2SysML benchmark. Words were repaired from text extraction.",
+      "The source gives no requirement IDs, so generated IDs R-001 to R-014 were assigned in document order and id_from_source is false throughout.",
+      "B2 states that only conditions expressed with 'shall' are binding. Descriptive, non-'shall' sentences (B2 context, B4 second sentence, B12 second sentence) were not extracted as requirements.",
+      "B13 contains two numbered alternatives and was split into R-011 and R-012. B8 and B12 contain multiple shall clauses that form a single sequence or capability and were kept as one requirement each.",
+      "Several terms are undefined in the excerpt: 'overtemperature values', 'valid range', 'pre-defined amount', 'alarm condition', 'supervisor' and 'operational history'. The glossary is not included, so they remain ambiguous.",
+      "No acceptance criteria are stated in the source, so acceptance_criteria is empty for all requirements.",
+      "Only two quantified constraints exist in the source: the 3 degrees Fahrenheit maximum deviation (R-005) and the twelve-month history window (R-014). The number of simultaneously active heating/cooling units (R-004) has no value."
+    ]
+  },
+  "architecture": {
+    "system_name": "ThemasSystem",
+    "description": "THEMAS is a thermostat-based heating and cooling control system that runs on Microsoft Windows NT. It reads temperatures from field thermostats, validates them against a valid range and a 3 degree Fahrenheit deviation bound, and raises alarms for invalid or overtemperature readings. It controls a bounded set of heating and cooling units, starting from an all-off state at initialization and enforcing a maximum number of simultaneously active units. Denied unit requests are logged as events. A supervisor can change thermostat setpoints and request a twelve-month operational history or a monthly statistical summary.",
+    "boundary": [
+      "Inside: themas root (Windows NT runtime), thermostatRegistry, temperatureMonitor, hvacController, heatingCoolingUnit, eventLogger, supervisorConsole",
+      "Outside: thermostat field devices (external, reporting temperatures and identified by the registry), supervisor (external human actor who operates the console)",
+      "Outside: the Windows NT operating system itself, which hosts THEMAS but is not designed by it"
+    ],
+    "components": [
+      {
+        "name": "ThemasSystem",
+        "usage_name": "themas",
+        "description": "Root system of interest. Represents the THEMAS software deployed on Microsoft Windows NT and owns all internal subcomponents.",
+        "parent": null,
+        "ports": [],
+        "attributes": [
+          {
+            "name": "operatingSystem",
+            "type": "String",
+            "value": "Microsoft Windows NT",
+            "unit": null,
+            "source_requirement": "R-001"
+          }
+        ],
+        "multiplicity": null,
+        "external": false
+      },
+      {
+        "name": "ThermostatRegistry",
+        "usage_name": "thermostatRegistry",
+        "description": "Holds the unique identifier and current temperature setpoint of every thermostat defined in THEMAS. Accepts setpoint changes and exposes thermostat records to the controller.",
+        "parent": "themas",
+        "ports": [
+          {
+            "name": "setpointIn",
+            "port_type": "SetpointPort",
+            "direction": "in",
+            "items": [
+              "TemperatureSetpoint"
+            ]
+          },
+          {
+            "name": "registryPort",
+            "port_type": "RegistryPort",
+            "direction": "out",
+            "items": [
+              "ThermostatRecord"
+            ]
+          }
+        ],
+        "attributes": [
+          {
+            "name": "thermostatId",
+            "type": "String",
+            "value": null,
+            "unit": null,
+            "source_requirement": "R-003"
+          }
+        ],
+        "multiplicity": null,
+        "external": false
+      },
+      {
+        "name": "TemperatureMonitor",
+        "usage_name": "temperatureMonitor",
+        "description": "Receives raw thermostat readings, rejects readings outside the valid range, checks the deviation bound, detects overtemperature, and raises alarms for invalid or out-of-limit values.",
+        "parent": "themas",
+        "ports": [
+          {
+            "name": "sensorIn",
+            "port_type": "SensorFeedPort",
+            "direction": "in",
+            "items": [
+              "TemperatureReading"
+            ]
+          },
+          {
+            "name": "validatedOut",
+            "port_type": "ValidReadingPort",
+            "direction": "out",
+            "items": [
+              "TemperatureReading"
+            ]
+          },
+          {
+            "name": "alarmOut",
+            "port_type": "EventPort",
+            "direction": "out",
+            "items": [
+              "AlarmCondition"
+            ]
+          }
+        ],
+        "attributes": [
+          {
+            "name": "maxDeviation",
+            "type": "Real",
+            "value": "3",
+            "unit": "degrees Fahrenheit",
+            "source_requirement": "R-005"
+          },
+          {
+            "name": "validRangeLimit",
+            "type": "Real",
+            "value": null,
+            "unit": "degrees Fahrenheit",
+            "source_requirement": "R-007"
+          },
+          {
+            "name": "overtemperatureLimit",
+            "type": "Real",
+            "value": null,
+            "unit": "degrees Fahrenheit",
+            "source_requirement": "R-008"
+          }
+        ],
+        "multiplicity": null,
+        "external": false
+      },
+      {
+        "name": "HvacController",
+        "usage_name": "hvacController",
+        "description": "Controls heating and cooling units. On initialization it turns all units off, then scans thermostat settings and activates units as needed. It enforces the maximum number of simultaneously active units, activates units when temperature exceeds setpoint by a predefined amount, and emits an event when a unit request is denied.",
+        "parent": "themas",
+        "ports": [
+          {
+            "name": "validatedIn",
+            "port_type": "ValidReadingPort",
+            "direction": "in",
+            "items": [
+              "TemperatureReading"
+            ]
+          },
+          {
+            "name": "registryIn",
+            "port_type": "RegistryPort",
+            "direction": "in",
+            "items": [
+              "ThermostatRecord"
+            ]
+          },
+          {
+            "name": "unitLink",
+            "port_type": "ActuatorCommandPort",
+            "direction": "inout",
+            "items": [
+              "UnitCommand",
+              "CommandResponse"
+            ]
+          },
+          {
+            "name": "eventOut",
+            "port_type": "EventPort",
+            "direction": "out",
+            "items": [
+              "SystemEvent"
+            ]
+          }
+        ],
+        "attributes": [
+          {
+            "name": "maxUnitsOn",
+            "type": "Integer",
+            "value": null,
+            "unit": null,
+            "source_requirement": "R-004"
+          },
+          {
+            "name": "activationDelta",
+            "type": "Real",
+            "value": null,
+            "unit": "degrees Fahrenheit",
+            "source_requirement": "R-009"
+          }
+        ],
+        "multiplicity": null,
+        "external": false
+      },
+      {
+        "name": "HeatingCoolingUnit",
+        "usage_name": "heatingCoolingUnit",
+        "description": "A heating or cooling unit defined as part of THEMAS. Accepts on and off commands and reports whether each command was accepted.",
+        "parent": "themas",
+        "ports": [
+          {
+            "name": "controlLink",
+            "port_type": "ActuatorCommandPort",
+            "direction": "inout",
+            "items": [
+              "UnitCommand",
+              "CommandResponse"
+            ]
+          }
+        ],
+        "attributes": [],
+        "multiplicity": "*",
+        "external": false
+      },
+      {
+        "name": "EventLogger",
+        "usage_name": "eventLogger",
+        "description": "Records system events and alarm conditions. Maintains the operational history for the past twelve months and produces the statistical summary for a selected month.",
+        "parent": "themas",
+        "ports": [
+          {
+            "name": "eventIn",
+            "port_type": "EventPort",
+            "direction": "in",
+            "items": [
+              "SystemEvent",
+              "AlarmCondition"
+            ]
+          },
+          {
+            "name": "reportPort",
+            "port_type": "ReportPort",
+            "direction": "inout",
+            "items": [
+              "ReportRequest",
+              "OperationalHistory",
+              "StatisticalSummary"
+            ]
+          }
+        ],
+        "attributes": [
+          {
+            "name": "historyPeriod",
+            "type": "Integer",
+            "value": "12",
+            "unit": "months",
+            "source_requirement": "R-014"
+          }
+        ],
+        "multiplicity": null,
+        "external": false
+      },
+      {
+        "name": "SupervisorConsole",
+        "usage_name": "supervisorConsole",
+        "description": "Supervisor-facing interface. Lets the supervisor change any thermostat setpoint and select between the operational history report and the monthly statistical summary.",
+        "parent": "themas",
+        "ports": [
+          {
+            "name": "supervisorLink",
+            "port_type": "SupervisorCommandPort",
+            "direction": "inout",
+            "items": [
+              "SetpointChangeRequest",
+              "ReportRequest"
+            ]
+          },
+          {
+            "name": "setpointOut",
+            "port_type": "SetpointPort",
+            "direction": "out",
+            "items": [
+              "TemperatureSetpoint"
+            ]
+          },
+          {
+            "name": "reportLink",
+            "port_type": "ReportPort",
+            "direction": "inout",
+            "items": [
+              "ReportRequest",
+              "OperationalHistory",
+              "StatisticalSummary"
+            ]
+          }
+        ],
+        "attributes": [
+          {
+            "name": "reportTypeCount",
+            "type": "Integer",
+            "value": "2",
+            "unit": null,
+            "source_requirement": "R-014"
+          }
+        ],
+        "multiplicity": null,
+        "external": false
+      },
+      {
+        "name": "ThermostatDevice",
+        "usage_name": "thermostat",
+        "description": "External field thermostat that reports measured temperature to THEMAS. Its setpoint is changed through THEMAS.",
+        "parent": null,
+        "ports": [
+          {
+            "name": "reportOut",
+            "port_type": "SensorFeedPort",
+            "direction": "out",
+            "items": [
+              "TemperatureReading"
+            ]
+          }
+        ],
+        "attributes": [],
+        "multiplicity": "*",
+        "external": true
+      },
+      {
+        "name": "Supervisor",
+        "usage_name": "supervisor",
+        "description": "Human operator who changes thermostat setpoints and requests reports.",
+        "parent": null,
+        "ports": [
+          {
+            "name": "interaction",
+            "port_type": "SupervisorCommandPort",
+            "direction": "inout",
+            "items": [
+              "SetpointChangeRequest",
+              "ReportRequest"
+            ]
+          }
+        ],
+        "attributes": [],
+        "multiplicity": null,
+        "external": true
+      }
+    ],
+    "port_types": [
+      "SensorFeedPort",
+      "ValidReadingPort",
+      "SetpointPort",
+      "RegistryPort",
+      "ActuatorCommandPort",
+      "EventPort",
+      "ReportPort",
+      "SupervisorCommandPort"
+    ],
+    "interfaces": [],
+    "connections": [
+      {
+        "name": "thermostatReadings",
+        "source": "thermostat.reportOut",
+        "target": "temperatureMonitor.sensorIn",
+        "interface": null,
+        "description": "Raw temperature readings from field thermostats enter the monitor for validation."
+      },
+      {
+        "name": "validatedReadings",
+        "source": "temperatureMonitor.validatedOut",
+        "target": "hvacController.validatedIn",
+        "interface": null,
+        "description": "Only readings within the valid range are forwarded to the controller."
+      },
+      {
+        "name": "registryLink",
+        "source": "thermostatRegistry.registryPort",
+        "target": "hvacController.registryIn",
+        "interface": null,
+        "description": "Thermostat identifiers and setpoints are provided to the controller for the initialization scan and control decisions."
+      },
+      {
+        "name": "unitControl",
+        "source": "hvacController.unitLink",
+        "target": "heatingCoolingUnit.controlLink",
+        "interface": null,
+        "description": "On and off commands to heating and cooling units, with accept or deny responses."
+      },
+      {
+        "name": "alarmEvents",
+        "source": "temperatureMonitor.alarmOut",
+        "target": "eventLogger.eventIn",
+        "interface": null,
+        "description": "Invalid-value and overtemperature alarm conditions are recorded."
+      },
+      {
+        "name": "controllerEvents",
+        "source": "hvacController.eventOut",
+        "target": "eventLogger.eventIn",
+        "interface": null,
+        "description": "Denied unit requests are recorded as system events."
+      },
+      {
+        "name": "setpointChange",
+        "source": "supervisorConsole.setpointOut",
+        "target": "thermostatRegistry.setpointIn",
+        "interface": null,
+        "description": "Supervisor-initiated setpoint changes are applied to the registry."
+      },
+      {
+        "name": "reportRequests",
+        "source": "supervisorConsole.reportLink",
+        "target": "eventLogger.reportPort",
+        "interface": null,
+        "description": "Report selection is passed to the logger, which returns the requested report."
+      },
+      {
+        "name": "supervisorInteraction",
+        "source": "supervisor.interaction",
+        "target": "supervisorConsole.supervisorLink",
+        "interface": null,
+        "description": "Supervisor commands and report selections enter THEMAS through the console."
+      }
+    ],
+    "allocations": [
+      {
+        "requirement_id": "R-001",
+        "components": [
+          "themas"
+        ],
+        "rationale": "Platform portability is a property of the system as a whole, so it is allocated to the root system that runs on Windows NT."
+      },
+      {
+        "requirement_id": "R-002",
+        "components": [
+          "hvacController"
+        ],
+        "rationale": "The controller is the component that commands the heating and cooling units."
+      },
+      {
+        "requirement_id": "R-003",
+        "components": [
+          "thermostatRegistry"
+        ],
+        "rationale": "The registry owns thermostat identity and ensures each thermostat has a unique identifier."
+      },
+      {
+        "requirement_id": "R-004",
+        "components": [
+          "hvacController"
+        ],
+        "rationale": "The controller decides which units may be on and enforces the maximum simultaneous active count."
+      },
+      {
+        "requirement_id": "R-005",
+        "components": [
+          "temperatureMonitor"
+        ],
+        "rationale": "The monitor checks that reported temperatures stay within the 3 degree Fahrenheit deviation bound."
+      },
+      {
+        "requirement_id": "R-006",
+        "components": [
+          "hvacController"
+        ],
+        "rationale": "The controller performs the initialization sequence: all units off, then a scan of thermostat settings to decide activations."
+      },
+      {
+        "requirement_id": "R-007",
+        "components": [
+          "temperatureMonitor"
+        ],
+        "rationale": "Range validation of reported temperatures happens in the monitor before any value reaches control."
+      },
+      {
+        "requirement_id": "R-008",
+        "components": [
+          "temperatureMonitor"
+        ],
+        "rationale": "The monitor evaluates reported temperatures against the overtemperature limits."
+      },
+      {
+        "requirement_id": "R-009",
+        "components": [
+          "hvacController"
+        ],
+        "rationale": "The controller compares current temperature with setpoint and activates the appropriate unit when the predefined threshold is exceeded."
+      },
+      {
+        "requirement_id": "R-010",
+        "components": [
+          "hvacController",
+          "eventLogger"
+        ],
+        "rationale": "Shared: the controller generates the event when a request is denied, and the event logger records it."
+      },
+      {
+        "requirement_id": "R-011",
+        "components": [
+          "temperatureMonitor"
+        ],
+        "rationale": "The monitor detects invalid reported values and raises the alarm condition."
+      },
+      {
+        "requirement_id": "R-012",
+        "components": [
+          "temperatureMonitor"
+        ],
+        "rationale": "The monitor detects reported temperatures beyond the defined limits and raises the alarm condition."
+      },
+      {
+        "requirement_id": "R-013",
+        "components": [
+          "supervisorConsole",
+          "thermostatRegistry"
+        ],
+        "rationale": "Shared: the console provides the supervisor mechanism to change a setpoint, and the registry applies the change to the thermostat record."
+      },
+      {
+        "requirement_id": "R-014",
+        "components": [
+          "eventLogger",
+          "supervisorConsole"
+        ],
+        "rationale": "Shared: the logger produces the twelve-month history and monthly summary, and the console lets the supervisor select between them."
+      }
+    ],
+    "verifications": [
+      {
+        "name": "verifyWindowsNtDeployment",
+        "requirement_ids": [
+          "R-001"
+        ],
+        "method": "inspection",
+        "description": "Inspect the build and deployment configuration to confirm the system targets and runs on Microsoft Windows NT."
+      },
+      {
+        "name": "verifyUnitControl",
+        "requirement_ids": [
+          "R-002"
+        ],
+        "method": "test",
+        "description": "Command each defined heating and cooling unit on and off through the controller and confirm the unit state changes."
+      },
+      {
+        "name": "verifyUniqueThermostatIds",
+        "requirement_ids": [
+          "R-003"
+        ],
+        "method": "test",
+        "description": "Register multiple thermostats, including an attempted duplicate, and confirm each identifier is unique and the duplicate is rejected."
+      },
+      {
+        "name": "verifyMaxActiveUnits",
+        "requirement_ids": [
+          "R-004"
+        ],
+        "method": "test",
+        "description": "Request more units than the configured maximum and confirm that no more than the maximum are active at any time."
+      },
+      {
+        "name": "verifyTemperatureDeviation",
+        "requirement_ids": [
+          "R-005"
+        ],
+        "method": "test",
+        "description": "Inject reference temperatures and confirm the reported value deviates by no more than 3 degrees Fahrenheit."
+      },
+      {
+        "name": "verifyInitializationSequence",
+        "requirement_ids": [
+          "R-006"
+        ],
+        "method": "demonstration",
+        "description": "Power-cycle THEMAS and confirm all units are turned off first, then thermostat settings are checked and the required units are activated."
+      },
+      {
+        "name": "verifyValidRangeFilter",
+        "requirement_ids": [
+          "R-007"
+        ],
+        "method": "test",
+        "description": "Send readings inside and outside the valid range and confirm only in-range readings drive control."
+      },
+      {
+        "name": "verifyOvertemperatureDetection",
+        "requirement_ids": [
+          "R-008"
+        ],
+        "method": "test",
+        "description": "Apply reported and setpoint-changed values above and below the overtemperature limits and confirm correct detection."
+      },
+      {
+        "name": "verifyActivationThreshold",
+        "requirement_ids": [
+          "R-009"
+        ],
+        "method": "test",
+        "description": "Raise the temperature above the setpoint by the predefined amount and confirm the appropriate unit is activated."
+      },
+      {
+        "name": "verifyDeniedRequestEvent",
+        "requirement_ids": [
+          "R-010"
+        ],
+        "method": "test",
+        "description": "Force a unit activation request to be denied and confirm an event is generated and stored in the log."
+      },
+      {
+        "name": "verifyInvalidReadingAlarm",
+        "requirement_ids": [
+          "R-011"
+        ],
+        "method": "test",
+        "description": "Report invalid temperature values and confirm an alarm condition is raised for each."
+      },
+      {
+        "name": "verifyOutOfLimitAlarm",
+        "requirement_ids": [
+          "R-012"
+        ],
+        "method": "test",
+        "description": "Report temperatures beyond the defined limits and confirm an alarm condition is raised."
+      },
+      {
+        "name": "verifySetpointChange",
+        "requirement_ids": [
+          "R-013"
+        ],
+        "method": "demonstration",
+        "description": "Using the supervisor console, change the setpoint of each thermostat and confirm the new setpoint is applied."
+      },
+      {
+        "name": "verifyReportSelection",
+        "requirement_ids": [
+          "R-014"
+        ],
+        "method": "demonstration",
+        "description": "Select the twelve-month operational history and the monthly statistical summary in the console and confirm both reports return correct data."
+      }
+    ],
+    "assumptions": [
+      "The heating and cooling units are treated as internal components of THEMAS because R-002 describes them as defined as part of the system, and the thermostats are treated as external field devices.",
+      "The valid temperature range, the overtemperature limits, and the predefined activation delta are not given numerically in the requirements, so they are left unset.",
+      "The maximum number of simultaneously active units is not given, so it is left unset.",
+      "Thermostat readings are sent directly from thermostats to the temperature monitor and are not routed through the registry; the registry holds identity and setpoint only.",
+      "Event logging is shared by the temperature monitor and the controller through the same event port of the logger.",
+      "The statistical summary is assumed to be computed from the logged data by the event logger rather than by a separate reporting component.",
+      "Alarm conditions are assumed to be stored in the same log as events and are not routed to a separate alarm handler.",
+      "The supervisor interacts with THEMAS through a single console interface; the requirements do not specify the medium (GUI, command line, or other).",
+      "Initialization is assumed to be triggered by the system start-up, and the initialization sequence is owned by the controller.",
+      "The Windows NT operating system is treated as the host platform and is not modelled as an internal component.",
+      "[consistency] component heatingCoolingUnit satisfies no requirement (possibly unnecessary)"
+    ]
+  },
+  "current_model": "package ThemasSystemModel {\n    private import ScalarValues::*;\n    private import ISQ::*;\n    private import SI::*;\n\n    // ---------------- Interfaces ----------------\n    item def TemperatureReading;\n    item def ValidatedReading;\n    item def TemperatureSetpoint;\n    item def ThermostatRecord;\n    item def UnitCommand;\n    item def CommandResponse;\n    item def SystemEvent;\n    item def AlarmCondition;\n    item def SetpointChangeRequest;\n    item def ReportRequest;\n    item def OperationalHistory;\n    item def StatisticalSummary;\n\n    port def SensorFeedPort {\n        out item reading : TemperatureReading;\n    }\n    port def ValidReadingPort {\n        out item reading : TemperatureReading;\n    }\n    port def SetpointPort {\n        out item setpoint : TemperatureSetpoint;\n    }\n    port def RegistryPort {\n        out item record : ThermostatRecord;\n    }\n    port def ActuatorCommandPort {\n        inout item command : UnitCommand;\n        inout item response : CommandResponse;\n    }\n    port def EventPort {\n        out item systemEvent : SystemEvent;\n        out item alarm : AlarmCondition;\n    }\n    port def ReportPort {\n        inout item request : ReportRequest;\n        inout item history : OperationalHistory;\n        inout item summary : StatisticalSummary;\n    }\n    port def SupervisorCommandPort {\n        inout item setpointChange : SetpointChangeRequest;\n        inout item reportRequest : ReportRequest;\n    }\n\n    // ---------------- Structure ----------------\n    part def ThermostatRegistry {\n        attribute thermostatId : String;\n        port setpointIn : SetpointPort;\n        port registryPort : RegistryPort;\n    }\n\n    part def TemperatureMonitor {\n        attribute maxDeviation : Real = 3;\n        attribute validRangeLimit : Real;\n        attribute overtemperatureLimit : Real;\n        port sensorIn : ~SensorFeedPort;\n        port validatedOut : ValidReadingPort;\n        port alarmOut : EventPort;\n    }\n\n    part def HvacController {\n        attribute maxUnitsOn : Integer;\n        attribute activationDelta : Real;\n        port validatedIn : ~ValidReadingPort;\n        port registryIn : ~RegistryPort;\n        port unitLink : ActuatorCommandPort;\n        port eventOut : EventPort;\n    }\n\n    part def HeatingCoolingUnit {\n        port controlLink : ~ActuatorCommandPort;\n    }\n\n    part def EventLogger {\n        attribute historyPeriod : Integer = 12;\n        port eventIn : ~EventPort;\n        port reportPort : ReportPort;\n    }\n\n    part def SupervisorConsole {\n        attribute reportTypeCount : Integer = 2;\n        port supervisorLink : SupervisorCommandPort;\n        port setpointOut : SetpointPort;\n        port reportLink : ReportPort;\n    }\n\n    part def ThermostatDevice {\n        port reportOut : SensorFeedPort;\n    }\n\n    part def Supervisor {\n        port interaction : SupervisorCommandPort;\n    }\n\n    part def ThemasSystem {\n        attribute operatingSystem : String = \"Microsoft Windows NT\";\n        part thermostatRegistry : ThermostatRegistry;\n        part temperatureMonitor : TemperatureMonitor;\n        part hvacController : HvacController;\n        part heatingCoolingUnit : HeatingCoolingUnit [0..*];\n        part eventLogger : EventLogger;\n        part supervisorConsole : SupervisorConsole;\n\n        connect temperatureMonitor.validatedOut to hvacController.validatedIn;\n        connect thermostatRegistry.registryPort to hvacController.registryIn;\n        connect hvacController.unitLink to heatingCoolingUnit.controlLink;\n        connect temperatureMonitor.alarmOut to eventLogger.eventIn;\n        connect hvacController.eventOut to eventLogger.eventIn;\n        connect supervisorConsole.setpointOut to thermostatRegistry.setpointIn;\n        connect supervisorConsole.reportLink to eventLogger.reportPort;\n    }\n\n    part themas : ThemasSystem;\n    part thermostat : ThermostatDevice [0..*];\n    part supervisor : Supervisor;\n\n    // ---------------- Requirements ----------------\n    requirement <'R-001'> windowsNtPortability {\n        doc /* The THEMAS system shall be designed to run on the Microsoft Windows NT operating system. */\n    }\n\n    requirement <'R-002'> unitControl {\n        doc /* The THEMAS system shall control the heating and cooling units that are defined as part of the THEMAS system. */\n    }\n\n    requirement <'R-003'> uniqueThermostatIdentifier {\n        doc /* Each thermostat shall have a unique identifier by which that thermostat is identified in the THEMAS system. */\n    }\n\n    requirement <'R-004'> maxActiveUnits {\n        doc /* There shall be a maximum number of heating or cooling units that can be on at any given time. */\n    }\n\n    requirement <'R-005'> temperatureDeviationLimit {\n        doc /* The THEMAS system shall ensure the temperature reported by a given thermostat shall not exceed a maximum deviation value of 3 degrees Fahrenheit. */\n        subject temperatureMonitor : TemperatureMonitor;\n        attribute maxDeviationLimit : Real = 3;\n        require constraint { temperatureMonitor.maxDeviation <= maxDeviationLimit }\n    }\n\n    requirement <'R-006'> initializationSequence {\n        doc /* When the THEMAS system is initialized, it shall first turn off all the heating and cooling units. Then, it shall check all the thermostats and determine if any thermostat's settings require a heating or cooling unit to be turned on back on. */\n    }\n\n    requirement <'R-007'> validRangeResponse {\n        doc /* The THEMAS system shall only respond to temperatures from the thermostats that are within the specified valid range. */\n    }\n\n    requirement <'R-008'> overtemperatureDetection {\n        doc /* The THEMAS system shall determine when a reported temperature or a changed temperature setting exceeds the limits set by the overtemperature values. */\n    }\n\n    requirement <'R-009'> activationThreshold {\n        doc /* When the current temperature value exceeds the current temperature setting by a pre-defined amount, the THEMAS system shall activate the appropriate heating or cooling unit. */\n    }\n\n    requirement <'R-010'> deniedRequestEvent {\n        doc /* When a request for a heating unit or cooling to be turned is denied, an event shall be generated and the THEMAS system shall record that event. */\n    }\n\n    requirement <'R-011'> invalidReadingAlarm {\n        doc /* There are two events that shall result in an alarm condition: 1) an invalid temperature value is reported from a thermostat, or 2) the reported temperature has exceeded the defined limits. */\n    }\n\n    requirement <'R-012'> outOfLimitAlarm {\n        doc /* There are two events that shall result in an alarm condition: 1) an invalid temperature value is reported from a thermostat, or 2) the reported temperature has exceeded the defined limits. */\n    }\n\n    requirement <'R-013'> supervisorSetpointChange {\n        doc /* The THEMAS system shall provide the supervisor a mechanism to change the temperature setting of any of the thermostats in the system. */\n    }\n\n    requirement <'R-014'> supervisorReportSelection {\n        doc /* The THEMAS shall provide the ability for the supervisor to select between two different types of reports: 1) the operational history of the THEMAS system for the past twelve months and 2) a statistical summary for any selected month. */\n        subject eventLogger : EventLogger;\n        attribute reportPeriod : Integer = 12;\n        require constraint { eventLogger.historyPeriod == reportPeriod }\n    }\n\n    // ---------------- Satisfaction ----------------\n    satisfy windowsNtPortability by themas;\n    satisfy unitControl by themas.hvacController;\n    satisfy uniqueThermostatIdentifier by themas.thermostatRegistry;\n    satisfy maxActiveUnits by themas.hvacController;\n    satisfy temperatureDeviationLimit by themas.temperatureMonitor;\n    satisfy initializationSequence by themas.hvacController;\n    satisfy validRangeResponse by themas.temperatureMonitor;\n    satisfy overtemperatureDetection by themas.temperatureMonitor;\n    satisfy activationThreshold by themas.hvacController;\n    satisfy deniedRequestEvent by themas.hvacController;\n    satisfy deniedRequestEvent by themas.eventLogger;\n    satisfy invalidReadingAlarm by themas.temperatureMonitor;\n    satisfy outOfLimitAlarm by themas.temperatureMonitor;\n    satisfy supervisorSetpointChange by themas.supervisorConsole;\n    satisfy supervisorSetpointChange by themas.thermostatRegistry;\n    satisfy supervisorReportSelection by themas.eventLogger;\n    satisfy supervisorReportSelection by themas.supervisorConsole;\n\n    // ---------------- Verification ----------------\n    verification verifyWindowsNtDeployment {\n        subject testSubject : ThemasSystem;\n        objective {\n            verify windowsNtPortability;\n        }\n    }\n\n    verification verifyUnitControl {\n        subject testSubject : HvacController;\n        objective {\n            verify unitControl;\n        }\n    }\n\n    verification verifyUniqueThermostatIds {\n        subject testSubject : ThermostatRegistry;\n        objective {\n            verify uniqueThermostatIdentifier;\n        }\n    }\n\n    verification verifyMaxActiveUnits {\n        subject testSubject : HvacController;\n        objective {\n            verify maxActiveUnits;\n        }\n    }\n\n    verification verifyTemperatureDeviation {\n        subject testSubject : TemperatureMonitor;\n        objective {\n            verify temperatureDeviationLimit;\n        }\n    }\n\n    verification verifyInitializationSequence {\n        subject testSubject : ThemasSystem;\n        objective {\n            verify initializationSequence;\n        }\n    }\n\n    verification verifyValidRangeFilter {\n        subject testSubject : TemperatureMonitor;\n        objective {\n            verify validRangeResponse;\n        }\n    }\n\n    verification verifyOvertemperatureDetection {\n        subject testSubject : TemperatureMonitor;\n        objective {\n            verify overtemperatureDetection;\n        }\n    }\n\n    verification verifyActivationThreshold {\n        subject testSubject : HvacController;\n        objective {\n            verify activationThreshold;\n        }\n    }\n\n    verification verifyDeniedRequestEvent {\n        subject testSubject : ThemasSystem;\n        objective {\n            verify deniedRequestEvent;\n        }\n    }\n\n    verification verifyInvalidReadingAlarm {\n        subject testSubject : TemperatureMonitor;\n        objective {\n            verify invalidReadingAlarm;\n        }\n    }\n\n    verification verifyOutOfLimitAlarm {\n        subject testSubject : TemperatureMonitor;\n        objective {\n            verify outOfLimitAlarm;\n        }\n    }\n\n    verification verifySetpointChange {\n        subject testSubject : SupervisorConsole;\n        objective {\n            verify supervisorSetpointChange;\n        }\n    }\n\n    verification verifyReportSelection {\n        subject testSubject : SupervisorConsole;\n        objective {\n            verify supervisorReportSelection;\n        }\n    }\n}\n",
+  "model_versions": [
+    "results/runs/haiku-5.5/themas_excerpt/rep1/agentic/models/model_v0.sysml",
+    "results/runs/haiku-5.5/themas_excerpt/rep1/agentic/models/model_v1.sysml"
+  ],
+  "validation": {
+    "validator": "sysml-v2-pilot-implementation",
+    "validator_version": "0.64.0",
+    "valid": true,
+    "syntax_ok": true,
+    "diagnostics": [
+      {
+        "severity": "warning",
+        "category": "semantic",
+        "message": "Bound features should have conforming types",
+        "line": 202,
+        "column": 42,
+        "end_line": 202,
+        "end_column": 66,
+        "code": "validateBindingConnectorTypeConformance"
+      }
+    ],
+    "model": {
+      "elements": [
+        {
+          "kind": "Package",
+          "name": "ThemasSystemModel",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel",
+          "owner": null,
+          "types": [],
+          "line": 1
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "TemperatureReading",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::TemperatureReading",
+          "owner": "ThemasSystemModel",
+          "types": [],
+          "line": 7
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "ValidatedReading",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::ValidatedReading",
+          "owner": "ThemasSystemModel",
+          "types": [],
+          "line": 8
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "TemperatureSetpoint",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::TemperatureSetpoint",
+          "owner": "ThemasSystemModel",
+          "types": [],
+          "line": 9
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "ThermostatRecord",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::ThermostatRecord",
+          "owner": "ThemasSystemModel",
+          "types": [],
+          "line": 10
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "UnitCommand",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::UnitCommand",
+          "owner": "ThemasSystemModel",
+          "types": [],
+          "line": 11
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "CommandResponse",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::CommandResponse",
+          "owner": "ThemasSystemModel",
+          "types": [],
+          "line": 12
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "SystemEvent",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::SystemEvent",
+          "owner": "ThemasSystemModel",
+          "types": [],
+          "line": 13
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "AlarmCondition",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::AlarmCondition",
+          "owner": "ThemasSystemModel",
+          "types": [],
+          "line": 14
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "SetpointChangeRequest",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::SetpointChangeRequest",
+          "owner": "ThemasSystemModel",
+          "types": [],
+          "line": 15
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "ReportRequest",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::ReportRequest",
+          "owner": "ThemasSystemModel",
+          "types": [],
+          "line": 16
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "OperationalHistory",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::OperationalHistory",
+          "owner": "ThemasSystemModel",
+          "types": [],
+          "line": 17
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "StatisticalSummary",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::StatisticalSummary",
+          "owner": "ThemasSystemModel",
+          "types": [],
+          "line": 18
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "SensorFeedPort",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::SensorFeedPort",
+          "owner": "ThemasSystemModel",
+          "types": [],
+          "line": 20
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "reading",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::SensorFeedPort::reading",
+          "owner": "ThemasSystemModel::SensorFeedPort",
+          "types": [
+            "ThemasSystemModel::TemperatureReading"
+          ],
+          "line": 21
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "ValidReadingPort",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::ValidReadingPort",
+          "owner": "ThemasSystemModel",
+          "types": [],
+          "line": 23
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "reading",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::ValidReadingPort::reading",
+          "owner": "ThemasSystemModel::ValidReadingPort",
+          "types": [
+            "ThemasSystemModel::TemperatureReading"
+          ],
+          "line": 24
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "SetpointPort",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::SetpointPort",
+          "owner": "ThemasSystemModel",
+          "types": [],
+          "line": 26
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "setpoint",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::SetpointPort::setpoint",
+          "owner": "ThemasSystemModel::SetpointPort",
+          "types": [
+            "ThemasSystemModel::TemperatureSetpoint"
+          ],
+          "line": 27
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "RegistryPort",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::RegistryPort",
+          "owner": "ThemasSystemModel",
+          "types": [],
+          "line": 29
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "record",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::RegistryPort::record",
+          "owner": "ThemasSystemModel::RegistryPort",
+          "types": [
+            "ThemasSystemModel::ThermostatRecord"
+          ],
+          "line": 30
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "ActuatorCommandPort",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::ActuatorCommandPort",
+          "owner": "ThemasSystemModel",
+          "types": [],
+          "line": 32
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "command",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::ActuatorCommandPort::command",
+          "owner": "ThemasSystemModel::ActuatorCommandPort",
+          "types": [
+            "ThemasSystemModel::UnitCommand"
+          ],
+          "line": 33
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "response",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::ActuatorCommandPort::response",
+          "owner": "ThemasSystemModel::ActuatorCommandPort",
+          "types": [
+            "ThemasSystemModel::CommandResponse"
+          ],
+          "line": 34
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "EventPort",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::EventPort",
+          "owner": "ThemasSystemModel",
+          "types": [],
+          "line": 36
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "systemEvent",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::EventPort::systemEvent",
+          "owner": "ThemasSystemModel::EventPort",
+          "types": [
+            "ThemasSystemModel::SystemEvent"
+          ],
+          "line": 37
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "alarm",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::EventPort::alarm",
+          "owner": "ThemasSystemModel::EventPort",
+          "types": [
+            "ThemasSystemModel::AlarmCondition"
+          ],
+          "line": 38
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "ReportPort",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::ReportPort",
+          "owner": "ThemasSystemModel",
+          "types": [],
+          "line": 40
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "request",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::ReportPort::request",
+          "owner": "ThemasSystemModel::ReportPort",
+          "types": [
+            "ThemasSystemModel::ReportRequest"
+          ],
+          "line": 41
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "history",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::ReportPort::history",
+          "owner": "ThemasSystemModel::ReportPort",
+          "types": [
+            "ThemasSystemModel::OperationalHistory"
+          ],
+          "line": 42
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "summary",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::ReportPort::summary",
+          "owner": "ThemasSystemModel::ReportPort",
+          "types": [
+            "ThemasSystemModel::StatisticalSummary"
+          ],
+          "line": 43
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "SupervisorCommandPort",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::SupervisorCommandPort",
+          "owner": "ThemasSystemModel",
+          "types": [],
+          "line": 45
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "setpointChange",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::SupervisorCommandPort::setpointChange",
+          "owner": "ThemasSystemModel::SupervisorCommandPort",
+          "types": [
+            "ThemasSystemModel::SetpointChangeRequest"
+          ],
+          "line": 46
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "reportRequest",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::SupervisorCommandPort::reportRequest",
+          "owner": "ThemasSystemModel::SupervisorCommandPort",
+          "types": [
+            "ThemasSystemModel::ReportRequest"
+          ],
+          "line": 47
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "ThermostatRegistry",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::ThermostatRegistry",
+          "owner": "ThemasSystemModel",
+          "types": [],
+          "line": 51
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "thermostatId",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::ThermostatRegistry::thermostatId",
+          "owner": "ThemasSystemModel::ThermostatRegistry",
+          "types": [
+            "ScalarValues::String"
+          ],
+          "line": 52
+        },
+        {
+          "kind": "PortUsage",
+          "name": "setpointIn",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::ThermostatRegistry::setpointIn",
+          "owner": "ThemasSystemModel::ThermostatRegistry",
+          "types": [
+            "ThemasSystemModel::SetpointPort"
+          ],
+          "line": 53
+        },
+        {
+          "kind": "PortUsage",
+          "name": "registryPort",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::ThermostatRegistry::registryPort",
+          "owner": "ThemasSystemModel::ThermostatRegistry",
+          "types": [
+            "ThemasSystemModel::RegistryPort"
+          ],
+          "line": 54
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "TemperatureMonitor",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::TemperatureMonitor",
+          "owner": "ThemasSystemModel",
+          "types": [],
+          "line": 57
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "maxDeviation",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::TemperatureMonitor::maxDeviation",
+          "owner": "ThemasSystemModel::TemperatureMonitor",
+          "types": [
+            "ScalarValues::Real"
+          ],
+          "line": 58
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "validRangeLimit",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::TemperatureMonitor::validRangeLimit",
+          "owner": "ThemasSystemModel::TemperatureMonitor",
+          "types": [
+            "ScalarValues::Real"
+          ],
+          "line": 59
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "overtemperatureLimit",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::TemperatureMonitor::overtemperatureLimit",
+          "owner": "ThemasSystemModel::TemperatureMonitor",
+          "types": [
+            "ScalarValues::Real"
+          ],
+          "line": 60
+        },
+        {
+          "kind": "PortUsage",
+          "name": "sensorIn",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::TemperatureMonitor::sensorIn",
+          "owner": "ThemasSystemModel::TemperatureMonitor",
+          "types": [
+            "ThemasSystemModel::SensorFeedPort::'~SensorFeedPort'"
+          ],
+          "line": 61
+        },
+        {
+          "kind": "PortUsage",
+          "name": "validatedOut",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::TemperatureMonitor::validatedOut",
+          "owner": "ThemasSystemModel::TemperatureMonitor",
+          "types": [
+            "ThemasSystemModel::ValidReadingPort"
+          ],
+          "line": 62
+        },
+        {
+          "kind": "PortUsage",
+          "name": "alarmOut",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::TemperatureMonitor::alarmOut",
+          "owner": "ThemasSystemModel::TemperatureMonitor",
+          "types": [
+            "ThemasSystemModel::EventPort"
+          ],
+          "line": 63
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "HvacController",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::HvacController",
+          "owner": "ThemasSystemModel",
+          "types": [],
+          "line": 66
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "maxUnitsOn",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::HvacController::maxUnitsOn",
+          "owner": "ThemasSystemModel::HvacController",
+          "types": [
+            "ScalarValues::Integer"
+          ],
+          "line": 67
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "activationDelta",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::HvacController::activationDelta",
+          "owner": "ThemasSystemModel::HvacController",
+          "types": [
+            "ScalarValues::Real"
+          ],
+          "line": 68
+        },
+        {
+          "kind": "PortUsage",
+          "name": "validatedIn",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::HvacController::validatedIn",
+          "owner": "ThemasSystemModel::HvacController",
+          "types": [
+            "ThemasSystemModel::ValidReadingPort::'~ValidReadingPort'"
+          ],
+          "line": 69
+        },
+        {
+          "kind": "PortUsage",
+          "name": "registryIn",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::HvacController::registryIn",
+          "owner": "ThemasSystemModel::HvacController",
+          "types": [
+            "ThemasSystemModel::RegistryPort::'~RegistryPort'"
+          ],
+          "line": 70
+        },
+        {
+          "kind": "PortUsage",
+          "name": "unitLink",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::HvacController::unitLink",
+          "owner": "ThemasSystemModel::HvacController",
+          "types": [
+            "ThemasSystemModel::ActuatorCommandPort"
+          ],
+          "line": 71
+        },
+        {
+          "kind": "PortUsage",
+          "name": "eventOut",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::HvacController::eventOut",
+          "owner": "ThemasSystemModel::HvacController",
+          "types": [
+            "ThemasSystemModel::EventPort"
+          ],
+          "line": 72
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "HeatingCoolingUnit",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::HeatingCoolingUnit",
+          "owner": "ThemasSystemModel",
+          "types": [],
+          "line": 75
+        },
+        {
+          "kind": "PortUsage",
+          "name": "controlLink",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::HeatingCoolingUnit::controlLink",
+          "owner": "ThemasSystemModel::HeatingCoolingUnit",
+          "types": [
+            "ThemasSystemModel::ActuatorCommandPort::'~ActuatorCommandPort'"
+          ],
+          "line": 76
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "EventLogger",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::EventLogger",
+          "owner": "ThemasSystemModel",
+          "types": [],
+          "line": 79
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "historyPeriod",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::EventLogger::historyPeriod",
+          "owner": "ThemasSystemModel::EventLogger",
+          "types": [
+            "ScalarValues::Integer"
+          ],
+          "line": 80
+        },
+        {
+          "kind": "PortUsage",
+          "name": "eventIn",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::EventLogger::eventIn",
+          "owner": "ThemasSystemModel::EventLogger",
+          "types": [
+            "ThemasSystemModel::EventPort::'~EventPort'"
+          ],
+          "line": 81
+        },
+        {
+          "kind": "PortUsage",
+          "name": "reportPort",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::EventLogger::reportPort",
+          "owner": "ThemasSystemModel::EventLogger",
+          "types": [
+            "ThemasSystemModel::ReportPort"
+          ],
+          "line": 82
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "SupervisorConsole",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::SupervisorConsole",
+          "owner": "ThemasSystemModel",
+          "types": [],
+          "line": 85
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "reportTypeCount",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::SupervisorConsole::reportTypeCount",
+          "owner": "ThemasSystemModel::SupervisorConsole",
+          "types": [
+            "ScalarValues::Integer"
+          ],
+          "line": 86
+        },
+        {
+          "kind": "PortUsage",
+          "name": "supervisorLink",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::SupervisorConsole::supervisorLink",
+          "owner": "ThemasSystemModel::SupervisorConsole",
+          "types": [
+            "ThemasSystemModel::SupervisorCommandPort"
+          ],
+          "line": 87
+        },
+        {
+          "kind": "PortUsage",
+          "name": "setpointOut",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::SupervisorConsole::setpointOut",
+          "owner": "ThemasSystemModel::SupervisorConsole",
+          "types": [
+            "ThemasSystemModel::SetpointPort"
+          ],
+          "line": 88
+        },
+        {
+          "kind": "PortUsage",
+          "name": "reportLink",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::SupervisorConsole::reportLink",
+          "owner": "ThemasSystemModel::SupervisorConsole",
+          "types": [
+            "ThemasSystemModel::ReportPort"
+          ],
+          "line": 89
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "ThermostatDevice",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::ThermostatDevice",
+          "owner": "ThemasSystemModel",
+          "types": [],
+          "line": 92
+        },
+        {
+          "kind": "PortUsage",
+          "name": "reportOut",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::ThermostatDevice::reportOut",
+          "owner": "ThemasSystemModel::ThermostatDevice",
+          "types": [
+            "ThemasSystemModel::SensorFeedPort"
+          ],
+          "line": 93
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "Supervisor",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::Supervisor",
+          "owner": "ThemasSystemModel",
+          "types": [],
+          "line": 96
+        },
+        {
+          "kind": "PortUsage",
+          "name": "interaction",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::Supervisor::interaction",
+          "owner": "ThemasSystemModel::Supervisor",
+          "types": [
+            "ThemasSystemModel::SupervisorCommandPort"
+          ],
+          "line": 97
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "ThemasSystem",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::ThemasSystem",
+          "owner": "ThemasSystemModel",
+          "types": [],
+          "line": 100
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "operatingSystem",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::ThemasSystem::operatingSystem",
+          "owner": "ThemasSystemModel::ThemasSystem",
+          "types": [
+            "ScalarValues::String"
+          ],
+          "line": 101
+        },
+        {
+          "kind": "PartUsage",
+          "name": "thermostatRegistry",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::ThemasSystem::thermostatRegistry",
+          "owner": "ThemasSystemModel::ThemasSystem",
+          "types": [
+            "ThemasSystemModel::ThermostatRegistry"
+          ],
+          "line": 102
+        },
+        {
+          "kind": "PartUsage",
+          "name": "temperatureMonitor",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::ThemasSystem::temperatureMonitor",
+          "owner": "ThemasSystemModel::ThemasSystem",
+          "types": [
+            "ThemasSystemModel::TemperatureMonitor"
+          ],
+          "line": 103
+        },
+        {
+          "kind": "PartUsage",
+          "name": "hvacController",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::ThemasSystem::hvacController",
+          "owner": "ThemasSystemModel::ThemasSystem",
+          "types": [
+            "ThemasSystemModel::HvacController"
+          ],
+          "line": 104
+        },
+        {
+          "kind": "PartUsage",
+          "name": "heatingCoolingUnit",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::ThemasSystem::heatingCoolingUnit",
+          "owner": "ThemasSystemModel::ThemasSystem",
+          "types": [
+            "ThemasSystemModel::HeatingCoolingUnit"
+          ],
+          "line": 105
+        },
+        {
+          "kind": "PartUsage",
+          "name": "eventLogger",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::ThemasSystem::eventLogger",
+          "owner": "ThemasSystemModel::ThemasSystem",
+          "types": [
+            "ThemasSystemModel::EventLogger"
+          ],
+          "line": 106
+        },
+        {
+          "kind": "PartUsage",
+          "name": "supervisorConsole",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::ThemasSystem::supervisorConsole",
+          "owner": "ThemasSystemModel::ThemasSystem",
+          "types": [
+            "ThemasSystemModel::SupervisorConsole"
+          ],
+          "line": 107
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "ThemasSystemModel::ThemasSystem",
+          "types": [],
+          "line": 109
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "ThemasSystemModel::ThemasSystem",
+          "types": [],
+          "line": 110
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "ThemasSystemModel::ThemasSystem",
+          "types": [],
+          "line": 111
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "ThemasSystemModel::ThemasSystem",
+          "types": [],
+          "line": 112
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "ThemasSystemModel::ThemasSystem",
+          "types": [],
+          "line": 113
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "ThemasSystemModel::ThemasSystem",
+          "types": [],
+          "line": 114
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "ThemasSystemModel::ThemasSystem",
+          "types": [],
+          "line": 115
+        },
+        {
+          "kind": "PartUsage",
+          "name": "themas",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::themas",
+          "owner": "ThemasSystemModel",
+          "types": [
+            "ThemasSystemModel::ThemasSystem"
+          ],
+          "line": 118
+        },
+        {
+          "kind": "PartUsage",
+          "name": "thermostat",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::thermostat",
+          "owner": "ThemasSystemModel",
+          "types": [
+            "ThemasSystemModel::ThermostatDevice"
+          ],
+          "line": 119
+        },
+        {
+          "kind": "PartUsage",
+          "name": "supervisor",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::supervisor",
+          "owner": "ThemasSystemModel",
+          "types": [
+            "ThemasSystemModel::Supervisor"
+          ],
+          "line": 120
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "windowsNtPortability",
+          "short_name": "R-001",
+          "qualified_name": "ThemasSystemModel::windowsNtPortability",
+          "owner": "ThemasSystemModel",
+          "types": [],
+          "line": 123
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "unitControl",
+          "short_name": "R-002",
+          "qualified_name": "ThemasSystemModel::unitControl",
+          "owner": "ThemasSystemModel",
+          "types": [],
+          "line": 127
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "uniqueThermostatIdentifier",
+          "short_name": "R-003",
+          "qualified_name": "ThemasSystemModel::uniqueThermostatIdentifier",
+          "owner": "ThemasSystemModel",
+          "types": [],
+          "line": 131
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "maxActiveUnits",
+          "short_name": "R-004",
+          "qualified_name": "ThemasSystemModel::maxActiveUnits",
+          "owner": "ThemasSystemModel",
+          "types": [],
+          "line": 135
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "temperatureDeviationLimit",
+          "short_name": "R-005",
+          "qualified_name": "ThemasSystemModel::temperatureDeviationLimit",
+          "owner": "ThemasSystemModel",
+          "types": [],
+          "line": 139
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "maxDeviationLimit",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::temperatureDeviationLimit::maxDeviationLimit",
+          "owner": "ThemasSystemModel::temperatureDeviationLimit",
+          "types": [
+            "ScalarValues::Real"
+          ],
+          "line": 142
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "ThemasSystemModel::temperatureDeviationLimit",
+          "types": [],
+          "line": 143
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "initializationSequence",
+          "short_name": "R-006",
+          "qualified_name": "ThemasSystemModel::initializationSequence",
+          "owner": "ThemasSystemModel",
+          "types": [],
+          "line": 146
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "validRangeResponse",
+          "short_name": "R-007",
+          "qualified_name": "ThemasSystemModel::validRangeResponse",
+          "owner": "ThemasSystemModel",
+          "types": [],
+          "line": 150
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "overtemperatureDetection",
+          "short_name": "R-008",
+          "qualified_name": "ThemasSystemModel::overtemperatureDetection",
+          "owner": "ThemasSystemModel",
+          "types": [],
+          "line": 154
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "activationThreshold",
+          "short_name": "R-009",
+          "qualified_name": "ThemasSystemModel::activationThreshold",
+          "owner": "ThemasSystemModel",
+          "types": [],
+          "line": 158
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "deniedRequestEvent",
+          "short_name": "R-010",
+          "qualified_name": "ThemasSystemModel::deniedRequestEvent",
+          "owner": "ThemasSystemModel",
+          "types": [],
+          "line": 162
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "invalidReadingAlarm",
+          "short_name": "R-011",
+          "qualified_name": "ThemasSystemModel::invalidReadingAlarm",
+          "owner": "ThemasSystemModel",
+          "types": [],
+          "line": 166
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "outOfLimitAlarm",
+          "short_name": "R-012",
+          "qualified_name": "ThemasSystemModel::outOfLimitAlarm",
+          "owner": "ThemasSystemModel",
+          "types": [],
+          "line": 170
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "supervisorSetpointChange",
+          "short_name": "R-013",
+          "qualified_name": "ThemasSystemModel::supervisorSetpointChange",
+          "owner": "ThemasSystemModel",
+          "types": [],
+          "line": 174
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "supervisorReportSelection",
+          "short_name": "R-014",
+          "qualified_name": "ThemasSystemModel::supervisorReportSelection",
+          "owner": "ThemasSystemModel",
+          "types": [],
+          "line": 178
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "reportPeriod",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::supervisorReportSelection::reportPeriod",
+          "owner": "ThemasSystemModel::supervisorReportSelection",
+          "types": [
+            "ScalarValues::Integer"
+          ],
+          "line": 181
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "ThemasSystemModel::supervisorReportSelection",
+          "types": [],
+          "line": 182
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifyWindowsNtDeployment",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::verifyWindowsNtDeployment",
+          "owner": "ThemasSystemModel",
+          "types": [],
+          "line": 205
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::verifyWindowsNtDeployment::obj",
+          "owner": "ThemasSystemModel::verifyWindowsNtDeployment",
+          "types": [],
+          "line": 207
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifyUnitControl",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::verifyUnitControl",
+          "owner": "ThemasSystemModel",
+          "types": [],
+          "line": 212
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::verifyUnitControl::obj",
+          "owner": "ThemasSystemModel::verifyUnitControl",
+          "types": [],
+          "line": 214
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifyUniqueThermostatIds",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::verifyUniqueThermostatIds",
+          "owner": "ThemasSystemModel",
+          "types": [],
+          "line": 219
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::verifyUniqueThermostatIds::obj",
+          "owner": "ThemasSystemModel::verifyUniqueThermostatIds",
+          "types": [],
+          "line": 221
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifyMaxActiveUnits",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::verifyMaxActiveUnits",
+          "owner": "ThemasSystemModel",
+          "types": [],
+          "line": 226
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::verifyMaxActiveUnits::obj",
+          "owner": "ThemasSystemModel::verifyMaxActiveUnits",
+          "types": [],
+          "line": 228
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifyTemperatureDeviation",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::verifyTemperatureDeviation",
+          "owner": "ThemasSystemModel",
+          "types": [],
+          "line": 233
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::verifyTemperatureDeviation::obj",
+          "owner": "ThemasSystemModel::verifyTemperatureDeviation",
+          "types": [],
+          "line": 235
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifyInitializationSequence",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::verifyInitializationSequence",
+          "owner": "ThemasSystemModel",
+          "types": [],
+          "line": 240
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::verifyInitializationSequence::obj",
+          "owner": "ThemasSystemModel::verifyInitializationSequence",
+          "types": [],
+          "line": 242
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifyValidRangeFilter",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::verifyValidRangeFilter",
+          "owner": "ThemasSystemModel",
+          "types": [],
+          "line": 247
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::verifyValidRangeFilter::obj",
+          "owner": "ThemasSystemModel::verifyValidRangeFilter",
+          "types": [],
+          "line": 249
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifyOvertemperatureDetection",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::verifyOvertemperatureDetection",
+          "owner": "ThemasSystemModel",
+          "types": [],
+          "line": 254
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::verifyOvertemperatureDetection::obj",
+          "owner": "ThemasSystemModel::verifyOvertemperatureDetection",
+          "types": [],
+          "line": 256
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifyActivationThreshold",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::verifyActivationThreshold",
+          "owner": "ThemasSystemModel",
+          "types": [],
+          "line": 261
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::verifyActivationThreshold::obj",
+          "owner": "ThemasSystemModel::verifyActivationThreshold",
+          "types": [],
+          "line": 263
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifyDeniedRequestEvent",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::verifyDeniedRequestEvent",
+          "owner": "ThemasSystemModel",
+          "types": [],
+          "line": 268
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::verifyDeniedRequestEvent::obj",
+          "owner": "ThemasSystemModel::verifyDeniedRequestEvent",
+          "types": [],
+          "line": 270
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifyInvalidReadingAlarm",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::verifyInvalidReadingAlarm",
+          "owner": "ThemasSystemModel",
+          "types": [],
+          "line": 275
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::verifyInvalidReadingAlarm::obj",
+          "owner": "ThemasSystemModel::verifyInvalidReadingAlarm",
+          "types": [],
+          "line": 277
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifyOutOfLimitAlarm",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::verifyOutOfLimitAlarm",
+          "owner": "ThemasSystemModel",
+          "types": [],
+          "line": 282
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::verifyOutOfLimitAlarm::obj",
+          "owner": "ThemasSystemModel::verifyOutOfLimitAlarm",
+          "types": [],
+          "line": 284
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifySetpointChange",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::verifySetpointChange",
+          "owner": "ThemasSystemModel",
+          "types": [],
+          "line": 289
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::verifySetpointChange::obj",
+          "owner": "ThemasSystemModel::verifySetpointChange",
+          "types": [],
+          "line": 291
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifyReportSelection",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::verifyReportSelection",
+          "owner": "ThemasSystemModel",
+          "types": [],
+          "line": 296
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::verifyReportSelection::obj",
+          "owner": "ThemasSystemModel::verifyReportSelection",
+          "types": [],
+          "line": 298
+        }
+      ],
+      "requirements": [
+        {
+          "role": "usage",
+          "name": "windowsNtPortability",
+          "short_name": "R-001",
+          "qualified_name": "ThemasSystemModel::windowsNtPortability",
+          "req_id": "R-001",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The THEMAS system shall be designed to run on the Microsoft Windows NT operating system. "
+          ],
+          "line": 123
+        },
+        {
+          "role": "usage",
+          "name": "unitControl",
+          "short_name": "R-002",
+          "qualified_name": "ThemasSystemModel::unitControl",
+          "req_id": "R-002",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The THEMAS system shall control the heating and cooling units that are defined as part of the THEMAS system. "
+          ],
+          "line": 127
+        },
+        {
+          "role": "usage",
+          "name": "uniqueThermostatIdentifier",
+          "short_name": "R-003",
+          "qualified_name": "ThemasSystemModel::uniqueThermostatIdentifier",
+          "req_id": "R-003",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "Each thermostat shall have a unique identifier by which that thermostat is identified in the THEMAS system. "
+          ],
+          "line": 131
+        },
+        {
+          "role": "usage",
+          "name": "maxActiveUnits",
+          "short_name": "R-004",
+          "qualified_name": "ThemasSystemModel::maxActiveUnits",
+          "req_id": "R-004",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "There shall be a maximum number of heating or cooling units that can be on at any given time. "
+          ],
+          "line": 135
+        },
+        {
+          "role": "usage",
+          "name": "temperatureDeviationLimit",
+          "short_name": "R-005",
+          "qualified_name": "ThemasSystemModel::temperatureDeviationLimit",
+          "req_id": "R-005",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The THEMAS system shall ensure the temperature reported by a given thermostat shall not exceed a maximum deviation value of 3 degrees Fahrenheit. "
+          ],
+          "line": 139
+        },
+        {
+          "role": "usage",
+          "name": "initializationSequence",
+          "short_name": "R-006",
+          "qualified_name": "ThemasSystemModel::initializationSequence",
+          "req_id": "R-006",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "When the THEMAS system is initialized, it shall first turn off all the heating and cooling units. Then, it shall check all the thermostats and determine if any thermostat's settings require a heating or cooling unit to be turned on back on. "
+          ],
+          "line": 146
+        },
+        {
+          "role": "usage",
+          "name": "validRangeResponse",
+          "short_name": "R-007",
+          "qualified_name": "ThemasSystemModel::validRangeResponse",
+          "req_id": "R-007",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The THEMAS system shall only respond to temperatures from the thermostats that are within the specified valid range. "
+          ],
+          "line": 150
+        },
+        {
+          "role": "usage",
+          "name": "overtemperatureDetection",
+          "short_name": "R-008",
+          "qualified_name": "ThemasSystemModel::overtemperatureDetection",
+          "req_id": "R-008",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The THEMAS system shall determine when a reported temperature or a changed temperature setting exceeds the limits set by the overtemperature values. "
+          ],
+          "line": 154
+        },
+        {
+          "role": "usage",
+          "name": "activationThreshold",
+          "short_name": "R-009",
+          "qualified_name": "ThemasSystemModel::activationThreshold",
+          "req_id": "R-009",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "When the current temperature value exceeds the current temperature setting by a pre-defined amount, the THEMAS system shall activate the appropriate heating or cooling unit. "
+          ],
+          "line": 158
+        },
+        {
+          "role": "usage",
+          "name": "deniedRequestEvent",
+          "short_name": "R-010",
+          "qualified_name": "ThemasSystemModel::deniedRequestEvent",
+          "req_id": "R-010",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "When a request for a heating unit or cooling to be turned is denied, an event shall be generated and the THEMAS system shall record that event. "
+          ],
+          "line": 162
+        },
+        {
+          "role": "usage",
+          "name": "invalidReadingAlarm",
+          "short_name": "R-011",
+          "qualified_name": "ThemasSystemModel::invalidReadingAlarm",
+          "req_id": "R-011",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "There are two events that shall result in an alarm condition: 1) an invalid temperature value is reported from a thermostat, or 2) the reported temperature has exceeded the defined limits. "
+          ],
+          "line": 166
+        },
+        {
+          "role": "usage",
+          "name": "outOfLimitAlarm",
+          "short_name": "R-012",
+          "qualified_name": "ThemasSystemModel::outOfLimitAlarm",
+          "req_id": "R-012",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "There are two events that shall result in an alarm condition: 1) an invalid temperature value is reported from a thermostat, or 2) the reported temperature has exceeded the defined limits. "
+          ],
+          "line": 170
+        },
+        {
+          "role": "usage",
+          "name": "supervisorSetpointChange",
+          "short_name": "R-013",
+          "qualified_name": "ThemasSystemModel::supervisorSetpointChange",
+          "req_id": "R-013",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The THEMAS system shall provide the supervisor a mechanism to change the temperature setting of any of the thermostats in the system. "
+          ],
+          "line": 174
+        },
+        {
+          "role": "usage",
+          "name": "supervisorReportSelection",
+          "short_name": "R-014",
+          "qualified_name": "ThemasSystemModel::supervisorReportSelection",
+          "req_id": "R-014",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The THEMAS shall provide the ability for the supervisor to select between two different types of reports: 1) the operational history of the THEMAS system for the past twelve months and 2) a statistical summary for any selected month. "
+          ],
+          "line": 178
+        }
+      ],
+      "satisfy": [
+        {
+          "requirement": "ThemasSystemModel::windowsNtPortability",
+          "requirement_req_id": "R-001",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "ThemasSystemModel::themas",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "ThemasSystemModel::ThemasSystem"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "ThemasSystemModel",
+          "source_text": "satisfy windowsNtPortability by themas;",
+          "line": 186
+        },
+        {
+          "requirement": "ThemasSystemModel::unitControl",
+          "requirement_req_id": "R-002",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "ThemasSystemModel::ThemasSystem::hvacController",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "ThemasSystemModel::HvacController"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "ThemasSystemModel",
+          "source_text": "satisfy unitControl by themas.hvacController;",
+          "line": 187
+        },
+        {
+          "requirement": "ThemasSystemModel::uniqueThermostatIdentifier",
+          "requirement_req_id": "R-003",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "ThemasSystemModel::ThemasSystem::thermostatRegistry",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "ThemasSystemModel::ThermostatRegistry"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "ThemasSystemModel",
+          "source_text": "satisfy uniqueThermostatIdentifier by themas.thermostatRegistry;",
+          "line": 188
+        },
+        {
+          "requirement": "ThemasSystemModel::maxActiveUnits",
+          "requirement_req_id": "R-004",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "ThemasSystemModel::ThemasSystem::hvacController",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "ThemasSystemModel::HvacController"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "ThemasSystemModel",
+          "source_text": "satisfy maxActiveUnits by themas.hvacController;",
+          "line": 189
+        },
+        {
+          "requirement": "ThemasSystemModel::temperatureDeviationLimit",
+          "requirement_req_id": "R-005",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "ThemasSystemModel::ThemasSystem::temperatureMonitor",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "ThemasSystemModel::TemperatureMonitor"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "ThemasSystemModel",
+          "source_text": "satisfy temperatureDeviationLimit by themas.temperatureMonitor;",
+          "line": 190
+        },
+        {
+          "requirement": "ThemasSystemModel::initializationSequence",
+          "requirement_req_id": "R-006",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "ThemasSystemModel::ThemasSystem::hvacController",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "ThemasSystemModel::HvacController"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "ThemasSystemModel",
+          "source_text": "satisfy initializationSequence by themas.hvacController;",
+          "line": 191
+        },
+        {
+          "requirement": "ThemasSystemModel::validRangeResponse",
+          "requirement_req_id": "R-007",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "ThemasSystemModel::ThemasSystem::temperatureMonitor",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "ThemasSystemModel::TemperatureMonitor"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "ThemasSystemModel",
+          "source_text": "satisfy validRangeResponse by themas.temperatureMonitor;",
+          "line": 192
+        },
+        {
+          "requirement": "ThemasSystemModel::overtemperatureDetection",
+          "requirement_req_id": "R-008",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "ThemasSystemModel::ThemasSystem::temperatureMonitor",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "ThemasSystemModel::TemperatureMonitor"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "ThemasSystemModel",
+          "source_text": "satisfy overtemperatureDetection by themas.temperatureMonitor;",
+          "line": 193
+        },
+        {
+          "requirement": "ThemasSystemModel::activationThreshold",
+          "requirement_req_id": "R-009",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "ThemasSystemModel::ThemasSystem::hvacController",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "ThemasSystemModel::HvacController"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "ThemasSystemModel",
+          "source_text": "satisfy activationThreshold by themas.hvacController;",
+          "line": 194
+        },
+        {
+          "requirement": "ThemasSystemModel::deniedRequestEvent",
+          "requirement_req_id": "R-010",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "ThemasSystemModel::ThemasSystem::hvacController",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "ThemasSystemModel::HvacController"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "ThemasSystemModel",
+          "source_text": "satisfy deniedRequestEvent by themas.hvacController;",
+          "line": 195
+        },
+        {
+          "requirement": "ThemasSystemModel::deniedRequestEvent",
+          "requirement_req_id": "R-010",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "ThemasSystemModel::ThemasSystem::eventLogger",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "ThemasSystemModel::EventLogger"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "ThemasSystemModel",
+          "source_text": "satisfy deniedRequestEvent by themas.eventLogger;",
+          "line": 196
+        },
+        {
+          "requirement": "ThemasSystemModel::invalidReadingAlarm",
+          "requirement_req_id": "R-011",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "ThemasSystemModel::ThemasSystem::temperatureMonitor",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "ThemasSystemModel::TemperatureMonitor"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "ThemasSystemModel",
+          "source_text": "satisfy invalidReadingAlarm by themas.temperatureMonitor;",
+          "line": 197
+        },
+        {
+          "requirement": "ThemasSystemModel::outOfLimitAlarm",
+          "requirement_req_id": "R-012",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "ThemasSystemModel::ThemasSystem::temperatureMonitor",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "ThemasSystemModel::TemperatureMonitor"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "ThemasSystemModel",
+          "source_text": "satisfy outOfLimitAlarm by themas.temperatureMonitor;",
+          "line": 198
+        },
+        {
+          "requirement": "ThemasSystemModel::supervisorSetpointChange",
+          "requirement_req_id": "R-013",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "ThemasSystemModel::ThemasSystem::supervisorConsole",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "ThemasSystemModel::SupervisorConsole"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "ThemasSystemModel",
+          "source_text": "satisfy supervisorSetpointChange by themas.supervisorConsole;",
+          "line": 199
+        },
+        {
+          "requirement": "ThemasSystemModel::supervisorSetpointChange",
+          "requirement_req_id": "R-013",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "ThemasSystemModel::ThemasSystem::thermostatRegistry",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "ThemasSystemModel::ThermostatRegistry"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "ThemasSystemModel",
+          "source_text": "satisfy supervisorSetpointChange by themas.thermostatRegistry;",
+          "line": 200
+        },
+        {
+          "requirement": "ThemasSystemModel::supervisorReportSelection",
+          "requirement_req_id": "R-014",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "ThemasSystemModel::ThemasSystem::eventLogger",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "ThemasSystemModel::EventLogger"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "ThemasSystemModel",
+          "source_text": "satisfy supervisorReportSelection by themas.eventLogger;",
+          "line": 201
+        },
+        {
+          "requirement": "ThemasSystemModel::supervisorReportSelection",
+          "requirement_req_id": "R-014",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "ThemasSystemModel::ThemasSystem::supervisorConsole",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "ThemasSystemModel::SupervisorConsole"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "ThemasSystemModel",
+          "source_text": "satisfy supervisorReportSelection by themas.supervisorConsole;",
+          "line": 202
+        }
+      ],
+      "verify": [
+        {
+          "verification_case": "ThemasSystemModel::verifyWindowsNtDeployment",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "ThemasSystemModel::windowsNtPortability",
+          "requirement_req_id": "R-001",
+          "requirement_resolved": true,
+          "source_text": "windowsNtPortability;",
+          "line": 208
+        },
+        {
+          "verification_case": "ThemasSystemModel::verifyUnitControl",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "ThemasSystemModel::unitControl",
+          "requirement_req_id": "R-002",
+          "requirement_resolved": true,
+          "source_text": "unitControl;",
+          "line": 215
+        },
+        {
+          "verification_case": "ThemasSystemModel::verifyUniqueThermostatIds",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "ThemasSystemModel::uniqueThermostatIdentifier",
+          "requirement_req_id": "R-003",
+          "requirement_resolved": true,
+          "source_text": "uniqueThermostatIdentifier;",
+          "line": 222
+        },
+        {
+          "verification_case": "ThemasSystemModel::verifyMaxActiveUnits",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "ThemasSystemModel::maxActiveUnits",
+          "requirement_req_id": "R-004",
+          "requirement_resolved": true,
+          "source_text": "maxActiveUnits;",
+          "line": 229
+        },
+        {
+          "verification_case": "ThemasSystemModel::verifyTemperatureDeviation",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "ThemasSystemModel::temperatureDeviationLimit",
+          "requirement_req_id": "R-005",
+          "requirement_resolved": true,
+          "source_text": "temperatureDeviationLimit;",
+          "line": 236
+        },
+        {
+          "verification_case": "ThemasSystemModel::verifyInitializationSequence",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "ThemasSystemModel::initializationSequence",
+          "requirement_req_id": "R-006",
+          "requirement_resolved": true,
+          "source_text": "initializationSequence;",
+          "line": 243
+        },
+        {
+          "verification_case": "ThemasSystemModel::verifyValidRangeFilter",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "ThemasSystemModel::validRangeResponse",
+          "requirement_req_id": "R-007",
+          "requirement_resolved": true,
+          "source_text": "validRangeResponse;",
+          "line": 250
+        },
+        {
+          "verification_case": "ThemasSystemModel::verifyOvertemperatureDetection",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "ThemasSystemModel::overtemperatureDetection",
+          "requirement_req_id": "R-008",
+          "requirement_resolved": true,
+          "source_text": "overtemperatureDetection;",
+          "line": 257
+        },
+        {
+          "verification_case": "ThemasSystemModel::verifyActivationThreshold",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "ThemasSystemModel::activationThreshold",
+          "requirement_req_id": "R-009",
+          "requirement_resolved": true,
+          "source_text": "activationThreshold;",
+          "line": 264
+        },
+        {
+          "verification_case": "ThemasSystemModel::verifyDeniedRequestEvent",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "ThemasSystemModel::deniedRequestEvent",
+          "requirement_req_id": "R-010",
+          "requirement_resolved": true,
+          "source_text": "deniedRequestEvent;",
+          "line": 271
+        },
+        {
+          "verification_case": "ThemasSystemModel::verifyInvalidReadingAlarm",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "ThemasSystemModel::invalidReadingAlarm",
+          "requirement_req_id": "R-011",
+          "requirement_resolved": true,
+          "source_text": "invalidReadingAlarm;",
+          "line": 278
+        },
+        {
+          "verification_case": "ThemasSystemModel::verifyOutOfLimitAlarm",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "ThemasSystemModel::outOfLimitAlarm",
+          "requirement_req_id": "R-012",
+          "requirement_resolved": true,
+          "source_text": "outOfLimitAlarm;",
+          "line": 285
+        },
+        {
+          "verification_case": "ThemasSystemModel::verifySetpointChange",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "ThemasSystemModel::supervisorSetpointChange",
+          "requirement_req_id": "R-013",
+          "requirement_resolved": true,
+          "source_text": "supervisorSetpointChange;",
+          "line": 292
+        },
+        {
+          "verification_case": "ThemasSystemModel::verifyReportSelection",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "ThemasSystemModel::supervisorReportSelection",
+          "requirement_req_id": "R-014",
+          "requirement_resolved": true,
+          "source_text": "supervisorReportSelection;",
+          "line": 299
+        }
+      ]
+    },
+    "exception": null,
+    "elapsed_ms": 457.573229
+  },
+  "initial_validation": {
+    "validator": "sysml-v2-pilot-implementation",
+    "validator_version": "0.64.0",
+    "valid": false,
+    "syntax_ok": false,
+    "diagnostics": [
+      {
+        "severity": "error",
+        "category": "syntax",
+        "message": "no viable alternative at input 'event'",
+        "line": 37,
+        "column": 18,
+        "end_line": 37,
+        "end_column": 23,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Syntax"
+      },
+      {
+        "severity": "error",
+        "category": "syntax",
+        "message": "no viable alternative at input 'require'",
+        "line": 182,
+        "column": 9,
+        "end_line": 182,
+        "end_column": 16,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Syntax"
+      },
+      {
+        "severity": "error",
+        "category": "syntax",
+        "message": "no viable alternative at input '='",
+        "line": 182,
+        "column": 30,
+        "end_line": 182,
+        "end_column": 41,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Syntax"
+      },
+      {
+        "severity": "error",
+        "category": "syntax",
+        "message": "no viable alternative at input '.'",
+        "line": 182,
+        "column": 41,
+        "end_line": 182,
+        "end_column": 42,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Syntax"
+      },
+      {
+        "severity": "error",
+        "category": "syntax",
+        "message": "no viable alternative at input '}'",
+        "line": 182,
+        "column": 71,
+        "end_line": 182,
+        "end_column": 72,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Syntax"
+      },
+      {
+        "severity": "error",
+        "category": "syntax",
+        "message": "missing EOF at '}'",
+        "line": 183,
+        "column": 5,
+        "end_line": 183,
+        "end_column": 6,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Syntax"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Element 'reportPeriod'.",
+        "line": 182,
+        "column": 58,
+        "end_line": 182,
+        "end_column": 70,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "warning",
+        "category": "semantic",
+        "message": "Bound features should have conforming types",
+        "line": 182,
+        "column": 58,
+        "end_line": 182,
+        "end_column": 70,
+        "code": "validateBindingConnectorTypeConformance"
+      }
+    ],
+    "model": {
+      "elements": [
+        {
+          "kind": "Package",
+          "name": "ThemasSystemModel",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel",
+          "owner": null,
+          "types": [],
+          "line": 1
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "TemperatureReading",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::TemperatureReading",
+          "owner": "ThemasSystemModel",
+          "types": [],
+          "line": 7
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "ValidatedReading",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::ValidatedReading",
+          "owner": "ThemasSystemModel",
+          "types": [],
+          "line": 8
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "TemperatureSetpoint",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::TemperatureSetpoint",
+          "owner": "ThemasSystemModel",
+          "types": [],
+          "line": 9
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "ThermostatRecord",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::ThermostatRecord",
+          "owner": "ThemasSystemModel",
+          "types": [],
+          "line": 10
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "UnitCommand",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::UnitCommand",
+          "owner": "ThemasSystemModel",
+          "types": [],
+          "line": 11
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "CommandResponse",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::CommandResponse",
+          "owner": "ThemasSystemModel",
+          "types": [],
+          "line": 12
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "SystemEvent",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::SystemEvent",
+          "owner": "ThemasSystemModel",
+          "types": [],
+          "line": 13
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "AlarmCondition",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::AlarmCondition",
+          "owner": "ThemasSystemModel",
+          "types": [],
+          "line": 14
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "SetpointChangeRequest",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::SetpointChangeRequest",
+          "owner": "ThemasSystemModel",
+          "types": [],
+          "line": 15
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "ReportRequest",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::ReportRequest",
+          "owner": "ThemasSystemModel",
+          "types": [],
+          "line": 16
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "OperationalHistory",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::OperationalHistory",
+          "owner": "ThemasSystemModel",
+          "types": [],
+          "line": 17
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "StatisticalSummary",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::StatisticalSummary",
+          "owner": "ThemasSystemModel",
+          "types": [],
+          "line": 18
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "SensorFeedPort",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::SensorFeedPort",
+          "owner": "ThemasSystemModel",
+          "types": [],
+          "line": 20
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "reading",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::SensorFeedPort::reading",
+          "owner": "ThemasSystemModel::SensorFeedPort",
+          "types": [
+            "ThemasSystemModel::TemperatureReading"
+          ],
+          "line": 21
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "ValidReadingPort",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::ValidReadingPort",
+          "owner": "ThemasSystemModel",
+          "types": [],
+          "line": 23
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "reading",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::ValidReadingPort::reading",
+          "owner": "ThemasSystemModel::ValidReadingPort",
+          "types": [
+            "ThemasSystemModel::TemperatureReading"
+          ],
+          "line": 24
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "SetpointPort",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::SetpointPort",
+          "owner": "ThemasSystemModel",
+          "types": [],
+          "line": 26
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "setpoint",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::SetpointPort::setpoint",
+          "owner": "ThemasSystemModel::SetpointPort",
+          "types": [
+            "ThemasSystemModel::TemperatureSetpoint"
+          ],
+          "line": 27
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "RegistryPort",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::RegistryPort",
+          "owner": "ThemasSystemModel",
+          "types": [],
+          "line": 29
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "record",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::RegistryPort::record",
+          "owner": "ThemasSystemModel::RegistryPort",
+          "types": [
+            "ThemasSystemModel::ThermostatRecord"
+          ],
+          "line": 30
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "ActuatorCommandPort",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::ActuatorCommandPort",
+          "owner": "ThemasSystemModel",
+          "types": [],
+          "line": 32
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "command",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::ActuatorCommandPort::command",
+          "owner": "ThemasSystemModel::ActuatorCommandPort",
+          "types": [
+            "ThemasSystemModel::UnitCommand"
+          ],
+          "line": 33
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "response",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::ActuatorCommandPort::response",
+          "owner": "ThemasSystemModel::ActuatorCommandPort",
+          "types": [
+            "ThemasSystemModel::CommandResponse"
+          ],
+          "line": 34
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "EventPort",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::EventPort",
+          "owner": "ThemasSystemModel",
+          "types": [],
+          "line": 36
+        },
+        {
+          "kind": "ItemUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "ThemasSystemModel::EventPort",
+          "types": [],
+          "line": 37
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "alarm",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::EventPort::alarm",
+          "owner": "ThemasSystemModel::EventPort",
+          "types": [
+            "ThemasSystemModel::AlarmCondition"
+          ],
+          "line": 38
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "ReportPort",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::ReportPort",
+          "owner": "ThemasSystemModel",
+          "types": [],
+          "line": 40
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "request",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::ReportPort::request",
+          "owner": "ThemasSystemModel::ReportPort",
+          "types": [
+            "ThemasSystemModel::ReportRequest"
+          ],
+          "line": 41
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "history",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::ReportPort::history",
+          "owner": "ThemasSystemModel::ReportPort",
+          "types": [
+            "ThemasSystemModel::OperationalHistory"
+          ],
+          "line": 42
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "summary",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::ReportPort::summary",
+          "owner": "ThemasSystemModel::ReportPort",
+          "types": [
+            "ThemasSystemModel::StatisticalSummary"
+          ],
+          "line": 43
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "SupervisorCommandPort",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::SupervisorCommandPort",
+          "owner": "ThemasSystemModel",
+          "types": [],
+          "line": 45
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "setpointChange",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::SupervisorCommandPort::setpointChange",
+          "owner": "ThemasSystemModel::SupervisorCommandPort",
+          "types": [
+            "ThemasSystemModel::SetpointChangeRequest"
+          ],
+          "line": 46
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "reportRequest",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::SupervisorCommandPort::reportRequest",
+          "owner": "ThemasSystemModel::SupervisorCommandPort",
+          "types": [
+            "ThemasSystemModel::ReportRequest"
+          ],
+          "line": 47
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "ThermostatRegistry",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::ThermostatRegistry",
+          "owner": "ThemasSystemModel",
+          "types": [],
+          "line": 51
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "thermostatId",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::ThermostatRegistry::thermostatId",
+          "owner": "ThemasSystemModel::ThermostatRegistry",
+          "types": [
+            "ScalarValues::String"
+          ],
+          "line": 52
+        },
+        {
+          "kind": "PortUsage",
+          "name": "setpointIn",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::ThermostatRegistry::setpointIn",
+          "owner": "ThemasSystemModel::ThermostatRegistry",
+          "types": [
+            "ThemasSystemModel::SetpointPort"
+          ],
+          "line": 53
+        },
+        {
+          "kind": "PortUsage",
+          "name": "registryPort",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::ThermostatRegistry::registryPort",
+          "owner": "ThemasSystemModel::ThermostatRegistry",
+          "types": [
+            "ThemasSystemModel::RegistryPort"
+          ],
+          "line": 54
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "TemperatureMonitor",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::TemperatureMonitor",
+          "owner": "ThemasSystemModel",
+          "types": [],
+          "line": 57
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "maxDeviation",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::TemperatureMonitor::maxDeviation",
+          "owner": "ThemasSystemModel::TemperatureMonitor",
+          "types": [
+            "ScalarValues::Real"
+          ],
+          "line": 58
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "validRangeLimit",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::TemperatureMonitor::validRangeLimit",
+          "owner": "ThemasSystemModel::TemperatureMonitor",
+          "types": [
+            "ScalarValues::Real"
+          ],
+          "line": 59
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "overtemperatureLimit",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::TemperatureMonitor::overtemperatureLimit",
+          "owner": "ThemasSystemModel::TemperatureMonitor",
+          "types": [
+            "ScalarValues::Real"
+          ],
+          "line": 60
+        },
+        {
+          "kind": "PortUsage",
+          "name": "sensorIn",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::TemperatureMonitor::sensorIn",
+          "owner": "ThemasSystemModel::TemperatureMonitor",
+          "types": [
+            "ThemasSystemModel::SensorFeedPort::'~SensorFeedPort'"
+          ],
+          "line": 61
+        },
+        {
+          "kind": "PortUsage",
+          "name": "validatedOut",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::TemperatureMonitor::validatedOut",
+          "owner": "ThemasSystemModel::TemperatureMonitor",
+          "types": [
+            "ThemasSystemModel::ValidReadingPort"
+          ],
+          "line": 62
+        },
+        {
+          "kind": "PortUsage",
+          "name": "alarmOut",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::TemperatureMonitor::alarmOut",
+          "owner": "ThemasSystemModel::TemperatureMonitor",
+          "types": [
+            "ThemasSystemModel::EventPort"
+          ],
+          "line": 63
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "HvacController",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::HvacController",
+          "owner": "ThemasSystemModel",
+          "types": [],
+          "line": 66
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "maxUnitsOn",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::HvacController::maxUnitsOn",
+          "owner": "ThemasSystemModel::HvacController",
+          "types": [
+            "ScalarValues::Integer"
+          ],
+          "line": 67
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "activationDelta",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::HvacController::activationDelta",
+          "owner": "ThemasSystemModel::HvacController",
+          "types": [
+            "ScalarValues::Real"
+          ],
+          "line": 68
+        },
+        {
+          "kind": "PortUsage",
+          "name": "validatedIn",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::HvacController::validatedIn",
+          "owner": "ThemasSystemModel::HvacController",
+          "types": [
+            "ThemasSystemModel::ValidReadingPort::'~ValidReadingPort'"
+          ],
+          "line": 69
+        },
+        {
+          "kind": "PortUsage",
+          "name": "registryIn",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::HvacController::registryIn",
+          "owner": "ThemasSystemModel::HvacController",
+          "types": [
+            "ThemasSystemModel::RegistryPort::'~RegistryPort'"
+          ],
+          "line": 70
+        },
+        {
+          "kind": "PortUsage",
+          "name": "unitLink",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::HvacController::unitLink",
+          "owner": "ThemasSystemModel::HvacController",
+          "types": [
+            "ThemasSystemModel::ActuatorCommandPort"
+          ],
+          "line": 71
+        },
+        {
+          "kind": "PortUsage",
+          "name": "eventOut",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::HvacController::eventOut",
+          "owner": "ThemasSystemModel::HvacController",
+          "types": [
+            "ThemasSystemModel::EventPort"
+          ],
+          "line": 72
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "HeatingCoolingUnit",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::HeatingCoolingUnit",
+          "owner": "ThemasSystemModel",
+          "types": [],
+          "line": 75
+        },
+        {
+          "kind": "PortUsage",
+          "name": "controlLink",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::HeatingCoolingUnit::controlLink",
+          "owner": "ThemasSystemModel::HeatingCoolingUnit",
+          "types": [
+            "ThemasSystemModel::ActuatorCommandPort::'~ActuatorCommandPort'"
+          ],
+          "line": 76
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "EventLogger",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::EventLogger",
+          "owner": "ThemasSystemModel",
+          "types": [],
+          "line": 79
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "historyPeriod",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::EventLogger::historyPeriod",
+          "owner": "ThemasSystemModel::EventLogger",
+          "types": [
+            "ScalarValues::Integer"
+          ],
+          "line": 80
+        },
+        {
+          "kind": "PortUsage",
+          "name": "eventIn",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::EventLogger::eventIn",
+          "owner": "ThemasSystemModel::EventLogger",
+          "types": [
+            "ThemasSystemModel::EventPort::'~EventPort'"
+          ],
+          "line": 81
+        },
+        {
+          "kind": "PortUsage",
+          "name": "reportPort",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::EventLogger::reportPort",
+          "owner": "ThemasSystemModel::EventLogger",
+          "types": [
+            "ThemasSystemModel::ReportPort"
+          ],
+          "line": 82
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "SupervisorConsole",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::SupervisorConsole",
+          "owner": "ThemasSystemModel",
+          "types": [],
+          "line": 85
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "reportTypeCount",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::SupervisorConsole::reportTypeCount",
+          "owner": "ThemasSystemModel::SupervisorConsole",
+          "types": [
+            "ScalarValues::Integer"
+          ],
+          "line": 86
+        },
+        {
+          "kind": "PortUsage",
+          "name": "supervisorLink",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::SupervisorConsole::supervisorLink",
+          "owner": "ThemasSystemModel::SupervisorConsole",
+          "types": [
+            "ThemasSystemModel::SupervisorCommandPort"
+          ],
+          "line": 87
+        },
+        {
+          "kind": "PortUsage",
+          "name": "setpointOut",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::SupervisorConsole::setpointOut",
+          "owner": "ThemasSystemModel::SupervisorConsole",
+          "types": [
+            "ThemasSystemModel::SetpointPort"
+          ],
+          "line": 88
+        },
+        {
+          "kind": "PortUsage",
+          "name": "reportLink",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::SupervisorConsole::reportLink",
+          "owner": "ThemasSystemModel::SupervisorConsole",
+          "types": [
+            "ThemasSystemModel::ReportPort"
+          ],
+          "line": 89
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "ThermostatDevice",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::ThermostatDevice",
+          "owner": "ThemasSystemModel",
+          "types": [],
+          "line": 92
+        },
+        {
+          "kind": "PortUsage",
+          "name": "reportOut",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::ThermostatDevice::reportOut",
+          "owner": "ThemasSystemModel::ThermostatDevice",
+          "types": [
+            "ThemasSystemModel::SensorFeedPort"
+          ],
+          "line": 93
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "Supervisor",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::Supervisor",
+          "owner": "ThemasSystemModel",
+          "types": [],
+          "line": 96
+        },
+        {
+          "kind": "PortUsage",
+          "name": "interaction",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::Supervisor::interaction",
+          "owner": "ThemasSystemModel::Supervisor",
+          "types": [
+            "ThemasSystemModel::SupervisorCommandPort"
+          ],
+          "line": 97
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "ThemasSystem",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::ThemasSystem",
+          "owner": "ThemasSystemModel",
+          "types": [],
+          "line": 100
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "operatingSystem",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::ThemasSystem::operatingSystem",
+          "owner": "ThemasSystemModel::ThemasSystem",
+          "types": [
+            "ScalarValues::String"
+          ],
+          "line": 101
+        },
+        {
+          "kind": "PartUsage",
+          "name": "thermostatRegistry",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::ThemasSystem::thermostatRegistry",
+          "owner": "ThemasSystemModel::ThemasSystem",
+          "types": [
+            "ThemasSystemModel::ThermostatRegistry"
+          ],
+          "line": 102
+        },
+        {
+          "kind": "PartUsage",
+          "name": "temperatureMonitor",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::ThemasSystem::temperatureMonitor",
+          "owner": "ThemasSystemModel::ThemasSystem",
+          "types": [
+            "ThemasSystemModel::TemperatureMonitor"
+          ],
+          "line": 103
+        },
+        {
+          "kind": "PartUsage",
+          "name": "hvacController",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::ThemasSystem::hvacController",
+          "owner": "ThemasSystemModel::ThemasSystem",
+          "types": [
+            "ThemasSystemModel::HvacController"
+          ],
+          "line": 104
+        },
+        {
+          "kind": "PartUsage",
+          "name": "heatingCoolingUnit",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::ThemasSystem::heatingCoolingUnit",
+          "owner": "ThemasSystemModel::ThemasSystem",
+          "types": [
+            "ThemasSystemModel::HeatingCoolingUnit"
+          ],
+          "line": 105
+        },
+        {
+          "kind": "PartUsage",
+          "name": "eventLogger",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::ThemasSystem::eventLogger",
+          "owner": "ThemasSystemModel::ThemasSystem",
+          "types": [
+            "ThemasSystemModel::EventLogger"
+          ],
+          "line": 106
+        },
+        {
+          "kind": "PartUsage",
+          "name": "supervisorConsole",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::ThemasSystem::supervisorConsole",
+          "owner": "ThemasSystemModel::ThemasSystem",
+          "types": [
+            "ThemasSystemModel::SupervisorConsole"
+          ],
+          "line": 107
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "ThemasSystemModel::ThemasSystem",
+          "types": [],
+          "line": 109
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "ThemasSystemModel::ThemasSystem",
+          "types": [],
+          "line": 110
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "ThemasSystemModel::ThemasSystem",
+          "types": [],
+          "line": 111
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "ThemasSystemModel::ThemasSystem",
+          "types": [],
+          "line": 112
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "ThemasSystemModel::ThemasSystem",
+          "types": [],
+          "line": 113
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "ThemasSystemModel::ThemasSystem",
+          "types": [],
+          "line": 114
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "ThemasSystemModel::ThemasSystem",
+          "types": [],
+          "line": 115
+        },
+        {
+          "kind": "PartUsage",
+          "name": "themas",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::themas",
+          "owner": "ThemasSystemModel",
+          "types": [
+            "ThemasSystemModel::ThemasSystem"
+          ],
+          "line": 118
+        },
+        {
+          "kind": "PartUsage",
+          "name": "thermostat",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::thermostat",
+          "owner": "ThemasSystemModel",
+          "types": [
+            "ThemasSystemModel::ThermostatDevice"
+          ],
+          "line": 119
+        },
+        {
+          "kind": "PartUsage",
+          "name": "supervisor",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::supervisor",
+          "owner": "ThemasSystemModel",
+          "types": [
+            "ThemasSystemModel::Supervisor"
+          ],
+          "line": 120
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "windowsNtPortability",
+          "short_name": "R-001",
+          "qualified_name": "ThemasSystemModel::windowsNtPortability",
+          "owner": "ThemasSystemModel",
+          "types": [],
+          "line": 123
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "unitControl",
+          "short_name": "R-002",
+          "qualified_name": "ThemasSystemModel::unitControl",
+          "owner": "ThemasSystemModel",
+          "types": [],
+          "line": 127
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "uniqueThermostatIdentifier",
+          "short_name": "R-003",
+          "qualified_name": "ThemasSystemModel::uniqueThermostatIdentifier",
+          "owner": "ThemasSystemModel",
+          "types": [],
+          "line": 131
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "maxActiveUnits",
+          "short_name": "R-004",
+          "qualified_name": "ThemasSystemModel::maxActiveUnits",
+          "owner": "ThemasSystemModel",
+          "types": [],
+          "line": 135
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "temperatureDeviationLimit",
+          "short_name": "R-005",
+          "qualified_name": "ThemasSystemModel::temperatureDeviationLimit",
+          "owner": "ThemasSystemModel",
+          "types": [],
+          "line": 139
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "maxDeviationLimit",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::temperatureDeviationLimit::maxDeviationLimit",
+          "owner": "ThemasSystemModel::temperatureDeviationLimit",
+          "types": [
+            "ScalarValues::Real"
+          ],
+          "line": 142
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "ThemasSystemModel::temperatureDeviationLimit",
+          "types": [],
+          "line": 143
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "initializationSequence",
+          "short_name": "R-006",
+          "qualified_name": "ThemasSystemModel::initializationSequence",
+          "owner": "ThemasSystemModel",
+          "types": [],
+          "line": 146
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "validRangeResponse",
+          "short_name": "R-007",
+          "qualified_name": "ThemasSystemModel::validRangeResponse",
+          "owner": "ThemasSystemModel",
+          "types": [],
+          "line": 150
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "overtemperatureDetection",
+          "short_name": "R-008",
+          "qualified_name": "ThemasSystemModel::overtemperatureDetection",
+          "owner": "ThemasSystemModel",
+          "types": [],
+          "line": 154
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "activationThreshold",
+          "short_name": "R-009",
+          "qualified_name": "ThemasSystemModel::activationThreshold",
+          "owner": "ThemasSystemModel",
+          "types": [],
+          "line": 158
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "deniedRequestEvent",
+          "short_name": "R-010",
+          "qualified_name": "ThemasSystemModel::deniedRequestEvent",
+          "owner": "ThemasSystemModel",
+          "types": [],
+          "line": 162
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "invalidReadingAlarm",
+          "short_name": "R-011",
+          "qualified_name": "ThemasSystemModel::invalidReadingAlarm",
+          "owner": "ThemasSystemModel",
+          "types": [],
+          "line": 166
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "outOfLimitAlarm",
+          "short_name": "R-012",
+          "qualified_name": "ThemasSystemModel::outOfLimitAlarm",
+          "owner": "ThemasSystemModel",
+          "types": [],
+          "line": 170
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "supervisorSetpointChange",
+          "short_name": "R-013",
+          "qualified_name": "ThemasSystemModel::supervisorSetpointChange",
+          "owner": "ThemasSystemModel",
+          "types": [],
+          "line": 174
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "supervisorReportSelection",
+          "short_name": "R-014",
+          "qualified_name": "ThemasSystemModel::supervisorReportSelection",
+          "owner": "ThemasSystemModel",
+          "types": [],
+          "line": 178
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "reportPeriod",
+          "short_name": null,
+          "qualified_name": "ThemasSystemModel::supervisorReportSelection::reportPeriod",
+          "owner": "ThemasSystemModel::supervisorReportSelection",
+          "types": [
+            "ScalarValues::Integer"
+          ],
+          "line": 181
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "ThemasSystemModel",
+          "types": [],
+          "line": 182
+        }
+      ],
+      "requirements": [
+        {
+          "role": "usage",
+          "name": "windowsNtPortability",
+          "short_name": "R-001",
+          "qualified_name": "ThemasSystemModel::windowsNtPortability",
+          "req_id": "R-001",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The THEMAS system shall be designed to run on the Microsoft Windows NT operating system. "
+          ],
+          "line": 123
+        },
+        {
+          "role": "usage",
+          "name": "unitControl",
+          "short_name": "R-002",
+          "qualified_name": "ThemasSystemModel::unitControl",
+          "req_id": "R-002",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The THEMAS system shall control the heating and cooling units that are defined as part of the THEMAS system. "
+          ],
+          "line": 127
+        },
+        {
+          "role": "usage",
+          "name": "uniqueThermostatIdentifier",
+          "short_name": "R-003",
+          "qualified_name": "ThemasSystemModel::uniqueThermostatIdentifier",
+          "req_id": "R-003",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "Each thermostat shall have a unique identifier by which that thermostat is identified in the THEMAS system. "
+          ],
+          "line": 131
+        },
+        {
+          "role": "usage",
+          "name": "maxActiveUnits",
+          "short_name": "R-004",
+          "qualified_name": "ThemasSystemModel::maxActiveUnits",
+          "req_id": "R-004",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "There shall be a maximum number of heating or cooling units that can be on at any given time. "
+          ],
+          "line": 135
+        },
+        {
+          "role": "usage",
+          "name": "temperatureDeviationLimit",
+          "short_name": "R-005",
+          "qualified_name": "ThemasSystemModel::temperatureDeviationLimit",
+          "req_id": "R-005",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The THEMAS system shall ensure the temperature reported by a given thermostat shall not exceed a maximum deviation value of 3 degrees Fahrenheit. "
+          ],
+          "line": 139
+        },
+        {
+          "role": "usage",
+          "name": "initializationSequence",
+          "short_name": "R-006",
+          "qualified_name": "ThemasSystemModel::initializationSequence",
+          "req_id": "R-006",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "When the THEMAS system is initialized, it shall first turn off all the heating and cooling units. Then, it shall check all the thermostats and determine if any thermostat's settings require a heating or cooling unit to be turned on back on. "
+          ],
+          "line": 146
+        },
+        {
+          "role": "usage",
+          "name": "validRangeResponse",
+          "short_name": "R-007",
+          "qualified_name": "ThemasSystemModel::validRangeResponse",
+          "req_id": "R-007",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The THEMAS system shall only respond to temperatures from the thermostats that are within the specified valid range. "
+          ],
+          "line": 150
+        },
+        {
+          "role": "usage",
+          "name": "overtemperatureDetection",
+          "short_name": "R-008",
+          "qualified_name": "ThemasSystemModel::overtemperatureDetection",
+          "req_id": "R-008",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The THEMAS system shall determine when a reported temperature or a changed temperature setting exceeds the limits set by the overtemperature values. "
+          ],
+          "line": 154
+        },
+        {
+          "role": "usage",
+          "name": "activationThreshold",
+          "short_name": "R-009",
+          "qualified_name": "ThemasSystemModel::activationThreshold",
+          "req_id": "R-009",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "When the current temperature value exceeds the current temperature setting by a pre-defined amount, the THEMAS system shall activate the appropriate heating or cooling unit. "
+          ],
+          "line": 158
+        },
+        {
+          "role": "usage",
+          "name": "deniedRequestEvent",
+          "short_name": "R-010",
+          "qualified_name": "ThemasSystemModel::deniedRequestEvent",
+          "req_id": "R-010",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "When a request for a heating unit or cooling to be turned is denied, an event shall be generated and the THEMAS system shall record that event. "
+          ],
+          "line": 162
+        },
+        {
+          "role": "usage",
+          "name": "invalidReadingAlarm",
+          "short_name": "R-011",
+          "qualified_name": "ThemasSystemModel::invalidReadingAlarm",
+          "req_id": "R-011",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "There are two events that shall result in an alarm condition: 1) an invalid temperature value is reported from a thermostat, or 2) the reported temperature has exceeded the defined limits. "
+          ],
+          "line": 166
+        },
+        {
+          "role": "usage",
+          "name": "outOfLimitAlarm",
+          "short_name": "R-012",
+          "qualified_name": "ThemasSystemModel::outOfLimitAlarm",
+          "req_id": "R-012",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "There are two events that shall result in an alarm condition: 1) an invalid temperature value is reported from a thermostat, or 2) the reported temperature has exceeded the defined limits. "
+          ],
+          "line": 170
+        },
+        {
+          "role": "usage",
+          "name": "supervisorSetpointChange",
+          "short_name": "R-013",
+          "qualified_name": "ThemasSystemModel::supervisorSetpointChange",
+          "req_id": "R-013",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The THEMAS system shall provide the supervisor a mechanism to change the temperature setting of any of the thermostats in the system. "
+          ],
+          "line": 174
+        },
+        {
+          "role": "usage",
+          "name": "supervisorReportSelection",
+          "short_name": "R-014",
+          "qualified_name": "ThemasSystemModel::supervisorReportSelection",
+          "req_id": "R-014",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The THEMAS shall provide the ability for the supervisor to select between two different types of reports: 1) the operational history of the THEMAS system for the past twelve months and 2) a statistical summary for any selected month. "
+          ],
+          "line": 178
+        }
+      ],
+      "satisfy": [],
+      "verify": []
+    },
+    "exception": null,
+    "elapsed_ms": 152.798068
+  },
+  "repair_attempts": [
+    {
+      "iteration": 0,
+      "model_path": "results/runs/haiku-5.5/themas_excerpt/rep1/agentic/models/model_v0.sysml",
+      "diagnostics_path": "results/runs/haiku-5.5/themas_excerpt/rep1/agentic/models/model_v0.diagnostics.json",
+      "valid": false,
+      "error_count": 7,
+      "error_signatures": [
+        "syntax|missing EOF at '}'",
+        "syntax|no viable alternative at input '.'",
+        "syntax|no viable alternative at input '='",
+        "syntax|no viable alternative at input 'event'",
+        "syntax|no viable alternative at input 'require'",
+        "syntax|no viable alternative at input '}'",
+        "unresolved_reference|Couldn't resolve reference to Element 'reportPeriod'."
+      ],
+      "unchanged_from_previous": false,
+      "lost_requirement_ids": [],
+      "note": null
+    },
+    {
+      "iteration": 1,
+      "model_path": "results/runs/haiku-5.5/themas_excerpt/rep1/agentic/models/model_v1.sysml",
+      "diagnostics_path": "results/runs/haiku-5.5/themas_excerpt/rep1/agentic/models/model_v1.diagnostics.json",
+      "valid": true,
+      "error_count": 0,
+      "error_signatures": [],
+      "unchanged_from_previous": false,
+      "lost_requirement_ids": [],
+      "note": null
+    }
+  ],
+  "repair_count": 1,
+  "repair_stop_reason": "valid",
+  "traceability": {
+    "analysis_basis": "parser_semantic_model",
+    "rows": [
+      {
+        "requirement_id": "R-001",
+        "requirement_text": "The THEMAS system shall be designed to run on the Microsoft Windows NT operating system.",
+        "classification": "non-functional (portability)",
+        "model_element": "windowsNtPortability",
+        "satisfied_by": [
+          "themas"
+        ],
+        "verified_by": [
+          "verifyWindowsNtDeployment"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "R-002",
+        "requirement_text": "The THEMAS system shall control the heating and cooling units that are defined as part of the THEMAS system.",
+        "classification": "functional",
+        "model_element": "unitControl",
+        "satisfied_by": [
+          "ThemasSystem::hvacController"
+        ],
+        "verified_by": [
+          "verifyUnitControl"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "R-003",
+        "requirement_text": "The THEMAS system shall ensure that each thermostat has a unique identifier by which that thermostat is identified in the THEMAS system.",
+        "classification": "functional",
+        "model_element": "uniqueThermostatIdentifier",
+        "satisfied_by": [
+          "ThemasSystem::thermostatRegistry"
+        ],
+        "verified_by": [
+          "verifyUniqueThermostatIds"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "R-004",
+        "requirement_text": "The THEMAS system shall enforce a maximum number of heating or cooling units that can be on at any given time.",
+        "classification": "non-functional (other)",
+        "model_element": "maxActiveUnits",
+        "satisfied_by": [
+          "ThemasSystem::hvacController"
+        ],
+        "verified_by": [
+          "verifyMaxActiveUnits"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "R-005",
+        "requirement_text": "The THEMAS system shall ensure that the temperature reported by a given thermostat does not exceed a maximum deviation of 3 degrees Fahrenheit.",
+        "classification": "non-functional (other)",
+        "model_element": "temperatureDeviationLimit",
+        "satisfied_by": [
+          "ThemasSystem::temperatureMonitor"
+        ],
+        "verified_by": [
+          "verifyTemperatureDeviation"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "R-006",
+        "requirement_text": "When the THEMAS system is initialized, it shall first turn off all heating and cooling units, and then check all thermostats and determine whether any thermostat setting requires a heating or cooling unit to be turned on.",
+        "classification": "functional",
+        "model_element": "initializationSequence",
+        "satisfied_by": [
+          "ThemasSystem::hvacController"
+        ],
+        "verified_by": [
+          "verifyInitializationSequence"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "R-007",
+        "requirement_text": "The THEMAS system shall respond only to temperatures reported by thermostats that are within the specified valid range.",
+        "classification": "functional",
+        "model_element": "validRangeResponse",
+        "satisfied_by": [
+          "ThemasSystem::temperatureMonitor"
+        ],
+        "verified_by": [
+          "verifyValidRangeFilter"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "R-008",
+        "requirement_text": "The THEMAS system shall determine when a reported temperature or a changed temperature setting exceeds the limits set by the overtemperature values.",
+        "classification": "functional",
+        "model_element": "overtemperatureDetection",
+        "satisfied_by": [
+          "ThemasSystem::temperatureMonitor"
+        ],
+        "verified_by": [
+          "verifyOvertemperatureDetection"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "R-009",
+        "requirement_text": "When the current temperature value exceeds the current temperature setting by a pre-defined amount, the THEMAS system shall activate the appropriate heating or cooling unit.",
+        "classification": "functional",
+        "model_element": "activationThreshold",
+        "satisfied_by": [
+          "ThemasSystem::hvacController"
+        ],
+        "verified_by": [
+          "verifyActivationThreshold"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "R-010",
+        "requirement_text": "When a request to turn on a heating unit or cooling unit is denied, the THEMAS system shall generate an event and record that event.",
+        "classification": "functional",
+        "model_element": "deniedRequestEvent",
+        "satisfied_by": [
+          "ThemasSystem::eventLogger",
+          "ThemasSystem::hvacController"
+        ],
+        "verified_by": [
+          "verifyDeniedRequestEvent"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "R-011",
+        "requirement_text": "The THEMAS system shall generate an alarm condition when an invalid temperature value is reported from a thermostat.",
+        "classification": "functional",
+        "model_element": "invalidReadingAlarm",
+        "satisfied_by": [
+          "ThemasSystem::temperatureMonitor"
+        ],
+        "verified_by": [
+          "verifyInvalidReadingAlarm"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "R-012",
+        "requirement_text": "The THEMAS system shall generate an alarm condition when the reported temperature has exceeded the defined limits.",
+        "classification": "functional",
+        "model_element": "outOfLimitAlarm",
+        "satisfied_by": [
+          "ThemasSystem::temperatureMonitor"
+        ],
+        "verified_by": [
+          "verifyOutOfLimitAlarm"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "R-013",
+        "requirement_text": "The THEMAS system shall provide the supervisor with a mechanism to change the temperature setting of any thermostat in the system.",
+        "classification": "functional",
+        "model_element": "supervisorSetpointChange",
+        "satisfied_by": [
+          "ThemasSystem::supervisorConsole",
+          "ThemasSystem::thermostatRegistry"
+        ],
+        "verified_by": [
+          "verifySetpointChange"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "R-014",
+        "requirement_text": "The THEMAS system shall provide the supervisor with the ability to select between two types of reports: (1) the operational history of the THEMAS system for the past twelve months and (2) a statistical summary for any selected month.",
+        "classification": "functional",
+        "model_element": "supervisorReportSelection",
+        "satisfied_by": [
+          "ThemasSystem::eventLogger",
+          "ThemasSystem::supervisorConsole"
+        ],
+        "verified_by": [
+          "verifyReportSelection"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      }
+    ],
+    "issues": [],
+    "satisfaction_coverage": 1.0,
+    "verification_coverage": 1.0,
+    "requirement_element_coverage": 1.0,
+    "n_requirements": 14,
+    "note": "Coverage measures the *existence* of well-formed, resolved links in the parsed model. It does not establish that a link is semantically correct, and a modeled verification case does not mean the real system has passed verification."
+  },
+  "llm_calls": [
+    {
+      "stage": "extract",
+      "provider": "claude-cli",
+      "model": "claude-haiku-5-5",
+      "input_tokens": 2,
+      "output_tokens": 9851,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 2972,
+      "cost_usd": 0.0055201,
+      "latency_s": 37.794,
+      "prompt_path": "results/runs/haiku-5.5/themas_excerpt/rep1/agentic/llm/01_extract.prompt.md",
+      "response_path": "results/runs/haiku-5.5/themas_excerpt/rep1/agentic/llm/01_extract.response.md",
+      "error": null
+    },
+    {
+      "stage": "classify",
+      "provider": "claude-cli",
+      "model": "claude-haiku-5-5",
+      "input_tokens": 2,
+      "output_tokens": 1544,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 1867,
+      "cost_usd": 0.0011456,
+      "latency_s": 9.736,
+      "prompt_path": "results/runs/haiku-5.5/themas_excerpt/rep1/agentic/llm/02_classify.prompt.md",
+      "response_path": "results/runs/haiku-5.5/themas_excerpt/rep1/agentic/llm/02_classify.response.md",
+      "error": null
+    },
+    {
+      "stage": "architecture",
+      "provider": "claude-cli",
+      "model": "claude-haiku-5-5",
+      "input_tokens": 2,
+      "output_tokens": 14658,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 3254,
+      "cost_usd": 0.00798,
+      "latency_s": 57.382,
+      "prompt_path": "results/runs/haiku-5.5/themas_excerpt/rep1/agentic/llm/03_architecture.prompt.md",
+      "response_path": "results/runs/haiku-5.5/themas_excerpt/rep1/agentic/llm/03_architecture.response.md",
+      "error": null
+    },
+    {
+      "stage": "generate",
+      "provider": "claude-cli",
+      "model": "claude-haiku-5-5",
+      "input_tokens": 2,
+      "output_tokens": 4054,
+      "cache_read_tokens": 3080,
+      "cache_write_tokens": 10537,
+      "cost_usd": 0.0041654000000000005,
+      "latency_s": 13.733,
+      "prompt_path": "results/runs/haiku-5.5/themas_excerpt/rep1/agentic/llm/04_generate.prompt.md",
+      "response_path": "results/runs/haiku-5.5/themas_excerpt/rep1/agentic/llm/04_generate.response.md",
+      "error": null
+    },
+    {
+      "stage": "repair",
+      "provider": "claude-cli",
+      "model": "claude-haiku-5-5",
+      "input_tokens": 2,
+      "output_tokens": 5133,
+      "cache_read_tokens": 3161,
+      "cache_write_tokens": 6554,
+      "cost_usd": 0.00390911,
+      "latency_s": 19.236,
+      "prompt_path": "results/runs/haiku-5.5/themas_excerpt/rep1/agentic/llm/05_repair.prompt.md",
+      "response_path": "results/runs/haiku-5.5/themas_excerpt/rep1/agentic/llm/05_repair.response.md",
+      "error": null
+    }
+  ],
+  "errors": [],
+  "elapsed_s": 142.921
+}

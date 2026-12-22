@@ -1,0 +1,4599 @@
+{
+  "run_id": "haiku-5.5/warehouse_agv/rep1/agentic",
+  "started_at": "2026-12-22T17:12:11.232604+00:00",
+  "finished_at": "2026-12-22T18:13:52+0100",
+  "strategy": "agentic",
+  "config": {
+    "llm": {
+      "provider": "claude-cli",
+      "model": "claude-haiku-5-5",
+      "temperature": 0.0,
+      "max_tokens": 16000,
+      "timeout_s": 900.0,
+      "base_url": null,
+      "max_retries": 2,
+      "input_price_per_mtok": null,
+      "output_price_per_mtok": null
+    },
+    "pipeline": {
+      "strategy": "agentic",
+      "max_repairs": 5,
+      "separate_classification": true,
+      "repeated_error_patience": 2,
+      "max_document_chars": 60000,
+      "syntax_guide": true
+    },
+    "validator": {
+      "kind": "pilot",
+      "pilot_version": "0.64.0",
+      "pilot_release": "2026-10",
+      "home": "~/.cache/req2sysml/pilot-0.64.0",
+      "java": "java",
+      "javac": "javac",
+      "timeout_s": 120.0,
+      "jvm_args": [
+        "-Xmx2g"
+      ]
+    },
+    "output_dir": "results/runs",
+    "log_level": "INFO",
+    "llm_resolved": {
+      "provider": "claude-cli",
+      "model": "claude-haiku-5-5",
+      "temperature": 0.0,
+      "max_tokens": 16000
+    }
+  },
+  "stage": "done",
+  "stage_history": [
+    {
+      "stage": "ingest",
+      "started": 1797959531.2326775,
+      "elapsed_s": 0.01,
+      "blocks": 14
+    },
+    {
+      "stage": "extract",
+      "started": 1797959531.2425354,
+      "elapsed_s": 36.411,
+      "requirements": 11
+    },
+    {
+      "stage": "classify",
+      "started": 1797959567.6536565,
+      "elapsed_s": 9.383,
+      "separate_pass": true
+    },
+    {
+      "stage": "architect",
+      "started": 1797959577.0374975,
+      "elapsed_s": 41.015,
+      "components": 10
+    },
+    {
+      "stage": "generate",
+      "started": 1797959618.052252,
+      "elapsed_s": 13.76,
+      "lines": 269
+    },
+    {
+      "stage": "validate",
+      "started": 1797959631.8131094,
+      "elapsed_s": 0.42,
+      "valid": true,
+      "errors": 0
+    },
+    {
+      "stage": "repair",
+      "started": 1797959632.2338142,
+      "elapsed_s": 0.0,
+      "repairs": 0,
+      "stop_reason": "valid"
+    },
+    {
+      "stage": "trace",
+      "started": 1797959632.2349634,
+      "elapsed_s": 0.001,
+      "satisfaction": 1.0,
+      "verification": 1.0
+    },
+    {
+      "stage": "report",
+      "started": 1797959632.2431154,
+      "elapsed_s": 0.0
+    }
+  ],
+  "document": {
+    "path": "benchmarks/datasets/warehouse_agv/requirements.docx",
+    "name": "requirements.docx",
+    "format": "docx",
+    "text": "Automated Guided Vehicle Fleet for a Distribution Warehouse - Requirements\n1 Introduction\nA fleet of automated guided vehicles (AGVs) moves pallets between receiving, storage and shipping areas. The warehouse management system (WMS) issues transport orders and is external to the system.\nThe warehouse floor area is 18,000 square metres.\n2 Requirements\nID | Requirement | Priority\nAGV-01 | The fleet manager shall receive transport orders from the WMS and assign each order to an available AGV. | M\nAGV-02 | Each AGV shall navigate to pick-up and drop-off locations without physical guide lines. | M\nAGV-03 | Each AGV shall lift and lower standard EUR pallets with a load of up to 1,000 kg. | M\nAGV-04 | The fleet manager shall prevent two AGVs from entering the same aisle segment in opposite directions. | M\nAGV-05 | An AGV shall drive to a free charging station when its battery level falls below 20 %. | M\nAGV-06 | The fleet manager shall report the completion of each transport order to the WMS. | M\nAGV-07 | An AGV shall stop before contact when a person is detected within 1 m in its direction of travel. | M\nAGV-08 | AGVs shall travel at a maximum speed of 2 m/s when unloaded and 1.2 m/s when loaded. | M\nAGV-09 | The fleet shall handle at least 120 pallet movements per hour. | M\nAGV-10 | AGVs shall position pallets at drop-off locations with an accuracy of ±10 mm. | M\nAGV-11 | If communication with the fleet manager is lost, an AGV shall stop safely and wait for reconnection. | M",
+    "blocks": [
+      {
+        "text": "A fleet of automated guided vehicles (AGVs) moves pallets between receiving, storage and shipping areas. The warehouse management system (WMS) issues transport orders and is external to the system.",
+        "location": {
+          "document": "requirements.docx",
+          "page": null,
+          "section": "1 Introduction",
+          "line_start": 3,
+          "line_end": 3
+        },
+        "candidate_id": null
+      },
+      {
+        "text": "The warehouse floor area is 18,000 square metres.",
+        "location": {
+          "document": "requirements.docx",
+          "page": null,
+          "section": "1 Introduction",
+          "line_start": 4,
+          "line_end": 4
+        },
+        "candidate_id": null
+      },
+      {
+        "text": "ID | Requirement | Priority",
+        "location": {
+          "document": "requirements.docx",
+          "page": null,
+          "section": "2 Requirements",
+          "line_start": 6,
+          "line_end": 6
+        },
+        "candidate_id": null
+      },
+      {
+        "text": "AGV-01 | The fleet manager shall receive transport orders from the WMS and assign each order to an available AGV. | M",
+        "location": {
+          "document": "requirements.docx",
+          "page": null,
+          "section": "2 Requirements",
+          "line_start": 7,
+          "line_end": 7
+        },
+        "candidate_id": "AGV-01"
+      },
+      {
+        "text": "AGV-02 | Each AGV shall navigate to pick-up and drop-off locations without physical guide lines. | M",
+        "location": {
+          "document": "requirements.docx",
+          "page": null,
+          "section": "2 Requirements",
+          "line_start": 8,
+          "line_end": 8
+        },
+        "candidate_id": "AGV-02"
+      },
+      {
+        "text": "AGV-03 | Each AGV shall lift and lower standard EUR pallets with a load of up to 1,000 kg. | M",
+        "location": {
+          "document": "requirements.docx",
+          "page": null,
+          "section": "2 Requirements",
+          "line_start": 9,
+          "line_end": 9
+        },
+        "candidate_id": "AGV-03"
+      },
+      {
+        "text": "AGV-04 | The fleet manager shall prevent two AGVs from entering the same aisle segment in opposite directions. | M",
+        "location": {
+          "document": "requirements.docx",
+          "page": null,
+          "section": "2 Requirements",
+          "line_start": 10,
+          "line_end": 10
+        },
+        "candidate_id": "AGV-04"
+      },
+      {
+        "text": "AGV-05 | An AGV shall drive to a free charging station when its battery level falls below 20 %. | M",
+        "location": {
+          "document": "requirements.docx",
+          "page": null,
+          "section": "2 Requirements",
+          "line_start": 11,
+          "line_end": 11
+        },
+        "candidate_id": "AGV-05"
+      },
+      {
+        "text": "AGV-06 | The fleet manager shall report the completion of each transport order to the WMS. | M",
+        "location": {
+          "document": "requirements.docx",
+          "page": null,
+          "section": "2 Requirements",
+          "line_start": 12,
+          "line_end": 12
+        },
+        "candidate_id": "AGV-06"
+      },
+      {
+        "text": "AGV-07 | An AGV shall stop before contact when a person is detected within 1 m in its direction of travel. | M",
+        "location": {
+          "document": "requirements.docx",
+          "page": null,
+          "section": "2 Requirements",
+          "line_start": 13,
+          "line_end": 13
+        },
+        "candidate_id": "AGV-07"
+      },
+      {
+        "text": "AGV-08 | AGVs shall travel at a maximum speed of 2 m/s when unloaded and 1.2 m/s when loaded. | M",
+        "location": {
+          "document": "requirements.docx",
+          "page": null,
+          "section": "2 Requirements",
+          "line_start": 14,
+          "line_end": 14
+        },
+        "candidate_id": "AGV-08"
+      },
+      {
+        "text": "AGV-09 | The fleet shall handle at least 120 pallet movements per hour. | M",
+        "location": {
+          "document": "requirements.docx",
+          "page": null,
+          "section": "2 Requirements",
+          "line_start": 15,
+          "line_end": 15
+        },
+        "candidate_id": "AGV-09"
+      },
+      {
+        "text": "AGV-10 | AGVs shall position pallets at drop-off locations with an accuracy of ±10 mm. | M",
+        "location": {
+          "document": "requirements.docx",
+          "page": null,
+          "section": "2 Requirements",
+          "line_start": 16,
+          "line_end": 16
+        },
+        "candidate_id": "AGV-10"
+      },
+      {
+        "text": "AGV-11 | If communication with the fleet manager is lost, an AGV shall stop safely and wait for reconnection. | M",
+        "location": {
+          "document": "requirements.docx",
+          "page": null,
+          "section": "2 Requirements",
+          "line_start": 17,
+          "line_end": 17
+        },
+        "candidate_id": "AGV-11"
+      }
+    ],
+    "page_count": null,
+    "sha256": "d9e291f0742c63959eeef90dfbf2abe2bbccb97fb545c2d8225f05244a7b69b7"
+  },
+  "requirements": {
+    "document": "requirements.docx",
+    "requirements": [
+      {
+        "id": "AGV-01",
+        "id_from_source": true,
+        "original_text": "The fleet manager shall receive transport orders from the WMS and assign each order to an available AGV.",
+        "normalized_text": "The fleet manager shall receive transport orders from the WMS and assign each order to an available AGV.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": "requirements.docx",
+          "page": null,
+          "section": "2 Requirements",
+          "line_start": 7,
+          "line_end": 7
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [
+          "'available' AGV is not defined",
+          "assignment rule (e.g., nearest AGV, load balancing) is not specified"
+        ],
+        "confidence": 0.9,
+        "inferred_notes": []
+      },
+      {
+        "id": "AGV-02",
+        "id_from_source": true,
+        "original_text": "Each AGV shall navigate to pick-up and drop-off locations without physical guide lines.",
+        "normalized_text": "The AGV shall navigate to pick-up and drop-off locations without physical guide lines.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": "requirements.docx",
+          "page": null,
+          "section": "2 Requirements",
+          "line_start": 8,
+          "line_end": 8
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [
+          "'pick-up and drop-off locations' are not defined",
+          "navigation method and positioning accuracy en route are not specified"
+        ],
+        "confidence": 0.85,
+        "inferred_notes": []
+      },
+      {
+        "id": "AGV-03",
+        "id_from_source": true,
+        "original_text": "Each AGV shall lift and lower standard EUR pallets with a load of up to 1,000 kg.",
+        "normalized_text": "The AGV shall lift and lower standard EUR pallets with a load of up to 1,000 kg.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": "requirements.docx",
+          "page": null,
+          "section": "2 Requirements",
+          "line_start": 9,
+          "line_end": 9
+        },
+        "constraints": [
+          {
+            "parameter": "load",
+            "operator": "<=",
+            "value": "1,000",
+            "unit": "kg",
+            "source_quote": "with a load of up to 1,000 kg",
+            "verified_in_source": true
+          }
+        ],
+        "acceptance_criteria": [],
+        "ambiguity": [
+          "'standard EUR pallets' dimensions are not specified",
+          "lift and lower speed and load-centre limits are not stated"
+        ],
+        "confidence": 0.85,
+        "inferred_notes": []
+      },
+      {
+        "id": "AGV-04",
+        "id_from_source": true,
+        "original_text": "The fleet manager shall prevent two AGVs from entering the same aisle segment in opposite directions.",
+        "normalized_text": "The fleet manager shall prevent two AGVs from entering the same aisle segment in opposite directions.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": "requirements.docx",
+          "page": null,
+          "section": "2 Requirements",
+          "line_start": 10,
+          "line_end": 10
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [
+          "'aisle segment' is not defined",
+          "'opposite directions' is not defined",
+          "required behaviour when a conflict would occur (e.g., wait or reroute) is not specified"
+        ],
+        "confidence": 0.85,
+        "inferred_notes": []
+      },
+      {
+        "id": "AGV-05",
+        "id_from_source": true,
+        "original_text": "An AGV shall drive to a free charging station when its battery level falls below 20 %.",
+        "normalized_text": "The AGV shall drive to a free charging station when its battery level falls below 20 %.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": "requirements.docx",
+          "page": null,
+          "section": "2 Requirements",
+          "line_start": 11,
+          "line_end": 11
+        },
+        "constraints": [
+          {
+            "parameter": "battery level",
+            "operator": "<",
+            "value": "20",
+            "unit": "%",
+            "source_quote": "when its battery level falls below 20 %",
+            "verified_in_source": true
+          }
+        ],
+        "acceptance_criteria": [],
+        "ambiguity": [
+          "'free charging station' is not defined",
+          "method of measuring battery level is not specified",
+          "behaviour after arriving at the charging station is not stated"
+        ],
+        "confidence": 0.9,
+        "inferred_notes": [
+          "Operator '<' derived from 'falls below'."
+        ]
+      },
+      {
+        "id": "AGV-06",
+        "id_from_source": true,
+        "original_text": "The fleet manager shall report the completion of each transport order to the WMS.",
+        "normalized_text": "The fleet manager shall report the completion of each transport order to the WMS.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": "requirements.docx",
+          "page": null,
+          "section": "2 Requirements",
+          "line_start": 12,
+          "line_end": 12
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [
+          "'completion' of a transport order is not defined",
+          "reporting timing and message content are not specified"
+        ],
+        "confidence": 0.9,
+        "inferred_notes": []
+      },
+      {
+        "id": "AGV-07",
+        "id_from_source": true,
+        "original_text": "An AGV shall stop before contact when a person is detected within 1 m in its direction of travel.",
+        "normalized_text": "The AGV shall stop before contact when a person is detected within 1 m in its direction of travel.",
+        "type": "non-functional",
+        "subtype": "safety",
+        "location": {
+          "document": "requirements.docx",
+          "page": null,
+          "section": "2 Requirements",
+          "line_start": 13,
+          "line_end": 13
+        },
+        "constraints": [
+          {
+            "parameter": "person detection distance",
+            "operator": "<=",
+            "value": "1",
+            "unit": "m",
+            "source_quote": "a person is detected within 1 m in its direction of travel",
+            "verified_in_source": true
+          }
+        ],
+        "acceptance_criteria": [],
+        "ambiguity": [
+          "person detection technology and detection field geometry are not specified beyond 'direction of travel'",
+          "'stop before contact' has no stated stopping distance or deceleration limit",
+          "'contact' is not defined (persons only, or objects as well)"
+        ],
+        "confidence": 0.9,
+        "inferred_notes": [
+          "Operator '<=' derived from 'within 1 m'."
+        ]
+      },
+      {
+        "id": "AGV-08",
+        "id_from_source": true,
+        "original_text": "AGVs shall travel at a maximum speed of 2 m/s when unloaded and 1.2 m/s when loaded.",
+        "normalized_text": "The AGVs shall travel at a maximum speed of 2 m/s when unloaded and 1.2 m/s when loaded.",
+        "type": "non-functional",
+        "subtype": "performance",
+        "location": {
+          "document": "requirements.docx",
+          "page": null,
+          "section": "2 Requirements",
+          "line_start": 14,
+          "line_end": 14
+        },
+        "constraints": [
+          {
+            "parameter": "maximum speed (unloaded)",
+            "operator": "<=",
+            "value": "2",
+            "unit": "m/s",
+            "source_quote": "a maximum speed of 2 m/s when unloaded",
+            "verified_in_source": true
+          },
+          {
+            "parameter": "maximum speed (loaded)",
+            "operator": "<=",
+            "value": "1.2",
+            "unit": "m/s",
+            "source_quote": "1.2 m/s when loaded",
+            "verified_in_source": true
+          }
+        ],
+        "acceptance_criteria": [],
+        "ambiguity": [
+          "'loaded' and 'unloaded' states are not defined",
+          "acceleration and deceleration limits are not stated"
+        ],
+        "confidence": 0.9,
+        "inferred_notes": [
+          "Operator '<=' derived from 'maximum speed'."
+        ]
+      },
+      {
+        "id": "AGV-09",
+        "id_from_source": true,
+        "original_text": "The fleet shall handle at least 120 pallet movements per hour.",
+        "normalized_text": "The fleet shall handle at least 120 pallet movements per hour.",
+        "type": "non-functional",
+        "subtype": "performance",
+        "location": {
+          "document": "requirements.docx",
+          "page": null,
+          "section": "2 Requirements",
+          "line_start": 15,
+          "line_end": 15
+        },
+        "constraints": [
+          {
+            "parameter": "pallet movements",
+            "operator": ">=",
+            "value": "120",
+            "unit": "pallet movements per hour",
+            "source_quote": "at least 120 pallet movements per hour",
+            "verified_in_source": true
+          }
+        ],
+        "acceptance_criteria": [],
+        "ambiguity": [
+          "'pallet movement' is not defined",
+          "measurement period and conditions (sustained vs. peak throughput, fleet size, load state) are not specified"
+        ],
+        "confidence": 0.85,
+        "inferred_notes": [
+          "Operator '>=' derived from 'at least'."
+        ]
+      },
+      {
+        "id": "AGV-10",
+        "id_from_source": true,
+        "original_text": "AGVs shall position pallets at drop-off locations with an accuracy of ±10 mm.",
+        "normalized_text": "The AGVs shall position pallets at drop-off locations with an accuracy of ±10 mm.",
+        "type": "non-functional",
+        "subtype": "performance",
+        "location": {
+          "document": "requirements.docx",
+          "page": null,
+          "section": "2 Requirements",
+          "line_start": 16,
+          "line_end": 16
+        },
+        "constraints": [
+          {
+            "parameter": "position accuracy",
+            "operator": "±",
+            "value": "10",
+            "unit": "mm",
+            "source_quote": "with an accuracy of ±10 mm",
+            "verified_in_source": true
+          }
+        ],
+        "acceptance_criteria": [],
+        "ambiguity": [
+          "reference frame for the accuracy is not specified (relative to what position)",
+          "it is not stated which axes or orientation are covered",
+          "it is not stated whether the tolerance is static or applies during motion"
+        ],
+        "confidence": 0.85,
+        "inferred_notes": [
+          "Operator '±' used as written; tolerance type is not stated."
+        ]
+      },
+      {
+        "id": "AGV-11",
+        "id_from_source": true,
+        "original_text": "If communication with the fleet manager is lost, an AGV shall stop safely and wait for reconnection.",
+        "normalized_text": "If communication with the fleet manager is lost, the AGV shall stop safely and wait for reconnection.",
+        "type": "non-functional",
+        "subtype": "safety",
+        "location": {
+          "document": "requirements.docx",
+          "page": null,
+          "section": "2 Requirements",
+          "line_start": 17,
+          "line_end": 17
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [
+          "'communication lost' is not defined (no timeout or detection criterion given)",
+          "'stop safely' is not defined",
+          "no maximum waiting time or escalation behaviour is specified for the wait for reconnection"
+        ],
+        "confidence": 0.85,
+        "inferred_notes": []
+      }
+    ],
+    "notes": [
+      "The requirements table contains 11 requirements (AGV-01 to AGV-11), all with priority M. All IDs are present in the source and were kept as written.",
+      "Block B1 (system context: AGVs, fleet manager, external WMS) and block B2 (warehouse floor area of 18,000 square metres) are context, not requirements, and were not extracted. The floor area is not referenced by any requirement.",
+      "The source provides no acceptance criteria. All acceptance_criteria arrays are empty, and the quantities in constraints are the only measurable values stated.",
+      "The source contains no TBD entries.",
+      "Actors are inconsistent: most requirements name the fleet manager or AGV, but AGV-09 names 'The fleet' as the actor. Its owner is unclear.",
+      "AGV-08 states two separately quantified speed limits (unloaded and loaded) in one sentence. They were kept as one requirement with two constraints, and the source does not list them as separate requirements.",
+      "Several requirements rely on undefined terms (available AGV, aisle segment, free charging station, loaded/unloaded, pallet movement, communication lost). Terms should be defined before the requirements are verified."
+    ]
+  },
+  "architecture": {
+    "system_name": "AgvFleetSystem",
+    "description": "The AgvFleetSystem is an automated guided vehicle fleet that moves standard EUR pallets within a warehouse. A FleetManager receives transport orders from the external Warehouse Management System (WMS), assigns each order to an available AGV, prevents opposing traffic in aisle segments, and reports order completion back to the WMS. Each AgvVehicle navigates without guide lines, lifts and lowers pallets of up to 1,000 kg, respects speed limits, positions pallets with ±10 mm accuracy, and charges itself when its battery falls below 20 %. Each vehicle also stops before contact when a person is detected within 1 m in its direction of travel, and stops safely while waiting when communication with the FleetManager is lost. The WMS and charging stations are external to the system boundary.",
+    "boundary": [
+      "Inside: FleetManager, AgvVehicle and its sub-units (VehicleController, NavigationUnit, LiftUnit, BatteryManager, PersonDetectionSafety), including their software and onboard sensors and actuators",
+      "Outside: Warehouse Management System (WMS) that issues transport orders and receives completion reports",
+      "Outside: ChargingStation infrastructure, facility floor plan, aisle layout and physical pallets/racking",
+      "Outside: Warehouse personnel, whose presence is sensed but not modelled as a system actor"
+    ],
+    "components": [
+      {
+        "name": "AgvFleetSystem",
+        "usage_name": "agvFleetSystem",
+        "description": "Root system of interest comprising the fleet manager and the AGV vehicles.",
+        "parent": null,
+        "ports": [],
+        "attributes": [],
+        "multiplicity": null,
+        "external": false
+      },
+      {
+        "name": "FleetManager",
+        "usage_name": "fleetManager",
+        "description": "Central coordinator that accepts transport orders from the WMS, assigns them to available AGVs, enforces opposing-direction aisle exclusion, tracks fleet throughput and reports order completion to the WMS.",
+        "parent": "agvFleetSystem",
+        "ports": [
+          {
+            "name": "wmsPort",
+            "port_type": "WmsOrderPort",
+            "direction": "inout",
+            "items": [
+              "TransportOrder",
+              "OrderCompletionReport"
+            ]
+          },
+          {
+            "name": "vehiclePort",
+            "port_type": "FleetVehiclePort",
+            "direction": "inout",
+            "items": [
+              "MissionAssignment",
+              "VehicleStatus"
+            ]
+          }
+        ],
+        "attributes": [
+          {
+            "name": "requiredThroughput",
+            "type": "Real",
+            "value": "120",
+            "unit": "pallet movements per hour",
+            "source_requirement": "AGV-09"
+          }
+        ],
+        "multiplicity": null,
+        "external": false
+      },
+      {
+        "name": "AgvVehicle",
+        "usage_name": "agvVehicle",
+        "description": "A single automated guided vehicle composed of control, navigation, lifting, battery and safety sub-units.",
+        "parent": "agvFleetSystem",
+        "ports": [],
+        "attributes": [],
+        "multiplicity": "1..*",
+        "external": false
+      },
+      {
+        "name": "VehicleController",
+        "usage_name": "vehicleController",
+        "description": "Onboard controller that executes missions from the FleetManager, coordinates sub-units, and performs a safe stop and wait when communication is lost.",
+        "parent": "agvVehicle",
+        "ports": [
+          {
+            "name": "fleetPort",
+            "port_type": "FleetVehiclePort",
+            "direction": "inout",
+            "items": [
+              "MissionAssignment",
+              "VehicleStatus"
+            ]
+          },
+          {
+            "name": "motionPort",
+            "port_type": "MotionCommandPort",
+            "direction": "inout",
+            "items": [
+              "MotionCommand"
+            ]
+          },
+          {
+            "name": "liftPort",
+            "port_type": "LiftCommandPort",
+            "direction": "inout",
+            "items": [
+              "LiftCommand"
+            ]
+          },
+          {
+            "name": "batteryPort",
+            "port_type": "BatteryStatusPort",
+            "direction": "in",
+            "items": [
+              "BatteryStatus"
+            ]
+          },
+          {
+            "name": "safetyPort",
+            "port_type": "SafetyStatusPort",
+            "direction": "in",
+            "items": [
+              "SafetyStatus"
+            ]
+          }
+        ],
+        "attributes": [],
+        "multiplicity": null,
+        "external": false
+      },
+      {
+        "name": "NavigationUnit",
+        "usage_name": "navigationUnit",
+        "description": "Guideline-free navigation and drive control, including speed limiting by load state and drop-off positioning.",
+        "parent": "agvVehicle",
+        "ports": [
+          {
+            "name": "motionPort",
+            "port_type": "MotionCommandPort",
+            "direction": "inout",
+            "items": [
+              "MotionCommand"
+            ]
+          }
+        ],
+        "attributes": [
+          {
+            "name": "maxSpeedUnloaded",
+            "type": "Real",
+            "value": "2",
+            "unit": "m/s",
+            "source_requirement": "AGV-08"
+          },
+          {
+            "name": "maxSpeedLoaded",
+            "type": "Real",
+            "value": "1.2",
+            "unit": "m/s",
+            "source_requirement": "AGV-08"
+          },
+          {
+            "name": "dropOffPositionAccuracy",
+            "type": "Real",
+            "value": "10",
+            "unit": "mm",
+            "source_requirement": "AGV-10"
+          }
+        ],
+        "multiplicity": null,
+        "external": false
+      },
+      {
+        "name": "LiftUnit",
+        "usage_name": "liftUnit",
+        "description": "Mechanism that lifts and lowers standard EUR pallets up to the rated load.",
+        "parent": "agvVehicle",
+        "ports": [
+          {
+            "name": "liftPort",
+            "port_type": "LiftCommandPort",
+            "direction": "inout",
+            "items": [
+              "LiftCommand"
+            ]
+          }
+        ],
+        "attributes": [
+          {
+            "name": "ratedLoad",
+            "type": "Real",
+            "value": "1000",
+            "unit": "kg",
+            "source_requirement": "AGV-03"
+          }
+        ],
+        "multiplicity": null,
+        "external": false
+      },
+      {
+        "name": "BatteryManager",
+        "usage_name": "batteryManager",
+        "description": "Monitors battery state, triggers charging when the level falls below threshold, and requests a free charging station.",
+        "parent": "agvVehicle",
+        "ports": [
+          {
+            "name": "batteryPort",
+            "port_type": "BatteryStatusPort",
+            "direction": "out",
+            "items": [
+              "BatteryStatus"
+            ]
+          },
+          {
+            "name": "chargingPort",
+            "port_type": "ChargingPort",
+            "direction": "inout",
+            "items": [
+              "ChargingRequest"
+            ]
+          }
+        ],
+        "attributes": [
+          {
+            "name": "chargeThreshold",
+            "type": "Real",
+            "value": "20",
+            "unit": "%",
+            "source_requirement": "AGV-05"
+          }
+        ],
+        "multiplicity": null,
+        "external": false
+      },
+      {
+        "name": "PersonDetectionSafety",
+        "usage_name": "personDetectionSafety",
+        "description": "Safety function that detects persons in the direction of travel and commands a stop before contact.",
+        "parent": "agvVehicle",
+        "ports": [
+          {
+            "name": "safetyPort",
+            "port_type": "SafetyStatusPort",
+            "direction": "out",
+            "items": [
+              "SafetyStatus"
+            ]
+          }
+        ],
+        "attributes": [
+          {
+            "name": "personDetectionDistance",
+            "type": "Real",
+            "value": "1",
+            "unit": "m",
+            "source_requirement": "AGV-07"
+          }
+        ],
+        "multiplicity": null,
+        "external": false
+      },
+      {
+        "name": "ChargingStation",
+        "usage_name": "chargingStation",
+        "description": "Facility charging infrastructure that the AGVs dock with when their battery is low. Its availability is tracked for dispatching.",
+        "parent": null,
+        "ports": [
+          {
+            "name": "chargingPort",
+            "port_type": "ChargingPort",
+            "direction": "inout",
+            "items": [
+              "ChargingRequest"
+            ]
+          }
+        ],
+        "attributes": [],
+        "multiplicity": "1..*",
+        "external": true
+      },
+      {
+        "name": "WarehouseManagementSystem",
+        "usage_name": "wms",
+        "description": "External warehouse management system that issues transport orders and receives completion reports.",
+        "parent": null,
+        "ports": [
+          {
+            "name": "wmsOrderPort",
+            "port_type": "WmsOrderPort",
+            "direction": "inout",
+            "items": [
+              "TransportOrder",
+              "OrderCompletionReport"
+            ]
+          }
+        ],
+        "attributes": [],
+        "multiplicity": null,
+        "external": true
+      }
+    ],
+    "port_types": [
+      "WmsOrderPort",
+      "FleetVehiclePort",
+      "MotionCommandPort",
+      "LiftCommandPort",
+      "BatteryStatusPort",
+      "ChargingPort",
+      "SafetyStatusPort"
+    ],
+    "interfaces": [],
+    "connections": [
+      {
+        "name": "wmsToFleetManager",
+        "source": "wms.wmsOrderPort",
+        "target": "fleetManager.wmsPort",
+        "interface": null,
+        "description": "Transport orders flow from the WMS to the FleetManager; order completion reports flow back."
+      },
+      {
+        "name": "fleetManagerToVehicle",
+        "source": "fleetManager.vehiclePort",
+        "target": "vehicleController.fleetPort",
+        "interface": null,
+        "description": "Mission assignments are sent to each AGV and vehicle status is returned to the FleetManager. Loss of this link triggers the safe stop."
+      },
+      {
+        "name": "controllerToNavigation",
+        "source": "vehicleController.motionPort",
+        "target": "navigationUnit.motionPort",
+        "interface": null,
+        "description": "Motion commands from the VehicleController to the NavigationUnit."
+      },
+      {
+        "name": "controllerToLift",
+        "source": "vehicleController.liftPort",
+        "target": "liftUnit.liftPort",
+        "interface": null,
+        "description": "Lift and lower commands from the VehicleController to the LiftUnit."
+      },
+      {
+        "name": "batteryToController",
+        "source": "batteryManager.batteryPort",
+        "target": "vehicleController.batteryPort",
+        "interface": null,
+        "description": "Battery state reported to the VehicleController."
+      },
+      {
+        "name": "safetyToController",
+        "source": "personDetectionSafety.safetyPort",
+        "target": "vehicleController.safetyPort",
+        "interface": null,
+        "description": "Person detection status reported to the VehicleController, which issues the stop command."
+      },
+      {
+        "name": "batteryToChargingStation",
+        "source": "batteryManager.chargingPort",
+        "target": "chargingStation.chargingPort",
+        "interface": null,
+        "description": "Charging request and docking coordination between the BatteryManager and a free charging station."
+      }
+    ],
+    "allocations": [
+      {
+        "requirement_id": "AGV-01",
+        "components": [
+          "fleetManager"
+        ],
+        "rationale": "Receiving WMS orders and assigning them to available AGVs is fleet-level coordination."
+      },
+      {
+        "requirement_id": "AGV-02",
+        "components": [
+          "navigationUnit"
+        ],
+        "rationale": "Guideline-free navigation to pick-up and drop-off points is the responsibility of the NavigationUnit."
+      },
+      {
+        "requirement_id": "AGV-03",
+        "components": [
+          "liftUnit"
+        ],
+        "rationale": "Lifting and lowering EUR pallets up to 1,000 kg is performed by the LiftUnit."
+      },
+      {
+        "requirement_id": "AGV-04",
+        "components": [
+          "fleetManager"
+        ],
+        "rationale": "Opposing-direction aisle segment exclusion requires a fleet-wide view of reservations."
+      },
+      {
+        "requirement_id": "AGV-05",
+        "components": [
+          "batteryManager"
+        ],
+        "rationale": "The BatteryManager monitors the 20 % threshold and triggers the drive to a free charging station."
+      },
+      {
+        "requirement_id": "AGV-06",
+        "components": [
+          "fleetManager"
+        ],
+        "rationale": "Order completion is tracked and reported to the WMS by the FleetManager."
+      },
+      {
+        "requirement_id": "AGV-07",
+        "components": [
+          "personDetectionSafety"
+        ],
+        "rationale": "Person detection within 1 m and the resulting stop are the function of the PersonDetectionSafety unit."
+      },
+      {
+        "requirement_id": "AGV-08",
+        "components": [
+          "navigationUnit"
+        ],
+        "rationale": "Speed limits for unloaded and loaded travel are enforced by drive control in the NavigationUnit."
+      },
+      {
+        "requirement_id": "AGV-09",
+        "components": [
+          "fleetManager"
+        ],
+        "rationale": "Fleet throughput depends on the dispatching and coordination performed by the FleetManager across all vehicles."
+      },
+      {
+        "requirement_id": "AGV-10",
+        "components": [
+          "navigationUnit"
+        ],
+        "rationale": "Drop-off positioning accuracy is achieved through the NavigationUnit's motion control."
+      },
+      {
+        "requirement_id": "AGV-11",
+        "components": [
+          "vehicleController"
+        ],
+        "rationale": "The VehicleController monitors the FleetManager link and commands the safe stop and wait on communication loss."
+      }
+    ],
+    "verifications": [
+      {
+        "name": "transportOrderAssignmentTest",
+        "requirement_ids": [
+          "AGV-01"
+        ],
+        "method": "test",
+        "description": "Inject WMS transport orders with varying numbers of available AGVs and verify each order is assigned to exactly one available AGV."
+      },
+      {
+        "name": "guidelineFreeNavigationDemo",
+        "requirement_ids": [
+          "AGV-02"
+        ],
+        "method": "demonstration",
+        "description": "Run AGVs between pick-up and drop-off points on a floor with no guide lines and confirm successful arrival at each location."
+      },
+      {
+        "name": "liftLoadRatingTest",
+        "requirement_ids": [
+          "AGV-03"
+        ],
+        "method": "test",
+        "description": "Lift and lower standard EUR pallets at the rated load of 1,000 kg and verify successful operation without fault."
+      },
+      {
+        "name": "aisleOpposingDirectionAnalysis",
+        "requirement_ids": [
+          "AGV-04"
+        ],
+        "method": "analysis",
+        "description": "Analyse the reservation logic of the FleetManager to show that no two AGVs can be granted opposing directions in the same aisle segment, and verify by simulation."
+      },
+      {
+        "name": "lowBatteryChargingTest",
+        "requirement_ids": [
+          "AGV-05"
+        ],
+        "method": "test",
+        "description": "Drain battery below 20 % and verify the AGV drives to an available charging station without being assigned new orders."
+      },
+      {
+        "name": "orderCompletionReportTest",
+        "requirement_ids": [
+          "AGV-06"
+        ],
+        "method": "test",
+        "description": "Complete transport orders and verify a completion report is received by the WMS for each order."
+      },
+      {
+        "name": "personDetectionStopTest",
+        "requirement_ids": [
+          "AGV-07"
+        ],
+        "method": "test",
+        "description": "Place a person target at distances around 1 m in the direction of travel and verify the AGV stops before contact in each case."
+      },
+      {
+        "name": "speedLimitMeasurement",
+        "requirement_ids": [
+          "AGV-08"
+        ],
+        "method": "test",
+        "description": "Measure maximum speed when unloaded and loaded and verify the limits of 2 m/s and 1.2 m/s respectively are not exceeded."
+      },
+      {
+        "name": "throughputSimulation",
+        "requirement_ids": [
+          "AGV-09"
+        ],
+        "method": "analysis",
+        "description": "Simulate the fleet under peak load and verify throughput of at least 120 pallet movements per hour."
+      },
+      {
+        "name": "dropOffAccuracyMeasurement",
+        "requirement_ids": [
+          "AGV-10"
+        ],
+        "method": "test",
+        "description": "Measure pallet position at drop-off locations over repeated cycles and verify all results are within ±10 mm."
+      },
+      {
+        "name": "commsLossSafeStopTest",
+        "requirement_ids": [
+          "AGV-11"
+        ],
+        "method": "test",
+        "description": "Disconnect the AGV from the FleetManager during motion and verify it stops safely and waits until the connection is restored."
+      }
+    ],
+    "assumptions": [
+      "The fleet size (number of AgvVehicle instances) is not specified and is modelled as 1..*.",
+      "Charging stations are external infrastructure; their availability is assumed to be tracked by the FleetManager or reported to the BatteryManager.",
+      "The WMS interface protocol, message format and transport are not specified and are modelled abstractly as WmsOrderPort items.",
+      "The communication-loss detection timeout is not specified; the VehicleController is assumed to detect loss via a heartbeat or equivalent mechanism.",
+      "Navigation uses a facility map and onboard localisation, which is an implementation choice not stated in the requirements.",
+      "Standard EUR pallets are assumed to be the 1200 x 800 mm pallet footprint; pallet dimensions are not otherwise constrained.",
+      "Person detection is assumed to be performed by onboard sensors on the vehicle; sensor technology is not specified.",
+      "The maximum speed limits apply to the AgvVehicle drive; the 2 m/s and 1.2 m/s values are modelled as NavigationUnit attributes.",
+      "Aisle segment reservations are assumed to be managed centrally by the FleetManager rather than through peer-to-peer vehicle negotiation.",
+      "The safe stop on communication loss is assumed to be a controlled deceleration to standstill followed by holding position until reconnection.",
+      "Pallet positioning accuracy at drop-off is assumed to be achieved by the NavigationUnit and not by a separate fine-positioning mechanism.",
+      "The LiftUnit is assumed to be a single lift mechanism per AGV handling one pallet at a time."
+    ]
+  },
+  "current_model": "package AgvFleetSystemModel {\n    private import ScalarValues::*;\n    private import ISQ::*;\n    private import SI::*;\n\n    // ---------------- Items ----------------\n    item def TransportOrder;\n    item def OrderCompletionReport;\n    item def MissionAssignment;\n    item def VehicleStatus;\n    item def MotionCommand;\n    item def LiftCommand;\n    item def BatteryStatus;\n    item def SafetyStatus;\n    item def ChargingRequest;\n\n    // ---------------- Ports ----------------\n    port def WmsOrderPort {\n        inout item transportOrder : TransportOrder;\n        inout item completionReport : OrderCompletionReport;\n    }\n    port def FleetVehiclePort {\n        inout item missionAssignment : MissionAssignment;\n        inout item vehicleStatus : VehicleStatus;\n    }\n    port def MotionCommandPort {\n        inout item motionCommand : MotionCommand;\n    }\n    port def LiftCommandPort {\n        inout item liftCommand : LiftCommand;\n    }\n    port def BatteryStatusPort {\n        out item batteryStatus : BatteryStatus;\n    }\n    port def ChargingPort {\n        inout item chargingRequest : ChargingRequest;\n    }\n    port def SafetyStatusPort {\n        out item safetyStatus : SafetyStatus;\n    }\n\n    // ---------------- Structure ----------------\n    part def WarehouseManagementSystem {\n        port wmsOrderPort : WmsOrderPort;\n    }\n\n    part def ChargingStation {\n        port chargingPort : ChargingPort;\n    }\n\n    part def FleetManager {\n        port wmsPort : WmsOrderPort;\n        port vehiclePort : FleetVehiclePort;\n        attribute requiredThroughput : Real = 120;\n    }\n\n    part def NavigationUnit {\n        port motionPort : MotionCommandPort;\n        attribute maxSpeedUnloaded : Real = 2;\n        attribute maxSpeedLoaded : Real = 1.2;\n        attribute dropOffPositionAccuracy : Real = 10;\n    }\n\n    part def LiftUnit {\n        port liftPort : LiftCommandPort;\n        attribute ratedLoad : Real = 1000;\n    }\n\n    part def BatteryManager {\n        port batteryPort : BatteryStatusPort;\n        port chargingPort : ChargingPort;\n        attribute chargeThreshold : Real = 20;\n    }\n\n    part def PersonDetectionSafety {\n        port safetyPort : SafetyStatusPort;\n        attribute personDetectionDistance : Real = 1;\n    }\n\n    part def VehicleController {\n        port fleetPort : FleetVehiclePort;\n        port motionPort : MotionCommandPort;\n        port liftPort : LiftCommandPort;\n        port batteryPort : ~BatteryStatusPort;\n        port safetyPort : ~SafetyStatusPort;\n    }\n\n    part def AgvVehicle {\n        part vehicleController : VehicleController;\n        part navigationUnit : NavigationUnit;\n        part liftUnit : LiftUnit;\n        part batteryManager : BatteryManager;\n        part personDetectionSafety : PersonDetectionSafety;\n\n        connect vehicleController.motionPort to navigationUnit.motionPort;\n        connect vehicleController.liftPort to liftUnit.liftPort;\n        connect batteryManager.batteryPort to vehicleController.batteryPort;\n        connect personDetectionSafety.safetyPort to vehicleController.safetyPort;\n    }\n\n    part def AgvFleetSystem {\n        part fleetManager : FleetManager;\n        part agvVehicle : AgvVehicle [1..*];\n        part chargingStation : ChargingStation [1..*];\n        part wms : WarehouseManagementSystem;\n\n        connect wms.wmsOrderPort to fleetManager.wmsPort;\n        connect fleetManager.vehiclePort to agvVehicle.vehicleController.fleetPort;\n        connect agvVehicle.batteryManager.chargingPort to chargingStation.chargingPort;\n    }\n\n    part agvFleetSystem : AgvFleetSystem;\n\n    // ---------------- Requirements ----------------\n    requirement <'AGV-01'> transportOrderAssignment {\n        doc /* The fleet manager shall receive transport orders from the WMS and assign each order to an available AGV. */\n    }\n\n    requirement <'AGV-02'> guidelineFreeNavigation {\n        doc /* Each AGV shall navigate to pick-up and drop-off locations without physical guide lines. */\n    }\n\n    requirement <'AGV-03'> liftLoadCapacity {\n        doc /* Each AGV shall lift and lower standard EUR pallets with a load of up to 1,000 kg. */\n        subject liftUnit : LiftUnit;\n        attribute maxLoad : Real = 1000;\n        require constraint { liftUnit.ratedLoad <= maxLoad }\n    }\n\n    requirement <'AGV-04'> aisleOpposingDirectionExclusion {\n        doc /* The fleet manager shall prevent two AGVs from entering the same aisle segment in opposite directions. */\n    }\n\n    requirement <'AGV-05'> lowBatteryCharging {\n        doc /* An AGV shall drive to a free charging station when its battery level falls below 20 %. */\n        subject batteryManager : BatteryManager;\n        attribute thresholdLimit : Real = 20;\n        require constraint { batteryManager.chargeThreshold <= thresholdLimit }\n    }\n\n    requirement <'AGV-06'> orderCompletionReport {\n        doc /* The fleet manager shall report the completion of each transport order to the WMS. */\n    }\n\n    requirement <'AGV-07'> personDetectionStop {\n        doc /* An AGV shall stop before contact when a person is detected within 1 m in its direction of travel. */\n        subject personDetectionSafety : PersonDetectionSafety;\n        attribute detectionLimit : Real = 1;\n        require constraint { personDetectionSafety.personDetectionDistance <= detectionLimit }\n    }\n\n    requirement <'AGV-08'> speedLimits {\n        doc /* AGVs shall travel at a maximum speed of 2 m/s when unloaded and 1.2 m/s when loaded. */\n        subject navigationUnit : NavigationUnit;\n        attribute unloadedSpeedLimit : Real = 2;\n        attribute loadedSpeedLimit : Real = 1.2;\n        require constraint { navigationUnit.maxSpeedUnloaded <= unloadedSpeedLimit }\n        require constraint { navigationUnit.maxSpeedLoaded <= loadedSpeedLimit }\n    }\n\n    requirement <'AGV-09'> fleetThroughput {\n        doc /* The fleet shall handle at least 120 pallet movements per hour. */\n        subject fleetManager : FleetManager;\n        attribute throughputLimit : Real = 120;\n        require constraint { fleetManager.requiredThroughput >= throughputLimit }\n    }\n\n    requirement <'AGV-10'> dropOffPositionAccuracy {\n        doc /* AGVs shall position pallets at drop-off locations with an accuracy of ±10 mm. */\n        subject navigationUnit : NavigationUnit;\n        attribute accuracyLimit : Real = 10;\n        require constraint { navigationUnit.dropOffPositionAccuracy <= accuracyLimit }\n    }\n\n    requirement <'AGV-11'> commsLossSafeStop {\n        doc /* If communication with the fleet manager is lost, an AGV shall stop safely and wait for reconnection. */\n    }\n\n    // ---------------- Satisfaction ----------------\n    satisfy transportOrderAssignment by agvFleetSystem.fleetManager;\n    satisfy guidelineFreeNavigation by agvFleetSystem.agvVehicle.navigationUnit;\n    satisfy liftLoadCapacity by agvFleetSystem.agvVehicle.liftUnit;\n    satisfy aisleOpposingDirectionExclusion by agvFleetSystem.fleetManager;\n    satisfy lowBatteryCharging by agvFleetSystem.agvVehicle.batteryManager;\n    satisfy orderCompletionReport by agvFleetSystem.fleetManager;\n    satisfy personDetectionStop by agvFleetSystem.agvVehicle.personDetectionSafety;\n    satisfy speedLimits by agvFleetSystem.agvVehicle.navigationUnit;\n    satisfy fleetThroughput by agvFleetSystem.fleetManager;\n    satisfy dropOffPositionAccuracy by agvFleetSystem.agvVehicle.navigationUnit;\n    satisfy commsLossSafeStop by agvFleetSystem.agvVehicle.vehicleController;\n\n    // ---------------- Verification ----------------\n    verification transportOrderAssignmentTest {\n        subject testSubject : AgvFleetSystem;\n        objective {\n            verify transportOrderAssignment;\n        }\n    }\n\n    verification guidelineFreeNavigationDemo {\n        subject testSubject : AgvFleetSystem;\n        objective {\n            verify guidelineFreeNavigation;\n        }\n    }\n\n    verification liftLoadRatingTest {\n        subject testSubject : AgvFleetSystem;\n        objective {\n            verify liftLoadCapacity;\n        }\n    }\n\n    verification aisleOpposingDirectionAnalysis {\n        subject testSubject : AgvFleetSystem;\n        objective {\n            verify aisleOpposingDirectionExclusion;\n        }\n    }\n\n    verification lowBatteryChargingTest {\n        subject testSubject : AgvFleetSystem;\n        objective {\n            verify lowBatteryCharging;\n        }\n    }\n\n    verification orderCompletionReportTest {\n        subject testSubject : AgvFleetSystem;\n        objective {\n            verify orderCompletionReport;\n        }\n    }\n\n    verification personDetectionStopTest {\n        subject testSubject : AgvFleetSystem;\n        objective {\n            verify personDetectionStop;\n        }\n    }\n\n    verification speedLimitMeasurement {\n        subject testSubject : AgvFleetSystem;\n        objective {\n            verify speedLimits;\n        }\n    }\n\n    verification throughputSimulation {\n        subject testSubject : AgvFleetSystem;\n        objective {\n            verify fleetThroughput;\n        }\n    }\n\n    verification dropOffAccuracyMeasurement {\n        subject testSubject : AgvFleetSystem;\n        objective {\n            verify dropOffPositionAccuracy;\n        }\n    }\n\n    verification commsLossSafeStopTest {\n        subject testSubject : AgvFleetSystem;\n        objective {\n            verify commsLossSafeStop;\n        }\n    }\n}\n",
+  "model_versions": [
+    "results/runs/haiku-5.5/warehouse_agv/rep1/agentic/models/model_v0.sysml"
+  ],
+  "validation": {
+    "validator": "sysml-v2-pilot-implementation",
+    "validator_version": "0.64.0",
+    "valid": true,
+    "syntax_ok": true,
+    "diagnostics": [],
+    "model": {
+      "elements": [
+        {
+          "kind": "Package",
+          "name": "AgvFleetSystemModel",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel",
+          "owner": null,
+          "types": [],
+          "line": 1
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "TransportOrder",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::TransportOrder",
+          "owner": "AgvFleetSystemModel",
+          "types": [],
+          "line": 7
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "OrderCompletionReport",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::OrderCompletionReport",
+          "owner": "AgvFleetSystemModel",
+          "types": [],
+          "line": 8
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "MissionAssignment",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::MissionAssignment",
+          "owner": "AgvFleetSystemModel",
+          "types": [],
+          "line": 9
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "VehicleStatus",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::VehicleStatus",
+          "owner": "AgvFleetSystemModel",
+          "types": [],
+          "line": 10
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "MotionCommand",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::MotionCommand",
+          "owner": "AgvFleetSystemModel",
+          "types": [],
+          "line": 11
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "LiftCommand",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::LiftCommand",
+          "owner": "AgvFleetSystemModel",
+          "types": [],
+          "line": 12
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "BatteryStatus",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::BatteryStatus",
+          "owner": "AgvFleetSystemModel",
+          "types": [],
+          "line": 13
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "SafetyStatus",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::SafetyStatus",
+          "owner": "AgvFleetSystemModel",
+          "types": [],
+          "line": 14
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "ChargingRequest",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::ChargingRequest",
+          "owner": "AgvFleetSystemModel",
+          "types": [],
+          "line": 15
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "WmsOrderPort",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::WmsOrderPort",
+          "owner": "AgvFleetSystemModel",
+          "types": [],
+          "line": 18
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "transportOrder",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::WmsOrderPort::transportOrder",
+          "owner": "AgvFleetSystemModel::WmsOrderPort",
+          "types": [
+            "AgvFleetSystemModel::TransportOrder"
+          ],
+          "line": 19
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "completionReport",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::WmsOrderPort::completionReport",
+          "owner": "AgvFleetSystemModel::WmsOrderPort",
+          "types": [
+            "AgvFleetSystemModel::OrderCompletionReport"
+          ],
+          "line": 20
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "FleetVehiclePort",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::FleetVehiclePort",
+          "owner": "AgvFleetSystemModel",
+          "types": [],
+          "line": 22
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "missionAssignment",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::FleetVehiclePort::missionAssignment",
+          "owner": "AgvFleetSystemModel::FleetVehiclePort",
+          "types": [
+            "AgvFleetSystemModel::MissionAssignment"
+          ],
+          "line": 23
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "vehicleStatus",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::FleetVehiclePort::vehicleStatus",
+          "owner": "AgvFleetSystemModel::FleetVehiclePort",
+          "types": [
+            "AgvFleetSystemModel::VehicleStatus"
+          ],
+          "line": 24
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "MotionCommandPort",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::MotionCommandPort",
+          "owner": "AgvFleetSystemModel",
+          "types": [],
+          "line": 26
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "motionCommand",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::MotionCommandPort::motionCommand",
+          "owner": "AgvFleetSystemModel::MotionCommandPort",
+          "types": [
+            "AgvFleetSystemModel::MotionCommand"
+          ],
+          "line": 27
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "LiftCommandPort",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::LiftCommandPort",
+          "owner": "AgvFleetSystemModel",
+          "types": [],
+          "line": 29
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "liftCommand",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::LiftCommandPort::liftCommand",
+          "owner": "AgvFleetSystemModel::LiftCommandPort",
+          "types": [
+            "AgvFleetSystemModel::LiftCommand"
+          ],
+          "line": 30
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "BatteryStatusPort",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::BatteryStatusPort",
+          "owner": "AgvFleetSystemModel",
+          "types": [],
+          "line": 32
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "batteryStatus",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::BatteryStatusPort::batteryStatus",
+          "owner": "AgvFleetSystemModel::BatteryStatusPort",
+          "types": [
+            "AgvFleetSystemModel::BatteryStatus"
+          ],
+          "line": 33
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "ChargingPort",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::ChargingPort",
+          "owner": "AgvFleetSystemModel",
+          "types": [],
+          "line": 35
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "chargingRequest",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::ChargingPort::chargingRequest",
+          "owner": "AgvFleetSystemModel::ChargingPort",
+          "types": [
+            "AgvFleetSystemModel::ChargingRequest"
+          ],
+          "line": 36
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "SafetyStatusPort",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::SafetyStatusPort",
+          "owner": "AgvFleetSystemModel",
+          "types": [],
+          "line": 38
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "safetyStatus",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::SafetyStatusPort::safetyStatus",
+          "owner": "AgvFleetSystemModel::SafetyStatusPort",
+          "types": [
+            "AgvFleetSystemModel::SafetyStatus"
+          ],
+          "line": 39
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "WarehouseManagementSystem",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::WarehouseManagementSystem",
+          "owner": "AgvFleetSystemModel",
+          "types": [],
+          "line": 43
+        },
+        {
+          "kind": "PortUsage",
+          "name": "wmsOrderPort",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::WarehouseManagementSystem::wmsOrderPort",
+          "owner": "AgvFleetSystemModel::WarehouseManagementSystem",
+          "types": [
+            "AgvFleetSystemModel::WmsOrderPort"
+          ],
+          "line": 44
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "ChargingStation",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::ChargingStation",
+          "owner": "AgvFleetSystemModel",
+          "types": [],
+          "line": 47
+        },
+        {
+          "kind": "PortUsage",
+          "name": "chargingPort",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::ChargingStation::chargingPort",
+          "owner": "AgvFleetSystemModel::ChargingStation",
+          "types": [
+            "AgvFleetSystemModel::ChargingPort"
+          ],
+          "line": 48
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "FleetManager",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::FleetManager",
+          "owner": "AgvFleetSystemModel",
+          "types": [],
+          "line": 51
+        },
+        {
+          "kind": "PortUsage",
+          "name": "wmsPort",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::FleetManager::wmsPort",
+          "owner": "AgvFleetSystemModel::FleetManager",
+          "types": [
+            "AgvFleetSystemModel::WmsOrderPort"
+          ],
+          "line": 52
+        },
+        {
+          "kind": "PortUsage",
+          "name": "vehiclePort",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::FleetManager::vehiclePort",
+          "owner": "AgvFleetSystemModel::FleetManager",
+          "types": [
+            "AgvFleetSystemModel::FleetVehiclePort"
+          ],
+          "line": 53
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "requiredThroughput",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::FleetManager::requiredThroughput",
+          "owner": "AgvFleetSystemModel::FleetManager",
+          "types": [
+            "ScalarValues::Real"
+          ],
+          "line": 54
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "NavigationUnit",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::NavigationUnit",
+          "owner": "AgvFleetSystemModel",
+          "types": [],
+          "line": 57
+        },
+        {
+          "kind": "PortUsage",
+          "name": "motionPort",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::NavigationUnit::motionPort",
+          "owner": "AgvFleetSystemModel::NavigationUnit",
+          "types": [
+            "AgvFleetSystemModel::MotionCommandPort"
+          ],
+          "line": 58
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "maxSpeedUnloaded",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::NavigationUnit::maxSpeedUnloaded",
+          "owner": "AgvFleetSystemModel::NavigationUnit",
+          "types": [
+            "ScalarValues::Real"
+          ],
+          "line": 59
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "maxSpeedLoaded",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::NavigationUnit::maxSpeedLoaded",
+          "owner": "AgvFleetSystemModel::NavigationUnit",
+          "types": [
+            "ScalarValues::Real"
+          ],
+          "line": 60
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "dropOffPositionAccuracy",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::NavigationUnit::dropOffPositionAccuracy",
+          "owner": "AgvFleetSystemModel::NavigationUnit",
+          "types": [
+            "ScalarValues::Real"
+          ],
+          "line": 61
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "LiftUnit",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::LiftUnit",
+          "owner": "AgvFleetSystemModel",
+          "types": [],
+          "line": 64
+        },
+        {
+          "kind": "PortUsage",
+          "name": "liftPort",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::LiftUnit::liftPort",
+          "owner": "AgvFleetSystemModel::LiftUnit",
+          "types": [
+            "AgvFleetSystemModel::LiftCommandPort"
+          ],
+          "line": 65
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "ratedLoad",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::LiftUnit::ratedLoad",
+          "owner": "AgvFleetSystemModel::LiftUnit",
+          "types": [
+            "ScalarValues::Real"
+          ],
+          "line": 66
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "BatteryManager",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::BatteryManager",
+          "owner": "AgvFleetSystemModel",
+          "types": [],
+          "line": 69
+        },
+        {
+          "kind": "PortUsage",
+          "name": "batteryPort",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::BatteryManager::batteryPort",
+          "owner": "AgvFleetSystemModel::BatteryManager",
+          "types": [
+            "AgvFleetSystemModel::BatteryStatusPort"
+          ],
+          "line": 70
+        },
+        {
+          "kind": "PortUsage",
+          "name": "chargingPort",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::BatteryManager::chargingPort",
+          "owner": "AgvFleetSystemModel::BatteryManager",
+          "types": [
+            "AgvFleetSystemModel::ChargingPort"
+          ],
+          "line": 71
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "chargeThreshold",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::BatteryManager::chargeThreshold",
+          "owner": "AgvFleetSystemModel::BatteryManager",
+          "types": [
+            "ScalarValues::Real"
+          ],
+          "line": 72
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "PersonDetectionSafety",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::PersonDetectionSafety",
+          "owner": "AgvFleetSystemModel",
+          "types": [],
+          "line": 75
+        },
+        {
+          "kind": "PortUsage",
+          "name": "safetyPort",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::PersonDetectionSafety::safetyPort",
+          "owner": "AgvFleetSystemModel::PersonDetectionSafety",
+          "types": [
+            "AgvFleetSystemModel::SafetyStatusPort"
+          ],
+          "line": 76
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "personDetectionDistance",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::PersonDetectionSafety::personDetectionDistance",
+          "owner": "AgvFleetSystemModel::PersonDetectionSafety",
+          "types": [
+            "ScalarValues::Real"
+          ],
+          "line": 77
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "VehicleController",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::VehicleController",
+          "owner": "AgvFleetSystemModel",
+          "types": [],
+          "line": 80
+        },
+        {
+          "kind": "PortUsage",
+          "name": "fleetPort",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::VehicleController::fleetPort",
+          "owner": "AgvFleetSystemModel::VehicleController",
+          "types": [
+            "AgvFleetSystemModel::FleetVehiclePort"
+          ],
+          "line": 81
+        },
+        {
+          "kind": "PortUsage",
+          "name": "motionPort",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::VehicleController::motionPort",
+          "owner": "AgvFleetSystemModel::VehicleController",
+          "types": [
+            "AgvFleetSystemModel::MotionCommandPort"
+          ],
+          "line": 82
+        },
+        {
+          "kind": "PortUsage",
+          "name": "liftPort",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::VehicleController::liftPort",
+          "owner": "AgvFleetSystemModel::VehicleController",
+          "types": [
+            "AgvFleetSystemModel::LiftCommandPort"
+          ],
+          "line": 83
+        },
+        {
+          "kind": "PortUsage",
+          "name": "batteryPort",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::VehicleController::batteryPort",
+          "owner": "AgvFleetSystemModel::VehicleController",
+          "types": [
+            "AgvFleetSystemModel::BatteryStatusPort::'~BatteryStatusPort'"
+          ],
+          "line": 84
+        },
+        {
+          "kind": "PortUsage",
+          "name": "safetyPort",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::VehicleController::safetyPort",
+          "owner": "AgvFleetSystemModel::VehicleController",
+          "types": [
+            "AgvFleetSystemModel::SafetyStatusPort::'~SafetyStatusPort'"
+          ],
+          "line": 85
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "AgvVehicle",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::AgvVehicle",
+          "owner": "AgvFleetSystemModel",
+          "types": [],
+          "line": 88
+        },
+        {
+          "kind": "PartUsage",
+          "name": "vehicleController",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::AgvVehicle::vehicleController",
+          "owner": "AgvFleetSystemModel::AgvVehicle",
+          "types": [
+            "AgvFleetSystemModel::VehicleController"
+          ],
+          "line": 89
+        },
+        {
+          "kind": "PartUsage",
+          "name": "navigationUnit",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::AgvVehicle::navigationUnit",
+          "owner": "AgvFleetSystemModel::AgvVehicle",
+          "types": [
+            "AgvFleetSystemModel::NavigationUnit"
+          ],
+          "line": 90
+        },
+        {
+          "kind": "PartUsage",
+          "name": "liftUnit",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::AgvVehicle::liftUnit",
+          "owner": "AgvFleetSystemModel::AgvVehicle",
+          "types": [
+            "AgvFleetSystemModel::LiftUnit"
+          ],
+          "line": 91
+        },
+        {
+          "kind": "PartUsage",
+          "name": "batteryManager",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::AgvVehicle::batteryManager",
+          "owner": "AgvFleetSystemModel::AgvVehicle",
+          "types": [
+            "AgvFleetSystemModel::BatteryManager"
+          ],
+          "line": 92
+        },
+        {
+          "kind": "PartUsage",
+          "name": "personDetectionSafety",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::AgvVehicle::personDetectionSafety",
+          "owner": "AgvFleetSystemModel::AgvVehicle",
+          "types": [
+            "AgvFleetSystemModel::PersonDetectionSafety"
+          ],
+          "line": 93
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "AgvFleetSystemModel::AgvVehicle",
+          "types": [],
+          "line": 95
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "AgvFleetSystemModel::AgvVehicle",
+          "types": [],
+          "line": 96
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "AgvFleetSystemModel::AgvVehicle",
+          "types": [],
+          "line": 97
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "AgvFleetSystemModel::AgvVehicle",
+          "types": [],
+          "line": 98
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "AgvFleetSystem",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::AgvFleetSystem",
+          "owner": "AgvFleetSystemModel",
+          "types": [],
+          "line": 101
+        },
+        {
+          "kind": "PartUsage",
+          "name": "fleetManager",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::AgvFleetSystem::fleetManager",
+          "owner": "AgvFleetSystemModel::AgvFleetSystem",
+          "types": [
+            "AgvFleetSystemModel::FleetManager"
+          ],
+          "line": 102
+        },
+        {
+          "kind": "PartUsage",
+          "name": "agvVehicle",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::AgvFleetSystem::agvVehicle",
+          "owner": "AgvFleetSystemModel::AgvFleetSystem",
+          "types": [
+            "AgvFleetSystemModel::AgvVehicle"
+          ],
+          "line": 103
+        },
+        {
+          "kind": "PartUsage",
+          "name": "chargingStation",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::AgvFleetSystem::chargingStation",
+          "owner": "AgvFleetSystemModel::AgvFleetSystem",
+          "types": [
+            "AgvFleetSystemModel::ChargingStation"
+          ],
+          "line": 104
+        },
+        {
+          "kind": "PartUsage",
+          "name": "wms",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::AgvFleetSystem::wms",
+          "owner": "AgvFleetSystemModel::AgvFleetSystem",
+          "types": [
+            "AgvFleetSystemModel::WarehouseManagementSystem"
+          ],
+          "line": 105
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "AgvFleetSystemModel::AgvFleetSystem",
+          "types": [],
+          "line": 107
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "AgvFleetSystemModel::AgvFleetSystem",
+          "types": [],
+          "line": 108
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "AgvFleetSystemModel::AgvFleetSystem",
+          "types": [],
+          "line": 109
+        },
+        {
+          "kind": "PartUsage",
+          "name": "agvFleetSystem",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::agvFleetSystem",
+          "owner": "AgvFleetSystemModel",
+          "types": [
+            "AgvFleetSystemModel::AgvFleetSystem"
+          ],
+          "line": 112
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "transportOrderAssignment",
+          "short_name": "AGV-01",
+          "qualified_name": "AgvFleetSystemModel::transportOrderAssignment",
+          "owner": "AgvFleetSystemModel",
+          "types": [],
+          "line": 115
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "guidelineFreeNavigation",
+          "short_name": "AGV-02",
+          "qualified_name": "AgvFleetSystemModel::guidelineFreeNavigation",
+          "owner": "AgvFleetSystemModel",
+          "types": [],
+          "line": 119
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "liftLoadCapacity",
+          "short_name": "AGV-03",
+          "qualified_name": "AgvFleetSystemModel::liftLoadCapacity",
+          "owner": "AgvFleetSystemModel",
+          "types": [],
+          "line": 123
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "maxLoad",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::liftLoadCapacity::maxLoad",
+          "owner": "AgvFleetSystemModel::liftLoadCapacity",
+          "types": [
+            "ScalarValues::Real"
+          ],
+          "line": 126
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "AgvFleetSystemModel::liftLoadCapacity",
+          "types": [],
+          "line": 127
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "aisleOpposingDirectionExclusion",
+          "short_name": "AGV-04",
+          "qualified_name": "AgvFleetSystemModel::aisleOpposingDirectionExclusion",
+          "owner": "AgvFleetSystemModel",
+          "types": [],
+          "line": 130
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "lowBatteryCharging",
+          "short_name": "AGV-05",
+          "qualified_name": "AgvFleetSystemModel::lowBatteryCharging",
+          "owner": "AgvFleetSystemModel",
+          "types": [],
+          "line": 134
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "thresholdLimit",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::lowBatteryCharging::thresholdLimit",
+          "owner": "AgvFleetSystemModel::lowBatteryCharging",
+          "types": [
+            "ScalarValues::Real"
+          ],
+          "line": 137
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "AgvFleetSystemModel::lowBatteryCharging",
+          "types": [],
+          "line": 138
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "orderCompletionReport",
+          "short_name": "AGV-06",
+          "qualified_name": "AgvFleetSystemModel::orderCompletionReport",
+          "owner": "AgvFleetSystemModel",
+          "types": [],
+          "line": 141
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "personDetectionStop",
+          "short_name": "AGV-07",
+          "qualified_name": "AgvFleetSystemModel::personDetectionStop",
+          "owner": "AgvFleetSystemModel",
+          "types": [],
+          "line": 145
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "detectionLimit",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::personDetectionStop::detectionLimit",
+          "owner": "AgvFleetSystemModel::personDetectionStop",
+          "types": [
+            "ScalarValues::Real"
+          ],
+          "line": 148
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "AgvFleetSystemModel::personDetectionStop",
+          "types": [],
+          "line": 149
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "speedLimits",
+          "short_name": "AGV-08",
+          "qualified_name": "AgvFleetSystemModel::speedLimits",
+          "owner": "AgvFleetSystemModel",
+          "types": [],
+          "line": 152
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "unloadedSpeedLimit",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::speedLimits::unloadedSpeedLimit",
+          "owner": "AgvFleetSystemModel::speedLimits",
+          "types": [
+            "ScalarValues::Real"
+          ],
+          "line": 155
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "loadedSpeedLimit",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::speedLimits::loadedSpeedLimit",
+          "owner": "AgvFleetSystemModel::speedLimits",
+          "types": [
+            "ScalarValues::Real"
+          ],
+          "line": 156
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "AgvFleetSystemModel::speedLimits",
+          "types": [],
+          "line": 157
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "AgvFleetSystemModel::speedLimits",
+          "types": [],
+          "line": 158
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "fleetThroughput",
+          "short_name": "AGV-09",
+          "qualified_name": "AgvFleetSystemModel::fleetThroughput",
+          "owner": "AgvFleetSystemModel",
+          "types": [],
+          "line": 161
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "throughputLimit",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::fleetThroughput::throughputLimit",
+          "owner": "AgvFleetSystemModel::fleetThroughput",
+          "types": [
+            "ScalarValues::Real"
+          ],
+          "line": 164
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "AgvFleetSystemModel::fleetThroughput",
+          "types": [],
+          "line": 165
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "dropOffPositionAccuracy",
+          "short_name": "AGV-10",
+          "qualified_name": "AgvFleetSystemModel::dropOffPositionAccuracy",
+          "owner": "AgvFleetSystemModel",
+          "types": [],
+          "line": 168
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "accuracyLimit",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::dropOffPositionAccuracy::accuracyLimit",
+          "owner": "AgvFleetSystemModel::dropOffPositionAccuracy",
+          "types": [
+            "ScalarValues::Real"
+          ],
+          "line": 171
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "AgvFleetSystemModel::dropOffPositionAccuracy",
+          "types": [],
+          "line": 172
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "commsLossSafeStop",
+          "short_name": "AGV-11",
+          "qualified_name": "AgvFleetSystemModel::commsLossSafeStop",
+          "owner": "AgvFleetSystemModel",
+          "types": [],
+          "line": 175
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "transportOrderAssignmentTest",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::transportOrderAssignmentTest",
+          "owner": "AgvFleetSystemModel",
+          "types": [],
+          "line": 193
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::transportOrderAssignmentTest::obj",
+          "owner": "AgvFleetSystemModel::transportOrderAssignmentTest",
+          "types": [],
+          "line": 195
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "guidelineFreeNavigationDemo",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::guidelineFreeNavigationDemo",
+          "owner": "AgvFleetSystemModel",
+          "types": [],
+          "line": 200
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::guidelineFreeNavigationDemo::obj",
+          "owner": "AgvFleetSystemModel::guidelineFreeNavigationDemo",
+          "types": [],
+          "line": 202
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "liftLoadRatingTest",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::liftLoadRatingTest",
+          "owner": "AgvFleetSystemModel",
+          "types": [],
+          "line": 207
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::liftLoadRatingTest::obj",
+          "owner": "AgvFleetSystemModel::liftLoadRatingTest",
+          "types": [],
+          "line": 209
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "aisleOpposingDirectionAnalysis",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::aisleOpposingDirectionAnalysis",
+          "owner": "AgvFleetSystemModel",
+          "types": [],
+          "line": 214
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::aisleOpposingDirectionAnalysis::obj",
+          "owner": "AgvFleetSystemModel::aisleOpposingDirectionAnalysis",
+          "types": [],
+          "line": 216
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "lowBatteryChargingTest",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::lowBatteryChargingTest",
+          "owner": "AgvFleetSystemModel",
+          "types": [],
+          "line": 221
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::lowBatteryChargingTest::obj",
+          "owner": "AgvFleetSystemModel::lowBatteryChargingTest",
+          "types": [],
+          "line": 223
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "orderCompletionReportTest",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::orderCompletionReportTest",
+          "owner": "AgvFleetSystemModel",
+          "types": [],
+          "line": 228
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::orderCompletionReportTest::obj",
+          "owner": "AgvFleetSystemModel::orderCompletionReportTest",
+          "types": [],
+          "line": 230
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "personDetectionStopTest",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::personDetectionStopTest",
+          "owner": "AgvFleetSystemModel",
+          "types": [],
+          "line": 235
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::personDetectionStopTest::obj",
+          "owner": "AgvFleetSystemModel::personDetectionStopTest",
+          "types": [],
+          "line": 237
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "speedLimitMeasurement",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::speedLimitMeasurement",
+          "owner": "AgvFleetSystemModel",
+          "types": [],
+          "line": 242
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::speedLimitMeasurement::obj",
+          "owner": "AgvFleetSystemModel::speedLimitMeasurement",
+          "types": [],
+          "line": 244
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "throughputSimulation",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::throughputSimulation",
+          "owner": "AgvFleetSystemModel",
+          "types": [],
+          "line": 249
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::throughputSimulation::obj",
+          "owner": "AgvFleetSystemModel::throughputSimulation",
+          "types": [],
+          "line": 251
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "dropOffAccuracyMeasurement",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::dropOffAccuracyMeasurement",
+          "owner": "AgvFleetSystemModel",
+          "types": [],
+          "line": 256
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::dropOffAccuracyMeasurement::obj",
+          "owner": "AgvFleetSystemModel::dropOffAccuracyMeasurement",
+          "types": [],
+          "line": 258
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "commsLossSafeStopTest",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::commsLossSafeStopTest",
+          "owner": "AgvFleetSystemModel",
+          "types": [],
+          "line": 263
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::commsLossSafeStopTest::obj",
+          "owner": "AgvFleetSystemModel::commsLossSafeStopTest",
+          "types": [],
+          "line": 265
+        }
+      ],
+      "requirements": [
+        {
+          "role": "usage",
+          "name": "transportOrderAssignment",
+          "short_name": "AGV-01",
+          "qualified_name": "AgvFleetSystemModel::transportOrderAssignment",
+          "req_id": "AGV-01",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The fleet manager shall receive transport orders from the WMS and assign each order to an available AGV. "
+          ],
+          "line": 115
+        },
+        {
+          "role": "usage",
+          "name": "guidelineFreeNavigation",
+          "short_name": "AGV-02",
+          "qualified_name": "AgvFleetSystemModel::guidelineFreeNavigation",
+          "req_id": "AGV-02",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "Each AGV shall navigate to pick-up and drop-off locations without physical guide lines. "
+          ],
+          "line": 119
+        },
+        {
+          "role": "usage",
+          "name": "liftLoadCapacity",
+          "short_name": "AGV-03",
+          "qualified_name": "AgvFleetSystemModel::liftLoadCapacity",
+          "req_id": "AGV-03",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "Each AGV shall lift and lower standard EUR pallets with a load of up to 1,000 kg. "
+          ],
+          "line": 123
+        },
+        {
+          "role": "usage",
+          "name": "aisleOpposingDirectionExclusion",
+          "short_name": "AGV-04",
+          "qualified_name": "AgvFleetSystemModel::aisleOpposingDirectionExclusion",
+          "req_id": "AGV-04",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The fleet manager shall prevent two AGVs from entering the same aisle segment in opposite directions. "
+          ],
+          "line": 130
+        },
+        {
+          "role": "usage",
+          "name": "lowBatteryCharging",
+          "short_name": "AGV-05",
+          "qualified_name": "AgvFleetSystemModel::lowBatteryCharging",
+          "req_id": "AGV-05",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "An AGV shall drive to a free charging station when its battery level falls below 20 %. "
+          ],
+          "line": 134
+        },
+        {
+          "role": "usage",
+          "name": "orderCompletionReport",
+          "short_name": "AGV-06",
+          "qualified_name": "AgvFleetSystemModel::orderCompletionReport",
+          "req_id": "AGV-06",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The fleet manager shall report the completion of each transport order to the WMS. "
+          ],
+          "line": 141
+        },
+        {
+          "role": "usage",
+          "name": "personDetectionStop",
+          "short_name": "AGV-07",
+          "qualified_name": "AgvFleetSystemModel::personDetectionStop",
+          "req_id": "AGV-07",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "An AGV shall stop before contact when a person is detected within 1 m in its direction of travel. "
+          ],
+          "line": 145
+        },
+        {
+          "role": "usage",
+          "name": "speedLimits",
+          "short_name": "AGV-08",
+          "qualified_name": "AgvFleetSystemModel::speedLimits",
+          "req_id": "AGV-08",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "AGVs shall travel at a maximum speed of 2 m/s when unloaded and 1.2 m/s when loaded. "
+          ],
+          "line": 152
+        },
+        {
+          "role": "usage",
+          "name": "fleetThroughput",
+          "short_name": "AGV-09",
+          "qualified_name": "AgvFleetSystemModel::fleetThroughput",
+          "req_id": "AGV-09",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The fleet shall handle at least 120 pallet movements per hour. "
+          ],
+          "line": 161
+        },
+        {
+          "role": "usage",
+          "name": "dropOffPositionAccuracy",
+          "short_name": "AGV-10",
+          "qualified_name": "AgvFleetSystemModel::dropOffPositionAccuracy",
+          "req_id": "AGV-10",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "AGVs shall position pallets at drop-off locations with an accuracy of ±10 mm. "
+          ],
+          "line": 168
+        },
+        {
+          "role": "usage",
+          "name": "commsLossSafeStop",
+          "short_name": "AGV-11",
+          "qualified_name": "AgvFleetSystemModel::commsLossSafeStop",
+          "req_id": "AGV-11",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "If communication with the fleet manager is lost, an AGV shall stop safely and wait for reconnection. "
+          ],
+          "line": 175
+        }
+      ],
+      "satisfy": [
+        {
+          "requirement": "AgvFleetSystemModel::transportOrderAssignment",
+          "requirement_req_id": "AGV-01",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "AgvFleetSystemModel::AgvFleetSystem::fleetManager",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "AgvFleetSystemModel::FleetManager"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "AgvFleetSystemModel",
+          "source_text": "satisfy transportOrderAssignment by agvFleetSystem.fleetManager;",
+          "line": 180
+        },
+        {
+          "requirement": "AgvFleetSystemModel::guidelineFreeNavigation",
+          "requirement_req_id": "AGV-02",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "AgvFleetSystemModel::AgvVehicle::navigationUnit",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "AgvFleetSystemModel::NavigationUnit"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "AgvFleetSystemModel",
+          "source_text": "satisfy guidelineFreeNavigation by agvFleetSystem.agvVehicle.navigationUnit;",
+          "line": 181
+        },
+        {
+          "requirement": "AgvFleetSystemModel::liftLoadCapacity",
+          "requirement_req_id": "AGV-03",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "AgvFleetSystemModel::AgvVehicle::liftUnit",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "AgvFleetSystemModel::LiftUnit"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "AgvFleetSystemModel",
+          "source_text": "satisfy liftLoadCapacity by agvFleetSystem.agvVehicle.liftUnit;",
+          "line": 182
+        },
+        {
+          "requirement": "AgvFleetSystemModel::aisleOpposingDirectionExclusion",
+          "requirement_req_id": "AGV-04",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "AgvFleetSystemModel::AgvFleetSystem::fleetManager",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "AgvFleetSystemModel::FleetManager"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "AgvFleetSystemModel",
+          "source_text": "satisfy aisleOpposingDirectionExclusion by agvFleetSystem.fleetManager;",
+          "line": 183
+        },
+        {
+          "requirement": "AgvFleetSystemModel::lowBatteryCharging",
+          "requirement_req_id": "AGV-05",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "AgvFleetSystemModel::AgvVehicle::batteryManager",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "AgvFleetSystemModel::BatteryManager"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "AgvFleetSystemModel",
+          "source_text": "satisfy lowBatteryCharging by agvFleetSystem.agvVehicle.batteryManager;",
+          "line": 184
+        },
+        {
+          "requirement": "AgvFleetSystemModel::orderCompletionReport",
+          "requirement_req_id": "AGV-06",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "AgvFleetSystemModel::AgvFleetSystem::fleetManager",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "AgvFleetSystemModel::FleetManager"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "AgvFleetSystemModel",
+          "source_text": "satisfy orderCompletionReport by agvFleetSystem.fleetManager;",
+          "line": 185
+        },
+        {
+          "requirement": "AgvFleetSystemModel::personDetectionStop",
+          "requirement_req_id": "AGV-07",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "AgvFleetSystemModel::AgvVehicle::personDetectionSafety",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "AgvFleetSystemModel::PersonDetectionSafety"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "AgvFleetSystemModel",
+          "source_text": "satisfy personDetectionStop by agvFleetSystem.agvVehicle.personDetectionSafety;",
+          "line": 186
+        },
+        {
+          "requirement": "AgvFleetSystemModel::speedLimits",
+          "requirement_req_id": "AGV-08",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "AgvFleetSystemModel::AgvVehicle::navigationUnit",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "AgvFleetSystemModel::NavigationUnit"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "AgvFleetSystemModel",
+          "source_text": "satisfy speedLimits by agvFleetSystem.agvVehicle.navigationUnit;",
+          "line": 187
+        },
+        {
+          "requirement": "AgvFleetSystemModel::fleetThroughput",
+          "requirement_req_id": "AGV-09",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "AgvFleetSystemModel::AgvFleetSystem::fleetManager",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "AgvFleetSystemModel::FleetManager"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "AgvFleetSystemModel",
+          "source_text": "satisfy fleetThroughput by agvFleetSystem.fleetManager;",
+          "line": 188
+        },
+        {
+          "requirement": "AgvFleetSystemModel::dropOffPositionAccuracy",
+          "requirement_req_id": "AGV-10",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "AgvFleetSystemModel::AgvVehicle::navigationUnit",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "AgvFleetSystemModel::NavigationUnit"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "AgvFleetSystemModel",
+          "source_text": "satisfy dropOffPositionAccuracy by agvFleetSystem.agvVehicle.navigationUnit;",
+          "line": 189
+        },
+        {
+          "requirement": "AgvFleetSystemModel::commsLossSafeStop",
+          "requirement_req_id": "AGV-11",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "AgvFleetSystemModel::AgvVehicle::vehicleController",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "AgvFleetSystemModel::VehicleController"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "AgvFleetSystemModel",
+          "source_text": "satisfy commsLossSafeStop by agvFleetSystem.agvVehicle.vehicleController;",
+          "line": 190
+        }
+      ],
+      "verify": [
+        {
+          "verification_case": "AgvFleetSystemModel::transportOrderAssignmentTest",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "AgvFleetSystemModel::transportOrderAssignment",
+          "requirement_req_id": "AGV-01",
+          "requirement_resolved": true,
+          "source_text": "transportOrderAssignment;",
+          "line": 196
+        },
+        {
+          "verification_case": "AgvFleetSystemModel::guidelineFreeNavigationDemo",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "AgvFleetSystemModel::guidelineFreeNavigation",
+          "requirement_req_id": "AGV-02",
+          "requirement_resolved": true,
+          "source_text": "guidelineFreeNavigation;",
+          "line": 203
+        },
+        {
+          "verification_case": "AgvFleetSystemModel::liftLoadRatingTest",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "AgvFleetSystemModel::liftLoadCapacity",
+          "requirement_req_id": "AGV-03",
+          "requirement_resolved": true,
+          "source_text": "liftLoadCapacity;",
+          "line": 210
+        },
+        {
+          "verification_case": "AgvFleetSystemModel::aisleOpposingDirectionAnalysis",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "AgvFleetSystemModel::aisleOpposingDirectionExclusion",
+          "requirement_req_id": "AGV-04",
+          "requirement_resolved": true,
+          "source_text": "aisleOpposingDirectionExclusion;",
+          "line": 217
+        },
+        {
+          "verification_case": "AgvFleetSystemModel::lowBatteryChargingTest",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "AgvFleetSystemModel::lowBatteryCharging",
+          "requirement_req_id": "AGV-05",
+          "requirement_resolved": true,
+          "source_text": "lowBatteryCharging;",
+          "line": 224
+        },
+        {
+          "verification_case": "AgvFleetSystemModel::orderCompletionReportTest",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "AgvFleetSystemModel::orderCompletionReport",
+          "requirement_req_id": "AGV-06",
+          "requirement_resolved": true,
+          "source_text": "orderCompletionReport;",
+          "line": 231
+        },
+        {
+          "verification_case": "AgvFleetSystemModel::personDetectionStopTest",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "AgvFleetSystemModel::personDetectionStop",
+          "requirement_req_id": "AGV-07",
+          "requirement_resolved": true,
+          "source_text": "personDetectionStop;",
+          "line": 238
+        },
+        {
+          "verification_case": "AgvFleetSystemModel::speedLimitMeasurement",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "AgvFleetSystemModel::speedLimits",
+          "requirement_req_id": "AGV-08",
+          "requirement_resolved": true,
+          "source_text": "speedLimits;",
+          "line": 245
+        },
+        {
+          "verification_case": "AgvFleetSystemModel::throughputSimulation",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "AgvFleetSystemModel::fleetThroughput",
+          "requirement_req_id": "AGV-09",
+          "requirement_resolved": true,
+          "source_text": "fleetThroughput;",
+          "line": 252
+        },
+        {
+          "verification_case": "AgvFleetSystemModel::dropOffAccuracyMeasurement",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "AgvFleetSystemModel::dropOffPositionAccuracy",
+          "requirement_req_id": "AGV-10",
+          "requirement_resolved": true,
+          "source_text": "dropOffPositionAccuracy;",
+          "line": 259
+        },
+        {
+          "verification_case": "AgvFleetSystemModel::commsLossSafeStopTest",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "AgvFleetSystemModel::commsLossSafeStop",
+          "requirement_req_id": "AGV-11",
+          "requirement_resolved": true,
+          "source_text": "commsLossSafeStop;",
+          "line": 266
+        }
+      ]
+    },
+    "exception": null,
+    "elapsed_ms": 418.574757
+  },
+  "initial_validation": {
+    "validator": "sysml-v2-pilot-implementation",
+    "validator_version": "0.64.0",
+    "valid": true,
+    "syntax_ok": true,
+    "diagnostics": [],
+    "model": {
+      "elements": [
+        {
+          "kind": "Package",
+          "name": "AgvFleetSystemModel",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel",
+          "owner": null,
+          "types": [],
+          "line": 1
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "TransportOrder",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::TransportOrder",
+          "owner": "AgvFleetSystemModel",
+          "types": [],
+          "line": 7
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "OrderCompletionReport",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::OrderCompletionReport",
+          "owner": "AgvFleetSystemModel",
+          "types": [],
+          "line": 8
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "MissionAssignment",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::MissionAssignment",
+          "owner": "AgvFleetSystemModel",
+          "types": [],
+          "line": 9
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "VehicleStatus",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::VehicleStatus",
+          "owner": "AgvFleetSystemModel",
+          "types": [],
+          "line": 10
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "MotionCommand",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::MotionCommand",
+          "owner": "AgvFleetSystemModel",
+          "types": [],
+          "line": 11
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "LiftCommand",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::LiftCommand",
+          "owner": "AgvFleetSystemModel",
+          "types": [],
+          "line": 12
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "BatteryStatus",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::BatteryStatus",
+          "owner": "AgvFleetSystemModel",
+          "types": [],
+          "line": 13
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "SafetyStatus",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::SafetyStatus",
+          "owner": "AgvFleetSystemModel",
+          "types": [],
+          "line": 14
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "ChargingRequest",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::ChargingRequest",
+          "owner": "AgvFleetSystemModel",
+          "types": [],
+          "line": 15
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "WmsOrderPort",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::WmsOrderPort",
+          "owner": "AgvFleetSystemModel",
+          "types": [],
+          "line": 18
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "transportOrder",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::WmsOrderPort::transportOrder",
+          "owner": "AgvFleetSystemModel::WmsOrderPort",
+          "types": [
+            "AgvFleetSystemModel::TransportOrder"
+          ],
+          "line": 19
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "completionReport",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::WmsOrderPort::completionReport",
+          "owner": "AgvFleetSystemModel::WmsOrderPort",
+          "types": [
+            "AgvFleetSystemModel::OrderCompletionReport"
+          ],
+          "line": 20
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "FleetVehiclePort",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::FleetVehiclePort",
+          "owner": "AgvFleetSystemModel",
+          "types": [],
+          "line": 22
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "missionAssignment",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::FleetVehiclePort::missionAssignment",
+          "owner": "AgvFleetSystemModel::FleetVehiclePort",
+          "types": [
+            "AgvFleetSystemModel::MissionAssignment"
+          ],
+          "line": 23
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "vehicleStatus",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::FleetVehiclePort::vehicleStatus",
+          "owner": "AgvFleetSystemModel::FleetVehiclePort",
+          "types": [
+            "AgvFleetSystemModel::VehicleStatus"
+          ],
+          "line": 24
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "MotionCommandPort",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::MotionCommandPort",
+          "owner": "AgvFleetSystemModel",
+          "types": [],
+          "line": 26
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "motionCommand",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::MotionCommandPort::motionCommand",
+          "owner": "AgvFleetSystemModel::MotionCommandPort",
+          "types": [
+            "AgvFleetSystemModel::MotionCommand"
+          ],
+          "line": 27
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "LiftCommandPort",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::LiftCommandPort",
+          "owner": "AgvFleetSystemModel",
+          "types": [],
+          "line": 29
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "liftCommand",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::LiftCommandPort::liftCommand",
+          "owner": "AgvFleetSystemModel::LiftCommandPort",
+          "types": [
+            "AgvFleetSystemModel::LiftCommand"
+          ],
+          "line": 30
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "BatteryStatusPort",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::BatteryStatusPort",
+          "owner": "AgvFleetSystemModel",
+          "types": [],
+          "line": 32
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "batteryStatus",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::BatteryStatusPort::batteryStatus",
+          "owner": "AgvFleetSystemModel::BatteryStatusPort",
+          "types": [
+            "AgvFleetSystemModel::BatteryStatus"
+          ],
+          "line": 33
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "ChargingPort",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::ChargingPort",
+          "owner": "AgvFleetSystemModel",
+          "types": [],
+          "line": 35
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "chargingRequest",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::ChargingPort::chargingRequest",
+          "owner": "AgvFleetSystemModel::ChargingPort",
+          "types": [
+            "AgvFleetSystemModel::ChargingRequest"
+          ],
+          "line": 36
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "SafetyStatusPort",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::SafetyStatusPort",
+          "owner": "AgvFleetSystemModel",
+          "types": [],
+          "line": 38
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "safetyStatus",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::SafetyStatusPort::safetyStatus",
+          "owner": "AgvFleetSystemModel::SafetyStatusPort",
+          "types": [
+            "AgvFleetSystemModel::SafetyStatus"
+          ],
+          "line": 39
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "WarehouseManagementSystem",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::WarehouseManagementSystem",
+          "owner": "AgvFleetSystemModel",
+          "types": [],
+          "line": 43
+        },
+        {
+          "kind": "PortUsage",
+          "name": "wmsOrderPort",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::WarehouseManagementSystem::wmsOrderPort",
+          "owner": "AgvFleetSystemModel::WarehouseManagementSystem",
+          "types": [
+            "AgvFleetSystemModel::WmsOrderPort"
+          ],
+          "line": 44
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "ChargingStation",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::ChargingStation",
+          "owner": "AgvFleetSystemModel",
+          "types": [],
+          "line": 47
+        },
+        {
+          "kind": "PortUsage",
+          "name": "chargingPort",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::ChargingStation::chargingPort",
+          "owner": "AgvFleetSystemModel::ChargingStation",
+          "types": [
+            "AgvFleetSystemModel::ChargingPort"
+          ],
+          "line": 48
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "FleetManager",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::FleetManager",
+          "owner": "AgvFleetSystemModel",
+          "types": [],
+          "line": 51
+        },
+        {
+          "kind": "PortUsage",
+          "name": "wmsPort",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::FleetManager::wmsPort",
+          "owner": "AgvFleetSystemModel::FleetManager",
+          "types": [
+            "AgvFleetSystemModel::WmsOrderPort"
+          ],
+          "line": 52
+        },
+        {
+          "kind": "PortUsage",
+          "name": "vehiclePort",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::FleetManager::vehiclePort",
+          "owner": "AgvFleetSystemModel::FleetManager",
+          "types": [
+            "AgvFleetSystemModel::FleetVehiclePort"
+          ],
+          "line": 53
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "requiredThroughput",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::FleetManager::requiredThroughput",
+          "owner": "AgvFleetSystemModel::FleetManager",
+          "types": [
+            "ScalarValues::Real"
+          ],
+          "line": 54
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "NavigationUnit",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::NavigationUnit",
+          "owner": "AgvFleetSystemModel",
+          "types": [],
+          "line": 57
+        },
+        {
+          "kind": "PortUsage",
+          "name": "motionPort",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::NavigationUnit::motionPort",
+          "owner": "AgvFleetSystemModel::NavigationUnit",
+          "types": [
+            "AgvFleetSystemModel::MotionCommandPort"
+          ],
+          "line": 58
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "maxSpeedUnloaded",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::NavigationUnit::maxSpeedUnloaded",
+          "owner": "AgvFleetSystemModel::NavigationUnit",
+          "types": [
+            "ScalarValues::Real"
+          ],
+          "line": 59
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "maxSpeedLoaded",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::NavigationUnit::maxSpeedLoaded",
+          "owner": "AgvFleetSystemModel::NavigationUnit",
+          "types": [
+            "ScalarValues::Real"
+          ],
+          "line": 60
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "dropOffPositionAccuracy",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::NavigationUnit::dropOffPositionAccuracy",
+          "owner": "AgvFleetSystemModel::NavigationUnit",
+          "types": [
+            "ScalarValues::Real"
+          ],
+          "line": 61
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "LiftUnit",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::LiftUnit",
+          "owner": "AgvFleetSystemModel",
+          "types": [],
+          "line": 64
+        },
+        {
+          "kind": "PortUsage",
+          "name": "liftPort",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::LiftUnit::liftPort",
+          "owner": "AgvFleetSystemModel::LiftUnit",
+          "types": [
+            "AgvFleetSystemModel::LiftCommandPort"
+          ],
+          "line": 65
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "ratedLoad",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::LiftUnit::ratedLoad",
+          "owner": "AgvFleetSystemModel::LiftUnit",
+          "types": [
+            "ScalarValues::Real"
+          ],
+          "line": 66
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "BatteryManager",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::BatteryManager",
+          "owner": "AgvFleetSystemModel",
+          "types": [],
+          "line": 69
+        },
+        {
+          "kind": "PortUsage",
+          "name": "batteryPort",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::BatteryManager::batteryPort",
+          "owner": "AgvFleetSystemModel::BatteryManager",
+          "types": [
+            "AgvFleetSystemModel::BatteryStatusPort"
+          ],
+          "line": 70
+        },
+        {
+          "kind": "PortUsage",
+          "name": "chargingPort",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::BatteryManager::chargingPort",
+          "owner": "AgvFleetSystemModel::BatteryManager",
+          "types": [
+            "AgvFleetSystemModel::ChargingPort"
+          ],
+          "line": 71
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "chargeThreshold",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::BatteryManager::chargeThreshold",
+          "owner": "AgvFleetSystemModel::BatteryManager",
+          "types": [
+            "ScalarValues::Real"
+          ],
+          "line": 72
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "PersonDetectionSafety",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::PersonDetectionSafety",
+          "owner": "AgvFleetSystemModel",
+          "types": [],
+          "line": 75
+        },
+        {
+          "kind": "PortUsage",
+          "name": "safetyPort",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::PersonDetectionSafety::safetyPort",
+          "owner": "AgvFleetSystemModel::PersonDetectionSafety",
+          "types": [
+            "AgvFleetSystemModel::SafetyStatusPort"
+          ],
+          "line": 76
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "personDetectionDistance",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::PersonDetectionSafety::personDetectionDistance",
+          "owner": "AgvFleetSystemModel::PersonDetectionSafety",
+          "types": [
+            "ScalarValues::Real"
+          ],
+          "line": 77
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "VehicleController",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::VehicleController",
+          "owner": "AgvFleetSystemModel",
+          "types": [],
+          "line": 80
+        },
+        {
+          "kind": "PortUsage",
+          "name": "fleetPort",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::VehicleController::fleetPort",
+          "owner": "AgvFleetSystemModel::VehicleController",
+          "types": [
+            "AgvFleetSystemModel::FleetVehiclePort"
+          ],
+          "line": 81
+        },
+        {
+          "kind": "PortUsage",
+          "name": "motionPort",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::VehicleController::motionPort",
+          "owner": "AgvFleetSystemModel::VehicleController",
+          "types": [
+            "AgvFleetSystemModel::MotionCommandPort"
+          ],
+          "line": 82
+        },
+        {
+          "kind": "PortUsage",
+          "name": "liftPort",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::VehicleController::liftPort",
+          "owner": "AgvFleetSystemModel::VehicleController",
+          "types": [
+            "AgvFleetSystemModel::LiftCommandPort"
+          ],
+          "line": 83
+        },
+        {
+          "kind": "PortUsage",
+          "name": "batteryPort",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::VehicleController::batteryPort",
+          "owner": "AgvFleetSystemModel::VehicleController",
+          "types": [
+            "AgvFleetSystemModel::BatteryStatusPort::'~BatteryStatusPort'"
+          ],
+          "line": 84
+        },
+        {
+          "kind": "PortUsage",
+          "name": "safetyPort",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::VehicleController::safetyPort",
+          "owner": "AgvFleetSystemModel::VehicleController",
+          "types": [
+            "AgvFleetSystemModel::SafetyStatusPort::'~SafetyStatusPort'"
+          ],
+          "line": 85
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "AgvVehicle",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::AgvVehicle",
+          "owner": "AgvFleetSystemModel",
+          "types": [],
+          "line": 88
+        },
+        {
+          "kind": "PartUsage",
+          "name": "vehicleController",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::AgvVehicle::vehicleController",
+          "owner": "AgvFleetSystemModel::AgvVehicle",
+          "types": [
+            "AgvFleetSystemModel::VehicleController"
+          ],
+          "line": 89
+        },
+        {
+          "kind": "PartUsage",
+          "name": "navigationUnit",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::AgvVehicle::navigationUnit",
+          "owner": "AgvFleetSystemModel::AgvVehicle",
+          "types": [
+            "AgvFleetSystemModel::NavigationUnit"
+          ],
+          "line": 90
+        },
+        {
+          "kind": "PartUsage",
+          "name": "liftUnit",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::AgvVehicle::liftUnit",
+          "owner": "AgvFleetSystemModel::AgvVehicle",
+          "types": [
+            "AgvFleetSystemModel::LiftUnit"
+          ],
+          "line": 91
+        },
+        {
+          "kind": "PartUsage",
+          "name": "batteryManager",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::AgvVehicle::batteryManager",
+          "owner": "AgvFleetSystemModel::AgvVehicle",
+          "types": [
+            "AgvFleetSystemModel::BatteryManager"
+          ],
+          "line": 92
+        },
+        {
+          "kind": "PartUsage",
+          "name": "personDetectionSafety",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::AgvVehicle::personDetectionSafety",
+          "owner": "AgvFleetSystemModel::AgvVehicle",
+          "types": [
+            "AgvFleetSystemModel::PersonDetectionSafety"
+          ],
+          "line": 93
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "AgvFleetSystemModel::AgvVehicle",
+          "types": [],
+          "line": 95
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "AgvFleetSystemModel::AgvVehicle",
+          "types": [],
+          "line": 96
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "AgvFleetSystemModel::AgvVehicle",
+          "types": [],
+          "line": 97
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "AgvFleetSystemModel::AgvVehicle",
+          "types": [],
+          "line": 98
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "AgvFleetSystem",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::AgvFleetSystem",
+          "owner": "AgvFleetSystemModel",
+          "types": [],
+          "line": 101
+        },
+        {
+          "kind": "PartUsage",
+          "name": "fleetManager",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::AgvFleetSystem::fleetManager",
+          "owner": "AgvFleetSystemModel::AgvFleetSystem",
+          "types": [
+            "AgvFleetSystemModel::FleetManager"
+          ],
+          "line": 102
+        },
+        {
+          "kind": "PartUsage",
+          "name": "agvVehicle",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::AgvFleetSystem::agvVehicle",
+          "owner": "AgvFleetSystemModel::AgvFleetSystem",
+          "types": [
+            "AgvFleetSystemModel::AgvVehicle"
+          ],
+          "line": 103
+        },
+        {
+          "kind": "PartUsage",
+          "name": "chargingStation",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::AgvFleetSystem::chargingStation",
+          "owner": "AgvFleetSystemModel::AgvFleetSystem",
+          "types": [
+            "AgvFleetSystemModel::ChargingStation"
+          ],
+          "line": 104
+        },
+        {
+          "kind": "PartUsage",
+          "name": "wms",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::AgvFleetSystem::wms",
+          "owner": "AgvFleetSystemModel::AgvFleetSystem",
+          "types": [
+            "AgvFleetSystemModel::WarehouseManagementSystem"
+          ],
+          "line": 105
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "AgvFleetSystemModel::AgvFleetSystem",
+          "types": [],
+          "line": 107
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "AgvFleetSystemModel::AgvFleetSystem",
+          "types": [],
+          "line": 108
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "AgvFleetSystemModel::AgvFleetSystem",
+          "types": [],
+          "line": 109
+        },
+        {
+          "kind": "PartUsage",
+          "name": "agvFleetSystem",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::agvFleetSystem",
+          "owner": "AgvFleetSystemModel",
+          "types": [
+            "AgvFleetSystemModel::AgvFleetSystem"
+          ],
+          "line": 112
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "transportOrderAssignment",
+          "short_name": "AGV-01",
+          "qualified_name": "AgvFleetSystemModel::transportOrderAssignment",
+          "owner": "AgvFleetSystemModel",
+          "types": [],
+          "line": 115
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "guidelineFreeNavigation",
+          "short_name": "AGV-02",
+          "qualified_name": "AgvFleetSystemModel::guidelineFreeNavigation",
+          "owner": "AgvFleetSystemModel",
+          "types": [],
+          "line": 119
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "liftLoadCapacity",
+          "short_name": "AGV-03",
+          "qualified_name": "AgvFleetSystemModel::liftLoadCapacity",
+          "owner": "AgvFleetSystemModel",
+          "types": [],
+          "line": 123
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "maxLoad",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::liftLoadCapacity::maxLoad",
+          "owner": "AgvFleetSystemModel::liftLoadCapacity",
+          "types": [
+            "ScalarValues::Real"
+          ],
+          "line": 126
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "AgvFleetSystemModel::liftLoadCapacity",
+          "types": [],
+          "line": 127
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "aisleOpposingDirectionExclusion",
+          "short_name": "AGV-04",
+          "qualified_name": "AgvFleetSystemModel::aisleOpposingDirectionExclusion",
+          "owner": "AgvFleetSystemModel",
+          "types": [],
+          "line": 130
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "lowBatteryCharging",
+          "short_name": "AGV-05",
+          "qualified_name": "AgvFleetSystemModel::lowBatteryCharging",
+          "owner": "AgvFleetSystemModel",
+          "types": [],
+          "line": 134
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "thresholdLimit",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::lowBatteryCharging::thresholdLimit",
+          "owner": "AgvFleetSystemModel::lowBatteryCharging",
+          "types": [
+            "ScalarValues::Real"
+          ],
+          "line": 137
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "AgvFleetSystemModel::lowBatteryCharging",
+          "types": [],
+          "line": 138
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "orderCompletionReport",
+          "short_name": "AGV-06",
+          "qualified_name": "AgvFleetSystemModel::orderCompletionReport",
+          "owner": "AgvFleetSystemModel",
+          "types": [],
+          "line": 141
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "personDetectionStop",
+          "short_name": "AGV-07",
+          "qualified_name": "AgvFleetSystemModel::personDetectionStop",
+          "owner": "AgvFleetSystemModel",
+          "types": [],
+          "line": 145
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "detectionLimit",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::personDetectionStop::detectionLimit",
+          "owner": "AgvFleetSystemModel::personDetectionStop",
+          "types": [
+            "ScalarValues::Real"
+          ],
+          "line": 148
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "AgvFleetSystemModel::personDetectionStop",
+          "types": [],
+          "line": 149
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "speedLimits",
+          "short_name": "AGV-08",
+          "qualified_name": "AgvFleetSystemModel::speedLimits",
+          "owner": "AgvFleetSystemModel",
+          "types": [],
+          "line": 152
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "unloadedSpeedLimit",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::speedLimits::unloadedSpeedLimit",
+          "owner": "AgvFleetSystemModel::speedLimits",
+          "types": [
+            "ScalarValues::Real"
+          ],
+          "line": 155
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "loadedSpeedLimit",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::speedLimits::loadedSpeedLimit",
+          "owner": "AgvFleetSystemModel::speedLimits",
+          "types": [
+            "ScalarValues::Real"
+          ],
+          "line": 156
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "AgvFleetSystemModel::speedLimits",
+          "types": [],
+          "line": 157
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "AgvFleetSystemModel::speedLimits",
+          "types": [],
+          "line": 158
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "fleetThroughput",
+          "short_name": "AGV-09",
+          "qualified_name": "AgvFleetSystemModel::fleetThroughput",
+          "owner": "AgvFleetSystemModel",
+          "types": [],
+          "line": 161
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "throughputLimit",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::fleetThroughput::throughputLimit",
+          "owner": "AgvFleetSystemModel::fleetThroughput",
+          "types": [
+            "ScalarValues::Real"
+          ],
+          "line": 164
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "AgvFleetSystemModel::fleetThroughput",
+          "types": [],
+          "line": 165
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "dropOffPositionAccuracy",
+          "short_name": "AGV-10",
+          "qualified_name": "AgvFleetSystemModel::dropOffPositionAccuracy",
+          "owner": "AgvFleetSystemModel",
+          "types": [],
+          "line": 168
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "accuracyLimit",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::dropOffPositionAccuracy::accuracyLimit",
+          "owner": "AgvFleetSystemModel::dropOffPositionAccuracy",
+          "types": [
+            "ScalarValues::Real"
+          ],
+          "line": 171
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "AgvFleetSystemModel::dropOffPositionAccuracy",
+          "types": [],
+          "line": 172
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "commsLossSafeStop",
+          "short_name": "AGV-11",
+          "qualified_name": "AgvFleetSystemModel::commsLossSafeStop",
+          "owner": "AgvFleetSystemModel",
+          "types": [],
+          "line": 175
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "transportOrderAssignmentTest",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::transportOrderAssignmentTest",
+          "owner": "AgvFleetSystemModel",
+          "types": [],
+          "line": 193
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::transportOrderAssignmentTest::obj",
+          "owner": "AgvFleetSystemModel::transportOrderAssignmentTest",
+          "types": [],
+          "line": 195
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "guidelineFreeNavigationDemo",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::guidelineFreeNavigationDemo",
+          "owner": "AgvFleetSystemModel",
+          "types": [],
+          "line": 200
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::guidelineFreeNavigationDemo::obj",
+          "owner": "AgvFleetSystemModel::guidelineFreeNavigationDemo",
+          "types": [],
+          "line": 202
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "liftLoadRatingTest",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::liftLoadRatingTest",
+          "owner": "AgvFleetSystemModel",
+          "types": [],
+          "line": 207
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::liftLoadRatingTest::obj",
+          "owner": "AgvFleetSystemModel::liftLoadRatingTest",
+          "types": [],
+          "line": 209
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "aisleOpposingDirectionAnalysis",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::aisleOpposingDirectionAnalysis",
+          "owner": "AgvFleetSystemModel",
+          "types": [],
+          "line": 214
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::aisleOpposingDirectionAnalysis::obj",
+          "owner": "AgvFleetSystemModel::aisleOpposingDirectionAnalysis",
+          "types": [],
+          "line": 216
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "lowBatteryChargingTest",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::lowBatteryChargingTest",
+          "owner": "AgvFleetSystemModel",
+          "types": [],
+          "line": 221
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::lowBatteryChargingTest::obj",
+          "owner": "AgvFleetSystemModel::lowBatteryChargingTest",
+          "types": [],
+          "line": 223
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "orderCompletionReportTest",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::orderCompletionReportTest",
+          "owner": "AgvFleetSystemModel",
+          "types": [],
+          "line": 228
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::orderCompletionReportTest::obj",
+          "owner": "AgvFleetSystemModel::orderCompletionReportTest",
+          "types": [],
+          "line": 230
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "personDetectionStopTest",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::personDetectionStopTest",
+          "owner": "AgvFleetSystemModel",
+          "types": [],
+          "line": 235
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::personDetectionStopTest::obj",
+          "owner": "AgvFleetSystemModel::personDetectionStopTest",
+          "types": [],
+          "line": 237
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "speedLimitMeasurement",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::speedLimitMeasurement",
+          "owner": "AgvFleetSystemModel",
+          "types": [],
+          "line": 242
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::speedLimitMeasurement::obj",
+          "owner": "AgvFleetSystemModel::speedLimitMeasurement",
+          "types": [],
+          "line": 244
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "throughputSimulation",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::throughputSimulation",
+          "owner": "AgvFleetSystemModel",
+          "types": [],
+          "line": 249
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::throughputSimulation::obj",
+          "owner": "AgvFleetSystemModel::throughputSimulation",
+          "types": [],
+          "line": 251
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "dropOffAccuracyMeasurement",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::dropOffAccuracyMeasurement",
+          "owner": "AgvFleetSystemModel",
+          "types": [],
+          "line": 256
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::dropOffAccuracyMeasurement::obj",
+          "owner": "AgvFleetSystemModel::dropOffAccuracyMeasurement",
+          "types": [],
+          "line": 258
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "commsLossSafeStopTest",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::commsLossSafeStopTest",
+          "owner": "AgvFleetSystemModel",
+          "types": [],
+          "line": 263
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "AgvFleetSystemModel::commsLossSafeStopTest::obj",
+          "owner": "AgvFleetSystemModel::commsLossSafeStopTest",
+          "types": [],
+          "line": 265
+        }
+      ],
+      "requirements": [
+        {
+          "role": "usage",
+          "name": "transportOrderAssignment",
+          "short_name": "AGV-01",
+          "qualified_name": "AgvFleetSystemModel::transportOrderAssignment",
+          "req_id": "AGV-01",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The fleet manager shall receive transport orders from the WMS and assign each order to an available AGV. "
+          ],
+          "line": 115
+        },
+        {
+          "role": "usage",
+          "name": "guidelineFreeNavigation",
+          "short_name": "AGV-02",
+          "qualified_name": "AgvFleetSystemModel::guidelineFreeNavigation",
+          "req_id": "AGV-02",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "Each AGV shall navigate to pick-up and drop-off locations without physical guide lines. "
+          ],
+          "line": 119
+        },
+        {
+          "role": "usage",
+          "name": "liftLoadCapacity",
+          "short_name": "AGV-03",
+          "qualified_name": "AgvFleetSystemModel::liftLoadCapacity",
+          "req_id": "AGV-03",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "Each AGV shall lift and lower standard EUR pallets with a load of up to 1,000 kg. "
+          ],
+          "line": 123
+        },
+        {
+          "role": "usage",
+          "name": "aisleOpposingDirectionExclusion",
+          "short_name": "AGV-04",
+          "qualified_name": "AgvFleetSystemModel::aisleOpposingDirectionExclusion",
+          "req_id": "AGV-04",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The fleet manager shall prevent two AGVs from entering the same aisle segment in opposite directions. "
+          ],
+          "line": 130
+        },
+        {
+          "role": "usage",
+          "name": "lowBatteryCharging",
+          "short_name": "AGV-05",
+          "qualified_name": "AgvFleetSystemModel::lowBatteryCharging",
+          "req_id": "AGV-05",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "An AGV shall drive to a free charging station when its battery level falls below 20 %. "
+          ],
+          "line": 134
+        },
+        {
+          "role": "usage",
+          "name": "orderCompletionReport",
+          "short_name": "AGV-06",
+          "qualified_name": "AgvFleetSystemModel::orderCompletionReport",
+          "req_id": "AGV-06",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The fleet manager shall report the completion of each transport order to the WMS. "
+          ],
+          "line": 141
+        },
+        {
+          "role": "usage",
+          "name": "personDetectionStop",
+          "short_name": "AGV-07",
+          "qualified_name": "AgvFleetSystemModel::personDetectionStop",
+          "req_id": "AGV-07",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "An AGV shall stop before contact when a person is detected within 1 m in its direction of travel. "
+          ],
+          "line": 145
+        },
+        {
+          "role": "usage",
+          "name": "speedLimits",
+          "short_name": "AGV-08",
+          "qualified_name": "AgvFleetSystemModel::speedLimits",
+          "req_id": "AGV-08",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "AGVs shall travel at a maximum speed of 2 m/s when unloaded and 1.2 m/s when loaded. "
+          ],
+          "line": 152
+        },
+        {
+          "role": "usage",
+          "name": "fleetThroughput",
+          "short_name": "AGV-09",
+          "qualified_name": "AgvFleetSystemModel::fleetThroughput",
+          "req_id": "AGV-09",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The fleet shall handle at least 120 pallet movements per hour. "
+          ],
+          "line": 161
+        },
+        {
+          "role": "usage",
+          "name": "dropOffPositionAccuracy",
+          "short_name": "AGV-10",
+          "qualified_name": "AgvFleetSystemModel::dropOffPositionAccuracy",
+          "req_id": "AGV-10",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "AGVs shall position pallets at drop-off locations with an accuracy of ±10 mm. "
+          ],
+          "line": 168
+        },
+        {
+          "role": "usage",
+          "name": "commsLossSafeStop",
+          "short_name": "AGV-11",
+          "qualified_name": "AgvFleetSystemModel::commsLossSafeStop",
+          "req_id": "AGV-11",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "If communication with the fleet manager is lost, an AGV shall stop safely and wait for reconnection. "
+          ],
+          "line": 175
+        }
+      ],
+      "satisfy": [
+        {
+          "requirement": "AgvFleetSystemModel::transportOrderAssignment",
+          "requirement_req_id": "AGV-01",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "AgvFleetSystemModel::AgvFleetSystem::fleetManager",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "AgvFleetSystemModel::FleetManager"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "AgvFleetSystemModel",
+          "source_text": "satisfy transportOrderAssignment by agvFleetSystem.fleetManager;",
+          "line": 180
+        },
+        {
+          "requirement": "AgvFleetSystemModel::guidelineFreeNavigation",
+          "requirement_req_id": "AGV-02",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "AgvFleetSystemModel::AgvVehicle::navigationUnit",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "AgvFleetSystemModel::NavigationUnit"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "AgvFleetSystemModel",
+          "source_text": "satisfy guidelineFreeNavigation by agvFleetSystem.agvVehicle.navigationUnit;",
+          "line": 181
+        },
+        {
+          "requirement": "AgvFleetSystemModel::liftLoadCapacity",
+          "requirement_req_id": "AGV-03",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "AgvFleetSystemModel::AgvVehicle::liftUnit",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "AgvFleetSystemModel::LiftUnit"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "AgvFleetSystemModel",
+          "source_text": "satisfy liftLoadCapacity by agvFleetSystem.agvVehicle.liftUnit;",
+          "line": 182
+        },
+        {
+          "requirement": "AgvFleetSystemModel::aisleOpposingDirectionExclusion",
+          "requirement_req_id": "AGV-04",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "AgvFleetSystemModel::AgvFleetSystem::fleetManager",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "AgvFleetSystemModel::FleetManager"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "AgvFleetSystemModel",
+          "source_text": "satisfy aisleOpposingDirectionExclusion by agvFleetSystem.fleetManager;",
+          "line": 183
+        },
+        {
+          "requirement": "AgvFleetSystemModel::lowBatteryCharging",
+          "requirement_req_id": "AGV-05",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "AgvFleetSystemModel::AgvVehicle::batteryManager",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "AgvFleetSystemModel::BatteryManager"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "AgvFleetSystemModel",
+          "source_text": "satisfy lowBatteryCharging by agvFleetSystem.agvVehicle.batteryManager;",
+          "line": 184
+        },
+        {
+          "requirement": "AgvFleetSystemModel::orderCompletionReport",
+          "requirement_req_id": "AGV-06",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "AgvFleetSystemModel::AgvFleetSystem::fleetManager",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "AgvFleetSystemModel::FleetManager"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "AgvFleetSystemModel",
+          "source_text": "satisfy orderCompletionReport by agvFleetSystem.fleetManager;",
+          "line": 185
+        },
+        {
+          "requirement": "AgvFleetSystemModel::personDetectionStop",
+          "requirement_req_id": "AGV-07",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "AgvFleetSystemModel::AgvVehicle::personDetectionSafety",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "AgvFleetSystemModel::PersonDetectionSafety"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "AgvFleetSystemModel",
+          "source_text": "satisfy personDetectionStop by agvFleetSystem.agvVehicle.personDetectionSafety;",
+          "line": 186
+        },
+        {
+          "requirement": "AgvFleetSystemModel::speedLimits",
+          "requirement_req_id": "AGV-08",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "AgvFleetSystemModel::AgvVehicle::navigationUnit",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "AgvFleetSystemModel::NavigationUnit"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "AgvFleetSystemModel",
+          "source_text": "satisfy speedLimits by agvFleetSystem.agvVehicle.navigationUnit;",
+          "line": 187
+        },
+        {
+          "requirement": "AgvFleetSystemModel::fleetThroughput",
+          "requirement_req_id": "AGV-09",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "AgvFleetSystemModel::AgvFleetSystem::fleetManager",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "AgvFleetSystemModel::FleetManager"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "AgvFleetSystemModel",
+          "source_text": "satisfy fleetThroughput by agvFleetSystem.fleetManager;",
+          "line": 188
+        },
+        {
+          "requirement": "AgvFleetSystemModel::dropOffPositionAccuracy",
+          "requirement_req_id": "AGV-10",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "AgvFleetSystemModel::AgvVehicle::navigationUnit",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "AgvFleetSystemModel::NavigationUnit"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "AgvFleetSystemModel",
+          "source_text": "satisfy dropOffPositionAccuracy by agvFleetSystem.agvVehicle.navigationUnit;",
+          "line": 189
+        },
+        {
+          "requirement": "AgvFleetSystemModel::commsLossSafeStop",
+          "requirement_req_id": "AGV-11",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "AgvFleetSystemModel::AgvVehicle::vehicleController",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "AgvFleetSystemModel::VehicleController"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "AgvFleetSystemModel",
+          "source_text": "satisfy commsLossSafeStop by agvFleetSystem.agvVehicle.vehicleController;",
+          "line": 190
+        }
+      ],
+      "verify": [
+        {
+          "verification_case": "AgvFleetSystemModel::transportOrderAssignmentTest",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "AgvFleetSystemModel::transportOrderAssignment",
+          "requirement_req_id": "AGV-01",
+          "requirement_resolved": true,
+          "source_text": "transportOrderAssignment;",
+          "line": 196
+        },
+        {
+          "verification_case": "AgvFleetSystemModel::guidelineFreeNavigationDemo",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "AgvFleetSystemModel::guidelineFreeNavigation",
+          "requirement_req_id": "AGV-02",
+          "requirement_resolved": true,
+          "source_text": "guidelineFreeNavigation;",
+          "line": 203
+        },
+        {
+          "verification_case": "AgvFleetSystemModel::liftLoadRatingTest",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "AgvFleetSystemModel::liftLoadCapacity",
+          "requirement_req_id": "AGV-03",
+          "requirement_resolved": true,
+          "source_text": "liftLoadCapacity;",
+          "line": 210
+        },
+        {
+          "verification_case": "AgvFleetSystemModel::aisleOpposingDirectionAnalysis",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "AgvFleetSystemModel::aisleOpposingDirectionExclusion",
+          "requirement_req_id": "AGV-04",
+          "requirement_resolved": true,
+          "source_text": "aisleOpposingDirectionExclusion;",
+          "line": 217
+        },
+        {
+          "verification_case": "AgvFleetSystemModel::lowBatteryChargingTest",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "AgvFleetSystemModel::lowBatteryCharging",
+          "requirement_req_id": "AGV-05",
+          "requirement_resolved": true,
+          "source_text": "lowBatteryCharging;",
+          "line": 224
+        },
+        {
+          "verification_case": "AgvFleetSystemModel::orderCompletionReportTest",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "AgvFleetSystemModel::orderCompletionReport",
+          "requirement_req_id": "AGV-06",
+          "requirement_resolved": true,
+          "source_text": "orderCompletionReport;",
+          "line": 231
+        },
+        {
+          "verification_case": "AgvFleetSystemModel::personDetectionStopTest",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "AgvFleetSystemModel::personDetectionStop",
+          "requirement_req_id": "AGV-07",
+          "requirement_resolved": true,
+          "source_text": "personDetectionStop;",
+          "line": 238
+        },
+        {
+          "verification_case": "AgvFleetSystemModel::speedLimitMeasurement",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "AgvFleetSystemModel::speedLimits",
+          "requirement_req_id": "AGV-08",
+          "requirement_resolved": true,
+          "source_text": "speedLimits;",
+          "line": 245
+        },
+        {
+          "verification_case": "AgvFleetSystemModel::throughputSimulation",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "AgvFleetSystemModel::fleetThroughput",
+          "requirement_req_id": "AGV-09",
+          "requirement_resolved": true,
+          "source_text": "fleetThroughput;",
+          "line": 252
+        },
+        {
+          "verification_case": "AgvFleetSystemModel::dropOffAccuracyMeasurement",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "AgvFleetSystemModel::dropOffPositionAccuracy",
+          "requirement_req_id": "AGV-10",
+          "requirement_resolved": true,
+          "source_text": "dropOffPositionAccuracy;",
+          "line": 259
+        },
+        {
+          "verification_case": "AgvFleetSystemModel::commsLossSafeStopTest",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "AgvFleetSystemModel::commsLossSafeStop",
+          "requirement_req_id": "AGV-11",
+          "requirement_resolved": true,
+          "source_text": "commsLossSafeStop;",
+          "line": 266
+        }
+      ]
+    },
+    "exception": null,
+    "elapsed_ms": 418.574757
+  },
+  "repair_attempts": [
+    {
+      "iteration": 0,
+      "model_path": "results/runs/haiku-5.5/warehouse_agv/rep1/agentic/models/model_v0.sysml",
+      "diagnostics_path": "results/runs/haiku-5.5/warehouse_agv/rep1/agentic/models/model_v0.diagnostics.json",
+      "valid": true,
+      "error_count": 0,
+      "error_signatures": [],
+      "unchanged_from_previous": false,
+      "lost_requirement_ids": [],
+      "note": null
+    }
+  ],
+  "repair_count": 0,
+  "repair_stop_reason": "valid",
+  "traceability": {
+    "analysis_basis": "parser_semantic_model",
+    "rows": [
+      {
+        "requirement_id": "AGV-01",
+        "requirement_text": "The fleet manager shall receive transport orders from the WMS and assign each order to an available AGV.",
+        "classification": "functional",
+        "model_element": "transportOrderAssignment",
+        "satisfied_by": [
+          "AgvFleetSystem::fleetManager"
+        ],
+        "verified_by": [
+          "transportOrderAssignmentTest"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "AGV-02",
+        "requirement_text": "The AGV shall navigate to pick-up and drop-off locations without physical guide lines.",
+        "classification": "functional",
+        "model_element": "guidelineFreeNavigation",
+        "satisfied_by": [
+          "AgvVehicle::navigationUnit"
+        ],
+        "verified_by": [
+          "guidelineFreeNavigationDemo"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "AGV-03",
+        "requirement_text": "The AGV shall lift and lower standard EUR pallets with a load of up to 1,000 kg.",
+        "classification": "functional",
+        "model_element": "liftLoadCapacity",
+        "satisfied_by": [
+          "AgvVehicle::liftUnit"
+        ],
+        "verified_by": [
+          "liftLoadRatingTest"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "AGV-04",
+        "requirement_text": "The fleet manager shall prevent two AGVs from entering the same aisle segment in opposite directions.",
+        "classification": "functional",
+        "model_element": "aisleOpposingDirectionExclusion",
+        "satisfied_by": [
+          "AgvFleetSystem::fleetManager"
+        ],
+        "verified_by": [
+          "aisleOpposingDirectionAnalysis"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "AGV-05",
+        "requirement_text": "The AGV shall drive to a free charging station when its battery level falls below 20 %.",
+        "classification": "functional",
+        "model_element": "lowBatteryCharging",
+        "satisfied_by": [
+          "AgvVehicle::batteryManager"
+        ],
+        "verified_by": [
+          "lowBatteryChargingTest"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "AGV-06",
+        "requirement_text": "The fleet manager shall report the completion of each transport order to the WMS.",
+        "classification": "functional",
+        "model_element": "orderCompletionReport",
+        "satisfied_by": [
+          "AgvFleetSystem::fleetManager"
+        ],
+        "verified_by": [
+          "orderCompletionReportTest"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "AGV-07",
+        "requirement_text": "The AGV shall stop before contact when a person is detected within 1 m in its direction of travel.",
+        "classification": "non-functional (safety)",
+        "model_element": "personDetectionStop",
+        "satisfied_by": [
+          "AgvVehicle::personDetectionSafety"
+        ],
+        "verified_by": [
+          "personDetectionStopTest"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "AGV-08",
+        "requirement_text": "The AGVs shall travel at a maximum speed of 2 m/s when unloaded and 1.2 m/s when loaded.",
+        "classification": "non-functional (performance)",
+        "model_element": "speedLimits",
+        "satisfied_by": [
+          "AgvVehicle::navigationUnit"
+        ],
+        "verified_by": [
+          "speedLimitMeasurement"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "AGV-09",
+        "requirement_text": "The fleet shall handle at least 120 pallet movements per hour.",
+        "classification": "non-functional (performance)",
+        "model_element": "fleetThroughput",
+        "satisfied_by": [
+          "AgvFleetSystem::fleetManager"
+        ],
+        "verified_by": [
+          "throughputSimulation"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "AGV-10",
+        "requirement_text": "The AGVs shall position pallets at drop-off locations with an accuracy of ±10 mm.",
+        "classification": "non-functional (performance)",
+        "model_element": "dropOffPositionAccuracy",
+        "satisfied_by": [
+          "AgvVehicle::navigationUnit"
+        ],
+        "verified_by": [
+          "dropOffAccuracyMeasurement"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "AGV-11",
+        "requirement_text": "If communication with the fleet manager is lost, the AGV shall stop safely and wait for reconnection.",
+        "classification": "non-functional (safety)",
+        "model_element": "commsLossSafeStop",
+        "satisfied_by": [
+          "AgvVehicle::vehicleController"
+        ],
+        "verified_by": [
+          "commsLossSafeStopTest"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      }
+    ],
+    "issues": [],
+    "satisfaction_coverage": 1.0,
+    "verification_coverage": 1.0,
+    "requirement_element_coverage": 1.0,
+    "n_requirements": 11,
+    "note": "Coverage measures the *existence* of well-formed, resolved links in the parsed model. It does not establish that a link is semantically correct, and a modeled verification case does not mean the real system has passed verification."
+  },
+  "llm_calls": [
+    {
+      "stage": "extract",
+      "provider": "claude-cli",
+      "model": "claude-haiku-5-5",
+      "input_tokens": 2,
+      "output_tokens": 8810,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 2517,
+      "cost_usd": 0.0049086,
+      "latency_s": 35.553,
+      "prompt_path": "results/runs/haiku-5.5/warehouse_agv/rep1/agentic/llm/01_extract.prompt.md",
+      "response_path": "results/runs/haiku-5.5/warehouse_agv/rep1/agentic/llm/01_extract.response.md",
+      "error": null
+    },
+    {
+      "stage": "classify",
+      "provider": "claude-cli",
+      "model": "claude-haiku-5-5",
+      "input_tokens": 2,
+      "output_tokens": 1401,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 1557,
+      "cost_usd": 0.0010121,
+      "latency_s": 8.345,
+      "prompt_path": "results/runs/haiku-5.5/warehouse_agv/rep1/agentic/llm/02_classify.prompt.md",
+      "response_path": "results/runs/haiku-5.5/warehouse_agv/rep1/agentic/llm/02_classify.response.md",
+      "error": null
+    },
+    {
+      "stage": "architecture",
+      "provider": "claude-cli",
+      "model": "claude-haiku-5-5",
+      "input_tokens": 2,
+      "output_tokens": 10371,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 3283,
+      "cost_usd": 0.0058423,
+      "latency_s": 40.207,
+      "prompt_path": "results/runs/haiku-5.5/warehouse_agv/rep1/agentic/llm/03_architecture.prompt.md",
+      "response_path": "results/runs/haiku-5.5/warehouse_agv/rep1/agentic/llm/03_architecture.response.md",
+      "error": null
+    },
+    {
+      "stage": "generate",
+      "provider": "claude-cli",
+      "model": "claude-haiku-5-5",
+      "input_tokens": 2,
+      "output_tokens": 3753,
+      "cache_read_tokens": 3080,
+      "cache_write_tokens": 9610,
+      "cost_usd": 0.0038295,
+      "latency_s": 12.814,
+      "prompt_path": "results/runs/haiku-5.5/warehouse_agv/rep1/agentic/llm/04_generate.prompt.md",
+      "response_path": "results/runs/haiku-5.5/warehouse_agv/rep1/agentic/llm/04_generate.response.md",
+      "error": null
+    }
+  ],
+  "errors": [],
+  "elapsed_s": 101.011
+}

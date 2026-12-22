@@ -1,0 +1,139 @@
+{
+  "analysis_basis": "parser_semantic_model",
+  "rows": [
+    {
+      "requirement_id": "R-001",
+      "requirement_text": "The system shall keep the greenhouse air temperature at the grower-chosen setpoint for day and night.",
+      "classification": "functional",
+      "model_element": "temperatureSetpointHolding",
+      "satisfied_by": [
+        "greenhouseClimateControlSystem::airTemperatureSensor",
+        "greenhouseClimateControlSystem::climateController",
+        "greenhouseClimateControlSystem::heatingActuator"
+      ],
+      "verified_by": [
+        "verifyTemperatureHolding"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "R-002",
+      "requirement_text": "The system shall open the roof vents when the humidity is too high.",
+      "classification": "functional",
+      "model_element": "humidityVenting",
+      "satisfied_by": [
+        "greenhouseClimateControlSystem::climateController",
+        "greenhouseClimateControlSystem::humiditySensor",
+        "greenhouseClimateControlSystem::ventActuator"
+      ],
+      "verified_by": [
+        "verifyHumidityVenting"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "R-003",
+      "requirement_text": "The system shall close the energy screen at night to reduce heat loss.",
+      "classification": "functional",
+      "model_element": "nightScreenClosing",
+      "satisfied_by": [
+        "greenhouseClimateControlSystem::climateController",
+        "greenhouseClimateControlSystem::lightSensor",
+        "greenhouseClimateControlSystem::screenActuator"
+      ],
+      "verified_by": [
+        "verifyNightScreen"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "CO2",
+      "requirement_text": "The system shall dose CO2 during daylight when the vents are closed.",
+      "classification": "functional",
+      "model_element": "co2Dosing",
+      "satisfied_by": [
+        "greenhouseClimateControlSystem::climateController",
+        "greenhouseClimateControlSystem::co2Doser"
+      ],
+      "verified_by": [
+        "verifyCo2Dosing"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "CO2-2",
+      "requirement_text": "The system shall allow the grower to change setpoints from the office PC.",
+      "classification": "functional",
+      "model_element": "setpointChangeFromOfficePc",
+      "satisfied_by": [
+        "greenhouseClimateControlSystem::setpointUi"
+      ],
+      "verified_by": [
+        "verifySetpointChange"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "CO2-3",
+      "requirement_text": "The system should use as little energy as possible.",
+      "classification": "non-functional (other)",
+      "model_element": "minimalEnergyUse",
+      "satisfied_by": [
+        "greenhouseClimateControlSystem::climateController"
+      ],
+      "verified_by": [
+        "verifyEnergyUse"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "R-007",
+      "requirement_text": "If the climate computer fails, the system shall move the vents to a safe position.",
+      "classification": "non-functional (safety)",
+      "model_element": "ventFailsafe",
+      "satisfied_by": [
+        "greenhouseClimateControlSystem::ventActuator",
+        "greenhouseClimateControlSystem::ventFailsafeMonitor"
+      ],
+      "verified_by": [
+        "verifyFailsafeVents"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "R-008",
+      "requirement_text": "The system's software screens should be clear and not overloaded.",
+      "classification": "non-functional (usability)",
+      "model_element": "clearSoftwareScreens",
+      "satisfied_by": [
+        "greenhouseClimateControlSystem::setpointUi"
+      ],
+      "verified_by": [
+        "verifyScreenUsability"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    }
+  ],
+  "issues": [],
+  "satisfaction_coverage": 1.0,
+  "verification_coverage": 1.0,
+  "requirement_element_coverage": 1.0,
+  "n_requirements": 8,
+  "note": "Coverage measures the *existence* of well-formed, resolved links in the parsed model. It does not establish that a link is semantically correct, and a modeled verification case does not mean the real system has passed verification."
+}

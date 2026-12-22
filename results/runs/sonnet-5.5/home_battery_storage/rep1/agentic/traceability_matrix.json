@@ -1,0 +1,151 @@
+{
+  "analysis_basis": "parser_semantic_model",
+  "rows": [
+    {
+      "requirement_id": "BESS-01",
+      "requirement_text": "The system shall charge the battery from PV surplus that would otherwise be exported to the grid.",
+      "classification": "functional",
+      "model_element": "chargeFromPvSurplus",
+      "satisfied_by": [
+        "HomeBatteryEnergyStorageSystem::energyManager",
+        "HomeBatteryEnergyStorageSystem::hybridInverter"
+      ],
+      "verified_by": [
+        "feedInSurplusChargeTest"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "BESS-02",
+      "requirement_text": "The system shall discharge the battery to cover household consumption when PV production is insufficient.",
+      "classification": "functional",
+      "model_element": "dischargeForHouseholdConsumption",
+      "satisfied_by": [
+        "HomeBatteryEnergyStorageSystem::energyManager",
+        "HomeBatteryEnergyStorageSystem::hybridInverter"
+      ],
+      "verified_by": [
+        "dischargeCoverageTest"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "BESS-03",
+      "requirement_text": "During a grid outage, the system shall supply backup power to the essential-loads circuit.",
+      "classification": "functional",
+      "model_element": "backupPowerDuringOutage",
+      "satisfied_by": [
+        "HomeBatteryEnergyStorageSystem::hybridInverter",
+        "HomeBatteryEnergyStorageSystem::transferSwitch"
+      ],
+      "verified_by": [
+        "gridOutageBackupTest"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "BESS-04",
+      "requirement_text": "The system shall allow the owner to view the state of charge and energy flows in the app.",
+      "classification": "functional",
+      "model_element": "ownerViewsStateOfCharge",
+      "satisfied_by": [
+        "HomeBatteryEnergyStorageSystem::energyManager",
+        "HomeBatteryEnergyStorageSystem::ownerApp"
+      ],
+      "verified_by": [
+        "appDisplayDemonstration"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "BESS-05",
+      "requirement_text": "The battery shall have a usable capacity of at least 10 kWh.",
+      "classification": "non-functional (physical)",
+      "model_element": "usableCapacity",
+      "satisfied_by": [
+        "HomeBatteryEnergyStorageSystem::batteryPack"
+      ],
+      "verified_by": [
+        "usableCapacityTest"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "BESS-06",
+      "requirement_text": "The system shall switch over to backup mode in less than 20 ms.",
+      "classification": "non-functional (performance)",
+      "model_element": "switchOverTime",
+      "satisfied_by": [
+        "HomeBatteryEnergyStorageSystem::hybridInverter",
+        "HomeBatteryEnergyStorageSystem::transferSwitch"
+      ],
+      "verified_by": [
+        "switchOverTimeTest"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "BESS-07",
+      "requirement_text": "The BMS shall disconnect the battery if any cell temperature exceeds 60 \u00b0C.",
+      "classification": "non-functional (safety)",
+      "model_element": "overTemperatureDisconnect",
+      "satisfied_by": [
+        "HomeBatteryEnergyStorageSystem::bms"
+      ],
+      "verified_by": [
+        "overTemperatureDisconnectTest"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "BESS-08",
+      "requirement_text": "The battery shall retain at least 70 % of its capacity after 6,000 full cycles.",
+      "classification": "non-functional (reliability)",
+      "model_element": "capacityRetention",
+      "satisfied_by": [
+        "HomeBatteryEnergyStorageSystem::batteryPack"
+      ],
+      "verified_by": [
+        "cycleLifeAnalysis"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "BESS-09",
+      "requirement_text": "The system's grid connection shall comply with VDE-AR-N 4105.",
+      "classification": "non-functional (compliance)",
+      "model_element": "gridCodeCompliance",
+      "satisfied_by": [
+        "HomeBatteryEnergyStorageSystem::hybridInverter"
+      ],
+      "verified_by": [
+        "gridCodeComplianceTest"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    }
+  ],
+  "issues": [],
+  "satisfaction_coverage": 1.0,
+  "verification_coverage": 1.0,
+  "requirement_element_coverage": 1.0,
+  "n_requirements": 9,
+  "note": "Coverage measures the *existence* of well-formed, resolved links in the parsed model. It does not establish that a link is semantically correct, and a modeled verification case does not mean the real system has passed verification."
+}

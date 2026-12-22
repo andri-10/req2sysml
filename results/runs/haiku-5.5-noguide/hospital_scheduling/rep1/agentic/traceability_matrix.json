@@ -1,0 +1,163 @@
+{
+  "analysis_basis": "parser_semantic_model",
+  "rows": [
+    {
+      "requirement_id": "R-001",
+      "requirement_text": "The system shall allow patients to book, reschedule and cancel appointments online.",
+      "classification": "functional",
+      "model_element": "bookOnlineAppointments",
+      "satisfied_by": [
+        "ClinicAppointmentBookingSystem::appointmentManager",
+        "ClinicAppointmentBookingSystem::patientBookingPortal"
+      ],
+      "verified_by": [
+        "verifyOnlineBookingLifecycle"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "R-002",
+      "requirement_text": "The system shall only offer time slots in which the required clinician and examination room are both available.",
+      "classification": "functional",
+      "model_element": "offerOnlyJointlyAvailableSlots",
+      "satisfied_by": [
+        "ClinicAppointmentBookingSystem::slotAvailabilityService"
+      ],
+      "verified_by": [
+        "verifySlotIntersection"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "R-003",
+      "requirement_text": "The system shall send an SMS reminder 48 hours before each appointment.",
+      "classification": "functional",
+      "model_element": "sendSmsReminder48h",
+      "satisfied_by": [
+        "ClinicAppointmentBookingSystem::reminderService"
+      ],
+      "verified_by": [
+        "verifyReminderLeadTime"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "R-004",
+      "requirement_text": "The system shall allow clinic staff to block time slots for holidays and training.",
+      "classification": "functional",
+      "model_element": "staffBlockTimeSlots",
+      "satisfied_by": [
+        "ClinicAppointmentBookingSystem::slotAvailabilityService",
+        "ClinicAppointmentBookingSystem::staffConsole"
+      ],
+      "verified_by": [
+        "verifyStaffSlotBlocking"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "R-005",
+      "requirement_text": "The system shall transfer confirmed appointments to the hospital information system (HIS).",
+      "classification": "functional",
+      "model_element": "transferConfirmedAppointmentsToHis",
+      "satisfied_by": [
+        "ClinicAppointmentBookingSystem::hisIntegrationGateway"
+      ],
+      "verified_by": [
+        "verifyHisTransfer"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "R-006",
+      "requirement_text": "When an appointment is cancelled, the system shall offer the freed slot to patients on the waiting list.",
+      "classification": "functional",
+      "model_element": "offerFreedSlotToWaitlist",
+      "satisfied_by": [
+        "ClinicAppointmentBookingSystem::waitingListService"
+      ],
+      "verified_by": [
+        "verifyWaitingListOffer"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "R-007",
+      "requirement_text": "The system should load the booking pages quickly, including at peak times.",
+      "classification": "non-functional (performance)",
+      "model_element": "bookingPagesLoadQuickly",
+      "satisfied_by": [
+        "ClinicAppointmentBookingSystem::patientBookingPortal"
+      ],
+      "verified_by": [
+        "verifyBookingPageLoadTime"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "R-008",
+      "requirement_text": "The system shall process patient data in accordance with the GDPR.",
+      "classification": "non-functional (compliance)",
+      "model_element": "processPatientDataGdpr",
+      "satisfied_by": [
+        "ClinicAppointmentBookingSystem::patientDataStore"
+      ],
+      "verified_by": [
+        "verifyGdprCompliance"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "R-009",
+      "requirement_text": "The system shall require staff users to log in with two-factor authentication.",
+      "classification": "non-functional (security)",
+      "model_element": "staffTwoFactorLogin",
+      "satisfied_by": [
+        "ClinicAppointmentBookingSystem::staffAuthenticationService"
+      ],
+      "verified_by": [
+        "verifyTwoFactorStaffLogin"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "R-010",
+      "requirement_text": "The system should be highly available.",
+      "classification": "non-functional (availability)",
+      "model_element": "highAvailability",
+      "satisfied_by": [
+        "ClinicAppointmentBookingSystem::platformRuntime"
+      ],
+      "verified_by": [
+        "verifyHighAvailability"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    }
+  ],
+  "issues": [],
+  "satisfaction_coverage": 1.0,
+  "verification_coverage": 1.0,
+  "requirement_element_coverage": 1.0,
+  "n_requirements": 10,
+  "note": "Coverage measures the *existence* of well-formed, resolved links in the parsed model. It does not establish that a link is semantically correct, and a modeled verification case does not mean the real system has passed verification."
+}

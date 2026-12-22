@@ -1,0 +1,3824 @@
+{
+  "run_id": "sonnet-5.5/smart_irrigation/rep1/single-shot",
+  "started_at": "2026-12-22T17:21:07.754248+00:00",
+  "finished_at": "2026-12-22T18:21:40+0100",
+  "strategy": "single-shot",
+  "config": {
+    "llm": {
+      "provider": "claude-cli",
+      "model": "claude-sonnet-5-5",
+      "temperature": 0.0,
+      "max_tokens": 16000,
+      "timeout_s": 900.0,
+      "base_url": null,
+      "max_retries": 2,
+      "input_price_per_mtok": null,
+      "output_price_per_mtok": null
+    },
+    "pipeline": {
+      "strategy": "single-shot",
+      "max_repairs": 5,
+      "separate_classification": true,
+      "repeated_error_patience": 2,
+      "max_document_chars": 60000,
+      "syntax_guide": true
+    },
+    "validator": {
+      "kind": "pilot",
+      "pilot_version": "0.64.0",
+      "pilot_release": "2026-10",
+      "home": "~/.cache/req2sysml/pilot-0.64.0",
+      "java": "java",
+      "javac": "javac",
+      "timeout_s": 120.0,
+      "jvm_args": [
+        "-Xmx2g"
+      ]
+    },
+    "output_dir": "results/runs",
+    "log_level": "INFO",
+    "llm_resolved": {
+      "provider": "claude-cli",
+      "model": "claude-sonnet-5-5",
+      "temperature": 0.0,
+      "max_tokens": 16000
+    }
+  },
+  "stage": "done",
+  "stage_history": [
+    {
+      "stage": "ingest",
+      "started": 1797960067.7543192,
+      "elapsed_s": 0.0,
+      "blocks": 4
+    },
+    {
+      "stage": "generate_single_shot",
+      "started": 1797960067.7545903,
+      "elapsed_s": 31.821,
+      "lines": 254
+    },
+    {
+      "stage": "validate",
+      "started": 1797960099.5752366,
+      "elapsed_s": 0.456,
+      "valid": true,
+      "errors": 0
+    },
+    {
+      "stage": "trace",
+      "started": 1797960100.0319033,
+      "elapsed_s": 0.001,
+      "satisfaction": 1.0,
+      "verification": 1.0
+    },
+    {
+      "stage": "report",
+      "started": 1797960100.0333285,
+      "elapsed_s": 0.0
+    }
+  ],
+  "document": {
+    "path": "benchmarks/datasets/smart_irrigation/requirements.txt",
+    "name": "requirements.txt",
+    "format": "text",
+    "text": "SMART IRRIGATION CONTROLLER FOR ORCHARDS - REQUIREMENTS\n\nThe irrigation controller waters an apple orchard of 12 hectares divided into six zones. Water comes from a well with an electric pump. The regional weather service is an external data source.\n\n1 Description of the required behaviour\n\nThe system shall measure the soil moisture in each zone. The orchard owner currently irrigates manually twice a week. The system shall open the valve of a zone when its soil moisture falls below the configured threshold. The system shall skip scheduled irrigation if the weather forecast predicts more than 5 mm of rain in the next 24 hours.\n\nThe pump shall only run while at least one zone valve is open. Soil in the orchard is mostly sandy loam. The system shall record the water volume used per zone and per day. The farmer shall be able to view moisture levels and water consumption on a web dashboard.\n\nThe system shall stop the pump and raise an alarm if the measured flow indicates a burst pipe. Sensor nodes shall operate for at least two years on one battery set. The dashboard should be simple enough for farmers with little computer experience.\n",
+    "blocks": [
+      {
+        "text": "The irrigation controller waters an apple orchard of 12 hectares divided into six zones. Water comes from a well with an electric pump. The regional weather service is an external data source.",
+        "location": {
+          "document": "requirements.txt",
+          "page": null,
+          "section": "Smart Irrigation Controller For Orchards - Requirements",
+          "line_start": 3,
+          "line_end": 3
+        },
+        "candidate_id": null
+      },
+      {
+        "text": "The system shall measure the soil moisture in each zone. The orchard owner currently irrigates manually twice a week. The system shall open the valve of a zone when its soil moisture falls below the configured threshold. The system shall skip scheduled irrigation if the weather forecast predicts more than 5 mm of rain in the next 24 hours.",
+        "location": {
+          "document": "requirements.txt",
+          "page": null,
+          "section": "1 Description of the required behaviour",
+          "line_start": 7,
+          "line_end": 7
+        },
+        "candidate_id": null
+      },
+      {
+        "text": "The pump shall only run while at least one zone valve is open. Soil in the orchard is mostly sandy loam. The system shall record the water volume used per zone and per day. The farmer shall be able to view moisture levels and water consumption on a web dashboard.",
+        "location": {
+          "document": "requirements.txt",
+          "page": null,
+          "section": "1 Description of the required behaviour",
+          "line_start": 9,
+          "line_end": 9
+        },
+        "candidate_id": null
+      },
+      {
+        "text": "The system shall stop the pump and raise an alarm if the measured flow indicates a burst pipe. Sensor nodes shall operate for at least two years on one battery set. The dashboard should be simple enough for farmers with little computer experience.",
+        "location": {
+          "document": "requirements.txt",
+          "page": null,
+          "section": "1 Description of the required behaviour",
+          "line_start": 11,
+          "line_end": 11
+        },
+        "candidate_id": null
+      }
+    ],
+    "page_count": null,
+    "sha256": "e8959e9bbf9f8ce5f00e9a8a451ed1fc8a3fcb6d3a2e6f889603ef04cc85e84f"
+  },
+  "requirements": {
+    "document": "requirements.txt",
+    "requirements": [
+      {
+        "id": "R-001",
+        "id_from_source": false,
+        "original_text": "The system shall measure the soil moisture in each zone.",
+        "normalized_text": "The system shall measure the soil moisture in each zone.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": null,
+          "page": null,
+          "section": null,
+          "line_start": null,
+          "line_end": null
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [],
+        "confidence": null,
+        "inferred_notes": [
+          "recovered from the generated model (single-shot); type not classified"
+        ]
+      },
+      {
+        "id": "R-002",
+        "id_from_source": false,
+        "original_text": "The system shall open the valve of a zone when its soil moisture falls below the configured threshold.",
+        "normalized_text": "The system shall open the valve of a zone when its soil moisture falls below the configured threshold.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": null,
+          "page": null,
+          "section": null,
+          "line_start": null,
+          "line_end": null
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [],
+        "confidence": null,
+        "inferred_notes": [
+          "recovered from the generated model (single-shot); type not classified"
+        ]
+      },
+      {
+        "id": "R-003",
+        "id_from_source": false,
+        "original_text": "The system shall skip scheduled irrigation if the weather forecast predicts more than 5 mm of rain in the next 24 hours.",
+        "normalized_text": "The system shall skip scheduled irrigation if the weather forecast predicts more than 5 mm of rain in the next 24 hours.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": null,
+          "page": null,
+          "section": null,
+          "line_start": null,
+          "line_end": null
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [],
+        "confidence": null,
+        "inferred_notes": [
+          "recovered from the generated model (single-shot); type not classified"
+        ]
+      },
+      {
+        "id": "R-004",
+        "id_from_source": false,
+        "original_text": "The pump shall only run while at least one zone valve is open.",
+        "normalized_text": "The pump shall only run while at least one zone valve is open.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": null,
+          "page": null,
+          "section": null,
+          "line_start": null,
+          "line_end": null
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [],
+        "confidence": null,
+        "inferred_notes": [
+          "recovered from the generated model (single-shot); type not classified"
+        ]
+      },
+      {
+        "id": "R-005",
+        "id_from_source": false,
+        "original_text": "The system shall record the water volume used per zone and per day.",
+        "normalized_text": "The system shall record the water volume used per zone and per day.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": null,
+          "page": null,
+          "section": null,
+          "line_start": null,
+          "line_end": null
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [],
+        "confidence": null,
+        "inferred_notes": [
+          "recovered from the generated model (single-shot); type not classified"
+        ]
+      },
+      {
+        "id": "R-006",
+        "id_from_source": false,
+        "original_text": "The farmer shall be able to view moisture levels and water consumption on a web dashboard.",
+        "normalized_text": "The farmer shall be able to view moisture levels and water consumption on a web dashboard.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": null,
+          "page": null,
+          "section": null,
+          "line_start": null,
+          "line_end": null
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [],
+        "confidence": null,
+        "inferred_notes": [
+          "recovered from the generated model (single-shot); type not classified"
+        ]
+      },
+      {
+        "id": "R-007",
+        "id_from_source": false,
+        "original_text": "The system shall stop the pump and raise an alarm if the measured flow indicates a burst pipe.",
+        "normalized_text": "The system shall stop the pump and raise an alarm if the measured flow indicates a burst pipe.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": null,
+          "page": null,
+          "section": null,
+          "line_start": null,
+          "line_end": null
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [],
+        "confidence": null,
+        "inferred_notes": [
+          "recovered from the generated model (single-shot); type not classified"
+        ]
+      },
+      {
+        "id": "R-008",
+        "id_from_source": false,
+        "original_text": "Sensor nodes shall operate for at least two years on one battery set.",
+        "normalized_text": "Sensor nodes shall operate for at least two years on one battery set.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": null,
+          "page": null,
+          "section": null,
+          "line_start": null,
+          "line_end": null
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [],
+        "confidence": null,
+        "inferred_notes": [
+          "recovered from the generated model (single-shot); type not classified"
+        ]
+      },
+      {
+        "id": "R-009",
+        "id_from_source": false,
+        "original_text": "The dashboard should be simple enough for farmers with little computer experience.",
+        "normalized_text": "The dashboard should be simple enough for farmers with little computer experience.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": null,
+          "page": null,
+          "section": null,
+          "line_start": null,
+          "line_end": null
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [],
+        "confidence": null,
+        "inferred_notes": [
+          "recovered from the generated model (single-shot); type not classified"
+        ]
+      }
+    ],
+    "notes": [
+      "requirements recovered from the parsed single-shot model"
+    ]
+  },
+  "architecture": null,
+  "current_model": "package SmartIrrigationControllerModel {\n    private import ScalarValues::*;\n    private import ISQ::*;\n    private import SI::*;\n\n    // ---------------- Items ----------------\n    item def MoistureReading;\n    item def ValveCommand;\n    item def PumpCommand;\n    item def FlowReading;\n    item def WeatherForecast;\n    item def AlarmSignal;\n    item def UsageRecord;\n\n    // ---------------- Ports ----------------\n    port def MoisturePort {\n        out item reading : MoistureReading;\n    }\n    port def ValveCommandPort {\n        out item command : ValveCommand;\n    }\n    port def PumpCommandPort {\n        out item command : PumpCommand;\n    }\n    port def FlowPort {\n        out item reading : FlowReading;\n    }\n    port def ForecastPort {\n        out item forecast : WeatherForecast;\n    }\n    port def AlarmPort {\n        out item alarm : AlarmSignal;\n    }\n    port def UsagePort {\n        out item record : UsageRecord;\n    }\n\n    // ---------------- Structure ----------------\n    part def SoilMoistureSensorNode {\n        port moistureOut : MoisturePort;\n        attribute batteryLife : DurationValue;\n    }\n\n    part def Valve {\n        port commandIn : ~ValveCommandPort;\n    }\n\n    part def IrrigationZone {\n        part sensorNode : SoilMoistureSensorNode;\n        part valve : Valve;\n        attribute areaHectares : Real;\n    }\n\n    part def Pump {\n        port commandIn : ~PumpCommandPort;\n        attribute running : Boolean;\n        attribute openValveCount : Integer;\n    }\n\n    part def FlowSensor {\n        port flowOut : FlowPort;\n    }\n\n    part def WeatherService {\n        port forecastOut : ForecastPort;\n    }\n\n    part def IrrigationController {\n        port moistureIn : ~MoisturePort;\n        port forecastIn : ~ForecastPort;\n        port flowIn : ~FlowPort;\n        port valveCommandOut : ValveCommandPort;\n        port pumpCommandOut : PumpCommandPort;\n        port alarmOut : AlarmPort;\n        port usageOut : UsagePort;\n        attribute soilMoisture : Real;\n        attribute moistureThreshold : Real;\n        attribute valveOpenCommanded : Boolean;\n        attribute forecastRain : LengthValue;\n        attribute irrigationSkipped : Boolean;\n        attribute measuredFlow : Real;\n        attribute burstFlowLimit : Real;\n        attribute pumpStopped : Boolean;\n        attribute alarmRaised : Boolean;\n    }\n\n    part def DataLogger {\n        port usageIn : ~UsagePort;\n        port usageOut : UsagePort;\n        attribute recordsVolumePerZonePerDay : Boolean;\n    }\n\n    part def WebDashboard {\n        port usageIn : ~UsagePort;\n        attribute showsMoisture : Boolean;\n        attribute showsConsumption : Boolean;\n        attribute stepsToMainTask : Integer;\n    }\n\n    part def IrrigationSystem {\n        part zones : IrrigationZone[6];\n        part pump : Pump;\n        part flowSensor : FlowSensor;\n        part controller : IrrigationController;\n        part dataLogger : DataLogger;\n        part dashboard : WebDashboard;\n        part weatherService : WeatherService;\n\n        connect controller.pumpCommandOut to pump.commandIn;\n        connect flowSensor.flowOut to controller.flowIn;\n        connect weatherService.forecastOut to controller.forecastIn;\n        connect controller.usageOut to dataLogger.usageIn;\n        connect dataLogger.usageOut to dashboard.usageIn;\n    }\n\n    part irrigationSystem : IrrigationSystem;\n\n    // ---------------- Requirements ----------------\n    requirement <'R-001'> measureSoilMoisture {\n        doc /* The system shall measure the soil moisture in each zone. */\n    }\n\n    requirement <'R-002'> openValveBelowThreshold {\n        doc /* The system shall open the valve of a zone when its soil moisture falls below the configured threshold. */\n        subject controller : IrrigationController;\n        require constraint { controller.soilMoisture < controller.moistureThreshold implies controller.valveOpenCommanded }\n    }\n\n    requirement <'R-003'> skipIrrigationOnRain {\n        doc /* The system shall skip scheduled irrigation if the weather forecast predicts more than 5 mm of rain in the next 24 hours. */\n        subject controller : IrrigationController;\n        attribute rainLimit : LengthValue = 0.005 [m];\n        require constraint { controller.forecastRain > rainLimit implies controller.irrigationSkipped }\n    }\n\n    requirement <'R-004'> pumpOnlyWithOpenValve {\n        doc /* The pump shall only run while at least one zone valve is open. */\n        subject pump : Pump;\n        attribute minOpenValves : Integer = 1;\n        require constraint { pump.running implies pump.openValveCount >= minOpenValves }\n    }\n\n    requirement <'R-005'> recordWaterVolume {\n        doc /* The system shall record the water volume used per zone and per day. */\n        subject logger : DataLogger;\n        require constraint { logger.recordsVolumePerZonePerDay }\n    }\n\n    requirement <'R-006'> dashboardViewData {\n        doc /* The farmer shall be able to view moisture levels and water consumption on a web dashboard. */\n        subject dashboard : WebDashboard;\n        require constraint { dashboard.showsMoisture and dashboard.showsConsumption }\n    }\n\n    requirement <'R-007'> burstPipeProtection {\n        doc /* The system shall stop the pump and raise an alarm if the measured flow indicates a burst pipe. */\n        subject controller : IrrigationController;\n        require constraint { controller.measuredFlow > controller.burstFlowLimit implies (controller.pumpStopped and controller.alarmRaised) }\n    }\n\n    requirement <'R-008'> sensorBatteryLife {\n        doc /* Sensor nodes shall operate for at least two years on one battery set. */\n        subject node : SoilMoistureSensorNode;\n        attribute minLife : DurationValue = 17520 [h];\n        require constraint { node.batteryLife >= minLife }\n    }\n\n    requirement <'R-009'> dashboardSimplicity {\n        doc /* The dashboard should be simple enough for farmers with little computer experience. */\n        subject dashboard : WebDashboard;\n        attribute maxSteps : Integer = 3;\n        require constraint { dashboard.stepsToMainTask <= maxSteps }\n    }\n\n    // ---------------- Satisfaction ----------------\n    satisfy measureSoilMoisture by irrigationSystem.zones;\n    satisfy openValveBelowThreshold by irrigationSystem.controller;\n    satisfy openValveBelowThreshold by irrigationSystem.zones;\n    satisfy skipIrrigationOnRain by irrigationSystem.controller;\n    satisfy skipIrrigationOnRain by irrigationSystem.weatherService;\n    satisfy pumpOnlyWithOpenValve by irrigationSystem.pump;\n    satisfy pumpOnlyWithOpenValve by irrigationSystem.controller;\n    satisfy recordWaterVolume by irrigationSystem.dataLogger;\n    satisfy dashboardViewData by irrigationSystem.dashboard;\n    satisfy burstPipeProtection by irrigationSystem.controller;\n    satisfy burstPipeProtection by irrigationSystem.flowSensor;\n    satisfy burstPipeProtection by irrigationSystem.pump;\n    satisfy sensorBatteryLife by irrigationSystem.zones;\n    satisfy dashboardSimplicity by irrigationSystem.dashboard;\n\n    // ---------------- Verification ----------------\n    verification moistureMeasurementTest {\n        subject testSubject : IrrigationSystem;\n        objective {\n            verify measureSoilMoisture;\n        }\n    }\n\n    verification valveControlTest {\n        subject testSubject : IrrigationSystem;\n        objective {\n            verify openValveBelowThreshold;\n        }\n    }\n\n    verification rainSkipTest {\n        subject testSubject : IrrigationSystem;\n        objective {\n            verify skipIrrigationOnRain;\n        }\n    }\n\n    verification pumpInterlockTest {\n        subject testSubject : IrrigationSystem;\n        objective {\n            verify pumpOnlyWithOpenValve;\n        }\n    }\n\n    verification waterVolumeRecordTest {\n        subject testSubject : IrrigationSystem;\n        objective {\n            verify recordWaterVolume;\n        }\n    }\n\n    verification dashboardContentTest {\n        subject testSubject : IrrigationSystem;\n        objective {\n            verify dashboardViewData;\n        }\n    }\n\n    verification burstPipeTest {\n        subject testSubject : IrrigationSystem;\n        objective {\n            verify burstPipeProtection;\n        }\n    }\n\n    verification batteryLifeTest {\n        subject testSubject : IrrigationSystem;\n        objective {\n            verify sensorBatteryLife;\n        }\n    }\n\n    verification dashboardUsabilityTest {\n        subject testSubject : IrrigationSystem;\n        objective {\n            verify dashboardSimplicity;\n        }\n    }\n}\n",
+  "model_versions": [
+    "results/runs/sonnet-5.5/smart_irrigation/rep1/single-shot/models/model_v0.sysml"
+  ],
+  "validation": {
+    "validator": "sysml-v2-pilot-implementation",
+    "validator_version": "0.64.0",
+    "valid": true,
+    "syntax_ok": true,
+    "diagnostics": [
+      {
+        "severity": "warning",
+        "category": "semantic",
+        "message": "Bound features should have conforming types",
+        "line": 178,
+        "column": 40,
+        "end_line": 178,
+        "end_column": 62,
+        "code": "validateBindingConnectorTypeConformance"
+      },
+      {
+        "severity": "warning",
+        "category": "semantic",
+        "message": "Bound features should have conforming types",
+        "line": 180,
+        "column": 37,
+        "end_line": 180,
+        "end_column": 68,
+        "code": "validateBindingConnectorTypeConformance"
+      },
+      {
+        "severity": "warning",
+        "category": "semantic",
+        "message": "Bound features should have conforming types",
+        "line": 182,
+        "column": 38,
+        "end_line": 182,
+        "end_column": 65,
+        "code": "validateBindingConnectorTypeConformance"
+      },
+      {
+        "severity": "warning",
+        "category": "semantic",
+        "message": "Bound features should have conforming types",
+        "line": 186,
+        "column": 36,
+        "end_line": 186,
+        "end_column": 63,
+        "code": "validateBindingConnectorTypeConformance"
+      },
+      {
+        "severity": "warning",
+        "category": "semantic",
+        "message": "Bound features should have conforming types",
+        "line": 187,
+        "column": 36,
+        "end_line": 187,
+        "end_column": 57,
+        "code": "validateBindingConnectorTypeConformance"
+      },
+      {
+        "severity": "warning",
+        "category": "semantic",
+        "message": "Bound features should have conforming types",
+        "line": 188,
+        "column": 34,
+        "end_line": 188,
+        "end_column": 56,
+        "code": "validateBindingConnectorTypeConformance"
+      }
+    ],
+    "model": {
+      "elements": [
+        {
+          "kind": "Package",
+          "name": "SmartIrrigationControllerModel",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel",
+          "owner": null,
+          "types": [],
+          "line": 1
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "MoistureReading",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::MoistureReading",
+          "owner": "SmartIrrigationControllerModel",
+          "types": [],
+          "line": 7
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "ValveCommand",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::ValveCommand",
+          "owner": "SmartIrrigationControllerModel",
+          "types": [],
+          "line": 8
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "PumpCommand",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::PumpCommand",
+          "owner": "SmartIrrigationControllerModel",
+          "types": [],
+          "line": 9
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "FlowReading",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::FlowReading",
+          "owner": "SmartIrrigationControllerModel",
+          "types": [],
+          "line": 10
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "WeatherForecast",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::WeatherForecast",
+          "owner": "SmartIrrigationControllerModel",
+          "types": [],
+          "line": 11
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "AlarmSignal",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::AlarmSignal",
+          "owner": "SmartIrrigationControllerModel",
+          "types": [],
+          "line": 12
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "UsageRecord",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::UsageRecord",
+          "owner": "SmartIrrigationControllerModel",
+          "types": [],
+          "line": 13
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "MoisturePort",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::MoisturePort",
+          "owner": "SmartIrrigationControllerModel",
+          "types": [],
+          "line": 16
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "reading",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::MoisturePort::reading",
+          "owner": "SmartIrrigationControllerModel::MoisturePort",
+          "types": [
+            "SmartIrrigationControllerModel::MoistureReading"
+          ],
+          "line": 17
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "ValveCommandPort",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::ValveCommandPort",
+          "owner": "SmartIrrigationControllerModel",
+          "types": [],
+          "line": 19
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "command",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::ValveCommandPort::command",
+          "owner": "SmartIrrigationControllerModel::ValveCommandPort",
+          "types": [
+            "SmartIrrigationControllerModel::ValveCommand"
+          ],
+          "line": 20
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "PumpCommandPort",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::PumpCommandPort",
+          "owner": "SmartIrrigationControllerModel",
+          "types": [],
+          "line": 22
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "command",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::PumpCommandPort::command",
+          "owner": "SmartIrrigationControllerModel::PumpCommandPort",
+          "types": [
+            "SmartIrrigationControllerModel::PumpCommand"
+          ],
+          "line": 23
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "FlowPort",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::FlowPort",
+          "owner": "SmartIrrigationControllerModel",
+          "types": [],
+          "line": 25
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "reading",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::FlowPort::reading",
+          "owner": "SmartIrrigationControllerModel::FlowPort",
+          "types": [
+            "SmartIrrigationControllerModel::FlowReading"
+          ],
+          "line": 26
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "ForecastPort",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::ForecastPort",
+          "owner": "SmartIrrigationControllerModel",
+          "types": [],
+          "line": 28
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "forecast",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::ForecastPort::forecast",
+          "owner": "SmartIrrigationControllerModel::ForecastPort",
+          "types": [
+            "SmartIrrigationControllerModel::WeatherForecast"
+          ],
+          "line": 29
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "AlarmPort",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::AlarmPort",
+          "owner": "SmartIrrigationControllerModel",
+          "types": [],
+          "line": 31
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "alarm",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::AlarmPort::alarm",
+          "owner": "SmartIrrigationControllerModel::AlarmPort",
+          "types": [
+            "SmartIrrigationControllerModel::AlarmSignal"
+          ],
+          "line": 32
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "UsagePort",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::UsagePort",
+          "owner": "SmartIrrigationControllerModel",
+          "types": [],
+          "line": 34
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "record",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::UsagePort::record",
+          "owner": "SmartIrrigationControllerModel::UsagePort",
+          "types": [
+            "SmartIrrigationControllerModel::UsageRecord"
+          ],
+          "line": 35
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "SoilMoistureSensorNode",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::SoilMoistureSensorNode",
+          "owner": "SmartIrrigationControllerModel",
+          "types": [],
+          "line": 39
+        },
+        {
+          "kind": "PortUsage",
+          "name": "moistureOut",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::SoilMoistureSensorNode::moistureOut",
+          "owner": "SmartIrrigationControllerModel::SoilMoistureSensorNode",
+          "types": [
+            "SmartIrrigationControllerModel::MoisturePort"
+          ],
+          "line": 40
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "batteryLife",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::SoilMoistureSensorNode::batteryLife",
+          "owner": "SmartIrrigationControllerModel::SoilMoistureSensorNode",
+          "types": [
+            "ISQBase::DurationValue"
+          ],
+          "line": 41
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "Valve",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::Valve",
+          "owner": "SmartIrrigationControllerModel",
+          "types": [],
+          "line": 44
+        },
+        {
+          "kind": "PortUsage",
+          "name": "commandIn",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::Valve::commandIn",
+          "owner": "SmartIrrigationControllerModel::Valve",
+          "types": [
+            "SmartIrrigationControllerModel::ValveCommandPort::'~ValveCommandPort'"
+          ],
+          "line": 45
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "IrrigationZone",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::IrrigationZone",
+          "owner": "SmartIrrigationControllerModel",
+          "types": [],
+          "line": 48
+        },
+        {
+          "kind": "PartUsage",
+          "name": "sensorNode",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::IrrigationZone::sensorNode",
+          "owner": "SmartIrrigationControllerModel::IrrigationZone",
+          "types": [
+            "SmartIrrigationControllerModel::SoilMoistureSensorNode"
+          ],
+          "line": 49
+        },
+        {
+          "kind": "PartUsage",
+          "name": "valve",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::IrrigationZone::valve",
+          "owner": "SmartIrrigationControllerModel::IrrigationZone",
+          "types": [
+            "SmartIrrigationControllerModel::Valve"
+          ],
+          "line": 50
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "areaHectares",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::IrrigationZone::areaHectares",
+          "owner": "SmartIrrigationControllerModel::IrrigationZone",
+          "types": [
+            "ScalarValues::Real"
+          ],
+          "line": 51
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "Pump",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::Pump",
+          "owner": "SmartIrrigationControllerModel",
+          "types": [],
+          "line": 54
+        },
+        {
+          "kind": "PortUsage",
+          "name": "commandIn",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::Pump::commandIn",
+          "owner": "SmartIrrigationControllerModel::Pump",
+          "types": [
+            "SmartIrrigationControllerModel::PumpCommandPort::'~PumpCommandPort'"
+          ],
+          "line": 55
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "running",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::Pump::running",
+          "owner": "SmartIrrigationControllerModel::Pump",
+          "types": [
+            "ScalarValues::Boolean"
+          ],
+          "line": 56
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "openValveCount",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::Pump::openValveCount",
+          "owner": "SmartIrrigationControllerModel::Pump",
+          "types": [
+            "ScalarValues::Integer"
+          ],
+          "line": 57
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "FlowSensor",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::FlowSensor",
+          "owner": "SmartIrrigationControllerModel",
+          "types": [],
+          "line": 60
+        },
+        {
+          "kind": "PortUsage",
+          "name": "flowOut",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::FlowSensor::flowOut",
+          "owner": "SmartIrrigationControllerModel::FlowSensor",
+          "types": [
+            "SmartIrrigationControllerModel::FlowPort"
+          ],
+          "line": 61
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "WeatherService",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::WeatherService",
+          "owner": "SmartIrrigationControllerModel",
+          "types": [],
+          "line": 64
+        },
+        {
+          "kind": "PortUsage",
+          "name": "forecastOut",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::WeatherService::forecastOut",
+          "owner": "SmartIrrigationControllerModel::WeatherService",
+          "types": [
+            "SmartIrrigationControllerModel::ForecastPort"
+          ],
+          "line": 65
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "IrrigationController",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::IrrigationController",
+          "owner": "SmartIrrigationControllerModel",
+          "types": [],
+          "line": 68
+        },
+        {
+          "kind": "PortUsage",
+          "name": "moistureIn",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::IrrigationController::moistureIn",
+          "owner": "SmartIrrigationControllerModel::IrrigationController",
+          "types": [
+            "SmartIrrigationControllerModel::MoisturePort::'~MoisturePort'"
+          ],
+          "line": 69
+        },
+        {
+          "kind": "PortUsage",
+          "name": "forecastIn",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::IrrigationController::forecastIn",
+          "owner": "SmartIrrigationControllerModel::IrrigationController",
+          "types": [
+            "SmartIrrigationControllerModel::ForecastPort::'~ForecastPort'"
+          ],
+          "line": 70
+        },
+        {
+          "kind": "PortUsage",
+          "name": "flowIn",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::IrrigationController::flowIn",
+          "owner": "SmartIrrigationControllerModel::IrrigationController",
+          "types": [
+            "SmartIrrigationControllerModel::FlowPort::'~FlowPort'"
+          ],
+          "line": 71
+        },
+        {
+          "kind": "PortUsage",
+          "name": "valveCommandOut",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::IrrigationController::valveCommandOut",
+          "owner": "SmartIrrigationControllerModel::IrrigationController",
+          "types": [
+            "SmartIrrigationControllerModel::ValveCommandPort"
+          ],
+          "line": 72
+        },
+        {
+          "kind": "PortUsage",
+          "name": "pumpCommandOut",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::IrrigationController::pumpCommandOut",
+          "owner": "SmartIrrigationControllerModel::IrrigationController",
+          "types": [
+            "SmartIrrigationControllerModel::PumpCommandPort"
+          ],
+          "line": 73
+        },
+        {
+          "kind": "PortUsage",
+          "name": "alarmOut",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::IrrigationController::alarmOut",
+          "owner": "SmartIrrigationControllerModel::IrrigationController",
+          "types": [
+            "SmartIrrigationControllerModel::AlarmPort"
+          ],
+          "line": 74
+        },
+        {
+          "kind": "PortUsage",
+          "name": "usageOut",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::IrrigationController::usageOut",
+          "owner": "SmartIrrigationControllerModel::IrrigationController",
+          "types": [
+            "SmartIrrigationControllerModel::UsagePort"
+          ],
+          "line": 75
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "soilMoisture",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::IrrigationController::soilMoisture",
+          "owner": "SmartIrrigationControllerModel::IrrigationController",
+          "types": [
+            "ScalarValues::Real"
+          ],
+          "line": 76
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "moistureThreshold",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::IrrigationController::moistureThreshold",
+          "owner": "SmartIrrigationControllerModel::IrrigationController",
+          "types": [
+            "ScalarValues::Real"
+          ],
+          "line": 77
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "valveOpenCommanded",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::IrrigationController::valveOpenCommanded",
+          "owner": "SmartIrrigationControllerModel::IrrigationController",
+          "types": [
+            "ScalarValues::Boolean"
+          ],
+          "line": 78
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "forecastRain",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::IrrigationController::forecastRain",
+          "owner": "SmartIrrigationControllerModel::IrrigationController",
+          "types": [
+            "ISQBase::LengthValue"
+          ],
+          "line": 79
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "irrigationSkipped",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::IrrigationController::irrigationSkipped",
+          "owner": "SmartIrrigationControllerModel::IrrigationController",
+          "types": [
+            "ScalarValues::Boolean"
+          ],
+          "line": 80
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "measuredFlow",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::IrrigationController::measuredFlow",
+          "owner": "SmartIrrigationControllerModel::IrrigationController",
+          "types": [
+            "ScalarValues::Real"
+          ],
+          "line": 81
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "burstFlowLimit",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::IrrigationController::burstFlowLimit",
+          "owner": "SmartIrrigationControllerModel::IrrigationController",
+          "types": [
+            "ScalarValues::Real"
+          ],
+          "line": 82
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "pumpStopped",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::IrrigationController::pumpStopped",
+          "owner": "SmartIrrigationControllerModel::IrrigationController",
+          "types": [
+            "ScalarValues::Boolean"
+          ],
+          "line": 83
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "alarmRaised",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::IrrigationController::alarmRaised",
+          "owner": "SmartIrrigationControllerModel::IrrigationController",
+          "types": [
+            "ScalarValues::Boolean"
+          ],
+          "line": 84
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "DataLogger",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::DataLogger",
+          "owner": "SmartIrrigationControllerModel",
+          "types": [],
+          "line": 87
+        },
+        {
+          "kind": "PortUsage",
+          "name": "usageIn",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::DataLogger::usageIn",
+          "owner": "SmartIrrigationControllerModel::DataLogger",
+          "types": [
+            "SmartIrrigationControllerModel::UsagePort::'~UsagePort'"
+          ],
+          "line": 88
+        },
+        {
+          "kind": "PortUsage",
+          "name": "usageOut",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::DataLogger::usageOut",
+          "owner": "SmartIrrigationControllerModel::DataLogger",
+          "types": [
+            "SmartIrrigationControllerModel::UsagePort"
+          ],
+          "line": 89
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "recordsVolumePerZonePerDay",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::DataLogger::recordsVolumePerZonePerDay",
+          "owner": "SmartIrrigationControllerModel::DataLogger",
+          "types": [
+            "ScalarValues::Boolean"
+          ],
+          "line": 90
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "WebDashboard",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::WebDashboard",
+          "owner": "SmartIrrigationControllerModel",
+          "types": [],
+          "line": 93
+        },
+        {
+          "kind": "PortUsage",
+          "name": "usageIn",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::WebDashboard::usageIn",
+          "owner": "SmartIrrigationControllerModel::WebDashboard",
+          "types": [
+            "SmartIrrigationControllerModel::UsagePort::'~UsagePort'"
+          ],
+          "line": 94
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "showsMoisture",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::WebDashboard::showsMoisture",
+          "owner": "SmartIrrigationControllerModel::WebDashboard",
+          "types": [
+            "ScalarValues::Boolean"
+          ],
+          "line": 95
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "showsConsumption",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::WebDashboard::showsConsumption",
+          "owner": "SmartIrrigationControllerModel::WebDashboard",
+          "types": [
+            "ScalarValues::Boolean"
+          ],
+          "line": 96
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "stepsToMainTask",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::WebDashboard::stepsToMainTask",
+          "owner": "SmartIrrigationControllerModel::WebDashboard",
+          "types": [
+            "ScalarValues::Integer"
+          ],
+          "line": 97
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "IrrigationSystem",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::IrrigationSystem",
+          "owner": "SmartIrrigationControllerModel",
+          "types": [],
+          "line": 100
+        },
+        {
+          "kind": "PartUsage",
+          "name": "zones",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::IrrigationSystem::zones",
+          "owner": "SmartIrrigationControllerModel::IrrigationSystem",
+          "types": [
+            "SmartIrrigationControllerModel::IrrigationZone"
+          ],
+          "line": 101
+        },
+        {
+          "kind": "PartUsage",
+          "name": "pump",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::IrrigationSystem::pump",
+          "owner": "SmartIrrigationControllerModel::IrrigationSystem",
+          "types": [
+            "SmartIrrigationControllerModel::Pump"
+          ],
+          "line": 102
+        },
+        {
+          "kind": "PartUsage",
+          "name": "flowSensor",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::IrrigationSystem::flowSensor",
+          "owner": "SmartIrrigationControllerModel::IrrigationSystem",
+          "types": [
+            "SmartIrrigationControllerModel::FlowSensor"
+          ],
+          "line": 103
+        },
+        {
+          "kind": "PartUsage",
+          "name": "controller",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::IrrigationSystem::controller",
+          "owner": "SmartIrrigationControllerModel::IrrigationSystem",
+          "types": [
+            "SmartIrrigationControllerModel::IrrigationController"
+          ],
+          "line": 104
+        },
+        {
+          "kind": "PartUsage",
+          "name": "dataLogger",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::IrrigationSystem::dataLogger",
+          "owner": "SmartIrrigationControllerModel::IrrigationSystem",
+          "types": [
+            "SmartIrrigationControllerModel::DataLogger"
+          ],
+          "line": 105
+        },
+        {
+          "kind": "PartUsage",
+          "name": "dashboard",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::IrrigationSystem::dashboard",
+          "owner": "SmartIrrigationControllerModel::IrrigationSystem",
+          "types": [
+            "SmartIrrigationControllerModel::WebDashboard"
+          ],
+          "line": 106
+        },
+        {
+          "kind": "PartUsage",
+          "name": "weatherService",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::IrrigationSystem::weatherService",
+          "owner": "SmartIrrigationControllerModel::IrrigationSystem",
+          "types": [
+            "SmartIrrigationControllerModel::WeatherService"
+          ],
+          "line": 107
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "SmartIrrigationControllerModel::IrrigationSystem",
+          "types": [],
+          "line": 109
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "SmartIrrigationControllerModel::IrrigationSystem",
+          "types": [],
+          "line": 110
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "SmartIrrigationControllerModel::IrrigationSystem",
+          "types": [],
+          "line": 111
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "SmartIrrigationControllerModel::IrrigationSystem",
+          "types": [],
+          "line": 112
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "SmartIrrigationControllerModel::IrrigationSystem",
+          "types": [],
+          "line": 113
+        },
+        {
+          "kind": "PartUsage",
+          "name": "irrigationSystem",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::irrigationSystem",
+          "owner": "SmartIrrigationControllerModel",
+          "types": [
+            "SmartIrrigationControllerModel::IrrigationSystem"
+          ],
+          "line": 116
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "measureSoilMoisture",
+          "short_name": "R-001",
+          "qualified_name": "SmartIrrigationControllerModel::measureSoilMoisture",
+          "owner": "SmartIrrigationControllerModel",
+          "types": [],
+          "line": 119
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "openValveBelowThreshold",
+          "short_name": "R-002",
+          "qualified_name": "SmartIrrigationControllerModel::openValveBelowThreshold",
+          "owner": "SmartIrrigationControllerModel",
+          "types": [],
+          "line": 123
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "SmartIrrigationControllerModel::openValveBelowThreshold",
+          "types": [],
+          "line": 126
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "skipIrrigationOnRain",
+          "short_name": "R-003",
+          "qualified_name": "SmartIrrigationControllerModel::skipIrrigationOnRain",
+          "owner": "SmartIrrigationControllerModel",
+          "types": [],
+          "line": 129
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "rainLimit",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::skipIrrigationOnRain::rainLimit",
+          "owner": "SmartIrrigationControllerModel::skipIrrigationOnRain",
+          "types": [
+            "ISQBase::LengthValue"
+          ],
+          "line": 132
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "SmartIrrigationControllerModel::skipIrrigationOnRain",
+          "types": [],
+          "line": 133
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "pumpOnlyWithOpenValve",
+          "short_name": "R-004",
+          "qualified_name": "SmartIrrigationControllerModel::pumpOnlyWithOpenValve",
+          "owner": "SmartIrrigationControllerModel",
+          "types": [],
+          "line": 136
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "minOpenValves",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::pumpOnlyWithOpenValve::minOpenValves",
+          "owner": "SmartIrrigationControllerModel::pumpOnlyWithOpenValve",
+          "types": [
+            "ScalarValues::Integer"
+          ],
+          "line": 139
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "SmartIrrigationControllerModel::pumpOnlyWithOpenValve",
+          "types": [],
+          "line": 140
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "recordWaterVolume",
+          "short_name": "R-005",
+          "qualified_name": "SmartIrrigationControllerModel::recordWaterVolume",
+          "owner": "SmartIrrigationControllerModel",
+          "types": [],
+          "line": 143
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "SmartIrrigationControllerModel::recordWaterVolume",
+          "types": [],
+          "line": 146
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "dashboardViewData",
+          "short_name": "R-006",
+          "qualified_name": "SmartIrrigationControllerModel::dashboardViewData",
+          "owner": "SmartIrrigationControllerModel",
+          "types": [],
+          "line": 149
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "SmartIrrigationControllerModel::dashboardViewData",
+          "types": [],
+          "line": 152
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "burstPipeProtection",
+          "short_name": "R-007",
+          "qualified_name": "SmartIrrigationControllerModel::burstPipeProtection",
+          "owner": "SmartIrrigationControllerModel",
+          "types": [],
+          "line": 155
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "SmartIrrigationControllerModel::burstPipeProtection",
+          "types": [],
+          "line": 158
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "sensorBatteryLife",
+          "short_name": "R-008",
+          "qualified_name": "SmartIrrigationControllerModel::sensorBatteryLife",
+          "owner": "SmartIrrigationControllerModel",
+          "types": [],
+          "line": 161
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "minLife",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::sensorBatteryLife::minLife",
+          "owner": "SmartIrrigationControllerModel::sensorBatteryLife",
+          "types": [
+            "ISQBase::DurationValue"
+          ],
+          "line": 164
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "SmartIrrigationControllerModel::sensorBatteryLife",
+          "types": [],
+          "line": 165
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "dashboardSimplicity",
+          "short_name": "R-009",
+          "qualified_name": "SmartIrrigationControllerModel::dashboardSimplicity",
+          "owner": "SmartIrrigationControllerModel",
+          "types": [],
+          "line": 168
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "maxSteps",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::dashboardSimplicity::maxSteps",
+          "owner": "SmartIrrigationControllerModel::dashboardSimplicity",
+          "types": [
+            "ScalarValues::Integer"
+          ],
+          "line": 171
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "SmartIrrigationControllerModel::dashboardSimplicity",
+          "types": [],
+          "line": 172
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "moistureMeasurementTest",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::moistureMeasurementTest",
+          "owner": "SmartIrrigationControllerModel",
+          "types": [],
+          "line": 192
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::moistureMeasurementTest::obj",
+          "owner": "SmartIrrigationControllerModel::moistureMeasurementTest",
+          "types": [],
+          "line": 194
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "valveControlTest",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::valveControlTest",
+          "owner": "SmartIrrigationControllerModel",
+          "types": [],
+          "line": 199
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::valveControlTest::obj",
+          "owner": "SmartIrrigationControllerModel::valveControlTest",
+          "types": [],
+          "line": 201
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "rainSkipTest",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::rainSkipTest",
+          "owner": "SmartIrrigationControllerModel",
+          "types": [],
+          "line": 206
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::rainSkipTest::obj",
+          "owner": "SmartIrrigationControllerModel::rainSkipTest",
+          "types": [],
+          "line": 208
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "pumpInterlockTest",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::pumpInterlockTest",
+          "owner": "SmartIrrigationControllerModel",
+          "types": [],
+          "line": 213
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::pumpInterlockTest::obj",
+          "owner": "SmartIrrigationControllerModel::pumpInterlockTest",
+          "types": [],
+          "line": 215
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "waterVolumeRecordTest",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::waterVolumeRecordTest",
+          "owner": "SmartIrrigationControllerModel",
+          "types": [],
+          "line": 220
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::waterVolumeRecordTest::obj",
+          "owner": "SmartIrrigationControllerModel::waterVolumeRecordTest",
+          "types": [],
+          "line": 222
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "dashboardContentTest",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::dashboardContentTest",
+          "owner": "SmartIrrigationControllerModel",
+          "types": [],
+          "line": 227
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::dashboardContentTest::obj",
+          "owner": "SmartIrrigationControllerModel::dashboardContentTest",
+          "types": [],
+          "line": 229
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "burstPipeTest",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::burstPipeTest",
+          "owner": "SmartIrrigationControllerModel",
+          "types": [],
+          "line": 234
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::burstPipeTest::obj",
+          "owner": "SmartIrrigationControllerModel::burstPipeTest",
+          "types": [],
+          "line": 236
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "batteryLifeTest",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::batteryLifeTest",
+          "owner": "SmartIrrigationControllerModel",
+          "types": [],
+          "line": 241
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::batteryLifeTest::obj",
+          "owner": "SmartIrrigationControllerModel::batteryLifeTest",
+          "types": [],
+          "line": 243
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "dashboardUsabilityTest",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::dashboardUsabilityTest",
+          "owner": "SmartIrrigationControllerModel",
+          "types": [],
+          "line": 248
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::dashboardUsabilityTest::obj",
+          "owner": "SmartIrrigationControllerModel::dashboardUsabilityTest",
+          "types": [],
+          "line": 250
+        }
+      ],
+      "requirements": [
+        {
+          "role": "usage",
+          "name": "measureSoilMoisture",
+          "short_name": "R-001",
+          "qualified_name": "SmartIrrigationControllerModel::measureSoilMoisture",
+          "req_id": "R-001",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The system shall measure the soil moisture in each zone. "
+          ],
+          "line": 119
+        },
+        {
+          "role": "usage",
+          "name": "openValveBelowThreshold",
+          "short_name": "R-002",
+          "qualified_name": "SmartIrrigationControllerModel::openValveBelowThreshold",
+          "req_id": "R-002",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The system shall open the valve of a zone when its soil moisture falls below the configured threshold. "
+          ],
+          "line": 123
+        },
+        {
+          "role": "usage",
+          "name": "skipIrrigationOnRain",
+          "short_name": "R-003",
+          "qualified_name": "SmartIrrigationControllerModel::skipIrrigationOnRain",
+          "req_id": "R-003",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The system shall skip scheduled irrigation if the weather forecast predicts more than 5 mm of rain in the next 24 hours. "
+          ],
+          "line": 129
+        },
+        {
+          "role": "usage",
+          "name": "pumpOnlyWithOpenValve",
+          "short_name": "R-004",
+          "qualified_name": "SmartIrrigationControllerModel::pumpOnlyWithOpenValve",
+          "req_id": "R-004",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The pump shall only run while at least one zone valve is open. "
+          ],
+          "line": 136
+        },
+        {
+          "role": "usage",
+          "name": "recordWaterVolume",
+          "short_name": "R-005",
+          "qualified_name": "SmartIrrigationControllerModel::recordWaterVolume",
+          "req_id": "R-005",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The system shall record the water volume used per zone and per day. "
+          ],
+          "line": 143
+        },
+        {
+          "role": "usage",
+          "name": "dashboardViewData",
+          "short_name": "R-006",
+          "qualified_name": "SmartIrrigationControllerModel::dashboardViewData",
+          "req_id": "R-006",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The farmer shall be able to view moisture levels and water consumption on a web dashboard. "
+          ],
+          "line": 149
+        },
+        {
+          "role": "usage",
+          "name": "burstPipeProtection",
+          "short_name": "R-007",
+          "qualified_name": "SmartIrrigationControllerModel::burstPipeProtection",
+          "req_id": "R-007",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The system shall stop the pump and raise an alarm if the measured flow indicates a burst pipe. "
+          ],
+          "line": 155
+        },
+        {
+          "role": "usage",
+          "name": "sensorBatteryLife",
+          "short_name": "R-008",
+          "qualified_name": "SmartIrrigationControllerModel::sensorBatteryLife",
+          "req_id": "R-008",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "Sensor nodes shall operate for at least two years on one battery set. "
+          ],
+          "line": 161
+        },
+        {
+          "role": "usage",
+          "name": "dashboardSimplicity",
+          "short_name": "R-009",
+          "qualified_name": "SmartIrrigationControllerModel::dashboardSimplicity",
+          "req_id": "R-009",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The dashboard should be simple enough for farmers with little computer experience. "
+          ],
+          "line": 168
+        }
+      ],
+      "satisfy": [
+        {
+          "requirement": "SmartIrrigationControllerModel::measureSoilMoisture",
+          "requirement_req_id": "R-001",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "SmartIrrigationControllerModel::IrrigationSystem::zones",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "SmartIrrigationControllerModel::IrrigationZone"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "SmartIrrigationControllerModel",
+          "source_text": "satisfy measureSoilMoisture by irrigationSystem.zones;",
+          "line": 176
+        },
+        {
+          "requirement": "SmartIrrigationControllerModel::openValveBelowThreshold",
+          "requirement_req_id": "R-002",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "SmartIrrigationControllerModel::IrrigationSystem::controller",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "SmartIrrigationControllerModel::IrrigationController"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "SmartIrrigationControllerModel",
+          "source_text": "satisfy openValveBelowThreshold by irrigationSystem.controller;",
+          "line": 177
+        },
+        {
+          "requirement": "SmartIrrigationControllerModel::openValveBelowThreshold",
+          "requirement_req_id": "R-002",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "SmartIrrigationControllerModel::IrrigationSystem::zones",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "SmartIrrigationControllerModel::IrrigationZone"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "SmartIrrigationControllerModel",
+          "source_text": "satisfy openValveBelowThreshold by irrigationSystem.zones;",
+          "line": 178
+        },
+        {
+          "requirement": "SmartIrrigationControllerModel::skipIrrigationOnRain",
+          "requirement_req_id": "R-003",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "SmartIrrigationControllerModel::IrrigationSystem::controller",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "SmartIrrigationControllerModel::IrrigationController"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "SmartIrrigationControllerModel",
+          "source_text": "satisfy skipIrrigationOnRain by irrigationSystem.controller;",
+          "line": 179
+        },
+        {
+          "requirement": "SmartIrrigationControllerModel::skipIrrigationOnRain",
+          "requirement_req_id": "R-003",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "SmartIrrigationControllerModel::IrrigationSystem::weatherService",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "SmartIrrigationControllerModel::WeatherService"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "SmartIrrigationControllerModel",
+          "source_text": "satisfy skipIrrigationOnRain by irrigationSystem.weatherService;",
+          "line": 180
+        },
+        {
+          "requirement": "SmartIrrigationControllerModel::pumpOnlyWithOpenValve",
+          "requirement_req_id": "R-004",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "SmartIrrigationControllerModel::IrrigationSystem::pump",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "SmartIrrigationControllerModel::Pump"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "SmartIrrigationControllerModel",
+          "source_text": "satisfy pumpOnlyWithOpenValve by irrigationSystem.pump;",
+          "line": 181
+        },
+        {
+          "requirement": "SmartIrrigationControllerModel::pumpOnlyWithOpenValve",
+          "requirement_req_id": "R-004",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "SmartIrrigationControllerModel::IrrigationSystem::controller",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "SmartIrrigationControllerModel::IrrigationController"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "SmartIrrigationControllerModel",
+          "source_text": "satisfy pumpOnlyWithOpenValve by irrigationSystem.controller;",
+          "line": 182
+        },
+        {
+          "requirement": "SmartIrrigationControllerModel::recordWaterVolume",
+          "requirement_req_id": "R-005",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "SmartIrrigationControllerModel::IrrigationSystem::dataLogger",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "SmartIrrigationControllerModel::DataLogger"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "SmartIrrigationControllerModel",
+          "source_text": "satisfy recordWaterVolume by irrigationSystem.dataLogger;",
+          "line": 183
+        },
+        {
+          "requirement": "SmartIrrigationControllerModel::dashboardViewData",
+          "requirement_req_id": "R-006",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "SmartIrrigationControllerModel::IrrigationSystem::dashboard",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "SmartIrrigationControllerModel::WebDashboard"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "SmartIrrigationControllerModel",
+          "source_text": "satisfy dashboardViewData by irrigationSystem.dashboard;",
+          "line": 184
+        },
+        {
+          "requirement": "SmartIrrigationControllerModel::burstPipeProtection",
+          "requirement_req_id": "R-007",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "SmartIrrigationControllerModel::IrrigationSystem::controller",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "SmartIrrigationControllerModel::IrrigationController"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "SmartIrrigationControllerModel",
+          "source_text": "satisfy burstPipeProtection by irrigationSystem.controller;",
+          "line": 185
+        },
+        {
+          "requirement": "SmartIrrigationControllerModel::burstPipeProtection",
+          "requirement_req_id": "R-007",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "SmartIrrigationControllerModel::IrrigationSystem::flowSensor",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "SmartIrrigationControllerModel::FlowSensor"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "SmartIrrigationControllerModel",
+          "source_text": "satisfy burstPipeProtection by irrigationSystem.flowSensor;",
+          "line": 186
+        },
+        {
+          "requirement": "SmartIrrigationControllerModel::burstPipeProtection",
+          "requirement_req_id": "R-007",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "SmartIrrigationControllerModel::IrrigationSystem::pump",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "SmartIrrigationControllerModel::Pump"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "SmartIrrigationControllerModel",
+          "source_text": "satisfy burstPipeProtection by irrigationSystem.pump;",
+          "line": 187
+        },
+        {
+          "requirement": "SmartIrrigationControllerModel::sensorBatteryLife",
+          "requirement_req_id": "R-008",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "SmartIrrigationControllerModel::IrrigationSystem::zones",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "SmartIrrigationControllerModel::IrrigationZone"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "SmartIrrigationControllerModel",
+          "source_text": "satisfy sensorBatteryLife by irrigationSystem.zones;",
+          "line": 188
+        },
+        {
+          "requirement": "SmartIrrigationControllerModel::dashboardSimplicity",
+          "requirement_req_id": "R-009",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "SmartIrrigationControllerModel::IrrigationSystem::dashboard",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "SmartIrrigationControllerModel::WebDashboard"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "SmartIrrigationControllerModel",
+          "source_text": "satisfy dashboardSimplicity by irrigationSystem.dashboard;",
+          "line": 189
+        }
+      ],
+      "verify": [
+        {
+          "verification_case": "SmartIrrigationControllerModel::moistureMeasurementTest",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "SmartIrrigationControllerModel::measureSoilMoisture",
+          "requirement_req_id": "R-001",
+          "requirement_resolved": true,
+          "source_text": "measureSoilMoisture;",
+          "line": 195
+        },
+        {
+          "verification_case": "SmartIrrigationControllerModel::valveControlTest",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "SmartIrrigationControllerModel::openValveBelowThreshold",
+          "requirement_req_id": "R-002",
+          "requirement_resolved": true,
+          "source_text": "openValveBelowThreshold;",
+          "line": 202
+        },
+        {
+          "verification_case": "SmartIrrigationControllerModel::rainSkipTest",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "SmartIrrigationControllerModel::skipIrrigationOnRain",
+          "requirement_req_id": "R-003",
+          "requirement_resolved": true,
+          "source_text": "skipIrrigationOnRain;",
+          "line": 209
+        },
+        {
+          "verification_case": "SmartIrrigationControllerModel::pumpInterlockTest",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "SmartIrrigationControllerModel::pumpOnlyWithOpenValve",
+          "requirement_req_id": "R-004",
+          "requirement_resolved": true,
+          "source_text": "pumpOnlyWithOpenValve;",
+          "line": 216
+        },
+        {
+          "verification_case": "SmartIrrigationControllerModel::waterVolumeRecordTest",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "SmartIrrigationControllerModel::recordWaterVolume",
+          "requirement_req_id": "R-005",
+          "requirement_resolved": true,
+          "source_text": "recordWaterVolume;",
+          "line": 223
+        },
+        {
+          "verification_case": "SmartIrrigationControllerModel::dashboardContentTest",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "SmartIrrigationControllerModel::dashboardViewData",
+          "requirement_req_id": "R-006",
+          "requirement_resolved": true,
+          "source_text": "dashboardViewData;",
+          "line": 230
+        },
+        {
+          "verification_case": "SmartIrrigationControllerModel::burstPipeTest",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "SmartIrrigationControllerModel::burstPipeProtection",
+          "requirement_req_id": "R-007",
+          "requirement_resolved": true,
+          "source_text": "burstPipeProtection;",
+          "line": 237
+        },
+        {
+          "verification_case": "SmartIrrigationControllerModel::batteryLifeTest",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "SmartIrrigationControllerModel::sensorBatteryLife",
+          "requirement_req_id": "R-008",
+          "requirement_resolved": true,
+          "source_text": "sensorBatteryLife;",
+          "line": 244
+        },
+        {
+          "verification_case": "SmartIrrigationControllerModel::dashboardUsabilityTest",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "SmartIrrigationControllerModel::dashboardSimplicity",
+          "requirement_req_id": "R-009",
+          "requirement_resolved": true,
+          "source_text": "dashboardSimplicity;",
+          "line": 251
+        }
+      ]
+    },
+    "exception": null,
+    "elapsed_ms": 454.694901
+  },
+  "initial_validation": {
+    "validator": "sysml-v2-pilot-implementation",
+    "validator_version": "0.64.0",
+    "valid": true,
+    "syntax_ok": true,
+    "diagnostics": [
+      {
+        "severity": "warning",
+        "category": "semantic",
+        "message": "Bound features should have conforming types",
+        "line": 178,
+        "column": 40,
+        "end_line": 178,
+        "end_column": 62,
+        "code": "validateBindingConnectorTypeConformance"
+      },
+      {
+        "severity": "warning",
+        "category": "semantic",
+        "message": "Bound features should have conforming types",
+        "line": 180,
+        "column": 37,
+        "end_line": 180,
+        "end_column": 68,
+        "code": "validateBindingConnectorTypeConformance"
+      },
+      {
+        "severity": "warning",
+        "category": "semantic",
+        "message": "Bound features should have conforming types",
+        "line": 182,
+        "column": 38,
+        "end_line": 182,
+        "end_column": 65,
+        "code": "validateBindingConnectorTypeConformance"
+      },
+      {
+        "severity": "warning",
+        "category": "semantic",
+        "message": "Bound features should have conforming types",
+        "line": 186,
+        "column": 36,
+        "end_line": 186,
+        "end_column": 63,
+        "code": "validateBindingConnectorTypeConformance"
+      },
+      {
+        "severity": "warning",
+        "category": "semantic",
+        "message": "Bound features should have conforming types",
+        "line": 187,
+        "column": 36,
+        "end_line": 187,
+        "end_column": 57,
+        "code": "validateBindingConnectorTypeConformance"
+      },
+      {
+        "severity": "warning",
+        "category": "semantic",
+        "message": "Bound features should have conforming types",
+        "line": 188,
+        "column": 34,
+        "end_line": 188,
+        "end_column": 56,
+        "code": "validateBindingConnectorTypeConformance"
+      }
+    ],
+    "model": {
+      "elements": [
+        {
+          "kind": "Package",
+          "name": "SmartIrrigationControllerModel",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel",
+          "owner": null,
+          "types": [],
+          "line": 1
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "MoistureReading",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::MoistureReading",
+          "owner": "SmartIrrigationControllerModel",
+          "types": [],
+          "line": 7
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "ValveCommand",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::ValveCommand",
+          "owner": "SmartIrrigationControllerModel",
+          "types": [],
+          "line": 8
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "PumpCommand",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::PumpCommand",
+          "owner": "SmartIrrigationControllerModel",
+          "types": [],
+          "line": 9
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "FlowReading",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::FlowReading",
+          "owner": "SmartIrrigationControllerModel",
+          "types": [],
+          "line": 10
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "WeatherForecast",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::WeatherForecast",
+          "owner": "SmartIrrigationControllerModel",
+          "types": [],
+          "line": 11
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "AlarmSignal",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::AlarmSignal",
+          "owner": "SmartIrrigationControllerModel",
+          "types": [],
+          "line": 12
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "UsageRecord",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::UsageRecord",
+          "owner": "SmartIrrigationControllerModel",
+          "types": [],
+          "line": 13
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "MoisturePort",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::MoisturePort",
+          "owner": "SmartIrrigationControllerModel",
+          "types": [],
+          "line": 16
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "reading",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::MoisturePort::reading",
+          "owner": "SmartIrrigationControllerModel::MoisturePort",
+          "types": [
+            "SmartIrrigationControllerModel::MoistureReading"
+          ],
+          "line": 17
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "ValveCommandPort",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::ValveCommandPort",
+          "owner": "SmartIrrigationControllerModel",
+          "types": [],
+          "line": 19
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "command",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::ValveCommandPort::command",
+          "owner": "SmartIrrigationControllerModel::ValveCommandPort",
+          "types": [
+            "SmartIrrigationControllerModel::ValveCommand"
+          ],
+          "line": 20
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "PumpCommandPort",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::PumpCommandPort",
+          "owner": "SmartIrrigationControllerModel",
+          "types": [],
+          "line": 22
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "command",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::PumpCommandPort::command",
+          "owner": "SmartIrrigationControllerModel::PumpCommandPort",
+          "types": [
+            "SmartIrrigationControllerModel::PumpCommand"
+          ],
+          "line": 23
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "FlowPort",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::FlowPort",
+          "owner": "SmartIrrigationControllerModel",
+          "types": [],
+          "line": 25
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "reading",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::FlowPort::reading",
+          "owner": "SmartIrrigationControllerModel::FlowPort",
+          "types": [
+            "SmartIrrigationControllerModel::FlowReading"
+          ],
+          "line": 26
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "ForecastPort",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::ForecastPort",
+          "owner": "SmartIrrigationControllerModel",
+          "types": [],
+          "line": 28
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "forecast",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::ForecastPort::forecast",
+          "owner": "SmartIrrigationControllerModel::ForecastPort",
+          "types": [
+            "SmartIrrigationControllerModel::WeatherForecast"
+          ],
+          "line": 29
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "AlarmPort",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::AlarmPort",
+          "owner": "SmartIrrigationControllerModel",
+          "types": [],
+          "line": 31
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "alarm",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::AlarmPort::alarm",
+          "owner": "SmartIrrigationControllerModel::AlarmPort",
+          "types": [
+            "SmartIrrigationControllerModel::AlarmSignal"
+          ],
+          "line": 32
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "UsagePort",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::UsagePort",
+          "owner": "SmartIrrigationControllerModel",
+          "types": [],
+          "line": 34
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "record",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::UsagePort::record",
+          "owner": "SmartIrrigationControllerModel::UsagePort",
+          "types": [
+            "SmartIrrigationControllerModel::UsageRecord"
+          ],
+          "line": 35
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "SoilMoistureSensorNode",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::SoilMoistureSensorNode",
+          "owner": "SmartIrrigationControllerModel",
+          "types": [],
+          "line": 39
+        },
+        {
+          "kind": "PortUsage",
+          "name": "moistureOut",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::SoilMoistureSensorNode::moistureOut",
+          "owner": "SmartIrrigationControllerModel::SoilMoistureSensorNode",
+          "types": [
+            "SmartIrrigationControllerModel::MoisturePort"
+          ],
+          "line": 40
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "batteryLife",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::SoilMoistureSensorNode::batteryLife",
+          "owner": "SmartIrrigationControllerModel::SoilMoistureSensorNode",
+          "types": [
+            "ISQBase::DurationValue"
+          ],
+          "line": 41
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "Valve",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::Valve",
+          "owner": "SmartIrrigationControllerModel",
+          "types": [],
+          "line": 44
+        },
+        {
+          "kind": "PortUsage",
+          "name": "commandIn",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::Valve::commandIn",
+          "owner": "SmartIrrigationControllerModel::Valve",
+          "types": [
+            "SmartIrrigationControllerModel::ValveCommandPort::'~ValveCommandPort'"
+          ],
+          "line": 45
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "IrrigationZone",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::IrrigationZone",
+          "owner": "SmartIrrigationControllerModel",
+          "types": [],
+          "line": 48
+        },
+        {
+          "kind": "PartUsage",
+          "name": "sensorNode",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::IrrigationZone::sensorNode",
+          "owner": "SmartIrrigationControllerModel::IrrigationZone",
+          "types": [
+            "SmartIrrigationControllerModel::SoilMoistureSensorNode"
+          ],
+          "line": 49
+        },
+        {
+          "kind": "PartUsage",
+          "name": "valve",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::IrrigationZone::valve",
+          "owner": "SmartIrrigationControllerModel::IrrigationZone",
+          "types": [
+            "SmartIrrigationControllerModel::Valve"
+          ],
+          "line": 50
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "areaHectares",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::IrrigationZone::areaHectares",
+          "owner": "SmartIrrigationControllerModel::IrrigationZone",
+          "types": [
+            "ScalarValues::Real"
+          ],
+          "line": 51
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "Pump",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::Pump",
+          "owner": "SmartIrrigationControllerModel",
+          "types": [],
+          "line": 54
+        },
+        {
+          "kind": "PortUsage",
+          "name": "commandIn",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::Pump::commandIn",
+          "owner": "SmartIrrigationControllerModel::Pump",
+          "types": [
+            "SmartIrrigationControllerModel::PumpCommandPort::'~PumpCommandPort'"
+          ],
+          "line": 55
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "running",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::Pump::running",
+          "owner": "SmartIrrigationControllerModel::Pump",
+          "types": [
+            "ScalarValues::Boolean"
+          ],
+          "line": 56
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "openValveCount",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::Pump::openValveCount",
+          "owner": "SmartIrrigationControllerModel::Pump",
+          "types": [
+            "ScalarValues::Integer"
+          ],
+          "line": 57
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "FlowSensor",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::FlowSensor",
+          "owner": "SmartIrrigationControllerModel",
+          "types": [],
+          "line": 60
+        },
+        {
+          "kind": "PortUsage",
+          "name": "flowOut",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::FlowSensor::flowOut",
+          "owner": "SmartIrrigationControllerModel::FlowSensor",
+          "types": [
+            "SmartIrrigationControllerModel::FlowPort"
+          ],
+          "line": 61
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "WeatherService",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::WeatherService",
+          "owner": "SmartIrrigationControllerModel",
+          "types": [],
+          "line": 64
+        },
+        {
+          "kind": "PortUsage",
+          "name": "forecastOut",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::WeatherService::forecastOut",
+          "owner": "SmartIrrigationControllerModel::WeatherService",
+          "types": [
+            "SmartIrrigationControllerModel::ForecastPort"
+          ],
+          "line": 65
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "IrrigationController",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::IrrigationController",
+          "owner": "SmartIrrigationControllerModel",
+          "types": [],
+          "line": 68
+        },
+        {
+          "kind": "PortUsage",
+          "name": "moistureIn",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::IrrigationController::moistureIn",
+          "owner": "SmartIrrigationControllerModel::IrrigationController",
+          "types": [
+            "SmartIrrigationControllerModel::MoisturePort::'~MoisturePort'"
+          ],
+          "line": 69
+        },
+        {
+          "kind": "PortUsage",
+          "name": "forecastIn",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::IrrigationController::forecastIn",
+          "owner": "SmartIrrigationControllerModel::IrrigationController",
+          "types": [
+            "SmartIrrigationControllerModel::ForecastPort::'~ForecastPort'"
+          ],
+          "line": 70
+        },
+        {
+          "kind": "PortUsage",
+          "name": "flowIn",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::IrrigationController::flowIn",
+          "owner": "SmartIrrigationControllerModel::IrrigationController",
+          "types": [
+            "SmartIrrigationControllerModel::FlowPort::'~FlowPort'"
+          ],
+          "line": 71
+        },
+        {
+          "kind": "PortUsage",
+          "name": "valveCommandOut",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::IrrigationController::valveCommandOut",
+          "owner": "SmartIrrigationControllerModel::IrrigationController",
+          "types": [
+            "SmartIrrigationControllerModel::ValveCommandPort"
+          ],
+          "line": 72
+        },
+        {
+          "kind": "PortUsage",
+          "name": "pumpCommandOut",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::IrrigationController::pumpCommandOut",
+          "owner": "SmartIrrigationControllerModel::IrrigationController",
+          "types": [
+            "SmartIrrigationControllerModel::PumpCommandPort"
+          ],
+          "line": 73
+        },
+        {
+          "kind": "PortUsage",
+          "name": "alarmOut",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::IrrigationController::alarmOut",
+          "owner": "SmartIrrigationControllerModel::IrrigationController",
+          "types": [
+            "SmartIrrigationControllerModel::AlarmPort"
+          ],
+          "line": 74
+        },
+        {
+          "kind": "PortUsage",
+          "name": "usageOut",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::IrrigationController::usageOut",
+          "owner": "SmartIrrigationControllerModel::IrrigationController",
+          "types": [
+            "SmartIrrigationControllerModel::UsagePort"
+          ],
+          "line": 75
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "soilMoisture",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::IrrigationController::soilMoisture",
+          "owner": "SmartIrrigationControllerModel::IrrigationController",
+          "types": [
+            "ScalarValues::Real"
+          ],
+          "line": 76
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "moistureThreshold",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::IrrigationController::moistureThreshold",
+          "owner": "SmartIrrigationControllerModel::IrrigationController",
+          "types": [
+            "ScalarValues::Real"
+          ],
+          "line": 77
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "valveOpenCommanded",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::IrrigationController::valveOpenCommanded",
+          "owner": "SmartIrrigationControllerModel::IrrigationController",
+          "types": [
+            "ScalarValues::Boolean"
+          ],
+          "line": 78
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "forecastRain",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::IrrigationController::forecastRain",
+          "owner": "SmartIrrigationControllerModel::IrrigationController",
+          "types": [
+            "ISQBase::LengthValue"
+          ],
+          "line": 79
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "irrigationSkipped",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::IrrigationController::irrigationSkipped",
+          "owner": "SmartIrrigationControllerModel::IrrigationController",
+          "types": [
+            "ScalarValues::Boolean"
+          ],
+          "line": 80
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "measuredFlow",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::IrrigationController::measuredFlow",
+          "owner": "SmartIrrigationControllerModel::IrrigationController",
+          "types": [
+            "ScalarValues::Real"
+          ],
+          "line": 81
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "burstFlowLimit",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::IrrigationController::burstFlowLimit",
+          "owner": "SmartIrrigationControllerModel::IrrigationController",
+          "types": [
+            "ScalarValues::Real"
+          ],
+          "line": 82
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "pumpStopped",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::IrrigationController::pumpStopped",
+          "owner": "SmartIrrigationControllerModel::IrrigationController",
+          "types": [
+            "ScalarValues::Boolean"
+          ],
+          "line": 83
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "alarmRaised",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::IrrigationController::alarmRaised",
+          "owner": "SmartIrrigationControllerModel::IrrigationController",
+          "types": [
+            "ScalarValues::Boolean"
+          ],
+          "line": 84
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "DataLogger",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::DataLogger",
+          "owner": "SmartIrrigationControllerModel",
+          "types": [],
+          "line": 87
+        },
+        {
+          "kind": "PortUsage",
+          "name": "usageIn",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::DataLogger::usageIn",
+          "owner": "SmartIrrigationControllerModel::DataLogger",
+          "types": [
+            "SmartIrrigationControllerModel::UsagePort::'~UsagePort'"
+          ],
+          "line": 88
+        },
+        {
+          "kind": "PortUsage",
+          "name": "usageOut",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::DataLogger::usageOut",
+          "owner": "SmartIrrigationControllerModel::DataLogger",
+          "types": [
+            "SmartIrrigationControllerModel::UsagePort"
+          ],
+          "line": 89
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "recordsVolumePerZonePerDay",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::DataLogger::recordsVolumePerZonePerDay",
+          "owner": "SmartIrrigationControllerModel::DataLogger",
+          "types": [
+            "ScalarValues::Boolean"
+          ],
+          "line": 90
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "WebDashboard",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::WebDashboard",
+          "owner": "SmartIrrigationControllerModel",
+          "types": [],
+          "line": 93
+        },
+        {
+          "kind": "PortUsage",
+          "name": "usageIn",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::WebDashboard::usageIn",
+          "owner": "SmartIrrigationControllerModel::WebDashboard",
+          "types": [
+            "SmartIrrigationControllerModel::UsagePort::'~UsagePort'"
+          ],
+          "line": 94
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "showsMoisture",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::WebDashboard::showsMoisture",
+          "owner": "SmartIrrigationControllerModel::WebDashboard",
+          "types": [
+            "ScalarValues::Boolean"
+          ],
+          "line": 95
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "showsConsumption",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::WebDashboard::showsConsumption",
+          "owner": "SmartIrrigationControllerModel::WebDashboard",
+          "types": [
+            "ScalarValues::Boolean"
+          ],
+          "line": 96
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "stepsToMainTask",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::WebDashboard::stepsToMainTask",
+          "owner": "SmartIrrigationControllerModel::WebDashboard",
+          "types": [
+            "ScalarValues::Integer"
+          ],
+          "line": 97
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "IrrigationSystem",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::IrrigationSystem",
+          "owner": "SmartIrrigationControllerModel",
+          "types": [],
+          "line": 100
+        },
+        {
+          "kind": "PartUsage",
+          "name": "zones",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::IrrigationSystem::zones",
+          "owner": "SmartIrrigationControllerModel::IrrigationSystem",
+          "types": [
+            "SmartIrrigationControllerModel::IrrigationZone"
+          ],
+          "line": 101
+        },
+        {
+          "kind": "PartUsage",
+          "name": "pump",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::IrrigationSystem::pump",
+          "owner": "SmartIrrigationControllerModel::IrrigationSystem",
+          "types": [
+            "SmartIrrigationControllerModel::Pump"
+          ],
+          "line": 102
+        },
+        {
+          "kind": "PartUsage",
+          "name": "flowSensor",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::IrrigationSystem::flowSensor",
+          "owner": "SmartIrrigationControllerModel::IrrigationSystem",
+          "types": [
+            "SmartIrrigationControllerModel::FlowSensor"
+          ],
+          "line": 103
+        },
+        {
+          "kind": "PartUsage",
+          "name": "controller",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::IrrigationSystem::controller",
+          "owner": "SmartIrrigationControllerModel::IrrigationSystem",
+          "types": [
+            "SmartIrrigationControllerModel::IrrigationController"
+          ],
+          "line": 104
+        },
+        {
+          "kind": "PartUsage",
+          "name": "dataLogger",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::IrrigationSystem::dataLogger",
+          "owner": "SmartIrrigationControllerModel::IrrigationSystem",
+          "types": [
+            "SmartIrrigationControllerModel::DataLogger"
+          ],
+          "line": 105
+        },
+        {
+          "kind": "PartUsage",
+          "name": "dashboard",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::IrrigationSystem::dashboard",
+          "owner": "SmartIrrigationControllerModel::IrrigationSystem",
+          "types": [
+            "SmartIrrigationControllerModel::WebDashboard"
+          ],
+          "line": 106
+        },
+        {
+          "kind": "PartUsage",
+          "name": "weatherService",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::IrrigationSystem::weatherService",
+          "owner": "SmartIrrigationControllerModel::IrrigationSystem",
+          "types": [
+            "SmartIrrigationControllerModel::WeatherService"
+          ],
+          "line": 107
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "SmartIrrigationControllerModel::IrrigationSystem",
+          "types": [],
+          "line": 109
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "SmartIrrigationControllerModel::IrrigationSystem",
+          "types": [],
+          "line": 110
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "SmartIrrigationControllerModel::IrrigationSystem",
+          "types": [],
+          "line": 111
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "SmartIrrigationControllerModel::IrrigationSystem",
+          "types": [],
+          "line": 112
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "SmartIrrigationControllerModel::IrrigationSystem",
+          "types": [],
+          "line": 113
+        },
+        {
+          "kind": "PartUsage",
+          "name": "irrigationSystem",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::irrigationSystem",
+          "owner": "SmartIrrigationControllerModel",
+          "types": [
+            "SmartIrrigationControllerModel::IrrigationSystem"
+          ],
+          "line": 116
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "measureSoilMoisture",
+          "short_name": "R-001",
+          "qualified_name": "SmartIrrigationControllerModel::measureSoilMoisture",
+          "owner": "SmartIrrigationControllerModel",
+          "types": [],
+          "line": 119
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "openValveBelowThreshold",
+          "short_name": "R-002",
+          "qualified_name": "SmartIrrigationControllerModel::openValveBelowThreshold",
+          "owner": "SmartIrrigationControllerModel",
+          "types": [],
+          "line": 123
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "SmartIrrigationControllerModel::openValveBelowThreshold",
+          "types": [],
+          "line": 126
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "skipIrrigationOnRain",
+          "short_name": "R-003",
+          "qualified_name": "SmartIrrigationControllerModel::skipIrrigationOnRain",
+          "owner": "SmartIrrigationControllerModel",
+          "types": [],
+          "line": 129
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "rainLimit",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::skipIrrigationOnRain::rainLimit",
+          "owner": "SmartIrrigationControllerModel::skipIrrigationOnRain",
+          "types": [
+            "ISQBase::LengthValue"
+          ],
+          "line": 132
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "SmartIrrigationControllerModel::skipIrrigationOnRain",
+          "types": [],
+          "line": 133
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "pumpOnlyWithOpenValve",
+          "short_name": "R-004",
+          "qualified_name": "SmartIrrigationControllerModel::pumpOnlyWithOpenValve",
+          "owner": "SmartIrrigationControllerModel",
+          "types": [],
+          "line": 136
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "minOpenValves",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::pumpOnlyWithOpenValve::minOpenValves",
+          "owner": "SmartIrrigationControllerModel::pumpOnlyWithOpenValve",
+          "types": [
+            "ScalarValues::Integer"
+          ],
+          "line": 139
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "SmartIrrigationControllerModel::pumpOnlyWithOpenValve",
+          "types": [],
+          "line": 140
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "recordWaterVolume",
+          "short_name": "R-005",
+          "qualified_name": "SmartIrrigationControllerModel::recordWaterVolume",
+          "owner": "SmartIrrigationControllerModel",
+          "types": [],
+          "line": 143
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "SmartIrrigationControllerModel::recordWaterVolume",
+          "types": [],
+          "line": 146
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "dashboardViewData",
+          "short_name": "R-006",
+          "qualified_name": "SmartIrrigationControllerModel::dashboardViewData",
+          "owner": "SmartIrrigationControllerModel",
+          "types": [],
+          "line": 149
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "SmartIrrigationControllerModel::dashboardViewData",
+          "types": [],
+          "line": 152
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "burstPipeProtection",
+          "short_name": "R-007",
+          "qualified_name": "SmartIrrigationControllerModel::burstPipeProtection",
+          "owner": "SmartIrrigationControllerModel",
+          "types": [],
+          "line": 155
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "SmartIrrigationControllerModel::burstPipeProtection",
+          "types": [],
+          "line": 158
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "sensorBatteryLife",
+          "short_name": "R-008",
+          "qualified_name": "SmartIrrigationControllerModel::sensorBatteryLife",
+          "owner": "SmartIrrigationControllerModel",
+          "types": [],
+          "line": 161
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "minLife",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::sensorBatteryLife::minLife",
+          "owner": "SmartIrrigationControllerModel::sensorBatteryLife",
+          "types": [
+            "ISQBase::DurationValue"
+          ],
+          "line": 164
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "SmartIrrigationControllerModel::sensorBatteryLife",
+          "types": [],
+          "line": 165
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "dashboardSimplicity",
+          "short_name": "R-009",
+          "qualified_name": "SmartIrrigationControllerModel::dashboardSimplicity",
+          "owner": "SmartIrrigationControllerModel",
+          "types": [],
+          "line": 168
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "maxSteps",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::dashboardSimplicity::maxSteps",
+          "owner": "SmartIrrigationControllerModel::dashboardSimplicity",
+          "types": [
+            "ScalarValues::Integer"
+          ],
+          "line": 171
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "SmartIrrigationControllerModel::dashboardSimplicity",
+          "types": [],
+          "line": 172
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "moistureMeasurementTest",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::moistureMeasurementTest",
+          "owner": "SmartIrrigationControllerModel",
+          "types": [],
+          "line": 192
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::moistureMeasurementTest::obj",
+          "owner": "SmartIrrigationControllerModel::moistureMeasurementTest",
+          "types": [],
+          "line": 194
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "valveControlTest",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::valveControlTest",
+          "owner": "SmartIrrigationControllerModel",
+          "types": [],
+          "line": 199
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::valveControlTest::obj",
+          "owner": "SmartIrrigationControllerModel::valveControlTest",
+          "types": [],
+          "line": 201
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "rainSkipTest",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::rainSkipTest",
+          "owner": "SmartIrrigationControllerModel",
+          "types": [],
+          "line": 206
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::rainSkipTest::obj",
+          "owner": "SmartIrrigationControllerModel::rainSkipTest",
+          "types": [],
+          "line": 208
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "pumpInterlockTest",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::pumpInterlockTest",
+          "owner": "SmartIrrigationControllerModel",
+          "types": [],
+          "line": 213
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::pumpInterlockTest::obj",
+          "owner": "SmartIrrigationControllerModel::pumpInterlockTest",
+          "types": [],
+          "line": 215
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "waterVolumeRecordTest",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::waterVolumeRecordTest",
+          "owner": "SmartIrrigationControllerModel",
+          "types": [],
+          "line": 220
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::waterVolumeRecordTest::obj",
+          "owner": "SmartIrrigationControllerModel::waterVolumeRecordTest",
+          "types": [],
+          "line": 222
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "dashboardContentTest",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::dashboardContentTest",
+          "owner": "SmartIrrigationControllerModel",
+          "types": [],
+          "line": 227
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::dashboardContentTest::obj",
+          "owner": "SmartIrrigationControllerModel::dashboardContentTest",
+          "types": [],
+          "line": 229
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "burstPipeTest",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::burstPipeTest",
+          "owner": "SmartIrrigationControllerModel",
+          "types": [],
+          "line": 234
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::burstPipeTest::obj",
+          "owner": "SmartIrrigationControllerModel::burstPipeTest",
+          "types": [],
+          "line": 236
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "batteryLifeTest",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::batteryLifeTest",
+          "owner": "SmartIrrigationControllerModel",
+          "types": [],
+          "line": 241
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::batteryLifeTest::obj",
+          "owner": "SmartIrrigationControllerModel::batteryLifeTest",
+          "types": [],
+          "line": 243
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "dashboardUsabilityTest",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::dashboardUsabilityTest",
+          "owner": "SmartIrrigationControllerModel",
+          "types": [],
+          "line": 248
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "SmartIrrigationControllerModel::dashboardUsabilityTest::obj",
+          "owner": "SmartIrrigationControllerModel::dashboardUsabilityTest",
+          "types": [],
+          "line": 250
+        }
+      ],
+      "requirements": [
+        {
+          "role": "usage",
+          "name": "measureSoilMoisture",
+          "short_name": "R-001",
+          "qualified_name": "SmartIrrigationControllerModel::measureSoilMoisture",
+          "req_id": "R-001",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The system shall measure the soil moisture in each zone. "
+          ],
+          "line": 119
+        },
+        {
+          "role": "usage",
+          "name": "openValveBelowThreshold",
+          "short_name": "R-002",
+          "qualified_name": "SmartIrrigationControllerModel::openValveBelowThreshold",
+          "req_id": "R-002",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The system shall open the valve of a zone when its soil moisture falls below the configured threshold. "
+          ],
+          "line": 123
+        },
+        {
+          "role": "usage",
+          "name": "skipIrrigationOnRain",
+          "short_name": "R-003",
+          "qualified_name": "SmartIrrigationControllerModel::skipIrrigationOnRain",
+          "req_id": "R-003",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The system shall skip scheduled irrigation if the weather forecast predicts more than 5 mm of rain in the next 24 hours. "
+          ],
+          "line": 129
+        },
+        {
+          "role": "usage",
+          "name": "pumpOnlyWithOpenValve",
+          "short_name": "R-004",
+          "qualified_name": "SmartIrrigationControllerModel::pumpOnlyWithOpenValve",
+          "req_id": "R-004",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The pump shall only run while at least one zone valve is open. "
+          ],
+          "line": 136
+        },
+        {
+          "role": "usage",
+          "name": "recordWaterVolume",
+          "short_name": "R-005",
+          "qualified_name": "SmartIrrigationControllerModel::recordWaterVolume",
+          "req_id": "R-005",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The system shall record the water volume used per zone and per day. "
+          ],
+          "line": 143
+        },
+        {
+          "role": "usage",
+          "name": "dashboardViewData",
+          "short_name": "R-006",
+          "qualified_name": "SmartIrrigationControllerModel::dashboardViewData",
+          "req_id": "R-006",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The farmer shall be able to view moisture levels and water consumption on a web dashboard. "
+          ],
+          "line": 149
+        },
+        {
+          "role": "usage",
+          "name": "burstPipeProtection",
+          "short_name": "R-007",
+          "qualified_name": "SmartIrrigationControllerModel::burstPipeProtection",
+          "req_id": "R-007",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The system shall stop the pump and raise an alarm if the measured flow indicates a burst pipe. "
+          ],
+          "line": 155
+        },
+        {
+          "role": "usage",
+          "name": "sensorBatteryLife",
+          "short_name": "R-008",
+          "qualified_name": "SmartIrrigationControllerModel::sensorBatteryLife",
+          "req_id": "R-008",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "Sensor nodes shall operate for at least two years on one battery set. "
+          ],
+          "line": 161
+        },
+        {
+          "role": "usage",
+          "name": "dashboardSimplicity",
+          "short_name": "R-009",
+          "qualified_name": "SmartIrrigationControllerModel::dashboardSimplicity",
+          "req_id": "R-009",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The dashboard should be simple enough for farmers with little computer experience. "
+          ],
+          "line": 168
+        }
+      ],
+      "satisfy": [
+        {
+          "requirement": "SmartIrrigationControllerModel::measureSoilMoisture",
+          "requirement_req_id": "R-001",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "SmartIrrigationControllerModel::IrrigationSystem::zones",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "SmartIrrigationControllerModel::IrrigationZone"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "SmartIrrigationControllerModel",
+          "source_text": "satisfy measureSoilMoisture by irrigationSystem.zones;",
+          "line": 176
+        },
+        {
+          "requirement": "SmartIrrigationControllerModel::openValveBelowThreshold",
+          "requirement_req_id": "R-002",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "SmartIrrigationControllerModel::IrrigationSystem::controller",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "SmartIrrigationControllerModel::IrrigationController"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "SmartIrrigationControllerModel",
+          "source_text": "satisfy openValveBelowThreshold by irrigationSystem.controller;",
+          "line": 177
+        },
+        {
+          "requirement": "SmartIrrigationControllerModel::openValveBelowThreshold",
+          "requirement_req_id": "R-002",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "SmartIrrigationControllerModel::IrrigationSystem::zones",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "SmartIrrigationControllerModel::IrrigationZone"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "SmartIrrigationControllerModel",
+          "source_text": "satisfy openValveBelowThreshold by irrigationSystem.zones;",
+          "line": 178
+        },
+        {
+          "requirement": "SmartIrrigationControllerModel::skipIrrigationOnRain",
+          "requirement_req_id": "R-003",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "SmartIrrigationControllerModel::IrrigationSystem::controller",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "SmartIrrigationControllerModel::IrrigationController"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "SmartIrrigationControllerModel",
+          "source_text": "satisfy skipIrrigationOnRain by irrigationSystem.controller;",
+          "line": 179
+        },
+        {
+          "requirement": "SmartIrrigationControllerModel::skipIrrigationOnRain",
+          "requirement_req_id": "R-003",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "SmartIrrigationControllerModel::IrrigationSystem::weatherService",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "SmartIrrigationControllerModel::WeatherService"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "SmartIrrigationControllerModel",
+          "source_text": "satisfy skipIrrigationOnRain by irrigationSystem.weatherService;",
+          "line": 180
+        },
+        {
+          "requirement": "SmartIrrigationControllerModel::pumpOnlyWithOpenValve",
+          "requirement_req_id": "R-004",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "SmartIrrigationControllerModel::IrrigationSystem::pump",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "SmartIrrigationControllerModel::Pump"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "SmartIrrigationControllerModel",
+          "source_text": "satisfy pumpOnlyWithOpenValve by irrigationSystem.pump;",
+          "line": 181
+        },
+        {
+          "requirement": "SmartIrrigationControllerModel::pumpOnlyWithOpenValve",
+          "requirement_req_id": "R-004",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "SmartIrrigationControllerModel::IrrigationSystem::controller",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "SmartIrrigationControllerModel::IrrigationController"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "SmartIrrigationControllerModel",
+          "source_text": "satisfy pumpOnlyWithOpenValve by irrigationSystem.controller;",
+          "line": 182
+        },
+        {
+          "requirement": "SmartIrrigationControllerModel::recordWaterVolume",
+          "requirement_req_id": "R-005",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "SmartIrrigationControllerModel::IrrigationSystem::dataLogger",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "SmartIrrigationControllerModel::DataLogger"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "SmartIrrigationControllerModel",
+          "source_text": "satisfy recordWaterVolume by irrigationSystem.dataLogger;",
+          "line": 183
+        },
+        {
+          "requirement": "SmartIrrigationControllerModel::dashboardViewData",
+          "requirement_req_id": "R-006",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "SmartIrrigationControllerModel::IrrigationSystem::dashboard",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "SmartIrrigationControllerModel::WebDashboard"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "SmartIrrigationControllerModel",
+          "source_text": "satisfy dashboardViewData by irrigationSystem.dashboard;",
+          "line": 184
+        },
+        {
+          "requirement": "SmartIrrigationControllerModel::burstPipeProtection",
+          "requirement_req_id": "R-007",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "SmartIrrigationControllerModel::IrrigationSystem::controller",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "SmartIrrigationControllerModel::IrrigationController"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "SmartIrrigationControllerModel",
+          "source_text": "satisfy burstPipeProtection by irrigationSystem.controller;",
+          "line": 185
+        },
+        {
+          "requirement": "SmartIrrigationControllerModel::burstPipeProtection",
+          "requirement_req_id": "R-007",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "SmartIrrigationControllerModel::IrrigationSystem::flowSensor",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "SmartIrrigationControllerModel::FlowSensor"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "SmartIrrigationControllerModel",
+          "source_text": "satisfy burstPipeProtection by irrigationSystem.flowSensor;",
+          "line": 186
+        },
+        {
+          "requirement": "SmartIrrigationControllerModel::burstPipeProtection",
+          "requirement_req_id": "R-007",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "SmartIrrigationControllerModel::IrrigationSystem::pump",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "SmartIrrigationControllerModel::Pump"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "SmartIrrigationControllerModel",
+          "source_text": "satisfy burstPipeProtection by irrigationSystem.pump;",
+          "line": 187
+        },
+        {
+          "requirement": "SmartIrrigationControllerModel::sensorBatteryLife",
+          "requirement_req_id": "R-008",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "SmartIrrigationControllerModel::IrrigationSystem::zones",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "SmartIrrigationControllerModel::IrrigationZone"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "SmartIrrigationControllerModel",
+          "source_text": "satisfy sensorBatteryLife by irrigationSystem.zones;",
+          "line": 188
+        },
+        {
+          "requirement": "SmartIrrigationControllerModel::dashboardSimplicity",
+          "requirement_req_id": "R-009",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "SmartIrrigationControllerModel::IrrigationSystem::dashboard",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "SmartIrrigationControllerModel::WebDashboard"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "SmartIrrigationControllerModel",
+          "source_text": "satisfy dashboardSimplicity by irrigationSystem.dashboard;",
+          "line": 189
+        }
+      ],
+      "verify": [
+        {
+          "verification_case": "SmartIrrigationControllerModel::moistureMeasurementTest",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "SmartIrrigationControllerModel::measureSoilMoisture",
+          "requirement_req_id": "R-001",
+          "requirement_resolved": true,
+          "source_text": "measureSoilMoisture;",
+          "line": 195
+        },
+        {
+          "verification_case": "SmartIrrigationControllerModel::valveControlTest",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "SmartIrrigationControllerModel::openValveBelowThreshold",
+          "requirement_req_id": "R-002",
+          "requirement_resolved": true,
+          "source_text": "openValveBelowThreshold;",
+          "line": 202
+        },
+        {
+          "verification_case": "SmartIrrigationControllerModel::rainSkipTest",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "SmartIrrigationControllerModel::skipIrrigationOnRain",
+          "requirement_req_id": "R-003",
+          "requirement_resolved": true,
+          "source_text": "skipIrrigationOnRain;",
+          "line": 209
+        },
+        {
+          "verification_case": "SmartIrrigationControllerModel::pumpInterlockTest",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "SmartIrrigationControllerModel::pumpOnlyWithOpenValve",
+          "requirement_req_id": "R-004",
+          "requirement_resolved": true,
+          "source_text": "pumpOnlyWithOpenValve;",
+          "line": 216
+        },
+        {
+          "verification_case": "SmartIrrigationControllerModel::waterVolumeRecordTest",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "SmartIrrigationControllerModel::recordWaterVolume",
+          "requirement_req_id": "R-005",
+          "requirement_resolved": true,
+          "source_text": "recordWaterVolume;",
+          "line": 223
+        },
+        {
+          "verification_case": "SmartIrrigationControllerModel::dashboardContentTest",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "SmartIrrigationControllerModel::dashboardViewData",
+          "requirement_req_id": "R-006",
+          "requirement_resolved": true,
+          "source_text": "dashboardViewData;",
+          "line": 230
+        },
+        {
+          "verification_case": "SmartIrrigationControllerModel::burstPipeTest",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "SmartIrrigationControllerModel::burstPipeProtection",
+          "requirement_req_id": "R-007",
+          "requirement_resolved": true,
+          "source_text": "burstPipeProtection;",
+          "line": 237
+        },
+        {
+          "verification_case": "SmartIrrigationControllerModel::batteryLifeTest",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "SmartIrrigationControllerModel::sensorBatteryLife",
+          "requirement_req_id": "R-008",
+          "requirement_resolved": true,
+          "source_text": "sensorBatteryLife;",
+          "line": 244
+        },
+        {
+          "verification_case": "SmartIrrigationControllerModel::dashboardUsabilityTest",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "SmartIrrigationControllerModel::dashboardSimplicity",
+          "requirement_req_id": "R-009",
+          "requirement_resolved": true,
+          "source_text": "dashboardSimplicity;",
+          "line": 251
+        }
+      ]
+    },
+    "exception": null,
+    "elapsed_ms": 454.694901
+  },
+  "repair_attempts": [
+    {
+      "iteration": 0,
+      "model_path": "results/runs/sonnet-5.5/smart_irrigation/rep1/single-shot/models/model_v0.sysml",
+      "diagnostics_path": "results/runs/sonnet-5.5/smart_irrigation/rep1/single-shot/models/model_v0.diagnostics.json",
+      "valid": true,
+      "error_count": 0,
+      "error_signatures": [],
+      "unchanged_from_previous": false,
+      "lost_requirement_ids": [],
+      "note": null
+    }
+  ],
+  "repair_count": 0,
+  "repair_stop_reason": "valid",
+  "traceability": {
+    "analysis_basis": "parser_semantic_model",
+    "rows": [
+      {
+        "requirement_id": "R-001",
+        "requirement_text": "The system shall measure the soil moisture in each zone.",
+        "classification": "functional",
+        "model_element": "measureSoilMoisture",
+        "satisfied_by": [
+          "IrrigationSystem::zones"
+        ],
+        "verified_by": [
+          "moistureMeasurementTest"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "R-002",
+        "requirement_text": "The system shall open the valve of a zone when its soil moisture falls below the configured threshold.",
+        "classification": "functional",
+        "model_element": "openValveBelowThreshold",
+        "satisfied_by": [
+          "IrrigationSystem::controller",
+          "IrrigationSystem::zones"
+        ],
+        "verified_by": [
+          "valveControlTest"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "R-003",
+        "requirement_text": "The system shall skip scheduled irrigation if the weather forecast predicts more than 5 mm of rain in the next 24 hours.",
+        "classification": "functional",
+        "model_element": "skipIrrigationOnRain",
+        "satisfied_by": [
+          "IrrigationSystem::controller",
+          "IrrigationSystem::weatherService"
+        ],
+        "verified_by": [
+          "rainSkipTest"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "R-004",
+        "requirement_text": "The pump shall only run while at least one zone valve is open.",
+        "classification": "functional",
+        "model_element": "pumpOnlyWithOpenValve",
+        "satisfied_by": [
+          "IrrigationSystem::controller",
+          "IrrigationSystem::pump"
+        ],
+        "verified_by": [
+          "pumpInterlockTest"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "R-005",
+        "requirement_text": "The system shall record the water volume used per zone and per day.",
+        "classification": "functional",
+        "model_element": "recordWaterVolume",
+        "satisfied_by": [
+          "IrrigationSystem::dataLogger"
+        ],
+        "verified_by": [
+          "waterVolumeRecordTest"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "R-006",
+        "requirement_text": "The farmer shall be able to view moisture levels and water consumption on a web dashboard.",
+        "classification": "functional",
+        "model_element": "dashboardViewData",
+        "satisfied_by": [
+          "IrrigationSystem::dashboard"
+        ],
+        "verified_by": [
+          "dashboardContentTest"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "R-007",
+        "requirement_text": "The system shall stop the pump and raise an alarm if the measured flow indicates a burst pipe.",
+        "classification": "functional",
+        "model_element": "burstPipeProtection",
+        "satisfied_by": [
+          "IrrigationSystem::controller",
+          "IrrigationSystem::flowSensor",
+          "IrrigationSystem::pump"
+        ],
+        "verified_by": [
+          "burstPipeTest"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "R-008",
+        "requirement_text": "Sensor nodes shall operate for at least two years on one battery set.",
+        "classification": "functional",
+        "model_element": "sensorBatteryLife",
+        "satisfied_by": [
+          "IrrigationSystem::zones"
+        ],
+        "verified_by": [
+          "batteryLifeTest"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "R-009",
+        "requirement_text": "The dashboard should be simple enough for farmers with little computer experience.",
+        "classification": "functional",
+        "model_element": "dashboardSimplicity",
+        "satisfied_by": [
+          "IrrigationSystem::dashboard"
+        ],
+        "verified_by": [
+          "dashboardUsabilityTest"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      }
+    ],
+    "issues": [],
+    "satisfaction_coverage": 1.0,
+    "verification_coverage": 1.0,
+    "requirement_element_coverage": 1.0,
+    "n_requirements": 9,
+    "note": "Coverage measures the *existence* of well-formed, resolved links in the parsed model. It does not establish that a link is semantically correct, and a modeled verification case does not mean the real system has passed verification."
+  },
+  "llm_calls": [
+    {
+      "stage": "single_shot",
+      "provider": "claude-cli",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "output_tokens": 5067,
+      "cache_read_tokens": 3075,
+      "cache_write_tokens": 1373,
+      "cost_usd": 0.05647350000000001,
+      "latency_s": 31.094,
+      "prompt_path": "results/runs/sonnet-5.5/smart_irrigation/rep1/single-shot/llm/01_single_shot.prompt.md",
+      "response_path": "results/runs/sonnet-5.5/smart_irrigation/rep1/single-shot/llm/01_single_shot.response.md",
+      "error": null
+    }
+  ],
+  "errors": [],
+  "elapsed_s": 32.286
+}

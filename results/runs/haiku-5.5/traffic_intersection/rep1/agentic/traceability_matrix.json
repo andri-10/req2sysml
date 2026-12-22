@@ -1,0 +1,163 @@
+{
+  "analysis_basis": "parser_semantic_model",
+  "rows": [
+    {
+      "requirement_id": "TS-01",
+      "requirement_text": "The adaptive signal controller shall adapt green times to the traffic volumes measured by the vehicle detectors.",
+      "classification": "functional",
+      "model_element": "adaptiveGreenAdaptation",
+      "satisfied_by": [
+        "AdaptiveSignalControllerSystem::adaptivePlanner"
+      ],
+      "verified_by": [
+        "verifyAdaptiveGreenAdaptation"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "TS-02",
+      "requirement_text": "The adaptive signal controller shall serve a pedestrian request in the next signal cycle after the pedestrian push button is pressed.",
+      "classification": "functional",
+      "model_element": "pedestrianNextCycleService",
+      "satisfied_by": [
+        "AdaptiveSignalControllerSystem::pedestrianPhaseManager"
+      ],
+      "verified_by": [
+        "verifyPedestrianNextCycleService"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "TS-03",
+      "requirement_text": "The adaptive signal controller shall give priority to approaching trams by extending or advancing their green phase.",
+      "classification": "functional",
+      "model_element": "tramPriority",
+      "satisfied_by": [
+        "AdaptiveSignalControllerSystem::tramPriorityManager"
+      ],
+      "verified_by": [
+        "verifyTramPriorityResponse"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "TS-04",
+      "requirement_text": "The adaptive signal controller shall send its signal plan status and detector counts to the traffic management centre (TMC) every minute.",
+      "classification": "functional",
+      "model_element": "tmcStatusReporting",
+      "satisfied_by": [
+        "AdaptiveSignalControllerSystem::tmcGateway"
+      ],
+      "verified_by": [
+        "verifyTmcOneMinuteReporting"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "TS-05",
+      "requirement_text": "The adaptive signal controller shall allow the external TMC to switch the controller to a predefined fixed-time plan remotely.",
+      "classification": "functional",
+      "model_element": "remoteFixedTimeSwitch",
+      "satisfied_by": [
+        "AdaptiveSignalControllerSystem::operatingModeSupervisor",
+        "AdaptiveSignalControllerSystem::tmcGateway"
+      ],
+      "verified_by": [
+        "verifyRemoteFixedTimeSwitch"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "TS-06",
+      "requirement_text": "The system shall switch all signals to flashing amber within 300 ms when conflicting green signals are detected.",
+      "classification": "non-functional (safety)",
+      "model_element": "flashingAmberSwitch",
+      "satisfied_by": [
+        "AdaptiveSignalControllerSystem::conflictMonitor",
+        "AdaptiveSignalControllerSystem::signalOutputDriver"
+      ],
+      "verified_by": [
+        "verifyFlashingAmberSwitchTime"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "TS-07",
+      "requirement_text": "The adaptive signal controller shall set pedestrian green times long enough for pedestrians to cross at a walking speed of 1.2 m/s.",
+      "classification": "non-functional (performance)",
+      "model_element": "pedestrianGreenTimeBasis",
+      "satisfied_by": [
+        "AdaptiveSignalControllerSystem::pedestrianPhaseManager"
+      ],
+      "verified_by": [
+        "verifyPedestrianGreenTimeBasis"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "TS-08",
+      "requirement_text": "If all vehicle detectors fail, the adaptive signal controller shall fall back to the fixed-time plan.",
+      "classification": "functional",
+      "model_element": "detectorFailureFallback",
+      "satisfied_by": [
+        "AdaptiveSignalControllerSystem::operatingModeSupervisor"
+      ],
+      "verified_by": [
+        "verifyDetectorFailureFallback"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "TS-09",
+      "requirement_text": "The equipment shall operate at ambient temperatures between -25 \u00b0C and 60 \u00b0C.",
+      "classification": "non-functional (environmental)",
+      "model_element": "environmentalOperatingRange",
+      "satisfied_by": [
+        "AdaptiveSignalControllerSystem::controllerCabinet"
+      ],
+      "verified_by": [
+        "verifyEnvironmentalOperatingRange"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "TS-10",
+      "requirement_text": "The adaptive signal controller shall comply with EN 12675 for functional safety of traffic signal controllers.",
+      "classification": "non-functional (compliance)",
+      "model_element": "en12675Compliance",
+      "satisfied_by": [
+        "AdaptiveSignalControllerSystem::adaptiveSignalController"
+      ],
+      "verified_by": [
+        "verifyEn12675Compliance"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    }
+  ],
+  "issues": [],
+  "satisfaction_coverage": 1.0,
+  "verification_coverage": 1.0,
+  "requirement_element_coverage": 1.0,
+  "n_requirements": 10,
+  "note": "Coverage measures the *existence* of well-formed, resolved links in the parsed model. It does not establish that a link is semantically correct, and a modeled verification case does not mean the real system has passed verification."
+}

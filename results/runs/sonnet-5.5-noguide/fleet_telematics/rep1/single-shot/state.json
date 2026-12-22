@@ -1,0 +1,4950 @@
+{
+  "run_id": "sonnet-5.5-noguide/fleet_telematics/rep1/single-shot",
+  "started_at": "2026-12-22T17:49:19.027152+00:00",
+  "finished_at": "2026-12-22T18:49:38+0100",
+  "strategy": "single-shot",
+  "config": {
+    "llm": {
+      "provider": "claude-cli",
+      "model": "claude-sonnet-5-5",
+      "temperature": 0.0,
+      "max_tokens": 16000,
+      "timeout_s": 900.0,
+      "base_url": null,
+      "max_retries": 2,
+      "input_price_per_mtok": null,
+      "output_price_per_mtok": null
+    },
+    "pipeline": {
+      "strategy": "single-shot",
+      "max_repairs": 5,
+      "separate_classification": true,
+      "repeated_error_patience": 2,
+      "max_document_chars": 60000,
+      "syntax_guide": false
+    },
+    "validator": {
+      "kind": "pilot",
+      "pilot_version": "0.64.0",
+      "pilot_release": "2026-10",
+      "home": "~/.cache/req2sysml/pilot-0.64.0",
+      "java": "java",
+      "javac": "javac",
+      "timeout_s": 120.0,
+      "jvm_args": [
+        "-Xmx2g"
+      ]
+    },
+    "output_dir": "results/runs",
+    "log_level": "INFO",
+    "llm_resolved": {
+      "provider": "claude-cli",
+      "model": "claude-sonnet-5-5",
+      "temperature": 0.0,
+      "max_tokens": 16000
+    }
+  },
+  "stage": "done",
+  "stage_history": [
+    {
+      "stage": "ingest",
+      "started": 1797961759.0272114,
+      "elapsed_s": 0.0,
+      "blocks": 5
+    },
+    {
+      "stage": "generate_single_shot",
+      "started": 1797961759.027482,
+      "elapsed_s": 19.279,
+      "lines": 194
+    },
+    {
+      "stage": "validate",
+      "started": 1797961778.3069737,
+      "elapsed_s": 0.299,
+      "valid": false,
+      "errors": 48
+    },
+    {
+      "stage": "trace",
+      "started": 1797961778.6058547,
+      "elapsed_s": 0.001,
+      "satisfaction": 0.0,
+      "verification": 1.0
+    },
+    {
+      "stage": "report",
+      "started": 1797961778.608122,
+      "elapsed_s": 0.0
+    }
+  ],
+  "document": {
+    "path": "benchmarks/datasets/fleet_telematics/requirements.md",
+    "name": "requirements.md",
+    "format": "markdown",
+    "text": "# Truck Fleet Telematics System - Requirements\n\nThe telematics system tracks a fleet of 200 refrigerated trucks and supports dispatchers and drivers. The customer's transport management system (TMS) is external.\n\n## 1. Description of the required behaviour\n\nEach truck shall report its position to the fleet backend every 60 seconds while the ignition is on (FT-01). Trucks operate across the EU. The system shall log the cargo temperature every 2 minutes (FT-02). The system shall alert the dispatcher when the cargo temperature leaves the range set for the shipment (FT-03).\n\nDispatchers shall see all trucks on a live map (FT-04). Drivers shall receive new transport orders on the in-cab tablet (FT-05). The system shall download driving and rest times from the digital tachograph (FT-06).\n\nDelivery confirmations shall be forwarded to the customer TMS (FT-07). The telematics unit shall store up to 30 days of data while out of network coverage (FT-08). Driver location data outside working hours shall not be visible to dispatchers (FT-09).\n\nThe backend shall provide a REST API for integration with third-party TMS products (FT-10).\n",
+    "blocks": [
+      {
+        "text": "The telematics system tracks a fleet of 200 refrigerated trucks and supports dispatchers and drivers. The customer's transport management system (TMS) is external.",
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "Truck Fleet Telematics System - Requirements",
+          "line_start": 3,
+          "line_end": 3
+        },
+        "candidate_id": null
+      },
+      {
+        "text": "Each truck shall report its position to the fleet backend every 60 seconds while the ignition is on (FT-01). Trucks operate across the EU. The system shall log the cargo temperature every 2 minutes (FT-02). The system shall alert the dispatcher when the cargo temperature leaves the range set for the shipment (FT-03).",
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "1. Description of the required behaviour",
+          "line_start": 7,
+          "line_end": 7
+        },
+        "candidate_id": null
+      },
+      {
+        "text": "Dispatchers shall see all trucks on a live map (FT-04). Drivers shall receive new transport orders on the in-cab tablet (FT-05). The system shall download driving and rest times from the digital tachograph (FT-06).",
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "1. Description of the required behaviour",
+          "line_start": 9,
+          "line_end": 9
+        },
+        "candidate_id": null
+      },
+      {
+        "text": "Delivery confirmations shall be forwarded to the customer TMS (FT-07). The telematics unit shall store up to 30 days of data while out of network coverage (FT-08). Driver location data outside working hours shall not be visible to dispatchers (FT-09).",
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "1. Description of the required behaviour",
+          "line_start": 11,
+          "line_end": 11
+        },
+        "candidate_id": null
+      },
+      {
+        "text": "The backend shall provide a REST API for integration with third-party TMS products (FT-10).",
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "1. Description of the required behaviour",
+          "line_start": 13,
+          "line_end": 13
+        },
+        "candidate_id": null
+      }
+    ],
+    "page_count": null,
+    "sha256": "5d9b4efcc615a6e0941dc444dba7fbb362edd8c489d368fa076590b82865ad5f"
+  },
+  "requirements": {
+    "document": "requirements.md",
+    "requirements": [
+      {
+        "id": "FT-01",
+        "id_from_source": false,
+        "original_text": "Each truck shall report its position to the fleet backend every 60 seconds while the ignition is on.",
+        "normalized_text": "Each truck shall report its position to the fleet backend every 60 seconds while the ignition is on.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": null,
+          "page": null,
+          "section": null,
+          "line_start": null,
+          "line_end": null
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [],
+        "confidence": null,
+        "inferred_notes": [
+          "recovered from the generated model (single-shot); type not classified"
+        ]
+      },
+      {
+        "id": "FT-02",
+        "id_from_source": false,
+        "original_text": "The system shall log the cargo temperature every 2 minutes.",
+        "normalized_text": "The system shall log the cargo temperature every 2 minutes.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": null,
+          "page": null,
+          "section": null,
+          "line_start": null,
+          "line_end": null
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [],
+        "confidence": null,
+        "inferred_notes": [
+          "recovered from the generated model (single-shot); type not classified"
+        ]
+      },
+      {
+        "id": "FT-03",
+        "id_from_source": false,
+        "original_text": "The system shall alert the dispatcher when the cargo temperature leaves the range set for the shipment.",
+        "normalized_text": "The system shall alert the dispatcher when the cargo temperature leaves the range set for the shipment.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": null,
+          "page": null,
+          "section": null,
+          "line_start": null,
+          "line_end": null
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [],
+        "confidence": null,
+        "inferred_notes": [
+          "recovered from the generated model (single-shot); type not classified"
+        ]
+      },
+      {
+        "id": "FT-04",
+        "id_from_source": false,
+        "original_text": "Dispatchers shall see all trucks on a live map.",
+        "normalized_text": "Dispatchers shall see all trucks on a live map.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": null,
+          "page": null,
+          "section": null,
+          "line_start": null,
+          "line_end": null
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [],
+        "confidence": null,
+        "inferred_notes": [
+          "recovered from the generated model (single-shot); type not classified"
+        ]
+      },
+      {
+        "id": "FT-05",
+        "id_from_source": false,
+        "original_text": "Drivers shall receive new transport orders on the in-cab tablet.",
+        "normalized_text": "Drivers shall receive new transport orders on the in-cab tablet.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": null,
+          "page": null,
+          "section": null,
+          "line_start": null,
+          "line_end": null
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [],
+        "confidence": null,
+        "inferred_notes": [
+          "recovered from the generated model (single-shot); type not classified"
+        ]
+      },
+      {
+        "id": "FT-06",
+        "id_from_source": false,
+        "original_text": "The system shall download driving and rest times from the digital tachograph.",
+        "normalized_text": "The system shall download driving and rest times from the digital tachograph.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": null,
+          "page": null,
+          "section": null,
+          "line_start": null,
+          "line_end": null
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [],
+        "confidence": null,
+        "inferred_notes": [
+          "recovered from the generated model (single-shot); type not classified"
+        ]
+      },
+      {
+        "id": "FT-07",
+        "id_from_source": false,
+        "original_text": "Delivery confirmations shall be forwarded to the customer TMS.",
+        "normalized_text": "Delivery confirmations shall be forwarded to the customer TMS.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": null,
+          "page": null,
+          "section": null,
+          "line_start": null,
+          "line_end": null
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [],
+        "confidence": null,
+        "inferred_notes": [
+          "recovered from the generated model (single-shot); type not classified"
+        ]
+      },
+      {
+        "id": "FT-08",
+        "id_from_source": false,
+        "original_text": "The telematics unit shall store up to 30 days of data while out of network coverage.",
+        "normalized_text": "The telematics unit shall store up to 30 days of data while out of network coverage.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": null,
+          "page": null,
+          "section": null,
+          "line_start": null,
+          "line_end": null
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [],
+        "confidence": null,
+        "inferred_notes": [
+          "recovered from the generated model (single-shot); type not classified"
+        ]
+      },
+      {
+        "id": "FT-09",
+        "id_from_source": false,
+        "original_text": "Driver location data outside working hours shall not be visible to dispatchers.",
+        "normalized_text": "Driver location data outside working hours shall not be visible to dispatchers.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": null,
+          "page": null,
+          "section": null,
+          "line_start": null,
+          "line_end": null
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [],
+        "confidence": null,
+        "inferred_notes": [
+          "recovered from the generated model (single-shot); type not classified"
+        ]
+      },
+      {
+        "id": "FT-10",
+        "id_from_source": false,
+        "original_text": "The backend shall provide a REST API for integration with third-party TMS products.",
+        "normalized_text": "The backend shall provide a REST API for integration with third-party TMS products.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": null,
+          "page": null,
+          "section": null,
+          "line_start": null,
+          "line_end": null
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [],
+        "confidence": null,
+        "inferred_notes": [
+          "recovered from the generated model (single-shot); type not classified"
+        ]
+      }
+    ],
+    "notes": [
+      "requirements recovered from the parsed single-shot model"
+    ]
+  },
+  "architecture": null,
+  "current_model": "package TruckFleetTelematics {\n\n    import ScalarValues::*;\n    import ISQ::*;\n    import SI::*;\n\n    // ---------- Basic types ----------\n    attribute def Position {\n        attribute latitude : Real;\n        attribute longitude : Real;\n    }\n    attribute def TemperatureRange {\n        attribute minTemp : Real;\n        attribute maxTemp : Real;\n    }\n    attribute def TransportOrder;\n    attribute def DeliveryConfirmation;\n    attribute def DrivingRestTimes;\n    attribute def TemperatureReading {\n        attribute value : Real;\n    }\n    attribute def TelematicsRecord;\n\n    // ---------- Port definitions ----------\n    port def PositionPort { out item position : Position; }\n    port def TemperaturePort { out item reading : TemperatureReading; }\n    port def TachographPort { in item times : DrivingRestTimes; }\n    port def OrderPort { in item order : TransportOrder; }\n    port def BackendLinkPort {\n        out item telemetry : TelematicsRecord;\n        in item orders : TransportOrder;\n    }\n    port def DispatcherUIPort { out item mapView; out item alert; }\n    port def TMSPort { out item confirmation : DeliveryConfirmation; }\n    port def RestApiPort;\n\n    // ---------- Part definitions ----------\n    part def TelematicsUnit {\n        attribute positionReportInterval : Real; // seconds\n        attribute temperatureLogInterval : Real; // seconds\n        attribute storageCapacityDays : Integer;\n        attribute ignitionOn : Boolean;\n        port positionOut : PositionPort;\n        port tempOut : TemperaturePort;\n        port tachoIn : TachographPort;\n        port backendLink : BackendLinkPort;\n        port orderOut : ~OrderPort;\n    }\n    part def CargoTemperatureSensor { port tempOut : TemperaturePort; }\n    part def DigitalTachograph { port tachoOut : ~TachographPort; }\n    part def InCabTablet { port orderIn : OrderPort; }\n    part def GnssReceiver { port positionOut : PositionPort; }\n    part def Truck {\n        part telematicsUnit : TelematicsUnit;\n        part tempSensor : CargoTemperatureSensor;\n        part tachograph : DigitalTachograph;\n        part tablet : InCabTablet;\n        part gnss : GnssReceiver;\n    }\n    part def FleetBackend {\n        attribute dataRetentionDays : Integer;\n        port truckLink : ~BackendLinkPort;\n        port dispatcherUI : DispatcherUIPort;\n        port tmsOut : TMSPort;\n        port restApi : RestApiPort;\n    }\n    part def LiveMapService;\n    part def AlertService;\n    part def AccessControlService;\n    part def RestApiService;\n    part def DispatcherConsole { port ui : ~DispatcherUIPort; }\n    part def CustomerTMS { port tmsIn : ~TMSPort; }  // external\n    part def ThirdPartyTMS { port api : ~RestApiPort; } // external\n    part def FleetTelematicsSystem {\n        part trucks : Truck[200];\n        part backend : FleetBackend;\n        part liveMap : LiveMapService;\n        part alerts : AlertService;\n        part accessControl : AccessControlService;\n        part restApiService : RestApiService;\n    }\n\n    part fleetSystem : FleetTelematicsSystem {\n        // internal connections\n        connect trucks.telematicsUnit.backendLink to backend.truckLink;\n    }\n    part dispatcherConsole : DispatcherConsole;\n    part customerTMS : CustomerTMS;\n    part thirdPartyTMS : ThirdPartyTMS;\n\n    connection dispatcherConn connect fleetSystem.backend.dispatcherUI to dispatcherConsole.ui;\n    connection tmsConn connect fleetSystem.backend.tmsOut to customerTMS.tmsIn;\n    connection thirdPartyConn connect fleetSystem.backend.restApi to thirdPartyTMS.api;\n\n    // ---------- Requirements ----------\n    requirement <'FT-01'> positionReporting {\n        doc /* Each truck shall report its position to the fleet backend every 60 seconds while the ignition is on. */\n        attribute reportInterval : Real = 60;\n        require constraint { reportInterval <= 60 }\n    }\n    requirement <'FT-02'> temperatureLogging {\n        doc /* The system shall log the cargo temperature every 2 minutes. */\n        attribute logInterval : Real = 120;\n        require constraint { logInterval <= 120 }\n    }\n    requirement <'FT-03'> temperatureAlert {\n        doc /* The system shall alert the dispatcher when the cargo temperature leaves the range set for the shipment. */\n    }\n    requirement <'FT-04'> liveMap {\n        doc /* Dispatchers shall see all trucks on a live map. */\n    }\n    requirement <'FT-05'> orderDelivery {\n        doc /* Drivers shall receive new transport orders on the in-cab tablet. */\n    }\n    requirement <'FT-06'> tachographDownload {\n        doc /* The system shall download driving and rest times from the digital tachograph. */\n    }\n    requirement <'FT-07'> deliveryConfirmationForwarding {\n        doc /* Delivery confirmations shall be forwarded to the customer TMS. */\n    }\n    requirement <'FT-08'> offlineStorage {\n        doc /* The telematics unit shall store up to 30 days of data while out of network coverage. */\n        attribute requiredDays : Integer = 30;\n        require constraint { requiredDays >= 30 }\n    }\n    requirement <'FT-09'> locationPrivacy {\n        doc /* Driver location data outside working hours shall not be visible to dispatchers. */\n    }\n    requirement <'FT-10'> restApi {\n        doc /* The backend shall provide a REST API for integration with third-party TMS products. */\n    }\n\n    // ---------- Satisfaction ----------\n    satisfy requirement positionReportingSat : positionReporting by fleetSystem.trucks.telematicsUnit;\n    satisfy requirement temperatureLoggingSat : temperatureLogging by fleetSystem.trucks.telematicsUnit;\n    satisfy requirement temperatureAlertSat : temperatureAlert by fleetSystem.alerts;\n    satisfy requirement liveMapSat : liveMap by fleetSystem.liveMap;\n    satisfy requirement orderDeliverySat : orderDelivery by fleetSystem.trucks.tablet;\n    satisfy requirement tachographDownloadSat : tachographDownload by fleetSystem.trucks.telematicsUnit;\n    satisfy requirement deliveryConfirmationSat : deliveryConfirmationForwarding by fleetSystem.backend;\n    satisfy requirement offlineStorageSat : offlineStorage by fleetSystem.trucks.telematicsUnit;\n    satisfy requirement locationPrivacySat : locationPrivacy by fleetSystem.accessControl;\n    satisfy requirement restApiSat : restApi by fleetSystem.restApiService;\n\n    // ---------- Verification ----------\n    part def TestSystem;\n    part testSystem : TestSystem;\n\n    verification def VerificationCase_Base {\n        subject sut : FleetTelematicsSystem;\n        objective { doc /* Base verification case. */ }\n    }\n\n    verification def PositionReportingTest {\n        subject sut : FleetTelematicsSystem;\n        objective { verify positionReporting; }\n    }\n    verification def TemperatureLoggingTest {\n        subject sut : FleetTelematicsSystem;\n        objective { verify temperatureLogging; }\n    }\n    verification def TemperatureAlertTest {\n        subject sut : FleetTelematicsSystem;\n        objective { verify temperatureAlert; }\n    }\n    verification def LiveMapTest {\n        subject sut : FleetTelematicsSystem;\n        objective { verify liveMap; }\n    }\n    verification def OrderDeliveryTest {\n        subject sut : FleetTelematicsSystem;\n        objective { verify orderDelivery; }\n    }\n    verification def TachographDownloadTest {\n        subject sut : FleetTelematicsSystem;\n        objective { verify tachographDownload; }\n    }\n    verification def DeliveryConfirmationTest {\n        subject sut : FleetTelematicsSystem;\n        objective { verify deliveryConfirmationForwarding; }\n    }\n    verification def OfflineStorageTest {\n        subject sut : FleetTelematicsSystem;\n        objective { verify offlineStorage; }\n    }\n    verification def LocationPrivacyTest {\n        subject sut : FleetTelematicsSystem;\n        objective { verify locationPrivacy; }\n    }\n    verification def RestApiTest {\n        subject sut : FleetTelematicsSystem;\n        objective { verify restApi; }\n    }\n}\n",
+  "model_versions": [
+    "results/runs/sonnet-5.5-noguide/fleet_telematics/rep1/single-shot/models/model_v0.sysml"
+  ],
+  "validation": {
+    "validator": "sysml-v2-pilot-implementation",
+    "validator_version": "0.64.0",
+    "valid": false,
+    "syntax_ok": false,
+    "diagnostics": [
+      {
+        "severity": "error",
+        "category": "syntax",
+        "message": "mismatched input 'import' expecting '}'",
+        "line": 3,
+        "column": 5,
+        "end_line": 3,
+        "end_column": 11,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Syntax"
+      },
+      {
+        "severity": "error",
+        "category": "syntax",
+        "message": "no viable alternative at input '::'",
+        "line": 3,
+        "column": 24,
+        "end_line": 3,
+        "end_column": 26,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Syntax"
+      },
+      {
+        "severity": "error",
+        "category": "syntax",
+        "message": "no viable alternative at input '::'",
+        "line": 4,
+        "column": 15,
+        "end_line": 4,
+        "end_column": 17,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Syntax"
+      },
+      {
+        "severity": "error",
+        "category": "syntax",
+        "message": "no viable alternative at input '::'",
+        "line": 5,
+        "column": 14,
+        "end_line": 5,
+        "end_column": 16,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Syntax"
+      },
+      {
+        "severity": "error",
+        "category": "syntax",
+        "message": "extraneous input '}' expecting EOF",
+        "line": 194,
+        "column": 1,
+        "end_line": 194,
+        "end_column": 2,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Syntax"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Type 'Real'.",
+        "line": 9,
+        "column": 30,
+        "end_line": 9,
+        "end_column": 34,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Type 'Real'.",
+        "line": 10,
+        "column": 31,
+        "end_line": 10,
+        "end_column": 35,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Type 'Real'.",
+        "line": 13,
+        "column": 29,
+        "end_line": 13,
+        "end_column": 33,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Type 'Real'.",
+        "line": 14,
+        "column": 29,
+        "end_line": 14,
+        "end_column": 33,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Type 'Real'.",
+        "line": 20,
+        "column": 27,
+        "end_line": 20,
+        "end_column": 31,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Type 'Real'.",
+        "line": 39,
+        "column": 44,
+        "end_line": 39,
+        "end_column": 48,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Type 'Real'.",
+        "line": 40,
+        "column": 44,
+        "end_line": 40,
+        "end_column": 48,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Type 'Integer'.",
+        "line": 41,
+        "column": 41,
+        "end_line": 41,
+        "end_column": 48,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Type 'Boolean'.",
+        "line": 42,
+        "column": 32,
+        "end_line": 42,
+        "end_column": 39,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Type 'Integer'.",
+        "line": 61,
+        "column": 39,
+        "end_line": 61,
+        "end_column": 46,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Type 'Real'.",
+        "line": 98,
+        "column": 36,
+        "end_line": 98,
+        "end_column": 40,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Type 'Real'.",
+        "line": 103,
+        "column": 33,
+        "end_line": 103,
+        "end_column": 37,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Type 'Integer'.",
+        "line": 123,
+        "column": 34,
+        "end_line": 123,
+        "end_column": 41,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "An attribute must be typed by attribute definitions.",
+        "line": 9,
+        "column": 9,
+        "end_line": 9,
+        "end_column": 35,
+        "code": "validateAttributeUsageType_"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "An attribute must be typed by attribute definitions.",
+        "line": 10,
+        "column": 9,
+        "end_line": 10,
+        "end_column": 36,
+        "code": "validateAttributeUsageType_"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "An attribute must be typed by attribute definitions.",
+        "line": 13,
+        "column": 9,
+        "end_line": 13,
+        "end_column": 34,
+        "code": "validateAttributeUsageType_"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "An attribute must be typed by attribute definitions.",
+        "line": 14,
+        "column": 9,
+        "end_line": 14,
+        "end_column": 34,
+        "code": "validateAttributeUsageType_"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "An attribute must be typed by attribute definitions.",
+        "line": 20,
+        "column": 9,
+        "end_line": 20,
+        "end_column": 32,
+        "code": "validateAttributeUsageType_"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "An occurrence, item or part must be typed by occurrence definitions.",
+        "line": 25,
+        "column": 29,
+        "end_line": 25,
+        "end_column": 58,
+        "code": "validateOccurrenceUsageType_"
+      },
+      {
+        "severity": "warning",
+        "category": "semantic",
+        "message": "Duplicate of inherited member name 'self' from DataValue, Item",
+        "line": 25,
+        "column": 29,
+        "end_line": 25,
+        "end_column": 58,
+        "code": "validateNamespaceDistinguishablity"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "An occurrence, item or part must be typed by occurrence definitions.",
+        "line": 26,
+        "column": 32,
+        "end_line": 26,
+        "end_column": 70,
+        "code": "validateOccurrenceUsageType_"
+      },
+      {
+        "severity": "warning",
+        "category": "semantic",
+        "message": "Duplicate of inherited member name 'self' from DataValue, Item",
+        "line": 26,
+        "column": 32,
+        "end_line": 26,
+        "end_column": 70,
+        "code": "validateNamespaceDistinguishablity"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "An occurrence, item or part must be typed by occurrence definitions.",
+        "line": 27,
+        "column": 31,
+        "end_line": 27,
+        "end_column": 64,
+        "code": "validateOccurrenceUsageType_"
+      },
+      {
+        "severity": "warning",
+        "category": "semantic",
+        "message": "Duplicate of inherited member name 'self' from DataValue, Item",
+        "line": 27,
+        "column": 31,
+        "end_line": 27,
+        "end_column": 64,
+        "code": "validateNamespaceDistinguishablity"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "An occurrence, item or part must be typed by occurrence definitions.",
+        "line": 28,
+        "column": 26,
+        "end_line": 28,
+        "end_column": 57,
+        "code": "validateOccurrenceUsageType_"
+      },
+      {
+        "severity": "warning",
+        "category": "semantic",
+        "message": "Duplicate of inherited member name 'self' from DataValue, Item",
+        "line": 28,
+        "column": 26,
+        "end_line": 28,
+        "end_column": 57,
+        "code": "validateNamespaceDistinguishablity"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "An occurrence, item or part must be typed by occurrence definitions.",
+        "line": 30,
+        "column": 9,
+        "end_line": 30,
+        "end_column": 47,
+        "code": "validateOccurrenceUsageType_"
+      },
+      {
+        "severity": "warning",
+        "category": "semantic",
+        "message": "Duplicate of inherited member name 'self' from DataValue, Item",
+        "line": 30,
+        "column": 9,
+        "end_line": 30,
+        "end_column": 47,
+        "code": "validateNamespaceDistinguishablity"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "An occurrence, item or part must be typed by occurrence definitions.",
+        "line": 31,
+        "column": 9,
+        "end_line": 31,
+        "end_column": 41,
+        "code": "validateOccurrenceUsageType_"
+      },
+      {
+        "severity": "warning",
+        "category": "semantic",
+        "message": "Duplicate of inherited member name 'self' from DataValue, Item",
+        "line": 31,
+        "column": 9,
+        "end_line": 31,
+        "end_column": 41,
+        "code": "validateNamespaceDistinguishablity"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "An occurrence, item or part must be typed by occurrence definitions.",
+        "line": 34,
+        "column": 24,
+        "end_line": 34,
+        "end_column": 69,
+        "code": "validateOccurrenceUsageType_"
+      },
+      {
+        "severity": "warning",
+        "category": "semantic",
+        "message": "Duplicate of inherited member name 'self' from DataValue, Item",
+        "line": 34,
+        "column": 24,
+        "end_line": 34,
+        "end_column": 69,
+        "code": "validateNamespaceDistinguishablity"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "An attribute must be typed by attribute definitions.",
+        "line": 39,
+        "column": 9,
+        "end_line": 39,
+        "end_column": 49,
+        "code": "validateAttributeUsageType_"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "An attribute must be typed by attribute definitions.",
+        "line": 40,
+        "column": 9,
+        "end_line": 40,
+        "end_column": 49,
+        "code": "validateAttributeUsageType_"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "An attribute must be typed by attribute definitions.",
+        "line": 41,
+        "column": 9,
+        "end_line": 41,
+        "end_column": 49,
+        "code": "validateAttributeUsageType_"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "An attribute must be typed by attribute definitions.",
+        "line": 42,
+        "column": 9,
+        "end_line": 42,
+        "end_column": 40,
+        "code": "validateAttributeUsageType_"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "An attribute must be typed by attribute definitions.",
+        "line": 61,
+        "column": 9,
+        "end_line": 61,
+        "end_column": 47,
+        "code": "validateAttributeUsageType_"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "An attribute must be typed by attribute definitions.",
+        "line": 98,
+        "column": 9,
+        "end_line": 98,
+        "end_column": 46,
+        "code": "validateAttributeUsageType_"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "An attribute must be typed by attribute definitions.",
+        "line": 103,
+        "column": 9,
+        "end_line": 103,
+        "end_column": 44,
+        "code": "validateAttributeUsageType_"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "An attribute must be typed by attribute definitions.",
+        "line": 123,
+        "column": 9,
+        "end_line": 123,
+        "end_column": 47,
+        "code": "validateAttributeUsageType_"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "A requirement must be typed by one requirement definition.",
+        "line": 134,
+        "column": 5,
+        "end_line": 134,
+        "end_column": 103,
+        "code": "validateRequirementUsageType_"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "A requirement must be typed by one requirement definition.",
+        "line": 135,
+        "column": 5,
+        "end_line": 135,
+        "end_column": 105,
+        "code": "validateRequirementUsageType_"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "A requirement must be typed by one requirement definition.",
+        "line": 136,
+        "column": 5,
+        "end_line": 136,
+        "end_column": 86,
+        "code": "validateRequirementUsageType_"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "A requirement must be typed by one requirement definition.",
+        "line": 137,
+        "column": 5,
+        "end_line": 137,
+        "end_column": 69,
+        "code": "validateRequirementUsageType_"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "A requirement must be typed by one requirement definition.",
+        "line": 138,
+        "column": 5,
+        "end_line": 138,
+        "end_column": 87,
+        "code": "validateRequirementUsageType_"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "A requirement must be typed by one requirement definition.",
+        "line": 139,
+        "column": 5,
+        "end_line": 139,
+        "end_column": 105,
+        "code": "validateRequirementUsageType_"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "A requirement must be typed by one requirement definition.",
+        "line": 140,
+        "column": 5,
+        "end_line": 140,
+        "end_column": 105,
+        "code": "validateRequirementUsageType_"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "A requirement must be typed by one requirement definition.",
+        "line": 141,
+        "column": 5,
+        "end_line": 141,
+        "end_column": 97,
+        "code": "validateRequirementUsageType_"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "A requirement must be typed by one requirement definition.",
+        "line": 142,
+        "column": 5,
+        "end_line": 142,
+        "end_column": 91,
+        "code": "validateRequirementUsageType_"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "A requirement must be typed by one requirement definition.",
+        "line": 143,
+        "column": 5,
+        "end_line": 143,
+        "end_column": 76,
+        "code": "validateRequirementUsageType_"
+      }
+    ],
+    "model": {
+      "elements": [
+        {
+          "kind": "Package",
+          "name": "TruckFleetTelematics",
+          "short_name": null,
+          "qualified_name": "TruckFleetTelematics",
+          "owner": null,
+          "types": [],
+          "line": 1
+        },
+        {
+          "kind": "AttributeDefinition",
+          "name": "Position",
+          "short_name": null,
+          "qualified_name": "Position",
+          "owner": null,
+          "types": [],
+          "line": 8
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "latitude",
+          "short_name": null,
+          "qualified_name": "Position::latitude",
+          "owner": "Position",
+          "types": [],
+          "line": 9
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "longitude",
+          "short_name": null,
+          "qualified_name": "Position::longitude",
+          "owner": "Position",
+          "types": [],
+          "line": 10
+        },
+        {
+          "kind": "AttributeDefinition",
+          "name": "TemperatureRange",
+          "short_name": null,
+          "qualified_name": "TemperatureRange",
+          "owner": null,
+          "types": [],
+          "line": 12
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "minTemp",
+          "short_name": null,
+          "qualified_name": "TemperatureRange::minTemp",
+          "owner": "TemperatureRange",
+          "types": [],
+          "line": 13
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "maxTemp",
+          "short_name": null,
+          "qualified_name": "TemperatureRange::maxTemp",
+          "owner": "TemperatureRange",
+          "types": [],
+          "line": 14
+        },
+        {
+          "kind": "AttributeDefinition",
+          "name": "TransportOrder",
+          "short_name": null,
+          "qualified_name": "TransportOrder",
+          "owner": null,
+          "types": [],
+          "line": 16
+        },
+        {
+          "kind": "AttributeDefinition",
+          "name": "DeliveryConfirmation",
+          "short_name": null,
+          "qualified_name": "DeliveryConfirmation",
+          "owner": null,
+          "types": [],
+          "line": 17
+        },
+        {
+          "kind": "AttributeDefinition",
+          "name": "DrivingRestTimes",
+          "short_name": null,
+          "qualified_name": "DrivingRestTimes",
+          "owner": null,
+          "types": [],
+          "line": 18
+        },
+        {
+          "kind": "AttributeDefinition",
+          "name": "TemperatureReading",
+          "short_name": null,
+          "qualified_name": "TemperatureReading",
+          "owner": null,
+          "types": [],
+          "line": 19
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "value",
+          "short_name": null,
+          "qualified_name": "TemperatureReading::value",
+          "owner": "TemperatureReading",
+          "types": [],
+          "line": 20
+        },
+        {
+          "kind": "AttributeDefinition",
+          "name": "TelematicsRecord",
+          "short_name": null,
+          "qualified_name": "TelematicsRecord",
+          "owner": null,
+          "types": [],
+          "line": 22
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "PositionPort",
+          "short_name": null,
+          "qualified_name": "PositionPort",
+          "owner": null,
+          "types": [],
+          "line": 25
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "position",
+          "short_name": null,
+          "qualified_name": "PositionPort::position",
+          "owner": "PositionPort",
+          "types": [
+            "Position"
+          ],
+          "line": 25
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "TemperaturePort",
+          "short_name": null,
+          "qualified_name": "TemperaturePort",
+          "owner": null,
+          "types": [],
+          "line": 26
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "reading",
+          "short_name": null,
+          "qualified_name": "TemperaturePort::reading",
+          "owner": "TemperaturePort",
+          "types": [
+            "TemperatureReading"
+          ],
+          "line": 26
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "TachographPort",
+          "short_name": null,
+          "qualified_name": "TachographPort",
+          "owner": null,
+          "types": [],
+          "line": 27
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "times",
+          "short_name": null,
+          "qualified_name": "TachographPort::times",
+          "owner": "TachographPort",
+          "types": [
+            "DrivingRestTimes"
+          ],
+          "line": 27
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "OrderPort",
+          "short_name": null,
+          "qualified_name": "OrderPort",
+          "owner": null,
+          "types": [],
+          "line": 28
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "order",
+          "short_name": null,
+          "qualified_name": "OrderPort::order",
+          "owner": "OrderPort",
+          "types": [
+            "TransportOrder"
+          ],
+          "line": 28
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "BackendLinkPort",
+          "short_name": null,
+          "qualified_name": "BackendLinkPort",
+          "owner": null,
+          "types": [],
+          "line": 29
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "telemetry",
+          "short_name": null,
+          "qualified_name": "BackendLinkPort::telemetry",
+          "owner": "BackendLinkPort",
+          "types": [
+            "TelematicsRecord"
+          ],
+          "line": 30
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "orders",
+          "short_name": null,
+          "qualified_name": "BackendLinkPort::orders",
+          "owner": "BackendLinkPort",
+          "types": [
+            "TransportOrder"
+          ],
+          "line": 31
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "DispatcherUIPort",
+          "short_name": null,
+          "qualified_name": "DispatcherUIPort",
+          "owner": null,
+          "types": [],
+          "line": 33
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "mapView",
+          "short_name": null,
+          "qualified_name": "DispatcherUIPort::mapView",
+          "owner": "DispatcherUIPort",
+          "types": [],
+          "line": 33
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "alert",
+          "short_name": null,
+          "qualified_name": "DispatcherUIPort::alert",
+          "owner": "DispatcherUIPort",
+          "types": [],
+          "line": 33
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "TMSPort",
+          "short_name": null,
+          "qualified_name": "TMSPort",
+          "owner": null,
+          "types": [],
+          "line": 34
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "confirmation",
+          "short_name": null,
+          "qualified_name": "TMSPort::confirmation",
+          "owner": "TMSPort",
+          "types": [
+            "DeliveryConfirmation"
+          ],
+          "line": 34
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "RestApiPort",
+          "short_name": null,
+          "qualified_name": "RestApiPort",
+          "owner": null,
+          "types": [],
+          "line": 35
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "TelematicsUnit",
+          "short_name": null,
+          "qualified_name": "TelematicsUnit",
+          "owner": null,
+          "types": [],
+          "line": 38
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "positionReportInterval",
+          "short_name": null,
+          "qualified_name": "TelematicsUnit::positionReportInterval",
+          "owner": "TelematicsUnit",
+          "types": [],
+          "line": 39
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "temperatureLogInterval",
+          "short_name": null,
+          "qualified_name": "TelematicsUnit::temperatureLogInterval",
+          "owner": "TelematicsUnit",
+          "types": [],
+          "line": 40
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "storageCapacityDays",
+          "short_name": null,
+          "qualified_name": "TelematicsUnit::storageCapacityDays",
+          "owner": "TelematicsUnit",
+          "types": [],
+          "line": 41
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "ignitionOn",
+          "short_name": null,
+          "qualified_name": "TelematicsUnit::ignitionOn",
+          "owner": "TelematicsUnit",
+          "types": [],
+          "line": 42
+        },
+        {
+          "kind": "PortUsage",
+          "name": "positionOut",
+          "short_name": null,
+          "qualified_name": "TelematicsUnit::positionOut",
+          "owner": "TelematicsUnit",
+          "types": [
+            "PositionPort"
+          ],
+          "line": 43
+        },
+        {
+          "kind": "PortUsage",
+          "name": "tempOut",
+          "short_name": null,
+          "qualified_name": "TelematicsUnit::tempOut",
+          "owner": "TelematicsUnit",
+          "types": [
+            "TemperaturePort"
+          ],
+          "line": 44
+        },
+        {
+          "kind": "PortUsage",
+          "name": "tachoIn",
+          "short_name": null,
+          "qualified_name": "TelematicsUnit::tachoIn",
+          "owner": "TelematicsUnit",
+          "types": [
+            "TachographPort"
+          ],
+          "line": 45
+        },
+        {
+          "kind": "PortUsage",
+          "name": "backendLink",
+          "short_name": null,
+          "qualified_name": "TelematicsUnit::backendLink",
+          "owner": "TelematicsUnit",
+          "types": [
+            "BackendLinkPort"
+          ],
+          "line": 46
+        },
+        {
+          "kind": "PortUsage",
+          "name": "orderOut",
+          "short_name": null,
+          "qualified_name": "TelematicsUnit::orderOut",
+          "owner": "TelematicsUnit",
+          "types": [
+            "OrderPort::'~OrderPort'"
+          ],
+          "line": 47
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "CargoTemperatureSensor",
+          "short_name": null,
+          "qualified_name": "CargoTemperatureSensor",
+          "owner": null,
+          "types": [],
+          "line": 49
+        },
+        {
+          "kind": "PortUsage",
+          "name": "tempOut",
+          "short_name": null,
+          "qualified_name": "CargoTemperatureSensor::tempOut",
+          "owner": "CargoTemperatureSensor",
+          "types": [
+            "TemperaturePort"
+          ],
+          "line": 49
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "DigitalTachograph",
+          "short_name": null,
+          "qualified_name": "DigitalTachograph",
+          "owner": null,
+          "types": [],
+          "line": 50
+        },
+        {
+          "kind": "PortUsage",
+          "name": "tachoOut",
+          "short_name": null,
+          "qualified_name": "DigitalTachograph::tachoOut",
+          "owner": "DigitalTachograph",
+          "types": [
+            "TachographPort::'~TachographPort'"
+          ],
+          "line": 50
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "InCabTablet",
+          "short_name": null,
+          "qualified_name": "InCabTablet",
+          "owner": null,
+          "types": [],
+          "line": 51
+        },
+        {
+          "kind": "PortUsage",
+          "name": "orderIn",
+          "short_name": null,
+          "qualified_name": "InCabTablet::orderIn",
+          "owner": "InCabTablet",
+          "types": [
+            "OrderPort"
+          ],
+          "line": 51
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "GnssReceiver",
+          "short_name": null,
+          "qualified_name": "GnssReceiver",
+          "owner": null,
+          "types": [],
+          "line": 52
+        },
+        {
+          "kind": "PortUsage",
+          "name": "positionOut",
+          "short_name": null,
+          "qualified_name": "GnssReceiver::positionOut",
+          "owner": "GnssReceiver",
+          "types": [
+            "PositionPort"
+          ],
+          "line": 52
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "Truck",
+          "short_name": null,
+          "qualified_name": "Truck",
+          "owner": null,
+          "types": [],
+          "line": 53
+        },
+        {
+          "kind": "PartUsage",
+          "name": "telematicsUnit",
+          "short_name": null,
+          "qualified_name": "Truck::telematicsUnit",
+          "owner": "Truck",
+          "types": [
+            "TelematicsUnit"
+          ],
+          "line": 54
+        },
+        {
+          "kind": "PartUsage",
+          "name": "tempSensor",
+          "short_name": null,
+          "qualified_name": "Truck::tempSensor",
+          "owner": "Truck",
+          "types": [
+            "CargoTemperatureSensor"
+          ],
+          "line": 55
+        },
+        {
+          "kind": "PartUsage",
+          "name": "tachograph",
+          "short_name": null,
+          "qualified_name": "Truck::tachograph",
+          "owner": "Truck",
+          "types": [
+            "DigitalTachograph"
+          ],
+          "line": 56
+        },
+        {
+          "kind": "PartUsage",
+          "name": "tablet",
+          "short_name": null,
+          "qualified_name": "Truck::tablet",
+          "owner": "Truck",
+          "types": [
+            "InCabTablet"
+          ],
+          "line": 57
+        },
+        {
+          "kind": "PartUsage",
+          "name": "gnss",
+          "short_name": null,
+          "qualified_name": "Truck::gnss",
+          "owner": "Truck",
+          "types": [
+            "GnssReceiver"
+          ],
+          "line": 58
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "FleetBackend",
+          "short_name": null,
+          "qualified_name": "FleetBackend",
+          "owner": null,
+          "types": [],
+          "line": 60
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "dataRetentionDays",
+          "short_name": null,
+          "qualified_name": "FleetBackend::dataRetentionDays",
+          "owner": "FleetBackend",
+          "types": [],
+          "line": 61
+        },
+        {
+          "kind": "PortUsage",
+          "name": "truckLink",
+          "short_name": null,
+          "qualified_name": "FleetBackend::truckLink",
+          "owner": "FleetBackend",
+          "types": [
+            "BackendLinkPort::'~BackendLinkPort'"
+          ],
+          "line": 62
+        },
+        {
+          "kind": "PortUsage",
+          "name": "dispatcherUI",
+          "short_name": null,
+          "qualified_name": "FleetBackend::dispatcherUI",
+          "owner": "FleetBackend",
+          "types": [
+            "DispatcherUIPort"
+          ],
+          "line": 63
+        },
+        {
+          "kind": "PortUsage",
+          "name": "tmsOut",
+          "short_name": null,
+          "qualified_name": "FleetBackend::tmsOut",
+          "owner": "FleetBackend",
+          "types": [
+            "TMSPort"
+          ],
+          "line": 64
+        },
+        {
+          "kind": "PortUsage",
+          "name": "restApi",
+          "short_name": null,
+          "qualified_name": "FleetBackend::restApi",
+          "owner": "FleetBackend",
+          "types": [
+            "RestApiPort"
+          ],
+          "line": 65
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "LiveMapService",
+          "short_name": null,
+          "qualified_name": "LiveMapService",
+          "owner": null,
+          "types": [],
+          "line": 67
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "AlertService",
+          "short_name": null,
+          "qualified_name": "AlertService",
+          "owner": null,
+          "types": [],
+          "line": 68
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "AccessControlService",
+          "short_name": null,
+          "qualified_name": "AccessControlService",
+          "owner": null,
+          "types": [],
+          "line": 69
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "RestApiService",
+          "short_name": null,
+          "qualified_name": "RestApiService",
+          "owner": null,
+          "types": [],
+          "line": 70
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "DispatcherConsole",
+          "short_name": null,
+          "qualified_name": "DispatcherConsole",
+          "owner": null,
+          "types": [],
+          "line": 71
+        },
+        {
+          "kind": "PortUsage",
+          "name": "ui",
+          "short_name": null,
+          "qualified_name": "DispatcherConsole::ui",
+          "owner": "DispatcherConsole",
+          "types": [
+            "DispatcherUIPort::'~DispatcherUIPort'"
+          ],
+          "line": 71
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "CustomerTMS",
+          "short_name": null,
+          "qualified_name": "CustomerTMS",
+          "owner": null,
+          "types": [],
+          "line": 72
+        },
+        {
+          "kind": "PortUsage",
+          "name": "tmsIn",
+          "short_name": null,
+          "qualified_name": "CustomerTMS::tmsIn",
+          "owner": "CustomerTMS",
+          "types": [
+            "TMSPort::'~TMSPort'"
+          ],
+          "line": 72
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "ThirdPartyTMS",
+          "short_name": null,
+          "qualified_name": "ThirdPartyTMS",
+          "owner": null,
+          "types": [],
+          "line": 73
+        },
+        {
+          "kind": "PortUsage",
+          "name": "api",
+          "short_name": null,
+          "qualified_name": "ThirdPartyTMS::api",
+          "owner": "ThirdPartyTMS",
+          "types": [
+            "RestApiPort::'~RestApiPort'"
+          ],
+          "line": 73
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "FleetTelematicsSystem",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystem",
+          "owner": null,
+          "types": [],
+          "line": 74
+        },
+        {
+          "kind": "PartUsage",
+          "name": "trucks",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystem::trucks",
+          "owner": "FleetTelematicsSystem",
+          "types": [
+            "Truck"
+          ],
+          "line": 75
+        },
+        {
+          "kind": "PartUsage",
+          "name": "backend",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystem::backend",
+          "owner": "FleetTelematicsSystem",
+          "types": [
+            "FleetBackend"
+          ],
+          "line": 76
+        },
+        {
+          "kind": "PartUsage",
+          "name": "liveMap",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystem::liveMap",
+          "owner": "FleetTelematicsSystem",
+          "types": [
+            "LiveMapService"
+          ],
+          "line": 77
+        },
+        {
+          "kind": "PartUsage",
+          "name": "alerts",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystem::alerts",
+          "owner": "FleetTelematicsSystem",
+          "types": [
+            "AlertService"
+          ],
+          "line": 78
+        },
+        {
+          "kind": "PartUsage",
+          "name": "accessControl",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystem::accessControl",
+          "owner": "FleetTelematicsSystem",
+          "types": [
+            "AccessControlService"
+          ],
+          "line": 79
+        },
+        {
+          "kind": "PartUsage",
+          "name": "restApiService",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystem::restApiService",
+          "owner": "FleetTelematicsSystem",
+          "types": [
+            "RestApiService"
+          ],
+          "line": 80
+        },
+        {
+          "kind": "PartUsage",
+          "name": "fleetSystem",
+          "short_name": null,
+          "qualified_name": "fleetSystem",
+          "owner": null,
+          "types": [
+            "FleetTelematicsSystem"
+          ],
+          "line": 83
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "fleetSystem",
+          "types": [],
+          "line": 85
+        },
+        {
+          "kind": "PartUsage",
+          "name": "dispatcherConsole",
+          "short_name": null,
+          "qualified_name": "dispatcherConsole",
+          "owner": null,
+          "types": [
+            "DispatcherConsole"
+          ],
+          "line": 87
+        },
+        {
+          "kind": "PartUsage",
+          "name": "customerTMS",
+          "short_name": null,
+          "qualified_name": "customerTMS",
+          "owner": null,
+          "types": [
+            "CustomerTMS"
+          ],
+          "line": 88
+        },
+        {
+          "kind": "PartUsage",
+          "name": "thirdPartyTMS",
+          "short_name": null,
+          "qualified_name": "thirdPartyTMS",
+          "owner": null,
+          "types": [
+            "ThirdPartyTMS"
+          ],
+          "line": 89
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": "dispatcherConn",
+          "short_name": null,
+          "qualified_name": "dispatcherConn",
+          "owner": null,
+          "types": [],
+          "line": 91
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": "tmsConn",
+          "short_name": null,
+          "qualified_name": "tmsConn",
+          "owner": null,
+          "types": [],
+          "line": 92
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": "thirdPartyConn",
+          "short_name": null,
+          "qualified_name": "thirdPartyConn",
+          "owner": null,
+          "types": [],
+          "line": 93
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "positionReporting",
+          "short_name": "FT-01",
+          "qualified_name": "positionReporting",
+          "owner": null,
+          "types": [],
+          "line": 96
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "reportInterval",
+          "short_name": null,
+          "qualified_name": "positionReporting::reportInterval",
+          "owner": "positionReporting",
+          "types": [],
+          "line": 98
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "positionReporting",
+          "types": [],
+          "line": 99
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "temperatureLogging",
+          "short_name": "FT-02",
+          "qualified_name": "temperatureLogging",
+          "owner": null,
+          "types": [],
+          "line": 101
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "logInterval",
+          "short_name": null,
+          "qualified_name": "temperatureLogging::logInterval",
+          "owner": "temperatureLogging",
+          "types": [],
+          "line": 103
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "temperatureLogging",
+          "types": [],
+          "line": 104
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "temperatureAlert",
+          "short_name": "FT-03",
+          "qualified_name": "temperatureAlert",
+          "owner": null,
+          "types": [],
+          "line": 106
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "liveMap",
+          "short_name": "FT-04",
+          "qualified_name": "liveMap",
+          "owner": null,
+          "types": [],
+          "line": 109
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "orderDelivery",
+          "short_name": "FT-05",
+          "qualified_name": "orderDelivery",
+          "owner": null,
+          "types": [],
+          "line": 112
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "tachographDownload",
+          "short_name": "FT-06",
+          "qualified_name": "tachographDownload",
+          "owner": null,
+          "types": [],
+          "line": 115
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "deliveryConfirmationForwarding",
+          "short_name": "FT-07",
+          "qualified_name": "deliveryConfirmationForwarding",
+          "owner": null,
+          "types": [],
+          "line": 118
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "offlineStorage",
+          "short_name": "FT-08",
+          "qualified_name": "offlineStorage",
+          "owner": null,
+          "types": [],
+          "line": 121
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "requiredDays",
+          "short_name": null,
+          "qualified_name": "offlineStorage::requiredDays",
+          "owner": "offlineStorage",
+          "types": [],
+          "line": 123
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "offlineStorage",
+          "types": [],
+          "line": 124
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "locationPrivacy",
+          "short_name": "FT-09",
+          "qualified_name": "locationPrivacy",
+          "owner": null,
+          "types": [],
+          "line": 126
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "restApi",
+          "short_name": "FT-10",
+          "qualified_name": "restApi",
+          "owner": null,
+          "types": [],
+          "line": 129
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "TestSystem",
+          "short_name": null,
+          "qualified_name": "TestSystem",
+          "owner": null,
+          "types": [],
+          "line": 146
+        },
+        {
+          "kind": "PartUsage",
+          "name": "testSystem",
+          "short_name": null,
+          "qualified_name": "testSystem",
+          "owner": null,
+          "types": [
+            "TestSystem"
+          ],
+          "line": 147
+        },
+        {
+          "kind": "VerificationCaseDefinition",
+          "name": "VerificationCase_Base",
+          "short_name": null,
+          "qualified_name": "VerificationCase_Base",
+          "owner": null,
+          "types": [],
+          "line": 149
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "VerificationCase_Base::obj",
+          "owner": "VerificationCase_Base",
+          "types": [],
+          "line": 151
+        },
+        {
+          "kind": "VerificationCaseDefinition",
+          "name": "PositionReportingTest",
+          "short_name": null,
+          "qualified_name": "PositionReportingTest",
+          "owner": null,
+          "types": [],
+          "line": 154
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "PositionReportingTest::obj",
+          "owner": "PositionReportingTest",
+          "types": [],
+          "line": 156
+        },
+        {
+          "kind": "VerificationCaseDefinition",
+          "name": "TemperatureLoggingTest",
+          "short_name": null,
+          "qualified_name": "TemperatureLoggingTest",
+          "owner": null,
+          "types": [],
+          "line": 158
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "TemperatureLoggingTest::obj",
+          "owner": "TemperatureLoggingTest",
+          "types": [],
+          "line": 160
+        },
+        {
+          "kind": "VerificationCaseDefinition",
+          "name": "TemperatureAlertTest",
+          "short_name": null,
+          "qualified_name": "TemperatureAlertTest",
+          "owner": null,
+          "types": [],
+          "line": 162
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "TemperatureAlertTest::obj",
+          "owner": "TemperatureAlertTest",
+          "types": [],
+          "line": 164
+        },
+        {
+          "kind": "VerificationCaseDefinition",
+          "name": "LiveMapTest",
+          "short_name": null,
+          "qualified_name": "LiveMapTest",
+          "owner": null,
+          "types": [],
+          "line": 166
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "LiveMapTest::obj",
+          "owner": "LiveMapTest",
+          "types": [],
+          "line": 168
+        },
+        {
+          "kind": "VerificationCaseDefinition",
+          "name": "OrderDeliveryTest",
+          "short_name": null,
+          "qualified_name": "OrderDeliveryTest",
+          "owner": null,
+          "types": [],
+          "line": 170
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "OrderDeliveryTest::obj",
+          "owner": "OrderDeliveryTest",
+          "types": [],
+          "line": 172
+        },
+        {
+          "kind": "VerificationCaseDefinition",
+          "name": "TachographDownloadTest",
+          "short_name": null,
+          "qualified_name": "TachographDownloadTest",
+          "owner": null,
+          "types": [],
+          "line": 174
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "TachographDownloadTest::obj",
+          "owner": "TachographDownloadTest",
+          "types": [],
+          "line": 176
+        },
+        {
+          "kind": "VerificationCaseDefinition",
+          "name": "DeliveryConfirmationTest",
+          "short_name": null,
+          "qualified_name": "DeliveryConfirmationTest",
+          "owner": null,
+          "types": [],
+          "line": 178
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "DeliveryConfirmationTest::obj",
+          "owner": "DeliveryConfirmationTest",
+          "types": [],
+          "line": 180
+        },
+        {
+          "kind": "VerificationCaseDefinition",
+          "name": "OfflineStorageTest",
+          "short_name": null,
+          "qualified_name": "OfflineStorageTest",
+          "owner": null,
+          "types": [],
+          "line": 182
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "OfflineStorageTest::obj",
+          "owner": "OfflineStorageTest",
+          "types": [],
+          "line": 184
+        },
+        {
+          "kind": "VerificationCaseDefinition",
+          "name": "LocationPrivacyTest",
+          "short_name": null,
+          "qualified_name": "LocationPrivacyTest",
+          "owner": null,
+          "types": [],
+          "line": 186
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "LocationPrivacyTest::obj",
+          "owner": "LocationPrivacyTest",
+          "types": [],
+          "line": 188
+        },
+        {
+          "kind": "VerificationCaseDefinition",
+          "name": "RestApiTest",
+          "short_name": null,
+          "qualified_name": "RestApiTest",
+          "owner": null,
+          "types": [],
+          "line": 190
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "RestApiTest::obj",
+          "owner": "RestApiTest",
+          "types": [],
+          "line": 192
+        }
+      ],
+      "requirements": [
+        {
+          "role": "usage",
+          "name": "positionReporting",
+          "short_name": "FT-01",
+          "qualified_name": "positionReporting",
+          "req_id": "FT-01",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "Each truck shall report its position to the fleet backend every 60 seconds while the ignition is on. "
+          ],
+          "line": 96
+        },
+        {
+          "role": "usage",
+          "name": "temperatureLogging",
+          "short_name": "FT-02",
+          "qualified_name": "temperatureLogging",
+          "req_id": "FT-02",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The system shall log the cargo temperature every 2 minutes. "
+          ],
+          "line": 101
+        },
+        {
+          "role": "usage",
+          "name": "temperatureAlert",
+          "short_name": "FT-03",
+          "qualified_name": "temperatureAlert",
+          "req_id": "FT-03",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The system shall alert the dispatcher when the cargo temperature leaves the range set for the shipment. "
+          ],
+          "line": 106
+        },
+        {
+          "role": "usage",
+          "name": "liveMap",
+          "short_name": "FT-04",
+          "qualified_name": "liveMap",
+          "req_id": "FT-04",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "Dispatchers shall see all trucks on a live map. "
+          ],
+          "line": 109
+        },
+        {
+          "role": "usage",
+          "name": "orderDelivery",
+          "short_name": "FT-05",
+          "qualified_name": "orderDelivery",
+          "req_id": "FT-05",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "Drivers shall receive new transport orders on the in-cab tablet. "
+          ],
+          "line": 112
+        },
+        {
+          "role": "usage",
+          "name": "tachographDownload",
+          "short_name": "FT-06",
+          "qualified_name": "tachographDownload",
+          "req_id": "FT-06",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The system shall download driving and rest times from the digital tachograph. "
+          ],
+          "line": 115
+        },
+        {
+          "role": "usage",
+          "name": "deliveryConfirmationForwarding",
+          "short_name": "FT-07",
+          "qualified_name": "deliveryConfirmationForwarding",
+          "req_id": "FT-07",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "Delivery confirmations shall be forwarded to the customer TMS. "
+          ],
+          "line": 118
+        },
+        {
+          "role": "usage",
+          "name": "offlineStorage",
+          "short_name": "FT-08",
+          "qualified_name": "offlineStorage",
+          "req_id": "FT-08",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The telematics unit shall store up to 30 days of data while out of network coverage. "
+          ],
+          "line": 121
+        },
+        {
+          "role": "usage",
+          "name": "locationPrivacy",
+          "short_name": "FT-09",
+          "qualified_name": "locationPrivacy",
+          "req_id": "FT-09",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "Driver location data outside working hours shall not be visible to dispatchers. "
+          ],
+          "line": 126
+        },
+        {
+          "role": "usage",
+          "name": "restApi",
+          "short_name": "FT-10",
+          "qualified_name": "restApi",
+          "req_id": "FT-10",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The backend shall provide a REST API for integration with third-party TMS products. "
+          ],
+          "line": 129
+        }
+      ],
+      "satisfy": [
+        {
+          "requirement": null,
+          "requirement_req_id": null,
+          "requirement_resolved": false,
+          "declares_new_requirement": true,
+          "satisfied_by": "Truck::telematicsUnit",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "TelematicsUnit"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": null,
+          "source_text": "satisfy requirement positionReportingSat : positionReporting by fleetSystem.trucks.telematicsUnit;",
+          "line": 134
+        },
+        {
+          "requirement": null,
+          "requirement_req_id": null,
+          "requirement_resolved": false,
+          "declares_new_requirement": true,
+          "satisfied_by": "Truck::telematicsUnit",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "TelematicsUnit"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": null,
+          "source_text": "satisfy requirement temperatureLoggingSat : temperatureLogging by fleetSystem.trucks.telematicsUnit;",
+          "line": 135
+        },
+        {
+          "requirement": null,
+          "requirement_req_id": null,
+          "requirement_resolved": false,
+          "declares_new_requirement": true,
+          "satisfied_by": "FleetTelematicsSystem::alerts",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "AlertService"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": null,
+          "source_text": "satisfy requirement temperatureAlertSat : temperatureAlert by fleetSystem.alerts;",
+          "line": 136
+        },
+        {
+          "requirement": null,
+          "requirement_req_id": null,
+          "requirement_resolved": false,
+          "declares_new_requirement": true,
+          "satisfied_by": "FleetTelematicsSystem::liveMap",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "LiveMapService"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": null,
+          "source_text": "satisfy requirement liveMapSat : liveMap by fleetSystem.liveMap;",
+          "line": 137
+        },
+        {
+          "requirement": null,
+          "requirement_req_id": null,
+          "requirement_resolved": false,
+          "declares_new_requirement": true,
+          "satisfied_by": "Truck::tablet",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "InCabTablet"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": null,
+          "source_text": "satisfy requirement orderDeliverySat : orderDelivery by fleetSystem.trucks.tablet;",
+          "line": 138
+        },
+        {
+          "requirement": null,
+          "requirement_req_id": null,
+          "requirement_resolved": false,
+          "declares_new_requirement": true,
+          "satisfied_by": "Truck::telematicsUnit",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "TelematicsUnit"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": null,
+          "source_text": "satisfy requirement tachographDownloadSat : tachographDownload by fleetSystem.trucks.telematicsUnit;",
+          "line": 139
+        },
+        {
+          "requirement": null,
+          "requirement_req_id": null,
+          "requirement_resolved": false,
+          "declares_new_requirement": true,
+          "satisfied_by": "FleetTelematicsSystem::backend",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "FleetBackend"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": null,
+          "source_text": "satisfy requirement deliveryConfirmationSat : deliveryConfirmationForwarding by fleetSystem.backend;",
+          "line": 140
+        },
+        {
+          "requirement": null,
+          "requirement_req_id": null,
+          "requirement_resolved": false,
+          "declares_new_requirement": true,
+          "satisfied_by": "Truck::telematicsUnit",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "TelematicsUnit"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": null,
+          "source_text": "satisfy requirement offlineStorageSat : offlineStorage by fleetSystem.trucks.telematicsUnit;",
+          "line": 141
+        },
+        {
+          "requirement": null,
+          "requirement_req_id": null,
+          "requirement_resolved": false,
+          "declares_new_requirement": true,
+          "satisfied_by": "FleetTelematicsSystem::accessControl",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "AccessControlService"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": null,
+          "source_text": "satisfy requirement locationPrivacySat : locationPrivacy by fleetSystem.accessControl;",
+          "line": 142
+        },
+        {
+          "requirement": null,
+          "requirement_req_id": null,
+          "requirement_resolved": false,
+          "declares_new_requirement": true,
+          "satisfied_by": "FleetTelematicsSystem::restApiService",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "RestApiService"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": null,
+          "source_text": "satisfy requirement restApiSat : restApi by fleetSystem.restApiService;",
+          "line": 143
+        }
+      ],
+      "verify": [
+        {
+          "verification_case": "PositionReportingTest",
+          "verification_case_kind": "VerificationCaseDefinition",
+          "requirement": "positionReporting",
+          "requirement_req_id": "FT-01",
+          "requirement_resolved": true,
+          "source_text": "positionReporting;",
+          "line": 156
+        },
+        {
+          "verification_case": "TemperatureLoggingTest",
+          "verification_case_kind": "VerificationCaseDefinition",
+          "requirement": "temperatureLogging",
+          "requirement_req_id": "FT-02",
+          "requirement_resolved": true,
+          "source_text": "temperatureLogging;",
+          "line": 160
+        },
+        {
+          "verification_case": "TemperatureAlertTest",
+          "verification_case_kind": "VerificationCaseDefinition",
+          "requirement": "temperatureAlert",
+          "requirement_req_id": "FT-03",
+          "requirement_resolved": true,
+          "source_text": "temperatureAlert;",
+          "line": 164
+        },
+        {
+          "verification_case": "LiveMapTest",
+          "verification_case_kind": "VerificationCaseDefinition",
+          "requirement": "liveMap",
+          "requirement_req_id": "FT-04",
+          "requirement_resolved": true,
+          "source_text": "liveMap;",
+          "line": 168
+        },
+        {
+          "verification_case": "OrderDeliveryTest",
+          "verification_case_kind": "VerificationCaseDefinition",
+          "requirement": "orderDelivery",
+          "requirement_req_id": "FT-05",
+          "requirement_resolved": true,
+          "source_text": "orderDelivery;",
+          "line": 172
+        },
+        {
+          "verification_case": "TachographDownloadTest",
+          "verification_case_kind": "VerificationCaseDefinition",
+          "requirement": "tachographDownload",
+          "requirement_req_id": "FT-06",
+          "requirement_resolved": true,
+          "source_text": "tachographDownload;",
+          "line": 176
+        },
+        {
+          "verification_case": "DeliveryConfirmationTest",
+          "verification_case_kind": "VerificationCaseDefinition",
+          "requirement": "deliveryConfirmationForwarding",
+          "requirement_req_id": "FT-07",
+          "requirement_resolved": true,
+          "source_text": "deliveryConfirmationForwarding;",
+          "line": 180
+        },
+        {
+          "verification_case": "OfflineStorageTest",
+          "verification_case_kind": "VerificationCaseDefinition",
+          "requirement": "offlineStorage",
+          "requirement_req_id": "FT-08",
+          "requirement_resolved": true,
+          "source_text": "offlineStorage;",
+          "line": 184
+        },
+        {
+          "verification_case": "LocationPrivacyTest",
+          "verification_case_kind": "VerificationCaseDefinition",
+          "requirement": "locationPrivacy",
+          "requirement_req_id": "FT-09",
+          "requirement_resolved": true,
+          "source_text": "locationPrivacy;",
+          "line": 188
+        },
+        {
+          "verification_case": "RestApiTest",
+          "verification_case_kind": "VerificationCaseDefinition",
+          "requirement": "restApi",
+          "requirement_req_id": "FT-10",
+          "requirement_resolved": true,
+          "source_text": "restApi;",
+          "line": 192
+        }
+      ]
+    },
+    "exception": null,
+    "elapsed_ms": 296.239459
+  },
+  "initial_validation": {
+    "validator": "sysml-v2-pilot-implementation",
+    "validator_version": "0.64.0",
+    "valid": false,
+    "syntax_ok": false,
+    "diagnostics": [
+      {
+        "severity": "error",
+        "category": "syntax",
+        "message": "mismatched input 'import' expecting '}'",
+        "line": 3,
+        "column": 5,
+        "end_line": 3,
+        "end_column": 11,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Syntax"
+      },
+      {
+        "severity": "error",
+        "category": "syntax",
+        "message": "no viable alternative at input '::'",
+        "line": 3,
+        "column": 24,
+        "end_line": 3,
+        "end_column": 26,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Syntax"
+      },
+      {
+        "severity": "error",
+        "category": "syntax",
+        "message": "no viable alternative at input '::'",
+        "line": 4,
+        "column": 15,
+        "end_line": 4,
+        "end_column": 17,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Syntax"
+      },
+      {
+        "severity": "error",
+        "category": "syntax",
+        "message": "no viable alternative at input '::'",
+        "line": 5,
+        "column": 14,
+        "end_line": 5,
+        "end_column": 16,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Syntax"
+      },
+      {
+        "severity": "error",
+        "category": "syntax",
+        "message": "extraneous input '}' expecting EOF",
+        "line": 194,
+        "column": 1,
+        "end_line": 194,
+        "end_column": 2,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Syntax"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Type 'Real'.",
+        "line": 9,
+        "column": 30,
+        "end_line": 9,
+        "end_column": 34,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Type 'Real'.",
+        "line": 10,
+        "column": 31,
+        "end_line": 10,
+        "end_column": 35,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Type 'Real'.",
+        "line": 13,
+        "column": 29,
+        "end_line": 13,
+        "end_column": 33,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Type 'Real'.",
+        "line": 14,
+        "column": 29,
+        "end_line": 14,
+        "end_column": 33,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Type 'Real'.",
+        "line": 20,
+        "column": 27,
+        "end_line": 20,
+        "end_column": 31,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Type 'Real'.",
+        "line": 39,
+        "column": 44,
+        "end_line": 39,
+        "end_column": 48,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Type 'Real'.",
+        "line": 40,
+        "column": 44,
+        "end_line": 40,
+        "end_column": 48,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Type 'Integer'.",
+        "line": 41,
+        "column": 41,
+        "end_line": 41,
+        "end_column": 48,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Type 'Boolean'.",
+        "line": 42,
+        "column": 32,
+        "end_line": 42,
+        "end_column": 39,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Type 'Integer'.",
+        "line": 61,
+        "column": 39,
+        "end_line": 61,
+        "end_column": 46,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Type 'Real'.",
+        "line": 98,
+        "column": 36,
+        "end_line": 98,
+        "end_column": 40,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Type 'Real'.",
+        "line": 103,
+        "column": 33,
+        "end_line": 103,
+        "end_column": 37,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Type 'Integer'.",
+        "line": 123,
+        "column": 34,
+        "end_line": 123,
+        "end_column": 41,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "An attribute must be typed by attribute definitions.",
+        "line": 9,
+        "column": 9,
+        "end_line": 9,
+        "end_column": 35,
+        "code": "validateAttributeUsageType_"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "An attribute must be typed by attribute definitions.",
+        "line": 10,
+        "column": 9,
+        "end_line": 10,
+        "end_column": 36,
+        "code": "validateAttributeUsageType_"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "An attribute must be typed by attribute definitions.",
+        "line": 13,
+        "column": 9,
+        "end_line": 13,
+        "end_column": 34,
+        "code": "validateAttributeUsageType_"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "An attribute must be typed by attribute definitions.",
+        "line": 14,
+        "column": 9,
+        "end_line": 14,
+        "end_column": 34,
+        "code": "validateAttributeUsageType_"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "An attribute must be typed by attribute definitions.",
+        "line": 20,
+        "column": 9,
+        "end_line": 20,
+        "end_column": 32,
+        "code": "validateAttributeUsageType_"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "An occurrence, item or part must be typed by occurrence definitions.",
+        "line": 25,
+        "column": 29,
+        "end_line": 25,
+        "end_column": 58,
+        "code": "validateOccurrenceUsageType_"
+      },
+      {
+        "severity": "warning",
+        "category": "semantic",
+        "message": "Duplicate of inherited member name 'self' from DataValue, Item",
+        "line": 25,
+        "column": 29,
+        "end_line": 25,
+        "end_column": 58,
+        "code": "validateNamespaceDistinguishablity"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "An occurrence, item or part must be typed by occurrence definitions.",
+        "line": 26,
+        "column": 32,
+        "end_line": 26,
+        "end_column": 70,
+        "code": "validateOccurrenceUsageType_"
+      },
+      {
+        "severity": "warning",
+        "category": "semantic",
+        "message": "Duplicate of inherited member name 'self' from DataValue, Item",
+        "line": 26,
+        "column": 32,
+        "end_line": 26,
+        "end_column": 70,
+        "code": "validateNamespaceDistinguishablity"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "An occurrence, item or part must be typed by occurrence definitions.",
+        "line": 27,
+        "column": 31,
+        "end_line": 27,
+        "end_column": 64,
+        "code": "validateOccurrenceUsageType_"
+      },
+      {
+        "severity": "warning",
+        "category": "semantic",
+        "message": "Duplicate of inherited member name 'self' from DataValue, Item",
+        "line": 27,
+        "column": 31,
+        "end_line": 27,
+        "end_column": 64,
+        "code": "validateNamespaceDistinguishablity"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "An occurrence, item or part must be typed by occurrence definitions.",
+        "line": 28,
+        "column": 26,
+        "end_line": 28,
+        "end_column": 57,
+        "code": "validateOccurrenceUsageType_"
+      },
+      {
+        "severity": "warning",
+        "category": "semantic",
+        "message": "Duplicate of inherited member name 'self' from DataValue, Item",
+        "line": 28,
+        "column": 26,
+        "end_line": 28,
+        "end_column": 57,
+        "code": "validateNamespaceDistinguishablity"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "An occurrence, item or part must be typed by occurrence definitions.",
+        "line": 30,
+        "column": 9,
+        "end_line": 30,
+        "end_column": 47,
+        "code": "validateOccurrenceUsageType_"
+      },
+      {
+        "severity": "warning",
+        "category": "semantic",
+        "message": "Duplicate of inherited member name 'self' from DataValue, Item",
+        "line": 30,
+        "column": 9,
+        "end_line": 30,
+        "end_column": 47,
+        "code": "validateNamespaceDistinguishablity"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "An occurrence, item or part must be typed by occurrence definitions.",
+        "line": 31,
+        "column": 9,
+        "end_line": 31,
+        "end_column": 41,
+        "code": "validateOccurrenceUsageType_"
+      },
+      {
+        "severity": "warning",
+        "category": "semantic",
+        "message": "Duplicate of inherited member name 'self' from DataValue, Item",
+        "line": 31,
+        "column": 9,
+        "end_line": 31,
+        "end_column": 41,
+        "code": "validateNamespaceDistinguishablity"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "An occurrence, item or part must be typed by occurrence definitions.",
+        "line": 34,
+        "column": 24,
+        "end_line": 34,
+        "end_column": 69,
+        "code": "validateOccurrenceUsageType_"
+      },
+      {
+        "severity": "warning",
+        "category": "semantic",
+        "message": "Duplicate of inherited member name 'self' from DataValue, Item",
+        "line": 34,
+        "column": 24,
+        "end_line": 34,
+        "end_column": 69,
+        "code": "validateNamespaceDistinguishablity"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "An attribute must be typed by attribute definitions.",
+        "line": 39,
+        "column": 9,
+        "end_line": 39,
+        "end_column": 49,
+        "code": "validateAttributeUsageType_"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "An attribute must be typed by attribute definitions.",
+        "line": 40,
+        "column": 9,
+        "end_line": 40,
+        "end_column": 49,
+        "code": "validateAttributeUsageType_"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "An attribute must be typed by attribute definitions.",
+        "line": 41,
+        "column": 9,
+        "end_line": 41,
+        "end_column": 49,
+        "code": "validateAttributeUsageType_"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "An attribute must be typed by attribute definitions.",
+        "line": 42,
+        "column": 9,
+        "end_line": 42,
+        "end_column": 40,
+        "code": "validateAttributeUsageType_"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "An attribute must be typed by attribute definitions.",
+        "line": 61,
+        "column": 9,
+        "end_line": 61,
+        "end_column": 47,
+        "code": "validateAttributeUsageType_"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "An attribute must be typed by attribute definitions.",
+        "line": 98,
+        "column": 9,
+        "end_line": 98,
+        "end_column": 46,
+        "code": "validateAttributeUsageType_"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "An attribute must be typed by attribute definitions.",
+        "line": 103,
+        "column": 9,
+        "end_line": 103,
+        "end_column": 44,
+        "code": "validateAttributeUsageType_"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "An attribute must be typed by attribute definitions.",
+        "line": 123,
+        "column": 9,
+        "end_line": 123,
+        "end_column": 47,
+        "code": "validateAttributeUsageType_"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "A requirement must be typed by one requirement definition.",
+        "line": 134,
+        "column": 5,
+        "end_line": 134,
+        "end_column": 103,
+        "code": "validateRequirementUsageType_"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "A requirement must be typed by one requirement definition.",
+        "line": 135,
+        "column": 5,
+        "end_line": 135,
+        "end_column": 105,
+        "code": "validateRequirementUsageType_"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "A requirement must be typed by one requirement definition.",
+        "line": 136,
+        "column": 5,
+        "end_line": 136,
+        "end_column": 86,
+        "code": "validateRequirementUsageType_"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "A requirement must be typed by one requirement definition.",
+        "line": 137,
+        "column": 5,
+        "end_line": 137,
+        "end_column": 69,
+        "code": "validateRequirementUsageType_"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "A requirement must be typed by one requirement definition.",
+        "line": 138,
+        "column": 5,
+        "end_line": 138,
+        "end_column": 87,
+        "code": "validateRequirementUsageType_"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "A requirement must be typed by one requirement definition.",
+        "line": 139,
+        "column": 5,
+        "end_line": 139,
+        "end_column": 105,
+        "code": "validateRequirementUsageType_"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "A requirement must be typed by one requirement definition.",
+        "line": 140,
+        "column": 5,
+        "end_line": 140,
+        "end_column": 105,
+        "code": "validateRequirementUsageType_"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "A requirement must be typed by one requirement definition.",
+        "line": 141,
+        "column": 5,
+        "end_line": 141,
+        "end_column": 97,
+        "code": "validateRequirementUsageType_"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "A requirement must be typed by one requirement definition.",
+        "line": 142,
+        "column": 5,
+        "end_line": 142,
+        "end_column": 91,
+        "code": "validateRequirementUsageType_"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "A requirement must be typed by one requirement definition.",
+        "line": 143,
+        "column": 5,
+        "end_line": 143,
+        "end_column": 76,
+        "code": "validateRequirementUsageType_"
+      }
+    ],
+    "model": {
+      "elements": [
+        {
+          "kind": "Package",
+          "name": "TruckFleetTelematics",
+          "short_name": null,
+          "qualified_name": "TruckFleetTelematics",
+          "owner": null,
+          "types": [],
+          "line": 1
+        },
+        {
+          "kind": "AttributeDefinition",
+          "name": "Position",
+          "short_name": null,
+          "qualified_name": "Position",
+          "owner": null,
+          "types": [],
+          "line": 8
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "latitude",
+          "short_name": null,
+          "qualified_name": "Position::latitude",
+          "owner": "Position",
+          "types": [],
+          "line": 9
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "longitude",
+          "short_name": null,
+          "qualified_name": "Position::longitude",
+          "owner": "Position",
+          "types": [],
+          "line": 10
+        },
+        {
+          "kind": "AttributeDefinition",
+          "name": "TemperatureRange",
+          "short_name": null,
+          "qualified_name": "TemperatureRange",
+          "owner": null,
+          "types": [],
+          "line": 12
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "minTemp",
+          "short_name": null,
+          "qualified_name": "TemperatureRange::minTemp",
+          "owner": "TemperatureRange",
+          "types": [],
+          "line": 13
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "maxTemp",
+          "short_name": null,
+          "qualified_name": "TemperatureRange::maxTemp",
+          "owner": "TemperatureRange",
+          "types": [],
+          "line": 14
+        },
+        {
+          "kind": "AttributeDefinition",
+          "name": "TransportOrder",
+          "short_name": null,
+          "qualified_name": "TransportOrder",
+          "owner": null,
+          "types": [],
+          "line": 16
+        },
+        {
+          "kind": "AttributeDefinition",
+          "name": "DeliveryConfirmation",
+          "short_name": null,
+          "qualified_name": "DeliveryConfirmation",
+          "owner": null,
+          "types": [],
+          "line": 17
+        },
+        {
+          "kind": "AttributeDefinition",
+          "name": "DrivingRestTimes",
+          "short_name": null,
+          "qualified_name": "DrivingRestTimes",
+          "owner": null,
+          "types": [],
+          "line": 18
+        },
+        {
+          "kind": "AttributeDefinition",
+          "name": "TemperatureReading",
+          "short_name": null,
+          "qualified_name": "TemperatureReading",
+          "owner": null,
+          "types": [],
+          "line": 19
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "value",
+          "short_name": null,
+          "qualified_name": "TemperatureReading::value",
+          "owner": "TemperatureReading",
+          "types": [],
+          "line": 20
+        },
+        {
+          "kind": "AttributeDefinition",
+          "name": "TelematicsRecord",
+          "short_name": null,
+          "qualified_name": "TelematicsRecord",
+          "owner": null,
+          "types": [],
+          "line": 22
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "PositionPort",
+          "short_name": null,
+          "qualified_name": "PositionPort",
+          "owner": null,
+          "types": [],
+          "line": 25
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "position",
+          "short_name": null,
+          "qualified_name": "PositionPort::position",
+          "owner": "PositionPort",
+          "types": [
+            "Position"
+          ],
+          "line": 25
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "TemperaturePort",
+          "short_name": null,
+          "qualified_name": "TemperaturePort",
+          "owner": null,
+          "types": [],
+          "line": 26
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "reading",
+          "short_name": null,
+          "qualified_name": "TemperaturePort::reading",
+          "owner": "TemperaturePort",
+          "types": [
+            "TemperatureReading"
+          ],
+          "line": 26
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "TachographPort",
+          "short_name": null,
+          "qualified_name": "TachographPort",
+          "owner": null,
+          "types": [],
+          "line": 27
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "times",
+          "short_name": null,
+          "qualified_name": "TachographPort::times",
+          "owner": "TachographPort",
+          "types": [
+            "DrivingRestTimes"
+          ],
+          "line": 27
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "OrderPort",
+          "short_name": null,
+          "qualified_name": "OrderPort",
+          "owner": null,
+          "types": [],
+          "line": 28
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "order",
+          "short_name": null,
+          "qualified_name": "OrderPort::order",
+          "owner": "OrderPort",
+          "types": [
+            "TransportOrder"
+          ],
+          "line": 28
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "BackendLinkPort",
+          "short_name": null,
+          "qualified_name": "BackendLinkPort",
+          "owner": null,
+          "types": [],
+          "line": 29
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "telemetry",
+          "short_name": null,
+          "qualified_name": "BackendLinkPort::telemetry",
+          "owner": "BackendLinkPort",
+          "types": [
+            "TelematicsRecord"
+          ],
+          "line": 30
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "orders",
+          "short_name": null,
+          "qualified_name": "BackendLinkPort::orders",
+          "owner": "BackendLinkPort",
+          "types": [
+            "TransportOrder"
+          ],
+          "line": 31
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "DispatcherUIPort",
+          "short_name": null,
+          "qualified_name": "DispatcherUIPort",
+          "owner": null,
+          "types": [],
+          "line": 33
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "mapView",
+          "short_name": null,
+          "qualified_name": "DispatcherUIPort::mapView",
+          "owner": "DispatcherUIPort",
+          "types": [],
+          "line": 33
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "alert",
+          "short_name": null,
+          "qualified_name": "DispatcherUIPort::alert",
+          "owner": "DispatcherUIPort",
+          "types": [],
+          "line": 33
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "TMSPort",
+          "short_name": null,
+          "qualified_name": "TMSPort",
+          "owner": null,
+          "types": [],
+          "line": 34
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "confirmation",
+          "short_name": null,
+          "qualified_name": "TMSPort::confirmation",
+          "owner": "TMSPort",
+          "types": [
+            "DeliveryConfirmation"
+          ],
+          "line": 34
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "RestApiPort",
+          "short_name": null,
+          "qualified_name": "RestApiPort",
+          "owner": null,
+          "types": [],
+          "line": 35
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "TelematicsUnit",
+          "short_name": null,
+          "qualified_name": "TelematicsUnit",
+          "owner": null,
+          "types": [],
+          "line": 38
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "positionReportInterval",
+          "short_name": null,
+          "qualified_name": "TelematicsUnit::positionReportInterval",
+          "owner": "TelematicsUnit",
+          "types": [],
+          "line": 39
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "temperatureLogInterval",
+          "short_name": null,
+          "qualified_name": "TelematicsUnit::temperatureLogInterval",
+          "owner": "TelematicsUnit",
+          "types": [],
+          "line": 40
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "storageCapacityDays",
+          "short_name": null,
+          "qualified_name": "TelematicsUnit::storageCapacityDays",
+          "owner": "TelematicsUnit",
+          "types": [],
+          "line": 41
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "ignitionOn",
+          "short_name": null,
+          "qualified_name": "TelematicsUnit::ignitionOn",
+          "owner": "TelematicsUnit",
+          "types": [],
+          "line": 42
+        },
+        {
+          "kind": "PortUsage",
+          "name": "positionOut",
+          "short_name": null,
+          "qualified_name": "TelematicsUnit::positionOut",
+          "owner": "TelematicsUnit",
+          "types": [
+            "PositionPort"
+          ],
+          "line": 43
+        },
+        {
+          "kind": "PortUsage",
+          "name": "tempOut",
+          "short_name": null,
+          "qualified_name": "TelematicsUnit::tempOut",
+          "owner": "TelematicsUnit",
+          "types": [
+            "TemperaturePort"
+          ],
+          "line": 44
+        },
+        {
+          "kind": "PortUsage",
+          "name": "tachoIn",
+          "short_name": null,
+          "qualified_name": "TelematicsUnit::tachoIn",
+          "owner": "TelematicsUnit",
+          "types": [
+            "TachographPort"
+          ],
+          "line": 45
+        },
+        {
+          "kind": "PortUsage",
+          "name": "backendLink",
+          "short_name": null,
+          "qualified_name": "TelematicsUnit::backendLink",
+          "owner": "TelematicsUnit",
+          "types": [
+            "BackendLinkPort"
+          ],
+          "line": 46
+        },
+        {
+          "kind": "PortUsage",
+          "name": "orderOut",
+          "short_name": null,
+          "qualified_name": "TelematicsUnit::orderOut",
+          "owner": "TelematicsUnit",
+          "types": [
+            "OrderPort::'~OrderPort'"
+          ],
+          "line": 47
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "CargoTemperatureSensor",
+          "short_name": null,
+          "qualified_name": "CargoTemperatureSensor",
+          "owner": null,
+          "types": [],
+          "line": 49
+        },
+        {
+          "kind": "PortUsage",
+          "name": "tempOut",
+          "short_name": null,
+          "qualified_name": "CargoTemperatureSensor::tempOut",
+          "owner": "CargoTemperatureSensor",
+          "types": [
+            "TemperaturePort"
+          ],
+          "line": 49
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "DigitalTachograph",
+          "short_name": null,
+          "qualified_name": "DigitalTachograph",
+          "owner": null,
+          "types": [],
+          "line": 50
+        },
+        {
+          "kind": "PortUsage",
+          "name": "tachoOut",
+          "short_name": null,
+          "qualified_name": "DigitalTachograph::tachoOut",
+          "owner": "DigitalTachograph",
+          "types": [
+            "TachographPort::'~TachographPort'"
+          ],
+          "line": 50
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "InCabTablet",
+          "short_name": null,
+          "qualified_name": "InCabTablet",
+          "owner": null,
+          "types": [],
+          "line": 51
+        },
+        {
+          "kind": "PortUsage",
+          "name": "orderIn",
+          "short_name": null,
+          "qualified_name": "InCabTablet::orderIn",
+          "owner": "InCabTablet",
+          "types": [
+            "OrderPort"
+          ],
+          "line": 51
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "GnssReceiver",
+          "short_name": null,
+          "qualified_name": "GnssReceiver",
+          "owner": null,
+          "types": [],
+          "line": 52
+        },
+        {
+          "kind": "PortUsage",
+          "name": "positionOut",
+          "short_name": null,
+          "qualified_name": "GnssReceiver::positionOut",
+          "owner": "GnssReceiver",
+          "types": [
+            "PositionPort"
+          ],
+          "line": 52
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "Truck",
+          "short_name": null,
+          "qualified_name": "Truck",
+          "owner": null,
+          "types": [],
+          "line": 53
+        },
+        {
+          "kind": "PartUsage",
+          "name": "telematicsUnit",
+          "short_name": null,
+          "qualified_name": "Truck::telematicsUnit",
+          "owner": "Truck",
+          "types": [
+            "TelematicsUnit"
+          ],
+          "line": 54
+        },
+        {
+          "kind": "PartUsage",
+          "name": "tempSensor",
+          "short_name": null,
+          "qualified_name": "Truck::tempSensor",
+          "owner": "Truck",
+          "types": [
+            "CargoTemperatureSensor"
+          ],
+          "line": 55
+        },
+        {
+          "kind": "PartUsage",
+          "name": "tachograph",
+          "short_name": null,
+          "qualified_name": "Truck::tachograph",
+          "owner": "Truck",
+          "types": [
+            "DigitalTachograph"
+          ],
+          "line": 56
+        },
+        {
+          "kind": "PartUsage",
+          "name": "tablet",
+          "short_name": null,
+          "qualified_name": "Truck::tablet",
+          "owner": "Truck",
+          "types": [
+            "InCabTablet"
+          ],
+          "line": 57
+        },
+        {
+          "kind": "PartUsage",
+          "name": "gnss",
+          "short_name": null,
+          "qualified_name": "Truck::gnss",
+          "owner": "Truck",
+          "types": [
+            "GnssReceiver"
+          ],
+          "line": 58
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "FleetBackend",
+          "short_name": null,
+          "qualified_name": "FleetBackend",
+          "owner": null,
+          "types": [],
+          "line": 60
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "dataRetentionDays",
+          "short_name": null,
+          "qualified_name": "FleetBackend::dataRetentionDays",
+          "owner": "FleetBackend",
+          "types": [],
+          "line": 61
+        },
+        {
+          "kind": "PortUsage",
+          "name": "truckLink",
+          "short_name": null,
+          "qualified_name": "FleetBackend::truckLink",
+          "owner": "FleetBackend",
+          "types": [
+            "BackendLinkPort::'~BackendLinkPort'"
+          ],
+          "line": 62
+        },
+        {
+          "kind": "PortUsage",
+          "name": "dispatcherUI",
+          "short_name": null,
+          "qualified_name": "FleetBackend::dispatcherUI",
+          "owner": "FleetBackend",
+          "types": [
+            "DispatcherUIPort"
+          ],
+          "line": 63
+        },
+        {
+          "kind": "PortUsage",
+          "name": "tmsOut",
+          "short_name": null,
+          "qualified_name": "FleetBackend::tmsOut",
+          "owner": "FleetBackend",
+          "types": [
+            "TMSPort"
+          ],
+          "line": 64
+        },
+        {
+          "kind": "PortUsage",
+          "name": "restApi",
+          "short_name": null,
+          "qualified_name": "FleetBackend::restApi",
+          "owner": "FleetBackend",
+          "types": [
+            "RestApiPort"
+          ],
+          "line": 65
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "LiveMapService",
+          "short_name": null,
+          "qualified_name": "LiveMapService",
+          "owner": null,
+          "types": [],
+          "line": 67
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "AlertService",
+          "short_name": null,
+          "qualified_name": "AlertService",
+          "owner": null,
+          "types": [],
+          "line": 68
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "AccessControlService",
+          "short_name": null,
+          "qualified_name": "AccessControlService",
+          "owner": null,
+          "types": [],
+          "line": 69
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "RestApiService",
+          "short_name": null,
+          "qualified_name": "RestApiService",
+          "owner": null,
+          "types": [],
+          "line": 70
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "DispatcherConsole",
+          "short_name": null,
+          "qualified_name": "DispatcherConsole",
+          "owner": null,
+          "types": [],
+          "line": 71
+        },
+        {
+          "kind": "PortUsage",
+          "name": "ui",
+          "short_name": null,
+          "qualified_name": "DispatcherConsole::ui",
+          "owner": "DispatcherConsole",
+          "types": [
+            "DispatcherUIPort::'~DispatcherUIPort'"
+          ],
+          "line": 71
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "CustomerTMS",
+          "short_name": null,
+          "qualified_name": "CustomerTMS",
+          "owner": null,
+          "types": [],
+          "line": 72
+        },
+        {
+          "kind": "PortUsage",
+          "name": "tmsIn",
+          "short_name": null,
+          "qualified_name": "CustomerTMS::tmsIn",
+          "owner": "CustomerTMS",
+          "types": [
+            "TMSPort::'~TMSPort'"
+          ],
+          "line": 72
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "ThirdPartyTMS",
+          "short_name": null,
+          "qualified_name": "ThirdPartyTMS",
+          "owner": null,
+          "types": [],
+          "line": 73
+        },
+        {
+          "kind": "PortUsage",
+          "name": "api",
+          "short_name": null,
+          "qualified_name": "ThirdPartyTMS::api",
+          "owner": "ThirdPartyTMS",
+          "types": [
+            "RestApiPort::'~RestApiPort'"
+          ],
+          "line": 73
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "FleetTelematicsSystem",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystem",
+          "owner": null,
+          "types": [],
+          "line": 74
+        },
+        {
+          "kind": "PartUsage",
+          "name": "trucks",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystem::trucks",
+          "owner": "FleetTelematicsSystem",
+          "types": [
+            "Truck"
+          ],
+          "line": 75
+        },
+        {
+          "kind": "PartUsage",
+          "name": "backend",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystem::backend",
+          "owner": "FleetTelematicsSystem",
+          "types": [
+            "FleetBackend"
+          ],
+          "line": 76
+        },
+        {
+          "kind": "PartUsage",
+          "name": "liveMap",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystem::liveMap",
+          "owner": "FleetTelematicsSystem",
+          "types": [
+            "LiveMapService"
+          ],
+          "line": 77
+        },
+        {
+          "kind": "PartUsage",
+          "name": "alerts",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystem::alerts",
+          "owner": "FleetTelematicsSystem",
+          "types": [
+            "AlertService"
+          ],
+          "line": 78
+        },
+        {
+          "kind": "PartUsage",
+          "name": "accessControl",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystem::accessControl",
+          "owner": "FleetTelematicsSystem",
+          "types": [
+            "AccessControlService"
+          ],
+          "line": 79
+        },
+        {
+          "kind": "PartUsage",
+          "name": "restApiService",
+          "short_name": null,
+          "qualified_name": "FleetTelematicsSystem::restApiService",
+          "owner": "FleetTelematicsSystem",
+          "types": [
+            "RestApiService"
+          ],
+          "line": 80
+        },
+        {
+          "kind": "PartUsage",
+          "name": "fleetSystem",
+          "short_name": null,
+          "qualified_name": "fleetSystem",
+          "owner": null,
+          "types": [
+            "FleetTelematicsSystem"
+          ],
+          "line": 83
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "fleetSystem",
+          "types": [],
+          "line": 85
+        },
+        {
+          "kind": "PartUsage",
+          "name": "dispatcherConsole",
+          "short_name": null,
+          "qualified_name": "dispatcherConsole",
+          "owner": null,
+          "types": [
+            "DispatcherConsole"
+          ],
+          "line": 87
+        },
+        {
+          "kind": "PartUsage",
+          "name": "customerTMS",
+          "short_name": null,
+          "qualified_name": "customerTMS",
+          "owner": null,
+          "types": [
+            "CustomerTMS"
+          ],
+          "line": 88
+        },
+        {
+          "kind": "PartUsage",
+          "name": "thirdPartyTMS",
+          "short_name": null,
+          "qualified_name": "thirdPartyTMS",
+          "owner": null,
+          "types": [
+            "ThirdPartyTMS"
+          ],
+          "line": 89
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": "dispatcherConn",
+          "short_name": null,
+          "qualified_name": "dispatcherConn",
+          "owner": null,
+          "types": [],
+          "line": 91
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": "tmsConn",
+          "short_name": null,
+          "qualified_name": "tmsConn",
+          "owner": null,
+          "types": [],
+          "line": 92
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": "thirdPartyConn",
+          "short_name": null,
+          "qualified_name": "thirdPartyConn",
+          "owner": null,
+          "types": [],
+          "line": 93
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "positionReporting",
+          "short_name": "FT-01",
+          "qualified_name": "positionReporting",
+          "owner": null,
+          "types": [],
+          "line": 96
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "reportInterval",
+          "short_name": null,
+          "qualified_name": "positionReporting::reportInterval",
+          "owner": "positionReporting",
+          "types": [],
+          "line": 98
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "positionReporting",
+          "types": [],
+          "line": 99
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "temperatureLogging",
+          "short_name": "FT-02",
+          "qualified_name": "temperatureLogging",
+          "owner": null,
+          "types": [],
+          "line": 101
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "logInterval",
+          "short_name": null,
+          "qualified_name": "temperatureLogging::logInterval",
+          "owner": "temperatureLogging",
+          "types": [],
+          "line": 103
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "temperatureLogging",
+          "types": [],
+          "line": 104
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "temperatureAlert",
+          "short_name": "FT-03",
+          "qualified_name": "temperatureAlert",
+          "owner": null,
+          "types": [],
+          "line": 106
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "liveMap",
+          "short_name": "FT-04",
+          "qualified_name": "liveMap",
+          "owner": null,
+          "types": [],
+          "line": 109
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "orderDelivery",
+          "short_name": "FT-05",
+          "qualified_name": "orderDelivery",
+          "owner": null,
+          "types": [],
+          "line": 112
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "tachographDownload",
+          "short_name": "FT-06",
+          "qualified_name": "tachographDownload",
+          "owner": null,
+          "types": [],
+          "line": 115
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "deliveryConfirmationForwarding",
+          "short_name": "FT-07",
+          "qualified_name": "deliveryConfirmationForwarding",
+          "owner": null,
+          "types": [],
+          "line": 118
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "offlineStorage",
+          "short_name": "FT-08",
+          "qualified_name": "offlineStorage",
+          "owner": null,
+          "types": [],
+          "line": 121
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "requiredDays",
+          "short_name": null,
+          "qualified_name": "offlineStorage::requiredDays",
+          "owner": "offlineStorage",
+          "types": [],
+          "line": 123
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "offlineStorage",
+          "types": [],
+          "line": 124
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "locationPrivacy",
+          "short_name": "FT-09",
+          "qualified_name": "locationPrivacy",
+          "owner": null,
+          "types": [],
+          "line": 126
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "restApi",
+          "short_name": "FT-10",
+          "qualified_name": "restApi",
+          "owner": null,
+          "types": [],
+          "line": 129
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "TestSystem",
+          "short_name": null,
+          "qualified_name": "TestSystem",
+          "owner": null,
+          "types": [],
+          "line": 146
+        },
+        {
+          "kind": "PartUsage",
+          "name": "testSystem",
+          "short_name": null,
+          "qualified_name": "testSystem",
+          "owner": null,
+          "types": [
+            "TestSystem"
+          ],
+          "line": 147
+        },
+        {
+          "kind": "VerificationCaseDefinition",
+          "name": "VerificationCase_Base",
+          "short_name": null,
+          "qualified_name": "VerificationCase_Base",
+          "owner": null,
+          "types": [],
+          "line": 149
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "VerificationCase_Base::obj",
+          "owner": "VerificationCase_Base",
+          "types": [],
+          "line": 151
+        },
+        {
+          "kind": "VerificationCaseDefinition",
+          "name": "PositionReportingTest",
+          "short_name": null,
+          "qualified_name": "PositionReportingTest",
+          "owner": null,
+          "types": [],
+          "line": 154
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "PositionReportingTest::obj",
+          "owner": "PositionReportingTest",
+          "types": [],
+          "line": 156
+        },
+        {
+          "kind": "VerificationCaseDefinition",
+          "name": "TemperatureLoggingTest",
+          "short_name": null,
+          "qualified_name": "TemperatureLoggingTest",
+          "owner": null,
+          "types": [],
+          "line": 158
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "TemperatureLoggingTest::obj",
+          "owner": "TemperatureLoggingTest",
+          "types": [],
+          "line": 160
+        },
+        {
+          "kind": "VerificationCaseDefinition",
+          "name": "TemperatureAlertTest",
+          "short_name": null,
+          "qualified_name": "TemperatureAlertTest",
+          "owner": null,
+          "types": [],
+          "line": 162
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "TemperatureAlertTest::obj",
+          "owner": "TemperatureAlertTest",
+          "types": [],
+          "line": 164
+        },
+        {
+          "kind": "VerificationCaseDefinition",
+          "name": "LiveMapTest",
+          "short_name": null,
+          "qualified_name": "LiveMapTest",
+          "owner": null,
+          "types": [],
+          "line": 166
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "LiveMapTest::obj",
+          "owner": "LiveMapTest",
+          "types": [],
+          "line": 168
+        },
+        {
+          "kind": "VerificationCaseDefinition",
+          "name": "OrderDeliveryTest",
+          "short_name": null,
+          "qualified_name": "OrderDeliveryTest",
+          "owner": null,
+          "types": [],
+          "line": 170
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "OrderDeliveryTest::obj",
+          "owner": "OrderDeliveryTest",
+          "types": [],
+          "line": 172
+        },
+        {
+          "kind": "VerificationCaseDefinition",
+          "name": "TachographDownloadTest",
+          "short_name": null,
+          "qualified_name": "TachographDownloadTest",
+          "owner": null,
+          "types": [],
+          "line": 174
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "TachographDownloadTest::obj",
+          "owner": "TachographDownloadTest",
+          "types": [],
+          "line": 176
+        },
+        {
+          "kind": "VerificationCaseDefinition",
+          "name": "DeliveryConfirmationTest",
+          "short_name": null,
+          "qualified_name": "DeliveryConfirmationTest",
+          "owner": null,
+          "types": [],
+          "line": 178
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "DeliveryConfirmationTest::obj",
+          "owner": "DeliveryConfirmationTest",
+          "types": [],
+          "line": 180
+        },
+        {
+          "kind": "VerificationCaseDefinition",
+          "name": "OfflineStorageTest",
+          "short_name": null,
+          "qualified_name": "OfflineStorageTest",
+          "owner": null,
+          "types": [],
+          "line": 182
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "OfflineStorageTest::obj",
+          "owner": "OfflineStorageTest",
+          "types": [],
+          "line": 184
+        },
+        {
+          "kind": "VerificationCaseDefinition",
+          "name": "LocationPrivacyTest",
+          "short_name": null,
+          "qualified_name": "LocationPrivacyTest",
+          "owner": null,
+          "types": [],
+          "line": 186
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "LocationPrivacyTest::obj",
+          "owner": "LocationPrivacyTest",
+          "types": [],
+          "line": 188
+        },
+        {
+          "kind": "VerificationCaseDefinition",
+          "name": "RestApiTest",
+          "short_name": null,
+          "qualified_name": "RestApiTest",
+          "owner": null,
+          "types": [],
+          "line": 190
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "RestApiTest::obj",
+          "owner": "RestApiTest",
+          "types": [],
+          "line": 192
+        }
+      ],
+      "requirements": [
+        {
+          "role": "usage",
+          "name": "positionReporting",
+          "short_name": "FT-01",
+          "qualified_name": "positionReporting",
+          "req_id": "FT-01",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "Each truck shall report its position to the fleet backend every 60 seconds while the ignition is on. "
+          ],
+          "line": 96
+        },
+        {
+          "role": "usage",
+          "name": "temperatureLogging",
+          "short_name": "FT-02",
+          "qualified_name": "temperatureLogging",
+          "req_id": "FT-02",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The system shall log the cargo temperature every 2 minutes. "
+          ],
+          "line": 101
+        },
+        {
+          "role": "usage",
+          "name": "temperatureAlert",
+          "short_name": "FT-03",
+          "qualified_name": "temperatureAlert",
+          "req_id": "FT-03",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The system shall alert the dispatcher when the cargo temperature leaves the range set for the shipment. "
+          ],
+          "line": 106
+        },
+        {
+          "role": "usage",
+          "name": "liveMap",
+          "short_name": "FT-04",
+          "qualified_name": "liveMap",
+          "req_id": "FT-04",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "Dispatchers shall see all trucks on a live map. "
+          ],
+          "line": 109
+        },
+        {
+          "role": "usage",
+          "name": "orderDelivery",
+          "short_name": "FT-05",
+          "qualified_name": "orderDelivery",
+          "req_id": "FT-05",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "Drivers shall receive new transport orders on the in-cab tablet. "
+          ],
+          "line": 112
+        },
+        {
+          "role": "usage",
+          "name": "tachographDownload",
+          "short_name": "FT-06",
+          "qualified_name": "tachographDownload",
+          "req_id": "FT-06",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The system shall download driving and rest times from the digital tachograph. "
+          ],
+          "line": 115
+        },
+        {
+          "role": "usage",
+          "name": "deliveryConfirmationForwarding",
+          "short_name": "FT-07",
+          "qualified_name": "deliveryConfirmationForwarding",
+          "req_id": "FT-07",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "Delivery confirmations shall be forwarded to the customer TMS. "
+          ],
+          "line": 118
+        },
+        {
+          "role": "usage",
+          "name": "offlineStorage",
+          "short_name": "FT-08",
+          "qualified_name": "offlineStorage",
+          "req_id": "FT-08",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The telematics unit shall store up to 30 days of data while out of network coverage. "
+          ],
+          "line": 121
+        },
+        {
+          "role": "usage",
+          "name": "locationPrivacy",
+          "short_name": "FT-09",
+          "qualified_name": "locationPrivacy",
+          "req_id": "FT-09",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "Driver location data outside working hours shall not be visible to dispatchers. "
+          ],
+          "line": 126
+        },
+        {
+          "role": "usage",
+          "name": "restApi",
+          "short_name": "FT-10",
+          "qualified_name": "restApi",
+          "req_id": "FT-10",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The backend shall provide a REST API for integration with third-party TMS products. "
+          ],
+          "line": 129
+        }
+      ],
+      "satisfy": [
+        {
+          "requirement": null,
+          "requirement_req_id": null,
+          "requirement_resolved": false,
+          "declares_new_requirement": true,
+          "satisfied_by": "Truck::telematicsUnit",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "TelematicsUnit"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": null,
+          "source_text": "satisfy requirement positionReportingSat : positionReporting by fleetSystem.trucks.telematicsUnit;",
+          "line": 134
+        },
+        {
+          "requirement": null,
+          "requirement_req_id": null,
+          "requirement_resolved": false,
+          "declares_new_requirement": true,
+          "satisfied_by": "Truck::telematicsUnit",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "TelematicsUnit"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": null,
+          "source_text": "satisfy requirement temperatureLoggingSat : temperatureLogging by fleetSystem.trucks.telematicsUnit;",
+          "line": 135
+        },
+        {
+          "requirement": null,
+          "requirement_req_id": null,
+          "requirement_resolved": false,
+          "declares_new_requirement": true,
+          "satisfied_by": "FleetTelematicsSystem::alerts",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "AlertService"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": null,
+          "source_text": "satisfy requirement temperatureAlertSat : temperatureAlert by fleetSystem.alerts;",
+          "line": 136
+        },
+        {
+          "requirement": null,
+          "requirement_req_id": null,
+          "requirement_resolved": false,
+          "declares_new_requirement": true,
+          "satisfied_by": "FleetTelematicsSystem::liveMap",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "LiveMapService"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": null,
+          "source_text": "satisfy requirement liveMapSat : liveMap by fleetSystem.liveMap;",
+          "line": 137
+        },
+        {
+          "requirement": null,
+          "requirement_req_id": null,
+          "requirement_resolved": false,
+          "declares_new_requirement": true,
+          "satisfied_by": "Truck::tablet",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "InCabTablet"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": null,
+          "source_text": "satisfy requirement orderDeliverySat : orderDelivery by fleetSystem.trucks.tablet;",
+          "line": 138
+        },
+        {
+          "requirement": null,
+          "requirement_req_id": null,
+          "requirement_resolved": false,
+          "declares_new_requirement": true,
+          "satisfied_by": "Truck::telematicsUnit",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "TelematicsUnit"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": null,
+          "source_text": "satisfy requirement tachographDownloadSat : tachographDownload by fleetSystem.trucks.telematicsUnit;",
+          "line": 139
+        },
+        {
+          "requirement": null,
+          "requirement_req_id": null,
+          "requirement_resolved": false,
+          "declares_new_requirement": true,
+          "satisfied_by": "FleetTelematicsSystem::backend",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "FleetBackend"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": null,
+          "source_text": "satisfy requirement deliveryConfirmationSat : deliveryConfirmationForwarding by fleetSystem.backend;",
+          "line": 140
+        },
+        {
+          "requirement": null,
+          "requirement_req_id": null,
+          "requirement_resolved": false,
+          "declares_new_requirement": true,
+          "satisfied_by": "Truck::telematicsUnit",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "TelematicsUnit"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": null,
+          "source_text": "satisfy requirement offlineStorageSat : offlineStorage by fleetSystem.trucks.telematicsUnit;",
+          "line": 141
+        },
+        {
+          "requirement": null,
+          "requirement_req_id": null,
+          "requirement_resolved": false,
+          "declares_new_requirement": true,
+          "satisfied_by": "FleetTelematicsSystem::accessControl",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "AccessControlService"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": null,
+          "source_text": "satisfy requirement locationPrivacySat : locationPrivacy by fleetSystem.accessControl;",
+          "line": 142
+        },
+        {
+          "requirement": null,
+          "requirement_req_id": null,
+          "requirement_resolved": false,
+          "declares_new_requirement": true,
+          "satisfied_by": "FleetTelematicsSystem::restApiService",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "RestApiService"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": null,
+          "source_text": "satisfy requirement restApiSat : restApi by fleetSystem.restApiService;",
+          "line": 143
+        }
+      ],
+      "verify": [
+        {
+          "verification_case": "PositionReportingTest",
+          "verification_case_kind": "VerificationCaseDefinition",
+          "requirement": "positionReporting",
+          "requirement_req_id": "FT-01",
+          "requirement_resolved": true,
+          "source_text": "positionReporting;",
+          "line": 156
+        },
+        {
+          "verification_case": "TemperatureLoggingTest",
+          "verification_case_kind": "VerificationCaseDefinition",
+          "requirement": "temperatureLogging",
+          "requirement_req_id": "FT-02",
+          "requirement_resolved": true,
+          "source_text": "temperatureLogging;",
+          "line": 160
+        },
+        {
+          "verification_case": "TemperatureAlertTest",
+          "verification_case_kind": "VerificationCaseDefinition",
+          "requirement": "temperatureAlert",
+          "requirement_req_id": "FT-03",
+          "requirement_resolved": true,
+          "source_text": "temperatureAlert;",
+          "line": 164
+        },
+        {
+          "verification_case": "LiveMapTest",
+          "verification_case_kind": "VerificationCaseDefinition",
+          "requirement": "liveMap",
+          "requirement_req_id": "FT-04",
+          "requirement_resolved": true,
+          "source_text": "liveMap;",
+          "line": 168
+        },
+        {
+          "verification_case": "OrderDeliveryTest",
+          "verification_case_kind": "VerificationCaseDefinition",
+          "requirement": "orderDelivery",
+          "requirement_req_id": "FT-05",
+          "requirement_resolved": true,
+          "source_text": "orderDelivery;",
+          "line": 172
+        },
+        {
+          "verification_case": "TachographDownloadTest",
+          "verification_case_kind": "VerificationCaseDefinition",
+          "requirement": "tachographDownload",
+          "requirement_req_id": "FT-06",
+          "requirement_resolved": true,
+          "source_text": "tachographDownload;",
+          "line": 176
+        },
+        {
+          "verification_case": "DeliveryConfirmationTest",
+          "verification_case_kind": "VerificationCaseDefinition",
+          "requirement": "deliveryConfirmationForwarding",
+          "requirement_req_id": "FT-07",
+          "requirement_resolved": true,
+          "source_text": "deliveryConfirmationForwarding;",
+          "line": 180
+        },
+        {
+          "verification_case": "OfflineStorageTest",
+          "verification_case_kind": "VerificationCaseDefinition",
+          "requirement": "offlineStorage",
+          "requirement_req_id": "FT-08",
+          "requirement_resolved": true,
+          "source_text": "offlineStorage;",
+          "line": 184
+        },
+        {
+          "verification_case": "LocationPrivacyTest",
+          "verification_case_kind": "VerificationCaseDefinition",
+          "requirement": "locationPrivacy",
+          "requirement_req_id": "FT-09",
+          "requirement_resolved": true,
+          "source_text": "locationPrivacy;",
+          "line": 188
+        },
+        {
+          "verification_case": "RestApiTest",
+          "verification_case_kind": "VerificationCaseDefinition",
+          "requirement": "restApi",
+          "requirement_req_id": "FT-10",
+          "requirement_resolved": true,
+          "source_text": "restApi;",
+          "line": 192
+        }
+      ]
+    },
+    "exception": null,
+    "elapsed_ms": 296.239459
+  },
+  "repair_attempts": [
+    {
+      "iteration": 0,
+      "model_path": "results/runs/sonnet-5.5-noguide/fleet_telematics/rep1/single-shot/models/model_v0.sysml",
+      "diagnostics_path": "results/runs/sonnet-5.5-noguide/fleet_telematics/rep1/single-shot/models/model_v0.diagnostics.json",
+      "valid": false,
+      "error_count": 48,
+      "error_signatures": [
+        "semantic|A requirement must be typed by one requirement definition.",
+        "semantic|An attribute must be typed by attribute definitions.",
+        "semantic|An occurrence, item or part must be typed by occurrence definitions.",
+        "syntax|extraneous input '}' expecting EOF",
+        "syntax|mismatched input 'import' expecting '}'",
+        "syntax|no viable alternative at input '::'",
+        "unresolved_reference|Couldn't resolve reference to Type 'Boolean'.",
+        "unresolved_reference|Couldn't resolve reference to Type 'Integer'.",
+        "unresolved_reference|Couldn't resolve reference to Type 'Real'."
+      ],
+      "unchanged_from_previous": false,
+      "lost_requirement_ids": [],
+      "note": null
+    }
+  ],
+  "repair_count": 0,
+  "repair_stop_reason": "not_attempted",
+  "traceability": {
+    "analysis_basis": "parser_semantic_model",
+    "rows": [
+      {
+        "requirement_id": "FT-01",
+        "requirement_text": "Each truck shall report its position to the fleet backend every 60 seconds while the ignition is on.",
+        "classification": "functional",
+        "model_element": "positionReporting",
+        "satisfied_by": [],
+        "verified_by": [
+          "PositionReportingTest"
+        ],
+        "satisfaction_status": "missing",
+        "verification_status": "linked",
+        "issues": [
+          "unsatisfied"
+        ]
+      },
+      {
+        "requirement_id": "FT-02",
+        "requirement_text": "The system shall log the cargo temperature every 2 minutes.",
+        "classification": "functional",
+        "model_element": "temperatureLogging",
+        "satisfied_by": [],
+        "verified_by": [
+          "TemperatureLoggingTest"
+        ],
+        "satisfaction_status": "missing",
+        "verification_status": "linked",
+        "issues": [
+          "unsatisfied"
+        ]
+      },
+      {
+        "requirement_id": "FT-03",
+        "requirement_text": "The system shall alert the dispatcher when the cargo temperature leaves the range set for the shipment.",
+        "classification": "functional",
+        "model_element": "temperatureAlert",
+        "satisfied_by": [],
+        "verified_by": [
+          "TemperatureAlertTest"
+        ],
+        "satisfaction_status": "missing",
+        "verification_status": "linked",
+        "issues": [
+          "unsatisfied"
+        ]
+      },
+      {
+        "requirement_id": "FT-04",
+        "requirement_text": "Dispatchers shall see all trucks on a live map.",
+        "classification": "functional",
+        "model_element": "liveMap",
+        "satisfied_by": [],
+        "verified_by": [
+          "LiveMapTest"
+        ],
+        "satisfaction_status": "missing",
+        "verification_status": "linked",
+        "issues": [
+          "unsatisfied"
+        ]
+      },
+      {
+        "requirement_id": "FT-05",
+        "requirement_text": "Drivers shall receive new transport orders on the in-cab tablet.",
+        "classification": "functional",
+        "model_element": "orderDelivery",
+        "satisfied_by": [],
+        "verified_by": [
+          "OrderDeliveryTest"
+        ],
+        "satisfaction_status": "missing",
+        "verification_status": "linked",
+        "issues": [
+          "unsatisfied"
+        ]
+      },
+      {
+        "requirement_id": "FT-06",
+        "requirement_text": "The system shall download driving and rest times from the digital tachograph.",
+        "classification": "functional",
+        "model_element": "tachographDownload",
+        "satisfied_by": [],
+        "verified_by": [
+          "TachographDownloadTest"
+        ],
+        "satisfaction_status": "missing",
+        "verification_status": "linked",
+        "issues": [
+          "unsatisfied"
+        ]
+      },
+      {
+        "requirement_id": "FT-07",
+        "requirement_text": "Delivery confirmations shall be forwarded to the customer TMS.",
+        "classification": "functional",
+        "model_element": "deliveryConfirmationForwarding",
+        "satisfied_by": [],
+        "verified_by": [
+          "DeliveryConfirmationTest"
+        ],
+        "satisfaction_status": "missing",
+        "verification_status": "linked",
+        "issues": [
+          "unsatisfied"
+        ]
+      },
+      {
+        "requirement_id": "FT-08",
+        "requirement_text": "The telematics unit shall store up to 30 days of data while out of network coverage.",
+        "classification": "functional",
+        "model_element": "offlineStorage",
+        "satisfied_by": [],
+        "verified_by": [
+          "OfflineStorageTest"
+        ],
+        "satisfaction_status": "missing",
+        "verification_status": "linked",
+        "issues": [
+          "unsatisfied"
+        ]
+      },
+      {
+        "requirement_id": "FT-09",
+        "requirement_text": "Driver location data outside working hours shall not be visible to dispatchers.",
+        "classification": "functional",
+        "model_element": "locationPrivacy",
+        "satisfied_by": [],
+        "verified_by": [
+          "LocationPrivacyTest"
+        ],
+        "satisfaction_status": "missing",
+        "verification_status": "linked",
+        "issues": [
+          "unsatisfied"
+        ]
+      },
+      {
+        "requirement_id": "FT-10",
+        "requirement_text": "The backend shall provide a REST API for integration with third-party TMS products.",
+        "classification": "functional",
+        "model_element": "restApi",
+        "satisfied_by": [],
+        "verified_by": [
+          "RestApiTest"
+        ],
+        "satisfaction_status": "missing",
+        "verification_status": "linked",
+        "issues": [
+          "unsatisfied"
+        ]
+      }
+    ],
+    "issues": [
+      {
+        "kind": "satisfy_declares_new_requirement",
+        "requirement_id": null,
+        "detail": "line 134: 'satisfy requirement positionReportingSat : positionReporting by fleetSystem.trucks.telematicsUnit;' declares a new requirement instead of referencing an existing one"
+      },
+      {
+        "kind": "satisfy_declares_new_requirement",
+        "requirement_id": null,
+        "detail": "line 135: 'satisfy requirement temperatureLoggingSat : temperatureLogging by fleetSystem.trucks.telematicsUnit;' declares a new requirement instead of referencing an existing one"
+      },
+      {
+        "kind": "satisfy_declares_new_requirement",
+        "requirement_id": null,
+        "detail": "line 136: 'satisfy requirement temperatureAlertSat : temperatureAlert by fleetSystem.alerts;' declares a new requirement instead of referencing an existing one"
+      },
+      {
+        "kind": "satisfy_declares_new_requirement",
+        "requirement_id": null,
+        "detail": "line 137: 'satisfy requirement liveMapSat : liveMap by fleetSystem.liveMap;' declares a new requirement instead of referencing an existing one"
+      },
+      {
+        "kind": "satisfy_declares_new_requirement",
+        "requirement_id": null,
+        "detail": "line 138: 'satisfy requirement orderDeliverySat : orderDelivery by fleetSystem.trucks.tablet;' declares a new requirement instead of referencing an existing one"
+      },
+      {
+        "kind": "satisfy_declares_new_requirement",
+        "requirement_id": null,
+        "detail": "line 139: 'satisfy requirement tachographDownloadSat : tachographDownload by fleetSystem.trucks.telematicsUnit;' declares a new requirement instead of referencing an existing one"
+      },
+      {
+        "kind": "satisfy_declares_new_requirement",
+        "requirement_id": null,
+        "detail": "line 140: 'satisfy requirement deliveryConfirmationSat : deliveryConfirmationForwarding by fleetSystem.backend;' declares a new requirement instead of referencing an existing one"
+      },
+      {
+        "kind": "satisfy_declares_new_requirement",
+        "requirement_id": null,
+        "detail": "line 141: 'satisfy requirement offlineStorageSat : offlineStorage by fleetSystem.trucks.telematicsUnit;' declares a new requirement instead of referencing an existing one"
+      },
+      {
+        "kind": "satisfy_declares_new_requirement",
+        "requirement_id": null,
+        "detail": "line 142: 'satisfy requirement locationPrivacySat : locationPrivacy by fleetSystem.accessControl;' declares a new requirement instead of referencing an existing one"
+      },
+      {
+        "kind": "satisfy_declares_new_requirement",
+        "requirement_id": null,
+        "detail": "line 143: 'satisfy requirement restApiSat : restApi by fleetSystem.restApiService;' declares a new requirement instead of referencing an existing one"
+      },
+      {
+        "kind": "unsatisfied_requirement",
+        "requirement_id": "FT-01",
+        "detail": "no resolved satisfy relationship"
+      },
+      {
+        "kind": "unsatisfied_requirement",
+        "requirement_id": "FT-02",
+        "detail": "no resolved satisfy relationship"
+      },
+      {
+        "kind": "unsatisfied_requirement",
+        "requirement_id": "FT-03",
+        "detail": "no resolved satisfy relationship"
+      },
+      {
+        "kind": "unsatisfied_requirement",
+        "requirement_id": "FT-04",
+        "detail": "no resolved satisfy relationship"
+      },
+      {
+        "kind": "unsatisfied_requirement",
+        "requirement_id": "FT-05",
+        "detail": "no resolved satisfy relationship"
+      },
+      {
+        "kind": "unsatisfied_requirement",
+        "requirement_id": "FT-06",
+        "detail": "no resolved satisfy relationship"
+      },
+      {
+        "kind": "unsatisfied_requirement",
+        "requirement_id": "FT-07",
+        "detail": "no resolved satisfy relationship"
+      },
+      {
+        "kind": "unsatisfied_requirement",
+        "requirement_id": "FT-08",
+        "detail": "no resolved satisfy relationship"
+      },
+      {
+        "kind": "unsatisfied_requirement",
+        "requirement_id": "FT-09",
+        "detail": "no resolved satisfy relationship"
+      },
+      {
+        "kind": "unsatisfied_requirement",
+        "requirement_id": "FT-10",
+        "detail": "no resolved satisfy relationship"
+      }
+    ],
+    "satisfaction_coverage": 0.0,
+    "verification_coverage": 1.0,
+    "requirement_element_coverage": 1.0,
+    "n_requirements": 10,
+    "note": "Coverage measures the *existence* of well-formed, resolved links in the parsed model. It does not establish that a link is semantically correct, and a modeled verification case does not mean the real system has passed verification."
+  },
+  "llm_calls": [
+    {
+      "stage": "single_shot",
+      "provider": "claude-cli",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "output_tokens": 3124,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 1568,
+      "cost_usd": 0.037516,
+      "latency_s": 18.385,
+      "prompt_path": "results/runs/sonnet-5.5-noguide/fleet_telematics/rep1/single-shot/llm/01_single_shot.prompt.md",
+      "response_path": "results/runs/sonnet-5.5-noguide/fleet_telematics/rep1/single-shot/llm/01_single_shot.response.md",
+      "error": null
+    }
+  ],
+  "errors": [],
+  "elapsed_s": 19.588
+}

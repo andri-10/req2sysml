@@ -1,0 +1,161 @@
+{
+  "analysis_basis": "parser_semantic_model",
+  "rows": [
+    {
+      "requirement_id": "ACC-01",
+      "requirement_text": "The ACC system shall allow the driver to activate ACC and set a target speed between 30 and 180 km/h.",
+      "classification": "functional",
+      "model_element": "activateAndSetSpeed",
+      "satisfied_by": [
+        "AdaptiveCruiseControl::accController"
+      ],
+      "verified_by": [
+        "setSpeedRangeTest"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "ACC-02",
+      "requirement_text": "The ACC system shall maintain the set speed when no vehicle is detected ahead.",
+      "classification": "functional",
+      "model_element": "maintainSetSpeed",
+      "satisfied_by": [
+        "AdaptiveCruiseControl::speedGapController"
+      ],
+      "verified_by": [
+        "setSpeedHoldTest"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "ACC-03",
+      "requirement_text": "The ACC system shall detect a preceding vehicle in the same lane up to 150 m ahead.",
+      "classification": "functional",
+      "model_element": "detectPrecedingVehicle",
+      "satisfied_by": [
+        "AdaptiveCruiseControl::forwardRadarSensor"
+      ],
+      "verified_by": [
+        "radarDetectionRangeTest"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "ACC-04",
+      "requirement_text": "The ACC system shall adjust the vehicle speed to keep the driver-selected time gap to the preceding vehicle.",
+      "classification": "functional",
+      "model_element": "maintainTimeGap",
+      "satisfied_by": [
+        "AdaptiveCruiseControl::speedGapController"
+      ],
+      "verified_by": [
+        "timeGapControlTest"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "ACC-05",
+      "requirement_text": "The ACC system shall allow the driver to select one of three time gaps: 1.0 s, 1.5 s or 2.0 s.",
+      "classification": "functional",
+      "model_element": "selectTimeGap",
+      "satisfied_by": [
+        "AdaptiveCruiseControl::driverInterface"
+      ],
+      "verified_by": [
+        "timeGapSelectionInspection"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "ACC-06",
+      "requirement_text": "The ACC system shall deactivate when the driver presses the brake pedal.",
+      "classification": "functional",
+      "model_element": "deactivateOnBrake",
+      "satisfied_by": [
+        "AdaptiveCruiseControl::accController"
+      ],
+      "verified_by": [
+        "brakePedalDeactivationTest"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "ACC-07",
+      "requirement_text": "The ACC system shall warn the driver both acoustically and visually when the required deceleration exceeds the ACC braking limit.",
+      "classification": "functional",
+      "model_element": "decelerationWarning",
+      "satisfied_by": [
+        "AdaptiveCruiseControl::driverInterface"
+      ],
+      "verified_by": [
+        "decelerationWarningTest"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "ACC-08",
+      "requirement_text": "The ACC system shall not command a deceleration exceeding 3.5 m/s\u00b2.",
+      "classification": "non-functional (safety)",
+      "model_element": "decelerationLimit",
+      "satisfied_by": [
+        "AdaptiveCruiseControl::speedGapController"
+      ],
+      "verified_by": [
+        "decelerationLimitAnalysis"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "ACC-09",
+      "requirement_text": "The ACC function shall be developed according to ISO 26262 ASIL B.",
+      "classification": "non-functional (compliance)",
+      "model_element": "iso26262Development",
+      "satisfied_by": [
+        "AdaptiveCruiseControl::accController"
+      ],
+      "verified_by": [
+        "iso26262ComplianceInspection"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "ACC-10",
+      "requirement_text": "The ACC system shall react to a cut-in vehicle within 300 ms of its detection.",
+      "classification": "non-functional (performance)",
+      "model_element": "cutInReactionTime",
+      "satisfied_by": [
+        "AdaptiveCruiseControl::accController"
+      ],
+      "verified_by": [
+        "cutInReactionTimeTest"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    }
+  ],
+  "issues": [],
+  "satisfaction_coverage": 1.0,
+  "verification_coverage": 1.0,
+  "requirement_element_coverage": 1.0,
+  "n_requirements": 10,
+  "note": "Coverage measures the *existence* of well-formed, resolved links in the parsed model. It does not establish that a link is semantically correct, and a modeled verification case does not mean the real system has passed verification."
+}

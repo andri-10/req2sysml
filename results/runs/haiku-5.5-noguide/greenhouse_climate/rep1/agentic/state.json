@@ -1,0 +1,3645 @@
+{
+  "run_id": "haiku-5.5-noguide/greenhouse_climate/rep1/agentic",
+  "started_at": "2026-12-22T17:33:26.696293+00:00",
+  "finished_at": "2026-12-22T18:37:25+0100",
+  "strategy": "agentic",
+  "config": {
+    "llm": {
+      "provider": "claude-cli",
+      "model": "claude-haiku-5-5",
+      "temperature": 0.0,
+      "max_tokens": 16000,
+      "timeout_s": 900.0,
+      "base_url": null,
+      "max_retries": 2,
+      "input_price_per_mtok": null,
+      "output_price_per_mtok": null
+    },
+    "pipeline": {
+      "strategy": "agentic",
+      "max_repairs": 5,
+      "separate_classification": true,
+      "repeated_error_patience": 2,
+      "max_document_chars": 60000,
+      "syntax_guide": false
+    },
+    "validator": {
+      "kind": "pilot",
+      "pilot_version": "0.64.0",
+      "pilot_release": "2026-10",
+      "home": "~/.cache/req2sysml/pilot-0.64.0",
+      "java": "java",
+      "javac": "javac",
+      "timeout_s": 120.0,
+      "jvm_args": [
+        "-Xmx2g"
+      ]
+    },
+    "output_dir": "results/runs",
+    "log_level": "INFO",
+    "llm_resolved": {
+      "provider": "claude-cli",
+      "model": "claude-haiku-5-5",
+      "temperature": 0.0,
+      "max_tokens": 16000
+    }
+  },
+  "stage": "done",
+  "stage_history": [
+    {
+      "stage": "ingest",
+      "started": 1797960806.6963944,
+      "elapsed_s": 0.0,
+      "blocks": 4
+    },
+    {
+      "stage": "extract",
+      "started": 1797960806.6966667,
+      "elapsed_s": 22.28,
+      "requirements": 8
+    },
+    {
+      "stage": "classify",
+      "started": 1797960828.976831,
+      "elapsed_s": 8.271,
+      "separate_pass": true
+    },
+    {
+      "stage": "architect",
+      "started": 1797960837.2483575,
+      "elapsed_s": 40.758,
+      "components": 10
+    },
+    {
+      "stage": "generate",
+      "started": 1797960878.0069468,
+      "elapsed_s": 43.498,
+      "lines": 229
+    },
+    {
+      "stage": "validate",
+      "started": 1797960921.5056474,
+      "elapsed_s": 0.151,
+      "valid": false,
+      "errors": 13
+    },
+    {
+      "stage": "repair",
+      "started": 1797960921.6568272,
+      "elapsed_s": 123.337,
+      "repairs": 5,
+      "stop_reason": "max_repairs_reached"
+    },
+    {
+      "stage": "trace",
+      "started": 1797961044.994706,
+      "elapsed_s": 0.001,
+      "satisfaction": 1.0,
+      "verification": 0.0
+    },
+    {
+      "stage": "report",
+      "started": 1797961044.9960873,
+      "elapsed_s": 0.0
+    }
+  ],
+  "document": {
+    "path": "benchmarks/datasets/greenhouse_climate/requirements.md",
+    "name": "requirements.md",
+    "format": "markdown",
+    "text": "# Greenhouse Climate Control - Requirements\n\nA commercial tomato greenhouse needs a climate control system. The grower wants good growing conditions with as little energy as possible. The district heating network is external.\n\n## 1. Description of the required behaviour\n\nThe system shall keep the greenhouse air temperature at the setpoint chosen by the grower for day and night. The greenhouse covers 2 hectares. The roof vents shall open when the humidity is too high. The energy screen shall close at night to reduce heat loss.\n\nCO2 shall be dosed during daylight when the vents are closed. Tomatoes are grown year-round. The grower shall be able to change setpoints from the office PC. The system should use as little energy as possible.\n\nIf the climate computer fails, the vents shall move to a safe position. The screens of the software should be clear and not overloaded.\n",
+    "blocks": [
+      {
+        "text": "A commercial tomato greenhouse needs a climate control system. The grower wants good growing conditions with as little energy as possible. The district heating network is external.",
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "Greenhouse Climate Control - Requirements",
+          "line_start": 3,
+          "line_end": 3
+        },
+        "candidate_id": null
+      },
+      {
+        "text": "The system shall keep the greenhouse air temperature at the setpoint chosen by the grower for day and night. The greenhouse covers 2 hectares. The roof vents shall open when the humidity is too high. The energy screen shall close at night to reduce heat loss.",
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "1. Description of the required behaviour",
+          "line_start": 7,
+          "line_end": 7
+        },
+        "candidate_id": null
+      },
+      {
+        "text": "CO2 shall be dosed during daylight when the vents are closed. Tomatoes are grown year-round. The grower shall be able to change setpoints from the office PC. The system should use as little energy as possible.",
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "1. Description of the required behaviour",
+          "line_start": 9,
+          "line_end": 9
+        },
+        "candidate_id": "CO2"
+      },
+      {
+        "text": "If the climate computer fails, the vents shall move to a safe position. The screens of the software should be clear and not overloaded.",
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "1. Description of the required behaviour",
+          "line_start": 11,
+          "line_end": 11
+        },
+        "candidate_id": null
+      }
+    ],
+    "page_count": null,
+    "sha256": "5bd214482afbbe10d058b99faa547b4f851af681429e2b9b4dc400d76959310d"
+  },
+  "requirements": {
+    "document": "requirements.md",
+    "requirements": [
+      {
+        "id": "R-001",
+        "id_from_source": false,
+        "original_text": "The system shall keep the greenhouse air temperature at the setpoint chosen by the grower for day and night.",
+        "normalized_text": "The climate control system shall keep the greenhouse air temperature at the day and night setpoints chosen by the grower.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "1. Description of the required behaviour",
+          "line_start": 7,
+          "line_end": 7
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [
+          "No numeric setpoint or tolerance band is stated",
+          "The day and night periods are not defined"
+        ],
+        "confidence": 0.85,
+        "inferred_notes": []
+      },
+      {
+        "id": "R-002",
+        "id_from_source": false,
+        "original_text": "The roof vents shall open when the humidity is too high.",
+        "normalized_text": "The climate control system shall open the roof vents when humidity is too high.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "1. Description of the required behaviour",
+          "line_start": 7,
+          "line_end": 7
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [
+          "'too high' has no measurable humidity threshold or unit",
+          "The humidity measurement point or sensor is not specified"
+        ],
+        "confidence": 0.8,
+        "inferred_notes": []
+      },
+      {
+        "id": "R-003",
+        "id_from_source": false,
+        "original_text": "The energy screen shall close at night to reduce heat loss.",
+        "normalized_text": "The climate control system shall close the energy screen at night.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "1. Description of the required behaviour",
+          "line_start": 7,
+          "line_end": 7
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [
+          "'at night' is not defined (no time or light-level threshold)"
+        ],
+        "confidence": 0.85,
+        "inferred_notes": [
+          "The clause 'to reduce heat loss' is a rationale and is not treated as a separate requirement."
+        ]
+      },
+      {
+        "id": "CO2",
+        "id_from_source": true,
+        "original_text": "CO2 shall be dosed during daylight when the vents are closed.",
+        "normalized_text": "The climate control system shall dose CO2 during daylight when the vents are closed.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "1. Description of the required behaviour",
+          "line_start": 9,
+          "line_end": 9
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [
+          "'daylight' is not defined (no time or light-level threshold)",
+          "No CO2 dosing amount, rate or target concentration is specified",
+          "No unit is given for CO2 concentration"
+        ],
+        "confidence": 0.8,
+        "inferred_notes": []
+      },
+      {
+        "id": "CO2-2",
+        "id_from_source": true,
+        "original_text": "The grower shall be able to change setpoints from the office PC.",
+        "normalized_text": "The climate control system shall allow the grower to change setpoints from the office PC.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "1. Description of the required behaviour",
+          "line_start": 9,
+          "line_end": 9
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [
+          "The interface or connection between the office PC and the system is not specified",
+          "The set of setpoints the grower may change is not specified"
+        ],
+        "confidence": 0.85,
+        "inferred_notes": [
+          "duplicate ID 'CO2' renamed to 'CO2-2'"
+        ]
+      },
+      {
+        "id": "CO2-3",
+        "id_from_source": true,
+        "original_text": "The system should use as little energy as possible.",
+        "normalized_text": "The climate control system should minimise its energy consumption.",
+        "type": "non-functional",
+        "subtype": "performance",
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "1. Description of the required behaviour",
+          "line_start": 9,
+          "line_end": 9
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [
+          "'as little energy as possible' is not measurable; no energy target or unit is given"
+        ],
+        "confidence": 0.8,
+        "inferred_notes": [
+          "Classified as 'other' (energy efficiency) because none of the listed subtypes fits directly.",
+          "duplicate ID 'CO2' renamed to 'CO2-3'"
+        ]
+      },
+      {
+        "id": "R-007",
+        "id_from_source": false,
+        "original_text": "If the climate computer fails, the vents shall move to a safe position.",
+        "normalized_text": "The climate control system shall move the vents to a safe position if the climate computer fails.",
+        "type": "non-functional",
+        "subtype": "safety",
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "1. Description of the required behaviour",
+          "line_start": 11,
+          "line_end": 11
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [
+          "'safe position' is not defined (fully open, fully closed or other)",
+          "The failure condition of the climate computer is not defined"
+        ],
+        "confidence": 0.85,
+        "inferred_notes": [
+          "The requirement has a safety character but is stated as a behaviour, so it is kept as functional."
+        ]
+      },
+      {
+        "id": "R-008",
+        "id_from_source": false,
+        "original_text": "The screens of the software should be clear and not overloaded.",
+        "normalized_text": "The climate control software user screens should be clear and not overloaded.",
+        "type": "non-functional",
+        "subtype": "usability",
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "1. Description of the required behaviour",
+          "line_start": 11,
+          "line_end": 11
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [
+          "'clear' and 'not overloaded' are not measurable",
+          "'screens' is ambiguous: it may mean software user-interface screens or the energy/shading screens",
+          "The software that is meant is not identified"
+        ],
+        "confidence": 0.7,
+        "inferred_notes": []
+      }
+    ],
+    "notes": [
+      "The source contains no requirement IDs, so IDs R-001 to R-008 were assigned in document order.",
+      "No quantitative constraints or acceptance criteria are stated, so the constraints and acceptance_criteria fields are empty for all requirements.",
+      "Context statements were not extracted as requirements: the 2 hectare greenhouse size, year-round tomato growing, the external district heating network, and the grower's general wish for good conditions with low energy use.",
+      "The district heating network is named as an external system, but no interface requirement for it is stated.",
+      "The document mixes 'shall' and 'should'. The 'should' items (R-006, R-008) are extracted as requirements, but their obligation level should be confirmed.",
+      "Key values are missing throughout: temperature setpoints, humidity thresholds, the definitions of 'day', 'night' and 'daylight', CO2 dosing amounts, and the definition of a 'safe position'.",
+      "The source says 'The screens of the software', which may be a mistranslation or an unclear term. It should be checked with the author."
+    ]
+  },
+  "architecture": {
+    "system_name": "ClimateControlSystem",
+    "description": "The ClimateControlSystem regulates greenhouse air temperature to grower-selected day and night setpoints, controls roof vents for humidity, closes the energy screen at night, doses CO2 during daylight when vents are closed, and accepts setpoint changes from the grower's office PC. A central ClimateComputer coordinates the actuator drives and a separate FailsafeWatchdog moves the roof vents to a safe position if the climate computer fails. User screens are provided by a ClimateUserInterface running on the office PC. Greenhouse sensors, the grower, and the office PC are external to the system.",
+    "boundary": [
+      "Inside: climateComputer, ventDrive, energyScreenDrive, co2Doser, failsafeWatchdog, setpointEditor, userInterface",
+      "Outside: grower (external actor), officePc (external host of the browser or client), greenhouseEnvironment (sensors and physical greenhouse)",
+      "Outside: physical roof vents, energy screen motor, and CO2 supply hardware, which are reached only through the drive components"
+    ],
+    "components": [
+      {
+        "name": "ClimateComputer",
+        "usage_name": "climateComputer",
+        "description": "Central control logic. Reads greenhouse sensors and the active setpoints, decides vent, screen and CO2 commands, and emits a heartbeat to the failsafe watchdog. Chooses control actions that limit energy use.",
+        "parent": null,
+        "ports": [
+          {
+            "name": "sensorIn",
+            "port_type": "SensorDataPort",
+            "direction": "in",
+            "items": [
+              "SensorReading"
+            ]
+          },
+          {
+            "name": "setpointIn",
+            "port_type": "SetpointPort",
+            "direction": "in",
+            "items": [
+              "Setpoint"
+            ]
+          },
+          {
+            "name": "ventCmdOut",
+            "port_type": "ActuatorCommandPort",
+            "direction": "out",
+            "items": [
+              "ActuatorCommand"
+            ]
+          },
+          {
+            "name": "screenCmdOut",
+            "port_type": "ActuatorCommandPort",
+            "direction": "out",
+            "items": [
+              "ActuatorCommand"
+            ]
+          },
+          {
+            "name": "co2CmdOut",
+            "port_type": "ActuatorCommandPort",
+            "direction": "out",
+            "items": [
+              "ActuatorCommand"
+            ]
+          },
+          {
+            "name": "heartbeatOut",
+            "port_type": "HeartbeatPort",
+            "direction": "out",
+            "items": [
+              "Heartbeat"
+            ]
+          }
+        ],
+        "attributes": [
+          {
+            "name": "dayTemperatureSetpoint",
+            "type": "Real",
+            "value": null,
+            "unit": "degC",
+            "source_requirement": "R-001"
+          },
+          {
+            "name": "nightTemperatureSetpoint",
+            "type": "Real",
+            "value": null,
+            "unit": "degC",
+            "source_requirement": "R-001"
+          },
+          {
+            "name": "humidityHighThreshold",
+            "type": "Real",
+            "value": null,
+            "unit": "percent",
+            "source_requirement": "R-002"
+          }
+        ],
+        "multiplicity": null,
+        "external": false
+      },
+      {
+        "name": "VentDrive",
+        "usage_name": "ventDrive",
+        "description": "Drives the roof vents open or closed on command from the climate computer. Overridden by the failsafe watchdog when a fault is detected.",
+        "parent": null,
+        "ports": [
+          {
+            "name": "cmdIn",
+            "port_type": "ActuatorCommandPort",
+            "direction": "in",
+            "items": [
+              "ActuatorCommand"
+            ]
+          },
+          {
+            "name": "failsafeIn",
+            "port_type": "ActuatorCommandPort",
+            "direction": "in",
+            "items": [
+              "ActuatorCommand"
+            ]
+          }
+        ],
+        "attributes": [],
+        "multiplicity": null,
+        "external": false
+      },
+      {
+        "name": "EnergyScreenDrive",
+        "usage_name": "energyScreenDrive",
+        "description": "Drives the energy screen. Closes it when the climate computer commands night operation.",
+        "parent": null,
+        "ports": [
+          {
+            "name": "cmdIn",
+            "port_type": "ActuatorCommandPort",
+            "direction": "in",
+            "items": [
+              "ActuatorCommand"
+            ]
+          }
+        ],
+        "attributes": [],
+        "multiplicity": null,
+        "external": false
+      },
+      {
+        "name": "Co2Doser",
+        "usage_name": "co2Doser",
+        "description": "Controls CO2 injection. Doses only when commanded during daylight with vents closed.",
+        "parent": null,
+        "ports": [
+          {
+            "name": "cmdIn",
+            "port_type": "ActuatorCommandPort",
+            "direction": "in",
+            "items": [
+              "ActuatorCommand"
+            ]
+          }
+        ],
+        "attributes": [],
+        "multiplicity": null,
+        "external": false
+      },
+      {
+        "name": "FailsafeWatchdog",
+        "usage_name": "failsafeWatchdog",
+        "description": "Independent supervisor. Monitors the climate computer heartbeat and, on timeout, commands the vents to the safe position through the vent drive.",
+        "parent": null,
+        "ports": [
+          {
+            "name": "heartbeatIn",
+            "port_type": "HeartbeatPort",
+            "direction": "in",
+            "items": [
+              "Heartbeat"
+            ]
+          },
+          {
+            "name": "safeCmdOut",
+            "port_type": "ActuatorCommandPort",
+            "direction": "out",
+            "items": [
+              "ActuatorCommand"
+            ]
+          }
+        ],
+        "attributes": [
+          {
+            "name": "heartbeatTimeout",
+            "type": "DurationValue",
+            "value": null,
+            "unit": "s",
+            "source_requirement": "R-007"
+          }
+        ],
+        "multiplicity": null,
+        "external": false
+      },
+      {
+        "name": "SetpointEditor",
+        "usage_name": "setpointEditor",
+        "description": "Validates setpoint change requests received from the user interface and forwards accepted setpoints to the climate computer.",
+        "parent": null,
+        "ports": [
+          {
+            "name": "requestIn",
+            "port_type": "SetpointRequestPort",
+            "direction": "in",
+            "items": [
+              "SetpointRequest"
+            ]
+          },
+          {
+            "name": "setpointOut",
+            "port_type": "SetpointPort",
+            "direction": "out",
+            "items": [
+              "Setpoint"
+            ]
+          }
+        ],
+        "attributes": [],
+        "multiplicity": null,
+        "external": false
+      },
+      {
+        "name": "ClimateUserInterface",
+        "usage_name": "userInterface",
+        "description": "Software screens on the office PC for viewing status and entering setpoints. Presents a limited, uncluttered set of controls.",
+        "parent": null,
+        "ports": [
+          {
+            "name": "screenIn",
+            "port_type": "UiRequestPort",
+            "direction": "in",
+            "items": [
+              "UiRequest"
+            ]
+          },
+          {
+            "name": "requestOut",
+            "port_type": "SetpointRequestPort",
+            "direction": "out",
+            "items": [
+              "SetpointRequest"
+            ]
+          }
+        ],
+        "attributes": [],
+        "multiplicity": null,
+        "external": false
+      },
+      {
+        "name": "Grower",
+        "usage_name": "grower",
+        "description": "External actor who selects setpoints and monitors the greenhouse.",
+        "parent": null,
+        "ports": [],
+        "attributes": [],
+        "multiplicity": null,
+        "external": true
+      },
+      {
+        "name": "OfficePc",
+        "usage_name": "officePc",
+        "description": "External office computer on which the grower runs the user interface.",
+        "parent": null,
+        "ports": [
+          {
+            "name": "uiOut",
+            "port_type": "UiRequestPort",
+            "direction": "out",
+            "items": [
+              "UiRequest"
+            ]
+          }
+        ],
+        "attributes": [],
+        "multiplicity": null,
+        "external": true
+      },
+      {
+        "name": "GreenhouseEnvironment",
+        "usage_name": "greenhouseEnvironment",
+        "description": "External physical greenhouse with temperature, humidity, CO2 and daylight sensors.",
+        "parent": null,
+        "ports": [
+          {
+            "name": "sensorOut",
+            "port_type": "SensorDataPort",
+            "direction": "out",
+            "items": [
+              "SensorReading"
+            ]
+          }
+        ],
+        "attributes": [],
+        "multiplicity": null,
+        "external": true
+      }
+    ],
+    "port_types": [
+      "SensorDataPort",
+      "ActuatorCommandPort",
+      "SetpointPort",
+      "HeartbeatPort",
+      "UiRequestPort",
+      "SetpointRequestPort"
+    ],
+    "interfaces": [],
+    "connections": [
+      {
+        "name": "sensorFeed",
+        "source": "greenhouseEnvironment.sensorOut",
+        "target": "climateComputer.sensorIn",
+        "interface": null,
+        "description": "Sensor readings for temperature, humidity, CO2 and daylight."
+      },
+      {
+        "name": "ventCommand",
+        "source": "climateComputer.ventCmdOut",
+        "target": "ventDrive.cmdIn",
+        "interface": null,
+        "description": "Normal vent open/close commands."
+      },
+      {
+        "name": "screenCommand",
+        "source": "climateComputer.screenCmdOut",
+        "target": "energyScreenDrive.cmdIn",
+        "interface": null,
+        "description": "Energy screen close command at night."
+      },
+      {
+        "name": "co2Command",
+        "source": "climateComputer.co2CmdOut",
+        "target": "co2Doser.cmdIn",
+        "interface": null,
+        "description": "CO2 dosing command during daylight with vents closed."
+      },
+      {
+        "name": "heartbeatLink",
+        "source": "climateComputer.heartbeatOut",
+        "target": "failsafeWatchdog.heartbeatIn",
+        "interface": null,
+        "description": "Periodic alive signal from the climate computer."
+      },
+      {
+        "name": "failsafeVentOverride",
+        "source": "failsafeWatchdog.safeCmdOut",
+        "target": "ventDrive.failsafeIn",
+        "interface": null,
+        "description": "Moves vents to the safe position on heartbeat timeout."
+      },
+      {
+        "name": "uiToOffice",
+        "source": "officePc.uiOut",
+        "target": "userInterface.screenIn",
+        "interface": null,
+        "description": "Grower interaction from the office PC into the user screens."
+      },
+      {
+        "name": "setpointRequest",
+        "source": "userInterface.requestOut",
+        "target": "setpointEditor.requestIn",
+        "interface": null,
+        "description": "Setpoint change requests entered on the screens."
+      },
+      {
+        "name": "setpointUpdate",
+        "source": "setpointEditor.setpointOut",
+        "target": "climateComputer.setpointIn",
+        "interface": null,
+        "description": "Validated setpoints applied by the climate computer."
+      }
+    ],
+    "allocations": [
+      {
+        "requirement_id": "R-001",
+        "components": [
+          "climateComputer"
+        ],
+        "rationale": "The climate computer holds the day and night temperature setpoints and computes actuator commands to hold them."
+      },
+      {
+        "requirement_id": "R-002",
+        "components": [
+          "ventDrive"
+        ],
+        "rationale": "Humidity-triggered vent opening is decided by the climate computer, but the vent drive is the component that physically opens the roof vents."
+      },
+      {
+        "requirement_id": "R-003",
+        "components": [
+          "energyScreenDrive"
+        ],
+        "rationale": "The energy screen drive closes the screen on the night command."
+      },
+      {
+        "requirement_id": "CO2",
+        "components": [
+          "co2Doser"
+        ],
+        "rationale": "The CO2 doser performs dosing. The daylight and vents-closed condition is enforced by the climate computer's commands."
+      },
+      {
+        "requirement_id": "CO2-2",
+        "components": [
+          "setpointEditor"
+        ],
+        "rationale": "The setpoint editor accepts and validates setpoint changes entered from the office PC."
+      },
+      {
+        "requirement_id": "CO2-3",
+        "components": [
+          "climateComputer"
+        ],
+        "rationale": "Energy-efficient control strategy such as setpoint scheduling and screen use lies in the climate computer's control logic."
+      },
+      {
+        "requirement_id": "R-007",
+        "components": [
+          "failsafeWatchdog"
+        ],
+        "rationale": "The watchdog runs independently of the climate computer, detects its failure through heartbeat loss, and commands the safe vent position."
+      },
+      {
+        "requirement_id": "R-008",
+        "components": [
+          "userInterface"
+        ],
+        "rationale": "The software user screens are provided by the climate user interface."
+      }
+    ],
+    "verifications": [
+      {
+        "name": "verifyTemperatureSetpointTracking",
+        "requirement_ids": [
+          "R-001"
+        ],
+        "method": "test",
+        "description": "Simulate greenhouse thermal response and confirm air temperature stays within tolerance of day and night setpoints."
+      },
+      {
+        "name": "verifyHumidityVentOpening",
+        "requirement_ids": [
+          "R-002"
+        ],
+        "method": "test",
+        "description": "Inject high humidity readings and confirm the vents open."
+      },
+      {
+        "name": "verifyNightScreenClosure",
+        "requirement_ids": [
+          "R-003"
+        ],
+        "method": "test",
+        "description": "Trigger night mode and confirm the energy screen closes."
+      },
+      {
+        "name": "verifyCo2DosingConditions",
+        "requirement_ids": [
+          "CO2"
+        ],
+        "method": "test",
+        "description": "Confirm CO2 is dosed only in daylight with vents closed and not otherwise."
+      },
+      {
+        "name": "verifySetpointChangeFromOfficePc",
+        "requirement_ids": [
+          "CO2-2"
+        ],
+        "method": "demonstration",
+        "description": "From the office PC, change day and night setpoints and confirm the climate computer applies them."
+      },
+      {
+        "name": "verifyEnergyConsumption",
+        "requirement_ids": [
+          "CO2-3"
+        ],
+        "method": "analysis",
+        "description": "Simulate a season with the control strategy and compare energy use against a baseline."
+      },
+      {
+        "name": "verifyVentSafePositionOnFailure",
+        "requirement_ids": [
+          "R-007"
+        ],
+        "method": "test",
+        "description": "Stop the heartbeat and confirm the watchdog moves the vents to the safe position within the timeout."
+      },
+      {
+        "name": "inspectUserScreenClarity",
+        "requirement_ids": [
+          "R-008"
+        ],
+        "method": "inspection",
+        "description": "Review the user screens against usability heuristics for clarity and uncluttered layout."
+      }
+    ],
+    "assumptions": [
+      "Greenhouse sensors (temperature, humidity, CO2, daylight) are provided externally and are not part of the system.",
+      "Day and night periods are determined from the daylight sensor or a time schedule set by the grower; the mechanism is not specified in the requirements.",
+      "The safe vent position is not defined in the requirements; it is assumed to be fully open for ventilation.",
+      "A periodic heartbeat from the climate computer to the watchdog is the failure detection mechanism; the timeout value is not specified.",
+      "The failsafe override takes priority over normal vent commands.",
+      "The office PC connects to the climate computer through a network path that is not part of the requirements; the user interface is assumed to run on the office PC.",
+      "Setpoint changes are validated before being applied; the validation rules are not specified.",
+      "The humidity threshold for opening the vents is a configurable value whose default is not specified.",
+      "Energy minimisation (CO2-3) is achieved through control strategy in the climate computer, such as setpoint scheduling and screen use, rather than through additional hardware.",
+      "The CO2 dosing condition uses the vent state known to the climate computer from its own commands; no vent position feedback sensor is assumed.",
+      "Physical actuators (vents, energy screen, CO2 supply) are assumed to report no feedback to the system beyond command acceptance."
+    ]
+  },
+  "current_model": "package ClimateControlSystemModel {\n\n    // ---------------- Items ----------------\n    item def SensorReading;\n    item def ActuatorCommand;\n    item def Setpoint;\n    item def Heartbeat;\n    item def SetpointRequest;\n    item def UiRequest;\n\n    // ---------------- Port definitions ----------------\n    port def SensorDataPort {\n        out item sensorReading : SensorReading;\n    }\n    port def ActuatorCommandPort {\n        out item actuatorCommand : ActuatorCommand;\n    }\n    port def SetpointPort {\n        out item setpoint : Setpoint;\n    }\n    port def HeartbeatPort {\n        out item heartbeat : Heartbeat;\n    }\n    port def UiRequestPort {\n        out item uiRequest : UiRequest;\n    }\n    port def SetpointRequestPort {\n        out item setpointRequest : SetpointRequest;\n    }\n\n    // ---------------- Requirements ----------------\n    requirement <'R-001'> temperatureSetpointControl {\n        doc /* The system shall keep the greenhouse air temperature at the setpoint chosen by the grower for day and night. */\n    }\n\n    requirement <'R-002'> humidityVentOpening {\n        doc /* The roof vents shall open when the humidity is too high. */\n    }\n\n    requirement <'R-003'> nightEnergyScreenClosure {\n        doc /* The energy screen shall close at night to reduce heat loss. */\n    }\n\n    requirement <'CO2'> co2DosingConditions {\n        doc /* CO2 shall be dosed during daylight when the vents are closed. */\n    }\n\n    requirement <'CO2-2'> officeSetpointChange {\n        doc /* The grower shall be able to change setpoints from the office PC. */\n    }\n\n    requirement <'CO2-3'> energyEfficientControl {\n        doc /* The system should use as little energy as possible. */\n    }\n\n    requirement <'R-007'> failsafeVentPosition {\n        doc /* If the climate computer fails, the vents shall move to a safe position. */\n    }\n\n    requirement <'R-008'> userScreenClarity {\n        doc /* The screens of the software should be clear and not overloaded. */\n    }\n\n    // ---------------- Internal part definitions ----------------\n    part def ClimateComputer {\n        port sensorIn : ~SensorDataPort;\n        port setpointIn : ~SetpointPort;\n        port ventCmdOut : ActuatorCommandPort;\n        port screenCmdOut : ActuatorCommandPort;\n        port co2CmdOut : ActuatorCommandPort;\n        port heartbeatOut : HeartbeatPort;\n\n        attribute dayTemperatureSetpoint : ScalarValues::Real;     // degC\n        attribute nightTemperatureSetpoint : ScalarValues::Real;   // degC\n        attribute humidityHighThreshold : ScalarValues::Real;      // percent\n    }\n\n    part def VentDrive {\n        port cmdIn : ~ActuatorCommandPort;\n        port failsafeIn : ~ActuatorCommandPort;\n    }\n\n    part def EnergyScreenDrive {\n        port cmdIn : ~ActuatorCommandPort;\n    }\n\n    part def Co2Doser {\n        port cmdIn : ~ActuatorCommandPort;\n    }\n\n    part def FailsafeWatchdog {\n        port heartbeatIn : ~HeartbeatPort;\n        port safeCmdOut : ActuatorCommandPort;\n\n        attribute heartbeatTimeout : ScalarValues::Real;           // s (value not specified in requirements)\n    }\n\n    part def SetpointEditor {\n        port requestIn : ~SetpointRequestPort;\n        port setpointOut : SetpointPort;\n    }\n\n    part def ClimateUserInterface {\n        port screenIn : ~UiRequestPort;\n        port requestOut : SetpointRequestPort;\n    }\n\n    // ---------------- Internal system ----------------\n    part def ClimateControlSystem {\n        part climateComputer : ClimateComputer;\n        part ventDrive : VentDrive;\n        part energyScreenDrive : EnergyScreenDrive;\n        part co2Doser : Co2Doser;\n        part failsafeWatchdog : FailsafeWatchdog;\n        part setpointEditor : SetpointEditor;\n        part userInterface : ClimateUserInterface;\n\n        connection ventCommand connect climateComputer.ventCmdOut to ventDrive.cmdIn;\n        connection screenCommand connect climateComputer.screenCmdOut to energyScreenDrive.cmdIn;\n        connection co2Command connect climateComputer.co2CmdOut to co2Doser.cmdIn;\n        connection heartbeatLink connect climateComputer.heartbeatOut to failsafeWatchdog.heartbeatIn;\n        connection failsafeVentOverride connect failsafeWatchdog.safeCmdOut to ventDrive.failsafeIn;\n        connection setpointRequest connect userInterface.requestOut to setpointEditor.requestIn;\n        connection setpointUpdate connect setpointEditor.setpointOut to climateComputer.setpointIn;\n    }\n\n    // ---------------- External actors ----------------\n    part def Grower {\n        doc /* External actor who selects setpoints and monitors the greenhouse. */\n    }\n\n    part def OfficePc {\n        port uiOut : UiRequestPort;\n    }\n\n    part def GreenhouseEnvironment {\n        port sensorOut : SensorDataPort;\n    }\n\n    // ---------------- System context ----------------\n    part def ClimateControlContext {\n        part climateControlSystem : ClimateControlSystem;\n        part grower : Grower;\n        part officePc : OfficePc;\n        part greenhouseEnvironment : GreenhouseEnvironment;\n\n        connection sensorFeed connect greenhouseEnvironment.sensorOut to climateControlSystem.climateComputer.sensorIn;\n        connection uiToOffice connect officePc.uiOut to climateControlSystem.userInterface.screenIn;\n    }\n\n    part climateControlContext : ClimateControlContext;\n\n    // ---------------- Allocations (requirement satisfaction) ----------------\n    satisfy temperatureSetpointControl by climateControlContext.climateControlSystem.climateComputer;\n    satisfy humidityVentOpening by climateControlContext.climateControlSystem.ventDrive;\n    satisfy nightEnergyScreenClosure by climateControlContext.climateControlSystem.energyScreenDrive;\n    satisfy co2DosingConditions by climateControlContext.climateControlSystem.co2Doser;\n    satisfy officeSetpointChange by climateControlContext.climateControlSystem.setpointEditor;\n    satisfy energyEfficientControl by climateControlContext.climateControlSystem.climateComputer;\n    satisfy failsafeVentPosition by climateControlContext.climateControlSystem.failsafeWatchdog;\n    satisfy userScreenClarity by climateControlContext.climateControlSystem.userInterface;\n\n    // ---------------- Verification cases ----------------\n    verification def VerifyTemperatureSetpointTracking {\n        subject sut : ClimateControlSystem;\n        objective {\n            doc /* Method: test. Simulate greenhouse thermal response and confirm air temperature stays within tolerance of day and night setpoints. */\n        }\n    }\n    verify requirement temperatureSetpointControl;\n\n    verification def VerifyHumidityVentOpening {\n        subject sut : ClimateControlSystem;\n        objective {\n            doc /* Method: test. Inject high humidity readings and confirm the vents open. */\n        }\n    }\n    verify requirement humidityVentOpening;\n\n    verification def VerifyNightScreenClosure {\n        subject sut : ClimateControlSystem;\n        objective {\n            doc /* Method: test. Trigger night mode and confirm the energy screen closes. */\n        }\n    }\n    verify requirement nightEnergyScreenClosure;\n\n    verification def VerifyCo2DosingConditions {\n        subject sut : ClimateControlSystem;\n        objective {\n            doc /* Method: test. Confirm CO2 is dosed only in daylight with vents closed and not otherwise. */\n        }\n    }\n    verify requirement co2DosingConditions;\n\n    verification def VerifySetpointChangeFromOfficePc {\n        subject sut : ClimateControlSystem;\n        objective {\n            doc /* Method: demonstration. From the office PC, change day and night setpoints and confirm the climate computer applies them. */\n        }\n    }\n    verify requirement officeSetpointChange;\n\n    verification def VerifyEnergyConsumption {\n        subject sut : ClimateControlSystem;\n        objective {\n            doc /* Method: analysis. Simulate a season with the control strategy and compare energy use against a baseline. */\n        }\n    }\n    verify requirement energyEfficientControl;\n\n    verification def VerifyVentSafePositionOnFailure {\n        subject sut : ClimateControlSystem;\n        objective {\n            doc /* Method: test. Stop the heartbeat and confirm the watchdog moves the vents to the safe position within the timeout. */\n        }\n    }\n    verify requirement failsafeVentPosition;\n\n    verification def InspectUserScreenClarity {\n        subject sut : ClimateControlSystem;\n        objective {\n            doc /* Method: inspection. Review the user screens against usability heuristics for clarity and uncluttered layout. */\n        }\n    }\n    verify requirement userScreenClarity;\n}\n",
+  "model_versions": [
+    "results/runs/haiku-5.5-noguide/greenhouse_climate/rep1/agentic/models/model_v0.sysml",
+    "results/runs/haiku-5.5-noguide/greenhouse_climate/rep1/agentic/models/model_v1.sysml",
+    "results/runs/haiku-5.5-noguide/greenhouse_climate/rep1/agentic/models/model_v2.sysml",
+    "results/runs/haiku-5.5-noguide/greenhouse_climate/rep1/agentic/models/model_v3.sysml",
+    "results/runs/haiku-5.5-noguide/greenhouse_climate/rep1/agentic/models/model_v4.sysml",
+    "results/runs/haiku-5.5-noguide/greenhouse_climate/rep1/agentic/models/model_v5.sysml"
+  ],
+  "validation": {
+    "validator": "sysml-v2-pilot-implementation",
+    "validator_version": "0.64.0",
+    "valid": false,
+    "syntax_ok": false,
+    "diagnostics": [
+      {
+        "severity": "error",
+        "category": "syntax",
+        "message": "mismatched input 'verify' expecting '}'",
+        "line": 170,
+        "column": 5,
+        "end_line": 170,
+        "end_column": 11,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Syntax"
+      },
+      {
+        "severity": "error",
+        "category": "syntax",
+        "message": "missing EOF at 'verify'",
+        "line": 178,
+        "column": 5,
+        "end_line": 178,
+        "end_column": 11,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Syntax"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Type 'ClimateControlSystem'.",
+        "line": 173,
+        "column": 23,
+        "end_line": 173,
+        "end_column": 43,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "A usage must be typed by definitions.",
+        "line": 173,
+        "column": 9,
+        "end_line": 173,
+        "end_column": 44,
+        "code": "validateUsageType_"
+      }
+    ],
+    "model": {
+      "elements": [
+        {
+          "kind": "Package",
+          "name": "ClimateControlSystemModel",
+          "short_name": null,
+          "qualified_name": "ClimateControlSystemModel",
+          "owner": null,
+          "types": [],
+          "line": 1
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "SensorReading",
+          "short_name": null,
+          "qualified_name": "ClimateControlSystemModel::SensorReading",
+          "owner": "ClimateControlSystemModel",
+          "types": [],
+          "line": 4
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "ActuatorCommand",
+          "short_name": null,
+          "qualified_name": "ClimateControlSystemModel::ActuatorCommand",
+          "owner": "ClimateControlSystemModel",
+          "types": [],
+          "line": 5
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "Setpoint",
+          "short_name": null,
+          "qualified_name": "ClimateControlSystemModel::Setpoint",
+          "owner": "ClimateControlSystemModel",
+          "types": [],
+          "line": 6
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "Heartbeat",
+          "short_name": null,
+          "qualified_name": "ClimateControlSystemModel::Heartbeat",
+          "owner": "ClimateControlSystemModel",
+          "types": [],
+          "line": 7
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "SetpointRequest",
+          "short_name": null,
+          "qualified_name": "ClimateControlSystemModel::SetpointRequest",
+          "owner": "ClimateControlSystemModel",
+          "types": [],
+          "line": 8
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "UiRequest",
+          "short_name": null,
+          "qualified_name": "ClimateControlSystemModel::UiRequest",
+          "owner": "ClimateControlSystemModel",
+          "types": [],
+          "line": 9
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "SensorDataPort",
+          "short_name": null,
+          "qualified_name": "ClimateControlSystemModel::SensorDataPort",
+          "owner": "ClimateControlSystemModel",
+          "types": [],
+          "line": 12
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "sensorReading",
+          "short_name": null,
+          "qualified_name": "ClimateControlSystemModel::SensorDataPort::sensorReading",
+          "owner": "ClimateControlSystemModel::SensorDataPort",
+          "types": [
+            "ClimateControlSystemModel::SensorReading"
+          ],
+          "line": 13
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "ActuatorCommandPort",
+          "short_name": null,
+          "qualified_name": "ClimateControlSystemModel::ActuatorCommandPort",
+          "owner": "ClimateControlSystemModel",
+          "types": [],
+          "line": 15
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "actuatorCommand",
+          "short_name": null,
+          "qualified_name": "ClimateControlSystemModel::ActuatorCommandPort::actuatorCommand",
+          "owner": "ClimateControlSystemModel::ActuatorCommandPort",
+          "types": [
+            "ClimateControlSystemModel::ActuatorCommand"
+          ],
+          "line": 16
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "SetpointPort",
+          "short_name": null,
+          "qualified_name": "ClimateControlSystemModel::SetpointPort",
+          "owner": "ClimateControlSystemModel",
+          "types": [],
+          "line": 18
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "setpoint",
+          "short_name": null,
+          "qualified_name": "ClimateControlSystemModel::SetpointPort::setpoint",
+          "owner": "ClimateControlSystemModel::SetpointPort",
+          "types": [
+            "ClimateControlSystemModel::Setpoint"
+          ],
+          "line": 19
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "HeartbeatPort",
+          "short_name": null,
+          "qualified_name": "ClimateControlSystemModel::HeartbeatPort",
+          "owner": "ClimateControlSystemModel",
+          "types": [],
+          "line": 21
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "heartbeat",
+          "short_name": null,
+          "qualified_name": "ClimateControlSystemModel::HeartbeatPort::heartbeat",
+          "owner": "ClimateControlSystemModel::HeartbeatPort",
+          "types": [
+            "ClimateControlSystemModel::Heartbeat"
+          ],
+          "line": 22
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "UiRequestPort",
+          "short_name": null,
+          "qualified_name": "ClimateControlSystemModel::UiRequestPort",
+          "owner": "ClimateControlSystemModel",
+          "types": [],
+          "line": 24
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "uiRequest",
+          "short_name": null,
+          "qualified_name": "ClimateControlSystemModel::UiRequestPort::uiRequest",
+          "owner": "ClimateControlSystemModel::UiRequestPort",
+          "types": [
+            "ClimateControlSystemModel::UiRequest"
+          ],
+          "line": 25
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "SetpointRequestPort",
+          "short_name": null,
+          "qualified_name": "ClimateControlSystemModel::SetpointRequestPort",
+          "owner": "ClimateControlSystemModel",
+          "types": [],
+          "line": 27
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "setpointRequest",
+          "short_name": null,
+          "qualified_name": "ClimateControlSystemModel::SetpointRequestPort::setpointRequest",
+          "owner": "ClimateControlSystemModel::SetpointRequestPort",
+          "types": [
+            "ClimateControlSystemModel::SetpointRequest"
+          ],
+          "line": 28
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "temperatureSetpointControl",
+          "short_name": "R-001",
+          "qualified_name": "ClimateControlSystemModel::temperatureSetpointControl",
+          "owner": "ClimateControlSystemModel",
+          "types": [],
+          "line": 32
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "humidityVentOpening",
+          "short_name": "R-002",
+          "qualified_name": "ClimateControlSystemModel::humidityVentOpening",
+          "owner": "ClimateControlSystemModel",
+          "types": [],
+          "line": 36
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "nightEnergyScreenClosure",
+          "short_name": "R-003",
+          "qualified_name": "ClimateControlSystemModel::nightEnergyScreenClosure",
+          "owner": "ClimateControlSystemModel",
+          "types": [],
+          "line": 40
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "co2DosingConditions",
+          "short_name": "CO2",
+          "qualified_name": "ClimateControlSystemModel::co2DosingConditions",
+          "owner": "ClimateControlSystemModel",
+          "types": [],
+          "line": 44
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "officeSetpointChange",
+          "short_name": "CO2-2",
+          "qualified_name": "ClimateControlSystemModel::officeSetpointChange",
+          "owner": "ClimateControlSystemModel",
+          "types": [],
+          "line": 48
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "energyEfficientControl",
+          "short_name": "CO2-3",
+          "qualified_name": "ClimateControlSystemModel::energyEfficientControl",
+          "owner": "ClimateControlSystemModel",
+          "types": [],
+          "line": 52
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "failsafeVentPosition",
+          "short_name": "R-007",
+          "qualified_name": "ClimateControlSystemModel::failsafeVentPosition",
+          "owner": "ClimateControlSystemModel",
+          "types": [],
+          "line": 56
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "userScreenClarity",
+          "short_name": "R-008",
+          "qualified_name": "ClimateControlSystemModel::userScreenClarity",
+          "owner": "ClimateControlSystemModel",
+          "types": [],
+          "line": 60
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "ClimateComputer",
+          "short_name": null,
+          "qualified_name": "ClimateControlSystemModel::ClimateComputer",
+          "owner": "ClimateControlSystemModel",
+          "types": [],
+          "line": 65
+        },
+        {
+          "kind": "PortUsage",
+          "name": "sensorIn",
+          "short_name": null,
+          "qualified_name": "ClimateControlSystemModel::ClimateComputer::sensorIn",
+          "owner": "ClimateControlSystemModel::ClimateComputer",
+          "types": [
+            "ClimateControlSystemModel::SensorDataPort::'~SensorDataPort'"
+          ],
+          "line": 66
+        },
+        {
+          "kind": "PortUsage",
+          "name": "setpointIn",
+          "short_name": null,
+          "qualified_name": "ClimateControlSystemModel::ClimateComputer::setpointIn",
+          "owner": "ClimateControlSystemModel::ClimateComputer",
+          "types": [
+            "ClimateControlSystemModel::SetpointPort::'~SetpointPort'"
+          ],
+          "line": 67
+        },
+        {
+          "kind": "PortUsage",
+          "name": "ventCmdOut",
+          "short_name": null,
+          "qualified_name": "ClimateControlSystemModel::ClimateComputer::ventCmdOut",
+          "owner": "ClimateControlSystemModel::ClimateComputer",
+          "types": [
+            "ClimateControlSystemModel::ActuatorCommandPort"
+          ],
+          "line": 68
+        },
+        {
+          "kind": "PortUsage",
+          "name": "screenCmdOut",
+          "short_name": null,
+          "qualified_name": "ClimateControlSystemModel::ClimateComputer::screenCmdOut",
+          "owner": "ClimateControlSystemModel::ClimateComputer",
+          "types": [
+            "ClimateControlSystemModel::ActuatorCommandPort"
+          ],
+          "line": 69
+        },
+        {
+          "kind": "PortUsage",
+          "name": "co2CmdOut",
+          "short_name": null,
+          "qualified_name": "ClimateControlSystemModel::ClimateComputer::co2CmdOut",
+          "owner": "ClimateControlSystemModel::ClimateComputer",
+          "types": [
+            "ClimateControlSystemModel::ActuatorCommandPort"
+          ],
+          "line": 70
+        },
+        {
+          "kind": "PortUsage",
+          "name": "heartbeatOut",
+          "short_name": null,
+          "qualified_name": "ClimateControlSystemModel::ClimateComputer::heartbeatOut",
+          "owner": "ClimateControlSystemModel::ClimateComputer",
+          "types": [
+            "ClimateControlSystemModel::HeartbeatPort"
+          ],
+          "line": 71
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "dayTemperatureSetpoint",
+          "short_name": null,
+          "qualified_name": "ClimateControlSystemModel::ClimateComputer::dayTemperatureSetpoint",
+          "owner": "ClimateControlSystemModel::ClimateComputer",
+          "types": [
+            "ScalarValues::Real"
+          ],
+          "line": 73
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "nightTemperatureSetpoint",
+          "short_name": null,
+          "qualified_name": "ClimateControlSystemModel::ClimateComputer::nightTemperatureSetpoint",
+          "owner": "ClimateControlSystemModel::ClimateComputer",
+          "types": [
+            "ScalarValues::Real"
+          ],
+          "line": 74
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "humidityHighThreshold",
+          "short_name": null,
+          "qualified_name": "ClimateControlSystemModel::ClimateComputer::humidityHighThreshold",
+          "owner": "ClimateControlSystemModel::ClimateComputer",
+          "types": [
+            "ScalarValues::Real"
+          ],
+          "line": 75
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "VentDrive",
+          "short_name": null,
+          "qualified_name": "ClimateControlSystemModel::VentDrive",
+          "owner": "ClimateControlSystemModel",
+          "types": [],
+          "line": 78
+        },
+        {
+          "kind": "PortUsage",
+          "name": "cmdIn",
+          "short_name": null,
+          "qualified_name": "ClimateControlSystemModel::VentDrive::cmdIn",
+          "owner": "ClimateControlSystemModel::VentDrive",
+          "types": [
+            "ClimateControlSystemModel::ActuatorCommandPort::'~ActuatorCommandPort'"
+          ],
+          "line": 79
+        },
+        {
+          "kind": "PortUsage",
+          "name": "failsafeIn",
+          "short_name": null,
+          "qualified_name": "ClimateControlSystemModel::VentDrive::failsafeIn",
+          "owner": "ClimateControlSystemModel::VentDrive",
+          "types": [
+            "ClimateControlSystemModel::ActuatorCommandPort::'~ActuatorCommandPort'"
+          ],
+          "line": 80
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "EnergyScreenDrive",
+          "short_name": null,
+          "qualified_name": "ClimateControlSystemModel::EnergyScreenDrive",
+          "owner": "ClimateControlSystemModel",
+          "types": [],
+          "line": 83
+        },
+        {
+          "kind": "PortUsage",
+          "name": "cmdIn",
+          "short_name": null,
+          "qualified_name": "ClimateControlSystemModel::EnergyScreenDrive::cmdIn",
+          "owner": "ClimateControlSystemModel::EnergyScreenDrive",
+          "types": [
+            "ClimateControlSystemModel::ActuatorCommandPort::'~ActuatorCommandPort'"
+          ],
+          "line": 84
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "Co2Doser",
+          "short_name": null,
+          "qualified_name": "ClimateControlSystemModel::Co2Doser",
+          "owner": "ClimateControlSystemModel",
+          "types": [],
+          "line": 87
+        },
+        {
+          "kind": "PortUsage",
+          "name": "cmdIn",
+          "short_name": null,
+          "qualified_name": "ClimateControlSystemModel::Co2Doser::cmdIn",
+          "owner": "ClimateControlSystemModel::Co2Doser",
+          "types": [
+            "ClimateControlSystemModel::ActuatorCommandPort::'~ActuatorCommandPort'"
+          ],
+          "line": 88
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "FailsafeWatchdog",
+          "short_name": null,
+          "qualified_name": "ClimateControlSystemModel::FailsafeWatchdog",
+          "owner": "ClimateControlSystemModel",
+          "types": [],
+          "line": 91
+        },
+        {
+          "kind": "PortUsage",
+          "name": "heartbeatIn",
+          "short_name": null,
+          "qualified_name": "ClimateControlSystemModel::FailsafeWatchdog::heartbeatIn",
+          "owner": "ClimateControlSystemModel::FailsafeWatchdog",
+          "types": [
+            "ClimateControlSystemModel::HeartbeatPort::'~HeartbeatPort'"
+          ],
+          "line": 92
+        },
+        {
+          "kind": "PortUsage",
+          "name": "safeCmdOut",
+          "short_name": null,
+          "qualified_name": "ClimateControlSystemModel::FailsafeWatchdog::safeCmdOut",
+          "owner": "ClimateControlSystemModel::FailsafeWatchdog",
+          "types": [
+            "ClimateControlSystemModel::ActuatorCommandPort"
+          ],
+          "line": 93
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "heartbeatTimeout",
+          "short_name": null,
+          "qualified_name": "ClimateControlSystemModel::FailsafeWatchdog::heartbeatTimeout",
+          "owner": "ClimateControlSystemModel::FailsafeWatchdog",
+          "types": [
+            "ScalarValues::Real"
+          ],
+          "line": 95
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "SetpointEditor",
+          "short_name": null,
+          "qualified_name": "ClimateControlSystemModel::SetpointEditor",
+          "owner": "ClimateControlSystemModel",
+          "types": [],
+          "line": 98
+        },
+        {
+          "kind": "PortUsage",
+          "name": "requestIn",
+          "short_name": null,
+          "qualified_name": "ClimateControlSystemModel::SetpointEditor::requestIn",
+          "owner": "ClimateControlSystemModel::SetpointEditor",
+          "types": [
+            "ClimateControlSystemModel::SetpointRequestPort::'~SetpointRequestPort'"
+          ],
+          "line": 99
+        },
+        {
+          "kind": "PortUsage",
+          "name": "setpointOut",
+          "short_name": null,
+          "qualified_name": "ClimateControlSystemModel::SetpointEditor::setpointOut",
+          "owner": "ClimateControlSystemModel::SetpointEditor",
+          "types": [
+            "ClimateControlSystemModel::SetpointPort"
+          ],
+          "line": 100
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "ClimateUserInterface",
+          "short_name": null,
+          "qualified_name": "ClimateControlSystemModel::ClimateUserInterface",
+          "owner": "ClimateControlSystemModel",
+          "types": [],
+          "line": 103
+        },
+        {
+          "kind": "PortUsage",
+          "name": "screenIn",
+          "short_name": null,
+          "qualified_name": "ClimateControlSystemModel::ClimateUserInterface::screenIn",
+          "owner": "ClimateControlSystemModel::ClimateUserInterface",
+          "types": [
+            "ClimateControlSystemModel::UiRequestPort::'~UiRequestPort'"
+          ],
+          "line": 104
+        },
+        {
+          "kind": "PortUsage",
+          "name": "requestOut",
+          "short_name": null,
+          "qualified_name": "ClimateControlSystemModel::ClimateUserInterface::requestOut",
+          "owner": "ClimateControlSystemModel::ClimateUserInterface",
+          "types": [
+            "ClimateControlSystemModel::SetpointRequestPort"
+          ],
+          "line": 105
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "ClimateControlSystem",
+          "short_name": null,
+          "qualified_name": "ClimateControlSystemModel::ClimateControlSystem",
+          "owner": "ClimateControlSystemModel",
+          "types": [],
+          "line": 109
+        },
+        {
+          "kind": "PartUsage",
+          "name": "climateComputer",
+          "short_name": null,
+          "qualified_name": "ClimateControlSystemModel::ClimateControlSystem::climateComputer",
+          "owner": "ClimateControlSystemModel::ClimateControlSystem",
+          "types": [
+            "ClimateControlSystemModel::ClimateComputer"
+          ],
+          "line": 110
+        },
+        {
+          "kind": "PartUsage",
+          "name": "ventDrive",
+          "short_name": null,
+          "qualified_name": "ClimateControlSystemModel::ClimateControlSystem::ventDrive",
+          "owner": "ClimateControlSystemModel::ClimateControlSystem",
+          "types": [
+            "ClimateControlSystemModel::VentDrive"
+          ],
+          "line": 111
+        },
+        {
+          "kind": "PartUsage",
+          "name": "energyScreenDrive",
+          "short_name": null,
+          "qualified_name": "ClimateControlSystemModel::ClimateControlSystem::energyScreenDrive",
+          "owner": "ClimateControlSystemModel::ClimateControlSystem",
+          "types": [
+            "ClimateControlSystemModel::EnergyScreenDrive"
+          ],
+          "line": 112
+        },
+        {
+          "kind": "PartUsage",
+          "name": "co2Doser",
+          "short_name": null,
+          "qualified_name": "ClimateControlSystemModel::ClimateControlSystem::co2Doser",
+          "owner": "ClimateControlSystemModel::ClimateControlSystem",
+          "types": [
+            "ClimateControlSystemModel::Co2Doser"
+          ],
+          "line": 113
+        },
+        {
+          "kind": "PartUsage",
+          "name": "failsafeWatchdog",
+          "short_name": null,
+          "qualified_name": "ClimateControlSystemModel::ClimateControlSystem::failsafeWatchdog",
+          "owner": "ClimateControlSystemModel::ClimateControlSystem",
+          "types": [
+            "ClimateControlSystemModel::FailsafeWatchdog"
+          ],
+          "line": 114
+        },
+        {
+          "kind": "PartUsage",
+          "name": "setpointEditor",
+          "short_name": null,
+          "qualified_name": "ClimateControlSystemModel::ClimateControlSystem::setpointEditor",
+          "owner": "ClimateControlSystemModel::ClimateControlSystem",
+          "types": [
+            "ClimateControlSystemModel::SetpointEditor"
+          ],
+          "line": 115
+        },
+        {
+          "kind": "PartUsage",
+          "name": "userInterface",
+          "short_name": null,
+          "qualified_name": "ClimateControlSystemModel::ClimateControlSystem::userInterface",
+          "owner": "ClimateControlSystemModel::ClimateControlSystem",
+          "types": [
+            "ClimateControlSystemModel::ClimateUserInterface"
+          ],
+          "line": 116
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": "ventCommand",
+          "short_name": null,
+          "qualified_name": "ClimateControlSystemModel::ClimateControlSystem::ventCommand",
+          "owner": "ClimateControlSystemModel::ClimateControlSystem",
+          "types": [],
+          "line": 118
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": "screenCommand",
+          "short_name": null,
+          "qualified_name": "ClimateControlSystemModel::ClimateControlSystem::screenCommand",
+          "owner": "ClimateControlSystemModel::ClimateControlSystem",
+          "types": [],
+          "line": 119
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": "co2Command",
+          "short_name": null,
+          "qualified_name": "ClimateControlSystemModel::ClimateControlSystem::co2Command",
+          "owner": "ClimateControlSystemModel::ClimateControlSystem",
+          "types": [],
+          "line": 120
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": "heartbeatLink",
+          "short_name": null,
+          "qualified_name": "ClimateControlSystemModel::ClimateControlSystem::heartbeatLink",
+          "owner": "ClimateControlSystemModel::ClimateControlSystem",
+          "types": [],
+          "line": 121
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": "failsafeVentOverride",
+          "short_name": null,
+          "qualified_name": "ClimateControlSystemModel::ClimateControlSystem::failsafeVentOverride",
+          "owner": "ClimateControlSystemModel::ClimateControlSystem",
+          "types": [],
+          "line": 122
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": "setpointRequest",
+          "short_name": null,
+          "qualified_name": "ClimateControlSystemModel::ClimateControlSystem::setpointRequest",
+          "owner": "ClimateControlSystemModel::ClimateControlSystem",
+          "types": [],
+          "line": 123
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": "setpointUpdate",
+          "short_name": null,
+          "qualified_name": "ClimateControlSystemModel::ClimateControlSystem::setpointUpdate",
+          "owner": "ClimateControlSystemModel::ClimateControlSystem",
+          "types": [],
+          "line": 124
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "Grower",
+          "short_name": null,
+          "qualified_name": "ClimateControlSystemModel::Grower",
+          "owner": "ClimateControlSystemModel",
+          "types": [],
+          "line": 128
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "OfficePc",
+          "short_name": null,
+          "qualified_name": "ClimateControlSystemModel::OfficePc",
+          "owner": "ClimateControlSystemModel",
+          "types": [],
+          "line": 132
+        },
+        {
+          "kind": "PortUsage",
+          "name": "uiOut",
+          "short_name": null,
+          "qualified_name": "ClimateControlSystemModel::OfficePc::uiOut",
+          "owner": "ClimateControlSystemModel::OfficePc",
+          "types": [
+            "ClimateControlSystemModel::UiRequestPort"
+          ],
+          "line": 133
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "GreenhouseEnvironment",
+          "short_name": null,
+          "qualified_name": "ClimateControlSystemModel::GreenhouseEnvironment",
+          "owner": "ClimateControlSystemModel",
+          "types": [],
+          "line": 136
+        },
+        {
+          "kind": "PortUsage",
+          "name": "sensorOut",
+          "short_name": null,
+          "qualified_name": "ClimateControlSystemModel::GreenhouseEnvironment::sensorOut",
+          "owner": "ClimateControlSystemModel::GreenhouseEnvironment",
+          "types": [
+            "ClimateControlSystemModel::SensorDataPort"
+          ],
+          "line": 137
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "ClimateControlContext",
+          "short_name": null,
+          "qualified_name": "ClimateControlSystemModel::ClimateControlContext",
+          "owner": "ClimateControlSystemModel",
+          "types": [],
+          "line": 141
+        },
+        {
+          "kind": "PartUsage",
+          "name": "climateControlSystem",
+          "short_name": null,
+          "qualified_name": "ClimateControlSystemModel::ClimateControlContext::climateControlSystem",
+          "owner": "ClimateControlSystemModel::ClimateControlContext",
+          "types": [
+            "ClimateControlSystemModel::ClimateControlSystem"
+          ],
+          "line": 142
+        },
+        {
+          "kind": "PartUsage",
+          "name": "grower",
+          "short_name": null,
+          "qualified_name": "ClimateControlSystemModel::ClimateControlContext::grower",
+          "owner": "ClimateControlSystemModel::ClimateControlContext",
+          "types": [
+            "ClimateControlSystemModel::Grower"
+          ],
+          "line": 143
+        },
+        {
+          "kind": "PartUsage",
+          "name": "officePc",
+          "short_name": null,
+          "qualified_name": "ClimateControlSystemModel::ClimateControlContext::officePc",
+          "owner": "ClimateControlSystemModel::ClimateControlContext",
+          "types": [
+            "ClimateControlSystemModel::OfficePc"
+          ],
+          "line": 144
+        },
+        {
+          "kind": "PartUsage",
+          "name": "greenhouseEnvironment",
+          "short_name": null,
+          "qualified_name": "ClimateControlSystemModel::ClimateControlContext::greenhouseEnvironment",
+          "owner": "ClimateControlSystemModel::ClimateControlContext",
+          "types": [
+            "ClimateControlSystemModel::GreenhouseEnvironment"
+          ],
+          "line": 145
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": "sensorFeed",
+          "short_name": null,
+          "qualified_name": "ClimateControlSystemModel::ClimateControlContext::sensorFeed",
+          "owner": "ClimateControlSystemModel::ClimateControlContext",
+          "types": [],
+          "line": 147
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": "uiToOffice",
+          "short_name": null,
+          "qualified_name": "ClimateControlSystemModel::ClimateControlContext::uiToOffice",
+          "owner": "ClimateControlSystemModel::ClimateControlContext",
+          "types": [],
+          "line": 148
+        },
+        {
+          "kind": "PartUsage",
+          "name": "climateControlContext",
+          "short_name": null,
+          "qualified_name": "ClimateControlSystemModel::climateControlContext",
+          "owner": "ClimateControlSystemModel",
+          "types": [
+            "ClimateControlSystemModel::ClimateControlContext"
+          ],
+          "line": 151
+        },
+        {
+          "kind": "VerificationCaseDefinition",
+          "name": "VerifyTemperatureSetpointTracking",
+          "short_name": null,
+          "qualified_name": "ClimateControlSystemModel::VerifyTemperatureSetpointTracking",
+          "owner": "ClimateControlSystemModel",
+          "types": [],
+          "line": 164
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "ClimateControlSystemModel::VerifyTemperatureSetpointTracking::obj",
+          "owner": "ClimateControlSystemModel::VerifyTemperatureSetpointTracking",
+          "types": [],
+          "line": 166
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "temperatureSetpointControl",
+          "short_name": null,
+          "qualified_name": "temperatureSetpointControl",
+          "owner": null,
+          "types": [],
+          "line": 170
+        },
+        {
+          "kind": "VerificationCaseDefinition",
+          "name": "VerifyHumidityVentOpening",
+          "short_name": null,
+          "qualified_name": "VerifyHumidityVentOpening",
+          "owner": null,
+          "types": [],
+          "line": 172
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "VerifyHumidityVentOpening::obj",
+          "owner": "VerifyHumidityVentOpening",
+          "types": [],
+          "line": 174
+        }
+      ],
+      "requirements": [
+        {
+          "role": "usage",
+          "name": "temperatureSetpointControl",
+          "short_name": "R-001",
+          "qualified_name": "ClimateControlSystemModel::temperatureSetpointControl",
+          "req_id": "R-001",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The system shall keep the greenhouse air temperature at the setpoint chosen by the grower for day and night. "
+          ],
+          "line": 32
+        },
+        {
+          "role": "usage",
+          "name": "humidityVentOpening",
+          "short_name": "R-002",
+          "qualified_name": "ClimateControlSystemModel::humidityVentOpening",
+          "req_id": "R-002",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The roof vents shall open when the humidity is too high. "
+          ],
+          "line": 36
+        },
+        {
+          "role": "usage",
+          "name": "nightEnergyScreenClosure",
+          "short_name": "R-003",
+          "qualified_name": "ClimateControlSystemModel::nightEnergyScreenClosure",
+          "req_id": "R-003",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The energy screen shall close at night to reduce heat loss. "
+          ],
+          "line": 40
+        },
+        {
+          "role": "usage",
+          "name": "co2DosingConditions",
+          "short_name": "CO2",
+          "qualified_name": "ClimateControlSystemModel::co2DosingConditions",
+          "req_id": "CO2",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "CO2 shall be dosed during daylight when the vents are closed. "
+          ],
+          "line": 44
+        },
+        {
+          "role": "usage",
+          "name": "officeSetpointChange",
+          "short_name": "CO2-2",
+          "qualified_name": "ClimateControlSystemModel::officeSetpointChange",
+          "req_id": "CO2-2",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The grower shall be able to change setpoints from the office PC. "
+          ],
+          "line": 48
+        },
+        {
+          "role": "usage",
+          "name": "energyEfficientControl",
+          "short_name": "CO2-3",
+          "qualified_name": "ClimateControlSystemModel::energyEfficientControl",
+          "req_id": "CO2-3",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The system should use as little energy as possible. "
+          ],
+          "line": 52
+        },
+        {
+          "role": "usage",
+          "name": "failsafeVentPosition",
+          "short_name": "R-007",
+          "qualified_name": "ClimateControlSystemModel::failsafeVentPosition",
+          "req_id": "R-007",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "If the climate computer fails, the vents shall move to a safe position. "
+          ],
+          "line": 56
+        },
+        {
+          "role": "usage",
+          "name": "userScreenClarity",
+          "short_name": "R-008",
+          "qualified_name": "ClimateControlSystemModel::userScreenClarity",
+          "req_id": "R-008",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The screens of the software should be clear and not overloaded. "
+          ],
+          "line": 60
+        },
+        {
+          "role": "usage",
+          "name": "temperatureSetpointControl",
+          "short_name": null,
+          "qualified_name": "temperatureSetpointControl",
+          "req_id": null,
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [],
+          "line": 170
+        }
+      ],
+      "satisfy": [
+        {
+          "requirement": "ClimateControlSystemModel::temperatureSetpointControl",
+          "requirement_req_id": "R-001",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "ClimateControlSystemModel::ClimateControlSystem::climateComputer",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "ClimateControlSystemModel::ClimateComputer"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "ClimateControlSystemModel",
+          "source_text": "satisfy temperatureSetpointControl by climateControlContext.climateControlSystem.climateComputer;",
+          "line": 154
+        },
+        {
+          "requirement": "ClimateControlSystemModel::humidityVentOpening",
+          "requirement_req_id": "R-002",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "ClimateControlSystemModel::ClimateControlSystem::ventDrive",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "ClimateControlSystemModel::VentDrive"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "ClimateControlSystemModel",
+          "source_text": "satisfy humidityVentOpening by climateControlContext.climateControlSystem.ventDrive;",
+          "line": 155
+        },
+        {
+          "requirement": "ClimateControlSystemModel::nightEnergyScreenClosure",
+          "requirement_req_id": "R-003",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "ClimateControlSystemModel::ClimateControlSystem::energyScreenDrive",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "ClimateControlSystemModel::EnergyScreenDrive"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "ClimateControlSystemModel",
+          "source_text": "satisfy nightEnergyScreenClosure by climateControlContext.climateControlSystem.energyScreenDrive;",
+          "line": 156
+        },
+        {
+          "requirement": "ClimateControlSystemModel::co2DosingConditions",
+          "requirement_req_id": "CO2",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "ClimateControlSystemModel::ClimateControlSystem::co2Doser",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "ClimateControlSystemModel::Co2Doser"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "ClimateControlSystemModel",
+          "source_text": "satisfy co2DosingConditions by climateControlContext.climateControlSystem.co2Doser;",
+          "line": 157
+        },
+        {
+          "requirement": "ClimateControlSystemModel::officeSetpointChange",
+          "requirement_req_id": "CO2-2",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "ClimateControlSystemModel::ClimateControlSystem::setpointEditor",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "ClimateControlSystemModel::SetpointEditor"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "ClimateControlSystemModel",
+          "source_text": "satisfy officeSetpointChange by climateControlContext.climateControlSystem.setpointEditor;",
+          "line": 158
+        },
+        {
+          "requirement": "ClimateControlSystemModel::energyEfficientControl",
+          "requirement_req_id": "CO2-3",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "ClimateControlSystemModel::ClimateControlSystem::climateComputer",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "ClimateControlSystemModel::ClimateComputer"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "ClimateControlSystemModel",
+          "source_text": "satisfy energyEfficientControl by climateControlContext.climateControlSystem.climateComputer;",
+          "line": 159
+        },
+        {
+          "requirement": "ClimateControlSystemModel::failsafeVentPosition",
+          "requirement_req_id": "R-007",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "ClimateControlSystemModel::ClimateControlSystem::failsafeWatchdog",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "ClimateControlSystemModel::FailsafeWatchdog"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "ClimateControlSystemModel",
+          "source_text": "satisfy failsafeVentPosition by climateControlContext.climateControlSystem.failsafeWatchdog;",
+          "line": 160
+        },
+        {
+          "requirement": "ClimateControlSystemModel::userScreenClarity",
+          "requirement_req_id": "R-008",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "ClimateControlSystemModel::ClimateControlSystem::userInterface",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "ClimateControlSystemModel::ClimateUserInterface"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "ClimateControlSystemModel",
+          "source_text": "satisfy userScreenClarity by climateControlContext.climateControlSystem.userInterface;",
+          "line": 161
+        }
+      ],
+      "verify": []
+    },
+    "exception": null,
+    "elapsed_ms": 164.796989
+  },
+  "initial_validation": {
+    "validator": "sysml-v2-pilot-implementation",
+    "validator_version": "0.64.0",
+    "valid": false,
+    "syntax_ok": false,
+    "diagnostics": [
+      {
+        "severity": "error",
+        "category": "syntax",
+        "message": "mismatched input 'import' expecting '}'",
+        "line": 3,
+        "column": 5,
+        "end_line": 3,
+        "end_column": 11,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Syntax"
+      },
+      {
+        "severity": "error",
+        "category": "syntax",
+        "message": "no viable alternative at input '::'",
+        "line": 3,
+        "column": 24,
+        "end_line": 3,
+        "end_column": 26,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Syntax"
+      },
+      {
+        "severity": "error",
+        "category": "syntax",
+        "message": "no viable alternative at input 'subject'",
+        "line": 167,
+        "column": 9,
+        "end_line": 167,
+        "end_column": 16,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Syntax"
+      },
+      {
+        "severity": "error",
+        "category": "syntax",
+        "message": "no viable alternative at input '.'",
+        "line": 167,
+        "column": 38,
+        "end_line": 167,
+        "end_column": 39,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Syntax"
+      },
+      {
+        "severity": "error",
+        "category": "syntax",
+        "message": "missing EOF at 'objective'",
+        "line": 168,
+        "column": 9,
+        "end_line": 168,
+        "end_column": 18,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Syntax"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Type 'Real'.",
+        "line": 75,
+        "column": 44,
+        "end_line": 75,
+        "end_column": 48,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Type 'Real'.",
+        "line": 76,
+        "column": 46,
+        "end_line": 76,
+        "end_column": 50,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Type 'Real'.",
+        "line": 77,
+        "column": 43,
+        "end_line": 77,
+        "end_column": 47,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Type 'Real'.",
+        "line": 97,
+        "column": 38,
+        "end_line": 97,
+        "end_column": 42,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "warning",
+        "category": "semantic",
+        "message": "Duplicate of other owned member name",
+        "line": 153,
+        "column": 10,
+        "end_line": 153,
+        "end_column": 31,
+        "code": "validateNamespaceDistinguishablity"
+      },
+      {
+        "severity": "warning",
+        "category": "semantic",
+        "message": "Duplicate of other owned member name",
+        "line": 167,
+        "column": 17,
+        "end_line": 167,
+        "end_column": 38,
+        "code": "validateNamespaceDistinguishablity"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "An attribute must be typed by attribute definitions.",
+        "line": 75,
+        "column": 9,
+        "end_line": 75,
+        "end_column": 49,
+        "code": "validateAttributeUsageType_"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "An attribute must be typed by attribute definitions.",
+        "line": 76,
+        "column": 9,
+        "end_line": 76,
+        "end_column": 51,
+        "code": "validateAttributeUsageType_"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "An attribute must be typed by attribute definitions.",
+        "line": 77,
+        "column": 9,
+        "end_line": 77,
+        "end_column": 48,
+        "code": "validateAttributeUsageType_"
+      },
+      {
+        "severity": "error",
+        "category": "semantic",
+        "message": "An attribute must be typed by attribute definitions.",
+        "line": 97,
+        "column": 9,
+        "end_line": 97,
+        "end_column": 43,
+        "code": "validateAttributeUsageType_"
+      }
+    ],
+    "model": {
+      "elements": [
+        {
+          "kind": "Package",
+          "name": "ClimateControlSystemModel",
+          "short_name": null,
+          "qualified_name": "ClimateControlSystemModel",
+          "owner": null,
+          "types": [],
+          "line": 1
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "SensorReading",
+          "short_name": null,
+          "qualified_name": "SensorReading",
+          "owner": null,
+          "types": [],
+          "line": 6
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "ActuatorCommand",
+          "short_name": null,
+          "qualified_name": "ActuatorCommand",
+          "owner": null,
+          "types": [],
+          "line": 7
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "Setpoint",
+          "short_name": null,
+          "qualified_name": "Setpoint",
+          "owner": null,
+          "types": [],
+          "line": 8
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "Heartbeat",
+          "short_name": null,
+          "qualified_name": "Heartbeat",
+          "owner": null,
+          "types": [],
+          "line": 9
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "SetpointRequest",
+          "short_name": null,
+          "qualified_name": "SetpointRequest",
+          "owner": null,
+          "types": [],
+          "line": 10
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "UiRequest",
+          "short_name": null,
+          "qualified_name": "UiRequest",
+          "owner": null,
+          "types": [],
+          "line": 11
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "SensorDataPort",
+          "short_name": null,
+          "qualified_name": "SensorDataPort",
+          "owner": null,
+          "types": [],
+          "line": 14
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "sensorReading",
+          "short_name": null,
+          "qualified_name": "SensorDataPort::sensorReading",
+          "owner": "SensorDataPort",
+          "types": [
+            "SensorReading"
+          ],
+          "line": 15
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "ActuatorCommandPort",
+          "short_name": null,
+          "qualified_name": "ActuatorCommandPort",
+          "owner": null,
+          "types": [],
+          "line": 17
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "actuatorCommand",
+          "short_name": null,
+          "qualified_name": "ActuatorCommandPort::actuatorCommand",
+          "owner": "ActuatorCommandPort",
+          "types": [
+            "ActuatorCommand"
+          ],
+          "line": 18
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "SetpointPort",
+          "short_name": null,
+          "qualified_name": "SetpointPort",
+          "owner": null,
+          "types": [],
+          "line": 20
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "setpoint",
+          "short_name": null,
+          "qualified_name": "SetpointPort::setpoint",
+          "owner": "SetpointPort",
+          "types": [
+            "Setpoint"
+          ],
+          "line": 21
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "HeartbeatPort",
+          "short_name": null,
+          "qualified_name": "HeartbeatPort",
+          "owner": null,
+          "types": [],
+          "line": 23
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "heartbeat",
+          "short_name": null,
+          "qualified_name": "HeartbeatPort::heartbeat",
+          "owner": "HeartbeatPort",
+          "types": [
+            "Heartbeat"
+          ],
+          "line": 24
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "UiRequestPort",
+          "short_name": null,
+          "qualified_name": "UiRequestPort",
+          "owner": null,
+          "types": [],
+          "line": 26
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "uiRequest",
+          "short_name": null,
+          "qualified_name": "UiRequestPort::uiRequest",
+          "owner": "UiRequestPort",
+          "types": [
+            "UiRequest"
+          ],
+          "line": 27
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "SetpointRequestPort",
+          "short_name": null,
+          "qualified_name": "SetpointRequestPort",
+          "owner": null,
+          "types": [],
+          "line": 29
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "setpointRequest",
+          "short_name": null,
+          "qualified_name": "SetpointRequestPort::setpointRequest",
+          "owner": "SetpointRequestPort",
+          "types": [
+            "SetpointRequest"
+          ],
+          "line": 30
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "temperatureSetpointControl",
+          "short_name": "R-001",
+          "qualified_name": "temperatureSetpointControl",
+          "owner": null,
+          "types": [],
+          "line": 34
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "humidityVentOpening",
+          "short_name": "R-002",
+          "qualified_name": "humidityVentOpening",
+          "owner": null,
+          "types": [],
+          "line": 38
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "nightEnergyScreenClosure",
+          "short_name": "R-003",
+          "qualified_name": "nightEnergyScreenClosure",
+          "owner": null,
+          "types": [],
+          "line": 42
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "co2DosingConditions",
+          "short_name": "CO2",
+          "qualified_name": "co2DosingConditions",
+          "owner": null,
+          "types": [],
+          "line": 46
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "officeSetpointChange",
+          "short_name": "CO2-2",
+          "qualified_name": "officeSetpointChange",
+          "owner": null,
+          "types": [],
+          "line": 50
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "energyEfficientControl",
+          "short_name": "CO2-3",
+          "qualified_name": "energyEfficientControl",
+          "owner": null,
+          "types": [],
+          "line": 54
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "failsafeVentPosition",
+          "short_name": "R-007",
+          "qualified_name": "failsafeVentPosition",
+          "owner": null,
+          "types": [],
+          "line": 58
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "userScreenClarity",
+          "short_name": "R-008",
+          "qualified_name": "userScreenClarity",
+          "owner": null,
+          "types": [],
+          "line": 62
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "ClimateComputer",
+          "short_name": null,
+          "qualified_name": "ClimateComputer",
+          "owner": null,
+          "types": [],
+          "line": 67
+        },
+        {
+          "kind": "PortUsage",
+          "name": "sensorIn",
+          "short_name": null,
+          "qualified_name": "ClimateComputer::sensorIn",
+          "owner": "ClimateComputer",
+          "types": [
+            "SensorDataPort::'~SensorDataPort'"
+          ],
+          "line": 68
+        },
+        {
+          "kind": "PortUsage",
+          "name": "setpointIn",
+          "short_name": null,
+          "qualified_name": "ClimateComputer::setpointIn",
+          "owner": "ClimateComputer",
+          "types": [
+            "SetpointPort::'~SetpointPort'"
+          ],
+          "line": 69
+        },
+        {
+          "kind": "PortUsage",
+          "name": "ventCmdOut",
+          "short_name": null,
+          "qualified_name": "ClimateComputer::ventCmdOut",
+          "owner": "ClimateComputer",
+          "types": [
+            "ActuatorCommandPort"
+          ],
+          "line": 70
+        },
+        {
+          "kind": "PortUsage",
+          "name": "screenCmdOut",
+          "short_name": null,
+          "qualified_name": "ClimateComputer::screenCmdOut",
+          "owner": "ClimateComputer",
+          "types": [
+            "ActuatorCommandPort"
+          ],
+          "line": 71
+        },
+        {
+          "kind": "PortUsage",
+          "name": "co2CmdOut",
+          "short_name": null,
+          "qualified_name": "ClimateComputer::co2CmdOut",
+          "owner": "ClimateComputer",
+          "types": [
+            "ActuatorCommandPort"
+          ],
+          "line": 72
+        },
+        {
+          "kind": "PortUsage",
+          "name": "heartbeatOut",
+          "short_name": null,
+          "qualified_name": "ClimateComputer::heartbeatOut",
+          "owner": "ClimateComputer",
+          "types": [
+            "HeartbeatPort"
+          ],
+          "line": 73
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "dayTemperatureSetpoint",
+          "short_name": null,
+          "qualified_name": "ClimateComputer::dayTemperatureSetpoint",
+          "owner": "ClimateComputer",
+          "types": [],
+          "line": 75
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "nightTemperatureSetpoint",
+          "short_name": null,
+          "qualified_name": "ClimateComputer::nightTemperatureSetpoint",
+          "owner": "ClimateComputer",
+          "types": [],
+          "line": 76
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "humidityHighThreshold",
+          "short_name": null,
+          "qualified_name": "ClimateComputer::humidityHighThreshold",
+          "owner": "ClimateComputer",
+          "types": [],
+          "line": 77
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "VentDrive",
+          "short_name": null,
+          "qualified_name": "VentDrive",
+          "owner": null,
+          "types": [],
+          "line": 80
+        },
+        {
+          "kind": "PortUsage",
+          "name": "cmdIn",
+          "short_name": null,
+          "qualified_name": "VentDrive::cmdIn",
+          "owner": "VentDrive",
+          "types": [
+            "ActuatorCommandPort::'~ActuatorCommandPort'"
+          ],
+          "line": 81
+        },
+        {
+          "kind": "PortUsage",
+          "name": "failsafeIn",
+          "short_name": null,
+          "qualified_name": "VentDrive::failsafeIn",
+          "owner": "VentDrive",
+          "types": [
+            "ActuatorCommandPort::'~ActuatorCommandPort'"
+          ],
+          "line": 82
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "EnergyScreenDrive",
+          "short_name": null,
+          "qualified_name": "EnergyScreenDrive",
+          "owner": null,
+          "types": [],
+          "line": 85
+        },
+        {
+          "kind": "PortUsage",
+          "name": "cmdIn",
+          "short_name": null,
+          "qualified_name": "EnergyScreenDrive::cmdIn",
+          "owner": "EnergyScreenDrive",
+          "types": [
+            "ActuatorCommandPort::'~ActuatorCommandPort'"
+          ],
+          "line": 86
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "Co2Doser",
+          "short_name": null,
+          "qualified_name": "Co2Doser",
+          "owner": null,
+          "types": [],
+          "line": 89
+        },
+        {
+          "kind": "PortUsage",
+          "name": "cmdIn",
+          "short_name": null,
+          "qualified_name": "Co2Doser::cmdIn",
+          "owner": "Co2Doser",
+          "types": [
+            "ActuatorCommandPort::'~ActuatorCommandPort'"
+          ],
+          "line": 90
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "FailsafeWatchdog",
+          "short_name": null,
+          "qualified_name": "FailsafeWatchdog",
+          "owner": null,
+          "types": [],
+          "line": 93
+        },
+        {
+          "kind": "PortUsage",
+          "name": "heartbeatIn",
+          "short_name": null,
+          "qualified_name": "FailsafeWatchdog::heartbeatIn",
+          "owner": "FailsafeWatchdog",
+          "types": [
+            "HeartbeatPort::'~HeartbeatPort'"
+          ],
+          "line": 94
+        },
+        {
+          "kind": "PortUsage",
+          "name": "safeCmdOut",
+          "short_name": null,
+          "qualified_name": "FailsafeWatchdog::safeCmdOut",
+          "owner": "FailsafeWatchdog",
+          "types": [
+            "ActuatorCommandPort"
+          ],
+          "line": 95
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "heartbeatTimeout",
+          "short_name": null,
+          "qualified_name": "FailsafeWatchdog::heartbeatTimeout",
+          "owner": "FailsafeWatchdog",
+          "types": [],
+          "line": 97
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "SetpointEditor",
+          "short_name": null,
+          "qualified_name": "SetpointEditor",
+          "owner": null,
+          "types": [],
+          "line": 100
+        },
+        {
+          "kind": "PortUsage",
+          "name": "requestIn",
+          "short_name": null,
+          "qualified_name": "SetpointEditor::requestIn",
+          "owner": "SetpointEditor",
+          "types": [
+            "SetpointRequestPort::'~SetpointRequestPort'"
+          ],
+          "line": 101
+        },
+        {
+          "kind": "PortUsage",
+          "name": "setpointOut",
+          "short_name": null,
+          "qualified_name": "SetpointEditor::setpointOut",
+          "owner": "SetpointEditor",
+          "types": [
+            "SetpointPort"
+          ],
+          "line": 102
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "ClimateUserInterface",
+          "short_name": null,
+          "qualified_name": "ClimateUserInterface",
+          "owner": null,
+          "types": [],
+          "line": 105
+        },
+        {
+          "kind": "PortUsage",
+          "name": "screenIn",
+          "short_name": null,
+          "qualified_name": "ClimateUserInterface::screenIn",
+          "owner": "ClimateUserInterface",
+          "types": [
+            "UiRequestPort::'~UiRequestPort'"
+          ],
+          "line": 106
+        },
+        {
+          "kind": "PortUsage",
+          "name": "requestOut",
+          "short_name": null,
+          "qualified_name": "ClimateUserInterface::requestOut",
+          "owner": "ClimateUserInterface",
+          "types": [
+            "SetpointRequestPort"
+          ],
+          "line": 107
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "ClimateControlSystem",
+          "short_name": null,
+          "qualified_name": "ClimateControlSystem",
+          "owner": null,
+          "types": [],
+          "line": 111
+        },
+        {
+          "kind": "PartUsage",
+          "name": "climateComputer",
+          "short_name": null,
+          "qualified_name": "ClimateControlSystem::climateComputer",
+          "owner": "ClimateControlSystem",
+          "types": [
+            "ClimateComputer"
+          ],
+          "line": 112
+        },
+        {
+          "kind": "PartUsage",
+          "name": "ventDrive",
+          "short_name": null,
+          "qualified_name": "ClimateControlSystem::ventDrive",
+          "owner": "ClimateControlSystem",
+          "types": [
+            "VentDrive"
+          ],
+          "line": 113
+        },
+        {
+          "kind": "PartUsage",
+          "name": "energyScreenDrive",
+          "short_name": null,
+          "qualified_name": "ClimateControlSystem::energyScreenDrive",
+          "owner": "ClimateControlSystem",
+          "types": [
+            "EnergyScreenDrive"
+          ],
+          "line": 114
+        },
+        {
+          "kind": "PartUsage",
+          "name": "co2Doser",
+          "short_name": null,
+          "qualified_name": "ClimateControlSystem::co2Doser",
+          "owner": "ClimateControlSystem",
+          "types": [
+            "Co2Doser"
+          ],
+          "line": 115
+        },
+        {
+          "kind": "PartUsage",
+          "name": "failsafeWatchdog",
+          "short_name": null,
+          "qualified_name": "ClimateControlSystem::failsafeWatchdog",
+          "owner": "ClimateControlSystem",
+          "types": [
+            "FailsafeWatchdog"
+          ],
+          "line": 116
+        },
+        {
+          "kind": "PartUsage",
+          "name": "setpointEditor",
+          "short_name": null,
+          "qualified_name": "ClimateControlSystem::setpointEditor",
+          "owner": "ClimateControlSystem",
+          "types": [
+            "SetpointEditor"
+          ],
+          "line": 117
+        },
+        {
+          "kind": "PartUsage",
+          "name": "userInterface",
+          "short_name": null,
+          "qualified_name": "ClimateControlSystem::userInterface",
+          "owner": "ClimateControlSystem",
+          "types": [
+            "ClimateUserInterface"
+          ],
+          "line": 118
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": "ventCommand",
+          "short_name": null,
+          "qualified_name": "ClimateControlSystem::ventCommand",
+          "owner": "ClimateControlSystem",
+          "types": [],
+          "line": 120
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": "screenCommand",
+          "short_name": null,
+          "qualified_name": "ClimateControlSystem::screenCommand",
+          "owner": "ClimateControlSystem",
+          "types": [],
+          "line": 121
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": "co2Command",
+          "short_name": null,
+          "qualified_name": "ClimateControlSystem::co2Command",
+          "owner": "ClimateControlSystem",
+          "types": [],
+          "line": 122
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": "heartbeatLink",
+          "short_name": null,
+          "qualified_name": "ClimateControlSystem::heartbeatLink",
+          "owner": "ClimateControlSystem",
+          "types": [],
+          "line": 123
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": "failsafeVentOverride",
+          "short_name": null,
+          "qualified_name": "ClimateControlSystem::failsafeVentOverride",
+          "owner": "ClimateControlSystem",
+          "types": [],
+          "line": 124
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": "setpointRequest",
+          "short_name": null,
+          "qualified_name": "ClimateControlSystem::setpointRequest",
+          "owner": "ClimateControlSystem",
+          "types": [],
+          "line": 125
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": "setpointUpdate",
+          "short_name": null,
+          "qualified_name": "ClimateControlSystem::setpointUpdate",
+          "owner": "ClimateControlSystem",
+          "types": [],
+          "line": 126
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "Grower",
+          "short_name": null,
+          "qualified_name": "Grower",
+          "owner": null,
+          "types": [],
+          "line": 130
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "OfficePc",
+          "short_name": null,
+          "qualified_name": "OfficePc",
+          "owner": null,
+          "types": [],
+          "line": 134
+        },
+        {
+          "kind": "PortUsage",
+          "name": "uiOut",
+          "short_name": null,
+          "qualified_name": "OfficePc::uiOut",
+          "owner": "OfficePc",
+          "types": [
+            "UiRequestPort"
+          ],
+          "line": 135
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "GreenhouseEnvironment",
+          "short_name": null,
+          "qualified_name": "GreenhouseEnvironment",
+          "owner": null,
+          "types": [],
+          "line": 138
+        },
+        {
+          "kind": "PortUsage",
+          "name": "sensorOut",
+          "short_name": null,
+          "qualified_name": "GreenhouseEnvironment::sensorOut",
+          "owner": "GreenhouseEnvironment",
+          "types": [
+            "SensorDataPort"
+          ],
+          "line": 139
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "ClimateControlContext",
+          "short_name": null,
+          "qualified_name": "ClimateControlContext",
+          "owner": null,
+          "types": [],
+          "line": 143
+        },
+        {
+          "kind": "PartUsage",
+          "name": "climateControlSystem",
+          "short_name": null,
+          "qualified_name": "ClimateControlContext::climateControlSystem",
+          "owner": "ClimateControlContext",
+          "types": [
+            "ClimateControlSystem"
+          ],
+          "line": 144
+        },
+        {
+          "kind": "PartUsage",
+          "name": "grower",
+          "short_name": null,
+          "qualified_name": "ClimateControlContext::grower",
+          "owner": "ClimateControlContext",
+          "types": [
+            "Grower"
+          ],
+          "line": 145
+        },
+        {
+          "kind": "PartUsage",
+          "name": "officePc",
+          "short_name": null,
+          "qualified_name": "ClimateControlContext::officePc",
+          "owner": "ClimateControlContext",
+          "types": [
+            "OfficePc"
+          ],
+          "line": 146
+        },
+        {
+          "kind": "PartUsage",
+          "name": "greenhouseEnvironment",
+          "short_name": null,
+          "qualified_name": "ClimateControlContext::greenhouseEnvironment",
+          "owner": "ClimateControlContext",
+          "types": [
+            "GreenhouseEnvironment"
+          ],
+          "line": 147
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": "sensorFeed",
+          "short_name": null,
+          "qualified_name": "ClimateControlContext::sensorFeed",
+          "owner": "ClimateControlContext",
+          "types": [],
+          "line": 149
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": "uiToOffice",
+          "short_name": null,
+          "qualified_name": "ClimateControlContext::uiToOffice",
+          "owner": "ClimateControlContext",
+          "types": [],
+          "line": 150
+        },
+        {
+          "kind": "PartUsage",
+          "name": "climateControlContext",
+          "short_name": null,
+          "qualified_name": "climateControlContext",
+          "owner": null,
+          "types": [
+            "ClimateControlContext"
+          ],
+          "line": 153
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifyTemperatureSetpointTracking",
+          "short_name": null,
+          "qualified_name": "verifyTemperatureSetpointTracking",
+          "owner": null,
+          "types": [],
+          "line": 166
+        }
+      ],
+      "requirements": [
+        {
+          "role": "usage",
+          "name": "temperatureSetpointControl",
+          "short_name": "R-001",
+          "qualified_name": "temperatureSetpointControl",
+          "req_id": "R-001",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The system shall keep the greenhouse air temperature at the setpoint chosen by the grower for day and night. "
+          ],
+          "line": 34
+        },
+        {
+          "role": "usage",
+          "name": "humidityVentOpening",
+          "short_name": "R-002",
+          "qualified_name": "humidityVentOpening",
+          "req_id": "R-002",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The roof vents shall open when the humidity is too high. "
+          ],
+          "line": 38
+        },
+        {
+          "role": "usage",
+          "name": "nightEnergyScreenClosure",
+          "short_name": "R-003",
+          "qualified_name": "nightEnergyScreenClosure",
+          "req_id": "R-003",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The energy screen shall close at night to reduce heat loss. "
+          ],
+          "line": 42
+        },
+        {
+          "role": "usage",
+          "name": "co2DosingConditions",
+          "short_name": "CO2",
+          "qualified_name": "co2DosingConditions",
+          "req_id": "CO2",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "CO2 shall be dosed during daylight when the vents are closed. "
+          ],
+          "line": 46
+        },
+        {
+          "role": "usage",
+          "name": "officeSetpointChange",
+          "short_name": "CO2-2",
+          "qualified_name": "officeSetpointChange",
+          "req_id": "CO2-2",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The grower shall be able to change setpoints from the office PC. "
+          ],
+          "line": 50
+        },
+        {
+          "role": "usage",
+          "name": "energyEfficientControl",
+          "short_name": "CO2-3",
+          "qualified_name": "energyEfficientControl",
+          "req_id": "CO2-3",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The system should use as little energy as possible. "
+          ],
+          "line": 54
+        },
+        {
+          "role": "usage",
+          "name": "failsafeVentPosition",
+          "short_name": "R-007",
+          "qualified_name": "failsafeVentPosition",
+          "req_id": "R-007",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "If the climate computer fails, the vents shall move to a safe position. "
+          ],
+          "line": 58
+        },
+        {
+          "role": "usage",
+          "name": "userScreenClarity",
+          "short_name": "R-008",
+          "qualified_name": "userScreenClarity",
+          "req_id": "R-008",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The screens of the software should be clear and not overloaded. "
+          ],
+          "line": 62
+        }
+      ],
+      "satisfy": [
+        {
+          "requirement": "temperatureSetpointControl",
+          "requirement_req_id": "R-001",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "ClimateControlSystem::climateComputer",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "ClimateComputer"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": null,
+          "source_text": "satisfy temperatureSetpointControl by climateControlContext.climateControlSystem.climateComputer;",
+          "line": 156
+        },
+        {
+          "requirement": "humidityVentOpening",
+          "requirement_req_id": "R-002",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "ClimateControlSystem::ventDrive",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "VentDrive"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": null,
+          "source_text": "satisfy humidityVentOpening by climateControlContext.climateControlSystem.ventDrive;",
+          "line": 157
+        },
+        {
+          "requirement": "nightEnergyScreenClosure",
+          "requirement_req_id": "R-003",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "ClimateControlSystem::energyScreenDrive",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "EnergyScreenDrive"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": null,
+          "source_text": "satisfy nightEnergyScreenClosure by climateControlContext.climateControlSystem.energyScreenDrive;",
+          "line": 158
+        },
+        {
+          "requirement": "co2DosingConditions",
+          "requirement_req_id": "CO2",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "ClimateControlSystem::co2Doser",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "Co2Doser"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": null,
+          "source_text": "satisfy co2DosingConditions by climateControlContext.climateControlSystem.co2Doser;",
+          "line": 159
+        },
+        {
+          "requirement": "officeSetpointChange",
+          "requirement_req_id": "CO2-2",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "ClimateControlSystem::setpointEditor",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "SetpointEditor"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": null,
+          "source_text": "satisfy officeSetpointChange by climateControlContext.climateControlSystem.setpointEditor;",
+          "line": 160
+        },
+        {
+          "requirement": "energyEfficientControl",
+          "requirement_req_id": "CO2-3",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "ClimateControlSystem::climateComputer",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "ClimateComputer"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": null,
+          "source_text": "satisfy energyEfficientControl by climateControlContext.climateControlSystem.climateComputer;",
+          "line": 161
+        },
+        {
+          "requirement": "failsafeVentPosition",
+          "requirement_req_id": "R-007",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "ClimateControlSystem::failsafeWatchdog",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "FailsafeWatchdog"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": null,
+          "source_text": "satisfy failsafeVentPosition by climateControlContext.climateControlSystem.failsafeWatchdog;",
+          "line": 162
+        },
+        {
+          "requirement": "userScreenClarity",
+          "requirement_req_id": "R-008",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "ClimateControlSystem::userInterface",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "ClimateUserInterface"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": null,
+          "source_text": "satisfy userScreenClarity by climateControlContext.climateControlSystem.userInterface;",
+          "line": 163
+        }
+      ],
+      "verify": []
+    },
+    "exception": null,
+    "elapsed_ms": 149.201247
+  },
+  "repair_attempts": [
+    {
+      "iteration": 0,
+      "model_path": "results/runs/haiku-5.5-noguide/greenhouse_climate/rep1/agentic/models/model_v0.sysml",
+      "diagnostics_path": "results/runs/haiku-5.5-noguide/greenhouse_climate/rep1/agentic/models/model_v0.diagnostics.json",
+      "valid": false,
+      "error_count": 13,
+      "error_signatures": [
+        "semantic|An attribute must be typed by attribute definitions.",
+        "syntax|mismatched input 'import' expecting '}'",
+        "syntax|missing EOF at 'objective'",
+        "syntax|no viable alternative at input '.'",
+        "syntax|no viable alternative at input '::'",
+        "syntax|no viable alternative at input 'subject'",
+        "unresolved_reference|Couldn't resolve reference to Type 'Real'."
+      ],
+      "unchanged_from_previous": false,
+      "lost_requirement_ids": [],
+      "note": null
+    },
+    {
+      "iteration": 1,
+      "model_path": "results/runs/haiku-5.5-noguide/greenhouse_climate/rep1/agentic/models/model_v1.sysml",
+      "diagnostics_path": "results/runs/haiku-5.5-noguide/greenhouse_climate/rep1/agentic/models/model_v1.diagnostics.json",
+      "valid": false,
+      "error_count": 7,
+      "error_signatures": [
+        "semantic|A usage must be typed by definitions.",
+        "syntax|missing EOF at '}'",
+        "syntax|no viable alternative at input 'verify'",
+        "unresolved_reference|Couldn't resolve reference to Element 'climateControlContext'.",
+        "unresolved_reference|Couldn't resolve reference to Element 'climateControlSystem'.",
+        "unresolved_reference|Couldn't resolve reference to Type 'ClimateControlSystem'."
+      ],
+      "unchanged_from_previous": false,
+      "lost_requirement_ids": [],
+      "note": null
+    },
+    {
+      "iteration": 2,
+      "model_path": "results/runs/haiku-5.5-noguide/greenhouse_climate/rep1/agentic/models/model_v2.sysml",
+      "diagnostics_path": "results/runs/haiku-5.5-noguide/greenhouse_climate/rep1/agentic/models/model_v2.diagnostics.json",
+      "valid": false,
+      "error_count": 5,
+      "error_signatures": [
+        "semantic|A usage must be typed by definitions.",
+        "syntax|missing EOF at '}'",
+        "syntax|no viable alternative at input 'verify'",
+        "unresolved_reference|Couldn't resolve reference to Type 'ClimateControlSystem'."
+      ],
+      "unchanged_from_previous": false,
+      "lost_requirement_ids": [],
+      "note": null
+    },
+    {
+      "iteration": 3,
+      "model_path": "results/runs/haiku-5.5-noguide/greenhouse_climate/rep1/agentic/models/model_v3.sysml",
+      "diagnostics_path": "results/runs/haiku-5.5-noguide/greenhouse_climate/rep1/agentic/models/model_v3.diagnostics.json",
+      "valid": false,
+      "error_count": 4,
+      "error_signatures": [
+        "semantic|A usage must be typed by definitions.",
+        "syntax|mismatched input 'verify' expecting '}'",
+        "syntax|missing EOF at 'verify'",
+        "unresolved_reference|Couldn't resolve reference to Type 'ClimateControlSystem'."
+      ],
+      "unchanged_from_previous": false,
+      "lost_requirement_ids": [],
+      "note": null
+    },
+    {
+      "iteration": 4,
+      "model_path": "results/runs/haiku-5.5-noguide/greenhouse_climate/rep1/agentic/models/model_v4.sysml",
+      "diagnostics_path": "results/runs/haiku-5.5-noguide/greenhouse_climate/rep1/agentic/models/model_v4.diagnostics.json",
+      "valid": false,
+      "error_count": 5,
+      "error_signatures": [
+        "semantic|A usage must be typed by definitions.",
+        "syntax|missing EOF at '}'",
+        "syntax|no viable alternative at input 'verify'",
+        "unresolved_reference|Couldn't resolve reference to Type 'ClimateControlSystem'."
+      ],
+      "unchanged_from_previous": false,
+      "lost_requirement_ids": [],
+      "note": null
+    },
+    {
+      "iteration": 5,
+      "model_path": "results/runs/haiku-5.5-noguide/greenhouse_climate/rep1/agentic/models/model_v5.sysml",
+      "diagnostics_path": "results/runs/haiku-5.5-noguide/greenhouse_climate/rep1/agentic/models/model_v5.diagnostics.json",
+      "valid": false,
+      "error_count": 4,
+      "error_signatures": [
+        "semantic|A usage must be typed by definitions.",
+        "syntax|mismatched input 'verify' expecting '}'",
+        "syntax|missing EOF at 'verify'",
+        "unresolved_reference|Couldn't resolve reference to Type 'ClimateControlSystem'."
+      ],
+      "unchanged_from_previous": false,
+      "lost_requirement_ids": [],
+      "note": null
+    }
+  ],
+  "repair_count": 5,
+  "repair_stop_reason": "max_repairs_reached",
+  "traceability": {
+    "analysis_basis": "parser_semantic_model",
+    "rows": [
+      {
+        "requirement_id": "R-001",
+        "requirement_text": "The climate control system shall keep the greenhouse air temperature at the day and night setpoints chosen by the grower.",
+        "classification": "functional",
+        "model_element": "temperatureSetpointControl",
+        "satisfied_by": [
+          "ClimateControlSystem::climateComputer"
+        ],
+        "verified_by": [],
+        "satisfaction_status": "linked",
+        "verification_status": "missing",
+        "issues": [
+          "unverified"
+        ]
+      },
+      {
+        "requirement_id": "R-002",
+        "requirement_text": "The climate control system shall open the roof vents when humidity is too high.",
+        "classification": "functional",
+        "model_element": "humidityVentOpening",
+        "satisfied_by": [
+          "ClimateControlSystem::ventDrive"
+        ],
+        "verified_by": [],
+        "satisfaction_status": "linked",
+        "verification_status": "missing",
+        "issues": [
+          "unverified"
+        ]
+      },
+      {
+        "requirement_id": "R-003",
+        "requirement_text": "The climate control system shall close the energy screen at night.",
+        "classification": "functional",
+        "model_element": "nightEnergyScreenClosure",
+        "satisfied_by": [
+          "ClimateControlSystem::energyScreenDrive"
+        ],
+        "verified_by": [],
+        "satisfaction_status": "linked",
+        "verification_status": "missing",
+        "issues": [
+          "unverified"
+        ]
+      },
+      {
+        "requirement_id": "CO2",
+        "requirement_text": "The climate control system shall dose CO2 during daylight when the vents are closed.",
+        "classification": "functional",
+        "model_element": "co2DosingConditions",
+        "satisfied_by": [
+          "ClimateControlSystem::co2Doser"
+        ],
+        "verified_by": [],
+        "satisfaction_status": "linked",
+        "verification_status": "missing",
+        "issues": [
+          "unverified"
+        ]
+      },
+      {
+        "requirement_id": "CO2-2",
+        "requirement_text": "The climate control system shall allow the grower to change setpoints from the office PC.",
+        "classification": "functional",
+        "model_element": "officeSetpointChange",
+        "satisfied_by": [
+          "ClimateControlSystem::setpointEditor"
+        ],
+        "verified_by": [],
+        "satisfaction_status": "linked",
+        "verification_status": "missing",
+        "issues": [
+          "unverified"
+        ]
+      },
+      {
+        "requirement_id": "CO2-3",
+        "requirement_text": "The climate control system should minimise its energy consumption.",
+        "classification": "non-functional (performance)",
+        "model_element": "energyEfficientControl",
+        "satisfied_by": [
+          "ClimateControlSystem::climateComputer"
+        ],
+        "verified_by": [],
+        "satisfaction_status": "linked",
+        "verification_status": "missing",
+        "issues": [
+          "unverified"
+        ]
+      },
+      {
+        "requirement_id": "R-007",
+        "requirement_text": "The climate control system shall move the vents to a safe position if the climate computer fails.",
+        "classification": "non-functional (safety)",
+        "model_element": "failsafeVentPosition",
+        "satisfied_by": [
+          "ClimateControlSystem::failsafeWatchdog"
+        ],
+        "verified_by": [],
+        "satisfaction_status": "linked",
+        "verification_status": "missing",
+        "issues": [
+          "unverified"
+        ]
+      },
+      {
+        "requirement_id": "R-008",
+        "requirement_text": "The climate control software user screens should be clear and not overloaded.",
+        "classification": "non-functional (usability)",
+        "model_element": "userScreenClarity",
+        "satisfied_by": [
+          "ClimateControlSystem::userInterface"
+        ],
+        "verified_by": [],
+        "satisfaction_status": "linked",
+        "verification_status": "missing",
+        "issues": [
+          "unverified"
+        ]
+      }
+    ],
+    "issues": [
+      {
+        "kind": "invalid_requirement_id",
+        "requirement_id": null,
+        "detail": "top-level requirement temperatureSetpointControl has no ID"
+      },
+      {
+        "kind": "unverified_requirement",
+        "requirement_id": "R-001",
+        "detail": "no verification case verifies this requirement"
+      },
+      {
+        "kind": "unverified_requirement",
+        "requirement_id": "R-002",
+        "detail": "no verification case verifies this requirement"
+      },
+      {
+        "kind": "unverified_requirement",
+        "requirement_id": "R-003",
+        "detail": "no verification case verifies this requirement"
+      },
+      {
+        "kind": "unverified_requirement",
+        "requirement_id": "CO2",
+        "detail": "no verification case verifies this requirement"
+      },
+      {
+        "kind": "unverified_requirement",
+        "requirement_id": "CO2-2",
+        "detail": "no verification case verifies this requirement"
+      },
+      {
+        "kind": "unverified_requirement",
+        "requirement_id": "CO2-3",
+        "detail": "no verification case verifies this requirement"
+      },
+      {
+        "kind": "unverified_requirement",
+        "requirement_id": "R-007",
+        "detail": "no verification case verifies this requirement"
+      },
+      {
+        "kind": "unverified_requirement",
+        "requirement_id": "R-008",
+        "detail": "no verification case verifies this requirement"
+      }
+    ],
+    "satisfaction_coverage": 1.0,
+    "verification_coverage": 0.0,
+    "requirement_element_coverage": 1.0,
+    "n_requirements": 8,
+    "note": "Coverage measures the *existence* of well-formed, resolved links in the parsed model. It does not establish that a link is semantically correct, and a modeled verification case does not mean the real system has passed verification."
+  },
+  "llm_calls": [
+    {
+      "stage": "extract",
+      "provider": "claude-cli",
+      "model": "claude-haiku-5-5",
+      "input_tokens": 2,
+      "output_tokens": 5283,
+      "cache_read_tokens": 1476,
+      "cache_write_tokens": 591,
+      "cost_usd": 0.0027746600000000004,
+      "latency_s": 21.442,
+      "prompt_path": "results/runs/haiku-5.5-noguide/greenhouse_climate/rep1/agentic/llm/01_extract.prompt.md",
+      "response_path": "results/runs/haiku-5.5-noguide/greenhouse_climate/rep1/agentic/llm/01_extract.response.md",
+      "error": null
+    },
+    {
+      "stage": "classify",
+      "provider": "claude-cli",
+      "model": "claude-haiku-5-5",
+      "input_tokens": 2,
+      "output_tokens": 1208,
+      "cache_read_tokens": 758,
+      "cache_write_tokens": 588,
+      "cost_usd": 0.0007293800000000001,
+      "latency_s": 7.282,
+      "prompt_path": "results/runs/haiku-5.5-noguide/greenhouse_climate/rep1/agentic/llm/02_classify.prompt.md",
+      "response_path": "results/runs/haiku-5.5-noguide/greenhouse_climate/rep1/agentic/llm/02_classify.response.md",
+      "error": null
+    },
+    {
+      "stage": "architecture",
+      "provider": "claude-cli",
+      "model": "claude-haiku-5-5",
+      "input_tokens": 2,
+      "output_tokens": 9755,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 2334,
+      "cost_usd": 0.005344499999999999,
+      "latency_s": 39.83,
+      "prompt_path": "results/runs/haiku-5.5-noguide/greenhouse_climate/rep1/agentic/llm/03_architecture.prompt.md",
+      "response_path": "results/runs/haiku-5.5-noguide/greenhouse_climate/rep1/agentic/llm/03_architecture.response.md",
+      "error": null
+    },
+    {
+      "stage": "generate",
+      "provider": "claude-cli",
+      "model": "claude-haiku-5-5",
+      "input_tokens": 2,
+      "output_tokens": 11428,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 7708,
+      "cost_usd": 0.0072558,
+      "latency_s": 42.674,
+      "prompt_path": "results/runs/haiku-5.5-noguide/greenhouse_climate/rep1/agentic/llm/04_generate.prompt.md",
+      "response_path": "results/runs/haiku-5.5-noguide/greenhouse_climate/rep1/agentic/llm/04_generate.response.md",
+      "error": null
+    },
+    {
+      "stage": "repair",
+      "provider": "claude-cli",
+      "model": "claude-haiku-5-5",
+      "input_tokens": 2,
+      "output_tokens": 6223,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 5918,
+      "cost_usd": 0.0042953,
+      "latency_s": 26.077,
+      "prompt_path": "results/runs/haiku-5.5-noguide/greenhouse_climate/rep1/agentic/llm/05_repair.prompt.md",
+      "response_path": "results/runs/haiku-5.5-noguide/greenhouse_climate/rep1/agentic/llm/05_repair.response.md",
+      "error": null
+    },
+    {
+      "stage": "repair",
+      "provider": "claude-cli",
+      "model": "claude-haiku-5-5",
+      "input_tokens": 2,
+      "output_tokens": 6121,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 5899,
+      "cost_usd": 0.0042404999999999995,
+      "latency_s": 26.022,
+      "prompt_path": "results/runs/haiku-5.5-noguide/greenhouse_climate/rep1/agentic/llm/06_repair.prompt.md",
+      "response_path": "results/runs/haiku-5.5-noguide/greenhouse_climate/rep1/agentic/llm/06_repair.response.md",
+      "error": null
+    },
+    {
+      "stage": "repair",
+      "provider": "claude-cli",
+      "model": "claude-haiku-5-5",
+      "input_tokens": 2,
+      "output_tokens": 5725,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 5727,
+      "cost_usd": 0.0040081000000000006,
+      "latency_s": 24.695,
+      "prompt_path": "results/runs/haiku-5.5-noguide/greenhouse_climate/rep1/agentic/llm/07_repair.prompt.md",
+      "response_path": "results/runs/haiku-5.5-noguide/greenhouse_climate/rep1/agentic/llm/07_repair.response.md",
+      "error": null
+    },
+    {
+      "stage": "repair",
+      "provider": "claude-cli",
+      "model": "claude-haiku-5-5",
+      "input_tokens": 2,
+      "output_tokens": 4099,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 5716,
+      "cost_usd": 0.0031929000000000003,
+      "latency_s": 15.883,
+      "prompt_path": "results/runs/haiku-5.5-noguide/greenhouse_climate/rep1/agentic/llm/08_repair.prompt.md",
+      "response_path": "results/runs/haiku-5.5-noguide/greenhouse_climate/rep1/agentic/llm/08_repair.response.md",
+      "error": null
+    },
+    {
+      "stage": "repair",
+      "provider": "claude-cli",
+      "model": "claude-haiku-5-5",
+      "input_tokens": 2,
+      "output_tokens": 6032,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 5759,
+      "cost_usd": 0.004168,
+      "latency_s": 25.869,
+      "prompt_path": "results/runs/haiku-5.5-noguide/greenhouse_climate/rep1/agentic/llm/09_repair.prompt.md",
+      "response_path": "results/runs/haiku-5.5-noguide/greenhouse_climate/rep1/agentic/llm/09_repair.response.md",
+      "error": null
+    }
+  ],
+  "errors": [],
+  "elapsed_s": 238.307
+}

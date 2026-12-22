@@ -1,0 +1,184 @@
+{
+  "analysis_basis": "parser_semantic_model",
+  "rows": [
+    {
+      "requirement_id": "EPS-010",
+      "requirement_text": "The EPS shall harvest power from the body-mounted solar arrays using maximum power point tracking.",
+      "classification": "functional",
+      "model_element": "harvestMppt",
+      "satisfied_by": [
+        "ElectricalPowerSystem::mpptConverter"
+      ],
+      "verified_by": [
+        "mpptTrackingTest"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "EPS-020",
+      "requirement_text": "The EPS shall store energy in a lithium-ion battery pack for eclipse operation.",
+      "classification": "functional",
+      "model_element": "energyStorage",
+      "satisfied_by": [
+        "ElectricalPowerSystem::batteryPack"
+      ],
+      "verified_by": [
+        "batteryEclipseTest"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "EPS-030",
+      "requirement_text": "The EPS shall provide regulated 3.3 V and 5 V buses and an unregulated battery bus.",
+      "classification": "functional",
+      "model_element": "regulatedBuses",
+      "satisfied_by": [
+        "ElectricalPowerSystem::powerConditioner"
+      ],
+      "verified_by": [
+        "regulatedBusTest"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "EPS-040",
+      "requirement_text": "The EPS shall provide each payload output with an individually switchable, current-limited channel.",
+      "classification": "functional",
+      "model_element": "payloadChannels",
+      "satisfied_by": [
+        "ElectricalPowerSystem::payloadPowerSwitch"
+      ],
+      "verified_by": [
+        "payloadChannelTest"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "EPS-050",
+      "requirement_text": "The EPS shall report bus voltages, currents and battery temperature to the OBC on request.",
+      "classification": "functional",
+      "model_element": "telemetryReporting",
+      "satisfied_by": [
+        "ElectricalPowerSystem::epsController"
+      ],
+      "verified_by": [
+        "telemetryReportTest"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "EPS-060",
+      "requirement_text": "The EPS shall switch off non-essential loads when the battery voltage is below 6.4 V.",
+      "classification": "functional",
+      "model_element": "undervoltageShedding",
+      "satisfied_by": [
+        "ElectricalPowerSystem::epsController"
+      ],
+      "verified_by": [
+        "undervoltageSheddingTest"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "EPS-070",
+      "requirement_text": "The EPS shall heat the battery when the battery temperature is below 0 \u00b0C.",
+      "classification": "functional",
+      "model_element": "batteryHeating",
+      "satisfied_by": [
+        "ElectricalPowerSystem::batteryHeater"
+      ],
+      "verified_by": [
+        "batteryHeaterThermalTest"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "EPS-080",
+      "requirement_text": "The EPS shall provide an orbit-average power of at least 6 W at end of life.",
+      "classification": "non-functional (performance)",
+      "model_element": "orbitAveragePower",
+      "satisfied_by": [
+        "ElectricalPowerSystem::mpptConverter"
+      ],
+      "verified_by": [
+        "orbitAveragePowerAnalysis"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "EPS-090",
+      "requirement_text": "The EPS boards and battery shall have a total mass not exceeding 350 g.",
+      "classification": "non-functional (physical)",
+      "model_element": "totalMassBudget",
+      "satisfied_by": [
+        "ElectricalPowerSystem::batteryHeater",
+        "ElectricalPowerSystem::batteryPack",
+        "ElectricalPowerSystem::epsController",
+        "ElectricalPowerSystem::mpptConverter",
+        "ElectricalPowerSystem::payloadPowerSwitch",
+        "ElectricalPowerSystem::powerConditioner"
+      ],
+      "verified_by": [
+        "epsMassInspection"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "EPS-100",
+      "requirement_text": "The EPS shall recover automatically from a single-event latch-up.",
+      "classification": "non-functional (reliability)",
+      "model_element": "latchUpRecovery",
+      "satisfied_by": [
+        "ElectricalPowerSystem::powerConditioner"
+      ],
+      "verified_by": [
+        "latchUpInjectionTest"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "EPS-110",
+      "requirement_text": "The EPS shall withstand a total ionising dose of at least 10 krad.",
+      "classification": "non-functional (environmental)",
+      "model_element": "totalIonisingDose",
+      "satisfied_by": [
+        "ElectricalPowerSystem::epsController",
+        "ElectricalPowerSystem::mpptConverter",
+        "ElectricalPowerSystem::payloadPowerSwitch",
+        "ElectricalPowerSystem::powerConditioner"
+      ],
+      "verified_by": [
+        "totalIonisingDoseTest"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    }
+  ],
+  "issues": [],
+  "satisfaction_coverage": 1.0,
+  "verification_coverage": 1.0,
+  "requirement_element_coverage": 1.0,
+  "n_requirements": 11,
+  "note": "Coverage measures the *existence* of well-formed, resolved links in the parsed model. It does not establish that a link is semantically correct, and a modeled verification case does not mean the real system has passed verification."
+}

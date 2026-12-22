@@ -1,0 +1,185 @@
+{
+  "analysis_basis": "parser_semantic_model",
+  "rows": [
+    {
+      "requirement_id": "IP-01",
+      "requirement_text": "The pump shall deliver basal insulin according to a programmable 24-hour profile.",
+      "classification": "functional",
+      "model_element": "basalProfile",
+      "satisfied_by": [
+        "InsulinPump::therapyController"
+      ],
+      "verified_by": [
+        "verifyBasalProfile"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "IP-02",
+      "requirement_text": "The pump shall allow the patient to request a bolus dose between 0.05 and 25 units.",
+      "classification": "functional",
+      "model_element": "bolusRequestRange",
+      "satisfied_by": [
+        "InsulinPump::therapyController",
+        "InsulinPump::userInterface"
+      ],
+      "verified_by": [
+        "verifyBolusRange"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "IP-03",
+      "requirement_text": "The pump shall receive glucose readings from the CGM every 5 minutes.",
+      "classification": "functional",
+      "model_element": "cgmReadingReception",
+      "satisfied_by": [
+        "InsulinPump::communicationModule",
+        "InsulinPump::therapyController"
+      ],
+      "verified_by": [
+        "verifyCgmReception"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "IP-04",
+      "requirement_text": "The pump shall suspend basal delivery when the CGM glucose value falls below 70 mg/dL.",
+      "classification": "functional",
+      "model_element": "lowGlucoseSuspend",
+      "satisfied_by": [
+        "InsulinPump::therapyController"
+      ],
+      "verified_by": [
+        "verifyLowGlucoseSuspend"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "IP-05",
+      "requirement_text": "The pump shall display the remaining insulin, the battery status and the last bolus.",
+      "classification": "functional",
+      "model_element": "statusDisplay",
+      "satisfied_by": [
+        "InsulinPump::therapyController",
+        "InsulinPump::userInterface"
+      ],
+      "verified_by": [
+        "verifyDisplayContent"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "IP-06",
+      "requirement_text": "The pump shall detect an occlusion and raise an alarm before more than 1 unit of insulin is missed.",
+      "classification": "non-functional (safety)",
+      "model_element": "occlusionAlarm",
+      "satisfied_by": [
+        "InsulinPump::deliveryMechanism",
+        "InsulinPump::safetyMonitor"
+      ],
+      "verified_by": [
+        "verifyOcclusionDetection"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "IP-07",
+      "requirement_text": "The pump shall ensure that a single fault does not result in delivery of more than 0.5 units of insulin above the programmed amount.",
+      "classification": "non-functional (safety)",
+      "model_element": "singleFaultLimit",
+      "satisfied_by": [
+        "InsulinPump::safetyMonitor"
+      ],
+      "verified_by": [
+        "verifySingleFaultSafety"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "IP-08",
+      "requirement_text": "The pump shall deliver bolus volumes of 1 unit or more with an accuracy within \u00b15 %.",
+      "classification": "non-functional (performance)",
+      "model_element": "bolusDeliveryAccuracy",
+      "satisfied_by": [
+        "InsulinPump::deliveryMechanism"
+      ],
+      "verified_by": [
+        "verifyBolusAccuracy"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "IP-09",
+      "requirement_text": "The pump shall warn the patient at least 4 hours before the battery or the reservoir is depleted.",
+      "classification": "functional",
+      "model_element": "warnBeforeDepletion",
+      "satisfied_by": [
+        "InsulinPump::therapyController"
+      ],
+      "verified_by": [
+        "verifyDepletionWarning"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "IP-10",
+      "requirement_text": "The pump shall accept commands only from paired devices.",
+      "classification": "non-functional (security)",
+      "model_element": "pairedDeviceOnly",
+      "satisfied_by": [
+        "InsulinPump::communicationModule"
+      ],
+      "verified_by": [
+        "verifyPairingSecurity"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "IP-11",
+      "requirement_text": "The pump software shall be developed according to IEC 62304 class C.",
+      "classification": "non-functional (compliance)",
+      "model_element": "softwareProcessCompliance",
+      "satisfied_by": [
+        "InsulinPump::communicationModule",
+        "InsulinPump::deliveryMechanism",
+        "InsulinPump::powerSupply",
+        "InsulinPump::safetyMonitor",
+        "InsulinPump::therapyController",
+        "InsulinPump::userInterface"
+      ],
+      "verified_by": [
+        "verifyIec62304Compliance"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    }
+  ],
+  "issues": [],
+  "satisfaction_coverage": 1.0,
+  "verification_coverage": 1.0,
+  "requirement_element_coverage": 1.0,
+  "n_requirements": 11,
+  "note": "Coverage measures the *existence* of well-formed, resolved links in the parsed model. It does not establish that a link is semantically correct, and a modeled verification case does not mean the real system has passed verification."
+}

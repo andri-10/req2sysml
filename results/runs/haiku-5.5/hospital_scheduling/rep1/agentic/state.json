@@ -1,0 +1,4249 @@
+{
+  "run_id": "haiku-5.5/hospital_scheduling/rep1/agentic",
+  "started_at": "2026-12-22T17:07:03.145922+00:00",
+  "finished_at": "2026-12-22T18:08:43+0100",
+  "strategy": "agentic",
+  "config": {
+    "llm": {
+      "provider": "claude-cli",
+      "model": "claude-haiku-5-5",
+      "temperature": 0.0,
+      "max_tokens": 16000,
+      "timeout_s": 900.0,
+      "base_url": null,
+      "max_retries": 2,
+      "input_price_per_mtok": null,
+      "output_price_per_mtok": null
+    },
+    "pipeline": {
+      "strategy": "agentic",
+      "max_repairs": 5,
+      "separate_classification": true,
+      "repeated_error_patience": 2,
+      "max_document_chars": 60000,
+      "syntax_guide": true
+    },
+    "validator": {
+      "kind": "pilot",
+      "pilot_version": "0.64.0",
+      "pilot_release": "2026-10",
+      "home": "~/.cache/req2sysml/pilot-0.64.0",
+      "java": "java",
+      "javac": "javac",
+      "timeout_s": 120.0,
+      "jvm_args": [
+        "-Xmx2g"
+      ]
+    },
+    "output_dir": "results/runs",
+    "log_level": "INFO",
+    "llm_resolved": {
+      "provider": "claude-cli",
+      "model": "claude-haiku-5-5",
+      "temperature": 0.0,
+      "max_tokens": 16000
+    }
+  },
+  "stage": "done",
+  "stage_history": [
+    {
+      "stage": "ingest",
+      "started": 1797959223.1460247,
+      "elapsed_s": 0.0,
+      "blocks": 5
+    },
+    {
+      "stage": "extract",
+      "started": 1797959223.1462743,
+      "elapsed_s": 19.888,
+      "requirements": 10
+    },
+    {
+      "stage": "classify",
+      "started": 1797959243.034736,
+      "elapsed_s": 7.929,
+      "separate_pass": true
+    },
+    {
+      "stage": "architect",
+      "started": 1797959250.9639459,
+      "elapsed_s": 40.477,
+      "components": 12
+    },
+    {
+      "stage": "generate",
+      "started": 1797959291.4406748,
+      "elapsed_s": 13.58,
+      "lines": 283
+    },
+    {
+      "stage": "validate",
+      "started": 1797959305.0213478,
+      "elapsed_s": 0.14,
+      "valid": false,
+      "errors": 6
+    },
+    {
+      "stage": "repair",
+      "started": 1797959305.1621642,
+      "elapsed_s": 18.361,
+      "repairs": 1,
+      "stop_reason": "valid"
+    },
+    {
+      "stage": "trace",
+      "started": 1797959323.5237331,
+      "elapsed_s": 0.001,
+      "satisfaction": 1.0,
+      "verification": 1.0
+    },
+    {
+      "stage": "report",
+      "started": 1797959323.5254855,
+      "elapsed_s": 0.0
+    }
+  ],
+  "document": {
+    "path": "benchmarks/datasets/hospital_scheduling/requirements.md",
+    "name": "requirements.md",
+    "format": "markdown",
+    "text": "# Outpatient Appointment Scheduling System - Requirements\n\nThe scheduling system manages outpatient appointments for a regional hospital with 14 clinics. The hospital information system (HIS) holds patient records and is external.\n\n## 1. Description of the required behaviour\n\nPatients shall be able to book, reschedule and cancel appointments online. Some clinics currently book appointments by telephone only. The system shall only offer time slots in which the required clinician and examination room are both available. The system shall send an SMS reminder 48 hours before each appointment.\n\nClinic staff shall be able to block time slots for holidays and training. The hospital wants to reduce no-shows. Confirmed appointments shall be transferred to the hospital information system. When an appointment is cancelled, the system shall offer the freed slot to patients on the waiting list.\n\nThe booking pages should load quickly even at peak times. Patient data shall be processed in accordance with the GDPR. Staff users shall log in with two-factor authentication.\n\nThe system should be highly available.\n",
+    "blocks": [
+      {
+        "text": "The scheduling system manages outpatient appointments for a regional hospital with 14 clinics. The hospital information system (HIS) holds patient records and is external.",
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "Outpatient Appointment Scheduling System - Requirements",
+          "line_start": 3,
+          "line_end": 3
+        },
+        "candidate_id": null
+      },
+      {
+        "text": "Patients shall be able to book, reschedule and cancel appointments online. Some clinics currently book appointments by telephone only. The system shall only offer time slots in which the required clinician and examination room are both available. The system shall send an SMS reminder 48 hours before each appointment.",
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "1. Description of the required behaviour",
+          "line_start": 7,
+          "line_end": 7
+        },
+        "candidate_id": null
+      },
+      {
+        "text": "Clinic staff shall be able to block time slots for holidays and training. The hospital wants to reduce no-shows. Confirmed appointments shall be transferred to the hospital information system. When an appointment is cancelled, the system shall offer the freed slot to patients on the waiting list.",
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "1. Description of the required behaviour",
+          "line_start": 9,
+          "line_end": 9
+        },
+        "candidate_id": null
+      },
+      {
+        "text": "The booking pages should load quickly even at peak times. Patient data shall be processed in accordance with the GDPR. Staff users shall log in with two-factor authentication.",
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "1. Description of the required behaviour",
+          "line_start": 11,
+          "line_end": 11
+        },
+        "candidate_id": null
+      },
+      {
+        "text": "The system should be highly available.",
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "1. Description of the required behaviour",
+          "line_start": 13,
+          "line_end": 13
+        },
+        "candidate_id": null
+      }
+    ],
+    "page_count": null,
+    "sha256": "77365daa9f7cfd006c32fa5988436fa25a232bb2ead1d2868385001ece8b8f0a"
+  },
+  "requirements": {
+    "document": "requirements.md",
+    "requirements": [
+      {
+        "id": "R-001",
+        "id_from_source": false,
+        "original_text": "Patients shall be able to book, reschedule and cancel appointments online.",
+        "normalized_text": "The system shall allow patients to book, reschedule and cancel appointments online.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "1. Description of the required behaviour",
+          "line_start": 7,
+          "line_end": 7
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [
+          "Context states that some clinics currently book by telephone only; it is not stated whether telephone booking must be retained, replaced or phased out",
+          "Scope of 'online' channel (web, app, or both) is not specified"
+        ],
+        "confidence": 0.9,
+        "inferred_notes": []
+      },
+      {
+        "id": "R-002",
+        "id_from_source": false,
+        "original_text": "The system shall only offer time slots in which the required clinician and examination room are both available.",
+        "normalized_text": "The system shall offer only time slots in which both the required clinician and the required examination room are available.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "1. Description of the required behaviour",
+          "line_start": 7,
+          "line_end": 7
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [
+          "Source of clinician and room availability data is not stated (e.g. whether data comes from the HIS)"
+        ],
+        "confidence": 0.9,
+        "inferred_notes": []
+      },
+      {
+        "id": "R-003",
+        "id_from_source": false,
+        "original_text": "The system shall send an SMS reminder 48 hours before each appointment.",
+        "normalized_text": "The system shall send an SMS reminder 48 hours before each appointment.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "1. Description of the required behaviour",
+          "line_start": 7,
+          "line_end": 7
+        },
+        "constraints": [
+          {
+            "parameter": "reminder lead time",
+            "operator": "=",
+            "value": "48",
+            "unit": "hours",
+            "source_quote": "48 hours before each appointment",
+            "verified_in_source": true
+          }
+        ],
+        "acceptance_criteria": [],
+        "ambiguity": [
+          "Recipient of the SMS is implied (patients) but not stated explicitly",
+          "No tolerance is given for the 48-hour timing"
+        ],
+        "confidence": 0.9,
+        "inferred_notes": []
+      },
+      {
+        "id": "R-004",
+        "id_from_source": false,
+        "original_text": "Clinic staff shall be able to block time slots for holidays and training.",
+        "normalized_text": "The system shall allow clinic staff to block time slots for holidays and training.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "1. Description of the required behaviour",
+          "line_start": 9,
+          "line_end": 9
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [
+          "It is not stated whether blocked slots can be unblocked, or by whom"
+        ],
+        "confidence": 0.9,
+        "inferred_notes": []
+      },
+      {
+        "id": "R-005",
+        "id_from_source": false,
+        "original_text": "Confirmed appointments shall be transferred to the hospital information system.",
+        "normalized_text": "The system shall transfer confirmed appointments to the hospital information system (HIS).",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "1. Description of the required behaviour",
+          "line_start": 9,
+          "line_end": 9
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [
+          "Timing and frequency of the transfer are not specified",
+          "Transfer mechanism or interface with the external HIS is not specified"
+        ],
+        "confidence": 0.9,
+        "inferred_notes": []
+      },
+      {
+        "id": "R-006",
+        "id_from_source": false,
+        "original_text": "When an appointment is cancelled, the system shall offer the freed slot to patients on the waiting list.",
+        "normalized_text": "When an appointment is cancelled, the system shall offer the freed slot to patients on the waiting list.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "1. Description of the required behaviour",
+          "line_start": 9,
+          "line_end": 9
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [
+          "Order or priority in which waiting-list patients are offered the slot is not specified",
+          "Time allowed for a patient to accept the offer is not specified",
+          "Scope of the waiting list (per clinic or hospital-wide) is not defined"
+        ],
+        "confidence": 0.9,
+        "inferred_notes": []
+      },
+      {
+        "id": "R-007",
+        "id_from_source": false,
+        "original_text": "The booking pages should load quickly even at peak times.",
+        "normalized_text": "The booking pages should load quickly, including at peak times.",
+        "type": "non-functional",
+        "subtype": "performance",
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "1. Description of the required behaviour",
+          "line_start": 11,
+          "line_end": 11
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [
+          "Vague term 'quickly' has no measurable value",
+          "No response time or load-time unit is given",
+          "'Peak times' is not defined (no time window or concurrent user count)",
+          "Modal verb 'should' is weaker than 'shall' and its binding status is unclear"
+        ],
+        "confidence": 0.85,
+        "inferred_notes": []
+      },
+      {
+        "id": "R-008",
+        "id_from_source": false,
+        "original_text": "Patient data shall be processed in accordance with the GDPR.",
+        "normalized_text": "The system shall process patient data in accordance with the GDPR.",
+        "type": "non-functional",
+        "subtype": "privacy",
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "1. Description of the required behaviour",
+          "line_start": 11,
+          "line_end": 11
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [
+          "Specific GDPR provisions or obligations to be met are not identified",
+          "No measurable acceptance criterion is stated"
+        ],
+        "confidence": 0.85,
+        "inferred_notes": []
+      },
+      {
+        "id": "R-009",
+        "id_from_source": false,
+        "original_text": "Staff users shall log in with two-factor authentication.",
+        "normalized_text": "The system shall require staff users to log in using two-factor authentication.",
+        "type": "non-functional",
+        "subtype": "security",
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "1. Description of the required behaviour",
+          "line_start": 11,
+          "line_end": 11
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [
+          "The term 'staff users' is not defined (e.g. whether it includes all clinic staff and administrators)",
+          "Authentication requirements for patients are not stated"
+        ],
+        "confidence": 0.9,
+        "inferred_notes": []
+      },
+      {
+        "id": "R-010",
+        "id_from_source": false,
+        "original_text": "The system should be highly available.",
+        "normalized_text": "The system should be highly available.",
+        "type": "non-functional",
+        "subtype": "availability",
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "1. Description of the required behaviour",
+          "line_start": 13,
+          "line_end": 13
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [
+          "Vague term 'highly available' has no measurable value (e.g. no uptime percentage)",
+          "No time period or measurement method is given",
+          "Modal verb 'should' is weaker than 'shall' and its binding status is unclear"
+        ],
+        "confidence": 0.85,
+        "inferred_notes": []
+      }
+    ],
+    "notes": [
+      "Block B1 contains only context (scope, 14 clinics, external HIS) and no requirements. The statement about telephone-only booking in B2 is context, not a requirement, but it conflicts with the online-booking requirement R-001 and should be clarified.",
+      "The source document contains no requirement IDs, so IDs R-001 to R-010 were assigned in source order with id_from_source set to false.",
+      "No acceptance criteria are stated anywhere in the source, so all acceptance_criteria arrays are empty.",
+      "The source gives no quantified performance, availability or GDPR criteria. R-007 and R-010 use 'should' rather than 'shall', which may affect whether they are binding.",
+      "The interface with the external hospital information system (R-005) and the availability data it may provide (R-002) are not specified in detail.",
+      "The document contains no TBD markers."
+    ]
+  },
+  "architecture": {
+    "system_name": "OnlineAppointmentSystem",
+    "description": "The OnlineAppointmentSystem lets patients book, reschedule and cancel clinic appointments online and lets clinic staff block time for holidays and training. It offers only slots in which both the required clinician and examination room are free, sends SMS reminders 48 hours before appointments, and offers cancelled slots to waiting-list patients. Confirmed appointments are transferred to the external hospital information system (HIS). Patient data is handled under GDPR, staff log in with two-factor authentication, and the system is designed for high availability and fast booking-page loading.",
+    "boundary": [
+      "Inside: BookingPortal, AppointmentService, ResourceScheduler, WaitingListManager, ReminderService, HisGateway, StaffAccessControl, AppointmentDataStore",
+      "Outside: Patient, ClinicStaff, HospitalInformationSystem (HIS), SmsGateway",
+      "Outside: clinician and examination-room master data sources, which are assumed to be provided to ResourceScheduler",
+      "Outside: the SMS delivery network and its provider contract"
+    ],
+    "components": [
+      {
+        "name": "BookingPortal",
+        "usage_name": "bookingPortal",
+        "description": "Patient-facing web pages for booking, rescheduling and cancelling appointments. Responsible for page responsiveness.",
+        "parent": null,
+        "ports": [
+          {
+            "name": "bookingPort",
+            "port_type": "BookingPort",
+            "direction": "inout",
+            "items": [
+              "BookingRequest",
+              "Appointment"
+            ]
+          }
+        ],
+        "attributes": [
+          {
+            "name": "targetPageLoadTime",
+            "type": "DurationValue",
+            "value": null,
+            "unit": null,
+            "source_requirement": "R-007"
+          }
+        ],
+        "multiplicity": null,
+        "external": false
+      },
+      {
+        "name": "AppointmentService",
+        "usage_name": "appointmentService",
+        "description": "Core booking logic: creates, reschedules and cancels appointments, and coordinates availability checks, HIS transfer, waiting-list release and persistence.",
+        "parent": null,
+        "ports": [
+          {
+            "name": "bookingPort",
+            "port_type": "BookingPort",
+            "direction": "inout",
+            "items": [
+              "BookingRequest",
+              "Appointment"
+            ]
+          },
+          {
+            "name": "availabilityPort",
+            "port_type": "AvailabilityPort",
+            "direction": "inout",
+            "items": [
+              "SlotOffer"
+            ]
+          },
+          {
+            "name": "hisPort",
+            "port_type": "HisTransferPort",
+            "direction": "out",
+            "items": [
+              "Appointment"
+            ]
+          },
+          {
+            "name": "waitingPort",
+            "port_type": "WaitingListPort",
+            "direction": "inout",
+            "items": [
+              "FreedSlot"
+            ]
+          },
+          {
+            "name": "dataPort",
+            "port_type": "DataAccessPort",
+            "direction": "inout",
+            "items": [
+              "Appointment",
+              "PatientRecord"
+            ]
+          }
+        ],
+        "attributes": [],
+        "multiplicity": null,
+        "external": false
+      },
+      {
+        "name": "ResourceScheduler",
+        "usage_name": "resourceScheduler",
+        "description": "Maintains clinician and examination-room availability and blocked time. Produces only slots in which both the clinician and the room are free.",
+        "parent": null,
+        "ports": [
+          {
+            "name": "availabilityPort",
+            "port_type": "AvailabilityPort",
+            "direction": "inout",
+            "items": [
+              "SlotOffer"
+            ]
+          },
+          {
+            "name": "staffSessionPort",
+            "port_type": "StaffSessionPort",
+            "direction": "in",
+            "items": [
+              "StaffSession"
+            ]
+          },
+          {
+            "name": "staffBlockPort",
+            "port_type": "StaffBlockPort",
+            "direction": "in",
+            "items": [
+              "TimeBlock"
+            ]
+          }
+        ],
+        "attributes": [],
+        "multiplicity": null,
+        "external": false
+      },
+      {
+        "name": "WaitingListManager",
+        "usage_name": "waitingListManager",
+        "description": "Maintains the waiting list and selects patients to offer a freed slot to when an appointment is cancelled.",
+        "parent": null,
+        "ports": [
+          {
+            "name": "waitingPort",
+            "port_type": "WaitingListPort",
+            "direction": "inout",
+            "items": [
+              "FreedSlot"
+            ]
+          }
+        ],
+        "attributes": [],
+        "multiplicity": null,
+        "external": false
+      },
+      {
+        "name": "ReminderService",
+        "usage_name": "reminderService",
+        "description": "Schedules and dispatches SMS reminders for each appointment at the configured lead time.",
+        "parent": null,
+        "ports": [
+          {
+            "name": "dataPort",
+            "port_type": "DataAccessPort",
+            "direction": "inout",
+            "items": [
+              "Appointment",
+              "PatientRecord"
+            ]
+          },
+          {
+            "name": "smsPort",
+            "port_type": "SmsPort",
+            "direction": "out",
+            "items": [
+              "SmsMessage"
+            ]
+          }
+        ],
+        "attributes": [
+          {
+            "name": "reminderLeadTime",
+            "type": "DurationValue",
+            "value": "48",
+            "unit": "hours",
+            "source_requirement": "R-003"
+          }
+        ],
+        "multiplicity": null,
+        "external": false
+      },
+      {
+        "name": "HisGateway",
+        "usage_name": "hisGateway",
+        "description": "Adapter that transfers confirmed appointments to the hospital information system.",
+        "parent": null,
+        "ports": [
+          {
+            "name": "hisPort",
+            "port_type": "HisTransferPort",
+            "direction": "in",
+            "items": [
+              "Appointment"
+            ]
+          },
+          {
+            "name": "hisLink",
+            "port_type": "HisLinkPort",
+            "direction": "out",
+            "items": [
+              "Appointment"
+            ]
+          }
+        ],
+        "attributes": [],
+        "multiplicity": null,
+        "external": false
+      },
+      {
+        "name": "StaffAccessControl",
+        "usage_name": "staffAccessControl",
+        "description": "Authenticates staff users with two-factor authentication and issues staff sessions for privileged operations.",
+        "parent": null,
+        "ports": [
+          {
+            "name": "loginPort",
+            "port_type": "StaffAuthPort",
+            "direction": "in",
+            "items": [
+              "Credential"
+            ]
+          },
+          {
+            "name": "sessionPort",
+            "port_type": "StaffSessionPort",
+            "direction": "out",
+            "items": [
+              "StaffSession"
+            ]
+          }
+        ],
+        "attributes": [],
+        "multiplicity": null,
+        "external": false
+      },
+      {
+        "name": "AppointmentDataStore",
+        "usage_name": "appointmentDataStore",
+        "description": "Persistent storage of appointments, waiting list entries and patient records, with GDPR controls for retention, access and erasure.",
+        "parent": null,
+        "ports": [
+          {
+            "name": "dataPort",
+            "port_type": "DataAccessPort",
+            "direction": "inout",
+            "items": [
+              "Appointment",
+              "PatientRecord"
+            ]
+          }
+        ],
+        "attributes": [],
+        "multiplicity": null,
+        "external": false
+      },
+      {
+        "name": "Patient",
+        "usage_name": "patient",
+        "description": "External actor: patient who books, reschedules and cancels appointments.",
+        "parent": null,
+        "ports": [
+          {
+            "name": "bookingPort",
+            "port_type": "BookingPort",
+            "direction": "inout",
+            "items": [
+              "BookingRequest",
+              "Appointment"
+            ]
+          }
+        ],
+        "attributes": [],
+        "multiplicity": null,
+        "external": true
+      },
+      {
+        "name": "ClinicStaff",
+        "usage_name": "clinicStaff",
+        "description": "External actor: clinic staff who log in and block time slots.",
+        "parent": null,
+        "ports": [
+          {
+            "name": "loginPort",
+            "port_type": "StaffAuthPort",
+            "direction": "out",
+            "items": [
+              "Credential"
+            ]
+          },
+          {
+            "name": "blockPort",
+            "port_type": "StaffBlockPort",
+            "direction": "out",
+            "items": [
+              "TimeBlock"
+            ]
+          }
+        ],
+        "attributes": [],
+        "multiplicity": null,
+        "external": true
+      },
+      {
+        "name": "HospitalInformationSystem",
+        "usage_name": "hospitalInformationSystem",
+        "description": "External actor: hospital information system that receives confirmed appointments.",
+        "parent": null,
+        "ports": [
+          {
+            "name": "hisLink",
+            "port_type": "HisLinkPort",
+            "direction": "in",
+            "items": [
+              "Appointment"
+            ]
+          }
+        ],
+        "attributes": [],
+        "multiplicity": null,
+        "external": true
+      },
+      {
+        "name": "SmsGateway",
+        "usage_name": "smsGateway",
+        "description": "External actor: SMS delivery provider.",
+        "parent": null,
+        "ports": [
+          {
+            "name": "smsPort",
+            "port_type": "SmsPort",
+            "direction": "in",
+            "items": [
+              "SmsMessage"
+            ]
+          }
+        ],
+        "attributes": [],
+        "multiplicity": null,
+        "external": true
+      }
+    ],
+    "port_types": [
+      "BookingPort",
+      "AvailabilityPort",
+      "HisTransferPort",
+      "HisLinkPort",
+      "WaitingListPort",
+      "DataAccessPort",
+      "SmsPort",
+      "StaffAuthPort",
+      "StaffSessionPort",
+      "StaffBlockPort"
+    ],
+    "interfaces": [
+      "HisTransferInterface",
+      "SmsDeliveryInterface"
+    ],
+    "connections": [
+      {
+        "name": "patientBooking",
+        "source": "patient.bookingPort",
+        "target": "bookingPortal.bookingPort",
+        "interface": null,
+        "description": "Patient books, reschedules or cancels through the web pages."
+      },
+      {
+        "name": "bookingToService",
+        "source": "bookingPortal.bookingPort",
+        "target": "appointmentService.bookingPort",
+        "interface": null,
+        "description": "Booking requests forwarded to the appointment logic."
+      },
+      {
+        "name": "slotAvailability",
+        "source": "appointmentService.availabilityPort",
+        "target": "resourceScheduler.availabilityPort",
+        "interface": null,
+        "description": "Requests for slots that have both clinician and room free."
+      },
+      {
+        "name": "confirmedToHis",
+        "source": "appointmentService.hisPort",
+        "target": "hisGateway.hisPort",
+        "interface": "HisTransferInterface",
+        "description": "Confirmed appointments passed to the HIS adapter."
+      },
+      {
+        "name": "hisOutbound",
+        "source": "hisGateway.hisLink",
+        "target": "hospitalInformationSystem.hisLink",
+        "interface": "HisTransferInterface",
+        "description": "Appointment records delivered to the hospital information system."
+      },
+      {
+        "name": "cancelledSlotRelease",
+        "source": "appointmentService.waitingPort",
+        "target": "waitingListManager.waitingPort",
+        "interface": null,
+        "description": "A cancelled slot is passed to the waiting list for offering."
+      },
+      {
+        "name": "serviceData",
+        "source": "appointmentService.dataPort",
+        "target": "appointmentDataStore.dataPort",
+        "interface": null,
+        "description": "Appointment and patient data persistence."
+      },
+      {
+        "name": "reminderData",
+        "source": "reminderService.dataPort",
+        "target": "appointmentDataStore.dataPort",
+        "interface": null,
+        "description": "Reminder service reads upcoming appointments."
+      },
+      {
+        "name": "reminderSms",
+        "source": "reminderService.smsPort",
+        "target": "smsGateway.smsPort",
+        "interface": "SmsDeliveryInterface",
+        "description": "Reminder SMS messages sent to the SMS provider."
+      },
+      {
+        "name": "staffLogin",
+        "source": "clinicStaff.loginPort",
+        "target": "staffAccessControl.loginPort",
+        "interface": null,
+        "description": "Staff submit credentials and second factor."
+      },
+      {
+        "name": "staffSession",
+        "source": "staffAccessControl.sessionPort",
+        "target": "resourceScheduler.staffSessionPort",
+        "interface": null,
+        "description": "Authenticated staff session authorises block operations."
+      },
+      {
+        "name": "staffBlocks",
+        "source": "clinicStaff.blockPort",
+        "target": "resourceScheduler.staffBlockPort",
+        "interface": null,
+        "description": "Staff submit holiday and training time blocks."
+      }
+    ],
+    "allocations": [
+      {
+        "requirement_id": "R-001",
+        "components": [
+          "bookingPortal",
+          "appointmentService"
+        ],
+        "rationale": "The web pages provide online booking, rescheduling and cancellation; the appointment service implements the operations."
+      },
+      {
+        "requirement_id": "R-002",
+        "components": [
+          "resourceScheduler"
+        ],
+        "rationale": "Only the resource scheduler knows clinician and room availability, so it filters offered slots to those where both are free."
+      },
+      {
+        "requirement_id": "R-003",
+        "components": [
+          "reminderService"
+        ],
+        "rationale": "The reminder service owns the 48-hour lead time and SMS dispatch."
+      },
+      {
+        "requirement_id": "R-004",
+        "components": [
+          "resourceScheduler"
+        ],
+        "rationale": "Staff block requests are applied to the slot calendar in the resource scheduler."
+      },
+      {
+        "requirement_id": "R-005",
+        "components": [
+          "hisGateway"
+        ],
+        "rationale": "The HIS gateway performs the transfer of confirmed appointments."
+      },
+      {
+        "requirement_id": "R-006",
+        "components": [
+          "waitingListManager"
+        ],
+        "rationale": "The waiting list manager selects patients for the freed slot."
+      },
+      {
+        "requirement_id": "R-007",
+        "components": [
+          "bookingPortal"
+        ],
+        "rationale": "Page load performance is a property of the patient-facing booking pages."
+      },
+      {
+        "requirement_id": "R-008",
+        "components": [
+          "appointmentDataStore"
+        ],
+        "rationale": "GDPR obligations on patient data are enforced where the data is stored and accessed."
+      },
+      {
+        "requirement_id": "R-009",
+        "components": [
+          "staffAccessControl"
+        ],
+        "rationale": "Staff authentication with two-factor is the responsibility of the access control component."
+      },
+      {
+        "requirement_id": "R-010",
+        "components": [
+          "appointmentService",
+          "appointmentDataStore"
+        ],
+        "rationale": "Availability depends on the stateless booking logic being replicable and on the data store being redundant."
+      }
+    ],
+    "verifications": [
+      {
+        "name": "verifyOnlineBooking",
+        "requirement_ids": [
+          "R-001"
+        ],
+        "method": "test",
+        "description": "End-to-end tests of book, reschedule and cancel through the patient web pages."
+      },
+      {
+        "name": "verifySlotAvailability",
+        "requirement_ids": [
+          "R-002"
+        ],
+        "method": "test",
+        "description": "Create conflicting clinician and room bookings and confirm no offered slot violates either resource."
+      },
+      {
+        "name": "verifyReminderTiming",
+        "requirement_ids": [
+          "R-003"
+        ],
+        "method": "test",
+        "description": "Create appointments and check the SMS is dispatched at 48 hours before the start time."
+      },
+      {
+        "name": "verifyStaffBlocking",
+        "requirement_ids": [
+          "R-004"
+        ],
+        "method": "demonstration",
+        "description": "Staff block holiday and training periods and confirm the blocked slots are not offered."
+      },
+      {
+        "name": "verifyHisTransfer",
+        "requirement_ids": [
+          "R-005"
+        ],
+        "method": "test",
+        "description": "Confirm each confirmed appointment reaches the HIS interface with the correct data."
+      },
+      {
+        "name": "verifyWaitingListOffer",
+        "requirement_ids": [
+          "R-006"
+        ],
+        "method": "test",
+        "description": "Cancel an appointment and confirm the freed slot is offered to waiting-list patients."
+      },
+      {
+        "name": "verifyPageLoadPerformance",
+        "requirement_ids": [
+          "R-007"
+        ],
+        "method": "test",
+        "description": "Load test booking pages at simulated peak traffic and measure response times against the agreed target."
+      },
+      {
+        "name": "verifyGdprCompliance",
+        "requirement_ids": [
+          "R-008"
+        ],
+        "method": "inspection",
+        "description": "Review data processing records, retention, access controls and erasure procedures against GDPR."
+      },
+      {
+        "name": "verifyStaffTwoFactor",
+        "requirement_ids": [
+          "R-009"
+        ],
+        "method": "test",
+        "description": "Attempt staff login with a missing or invalid second factor and confirm access is refused."
+      },
+      {
+        "name": "verifyHighAvailability",
+        "requirement_ids": [
+          "R-010"
+        ],
+        "method": "analysis",
+        "description": "Analyse the redundancy architecture and compute expected availability against the agreed target."
+      }
+    ],
+    "assumptions": [
+      "The SMS provider is an external system; the system only dispatches messages to it.",
+      "The HIS interface protocol and message format are not specified and are assumed to be provided by the HIS.",
+      "Clinician and examination-room master data are maintained outside the system and provided to ResourceScheduler.",
+      "Staff blocking requests are authorised by the staff session issued by StaffAccessControl.",
+      "The waiting list is persisted in AppointmentDataStore; ordering policy (e.g. first-come-first-served) is not specified.",
+      "Offers of freed slots to waiting-list patients are delivered through the booking channel; delivery channel is not specified.",
+      "Two-factor authentication method (e.g. TOTP or SMS code) is not specified.",
+      "No numeric page-load target or availability target is given; targets are to be agreed with stakeholders.",
+      "The system is assumed to be a single logical deployment; physical deployment, hosting and redundancy mechanisms are out of scope at this level.",
+      "Patients provide a mobile number for SMS reminders; consent handling falls under GDPR (R-008) and is assumed to be captured at booking.",
+      "Rescheduling is treated as cancel-and-rebook internally, so freed slots from rescheduling are also released to the waiting list."
+    ]
+  },
+  "current_model": "package OnlineAppointmentSystemModel {\n    private import ScalarValues::*;\n    private import ISQ::*;\n    private import SI::*;\n\n    // ---------------- Items ----------------\n    item def BookingRequest;\n    item def Appointment;\n    item def SlotOffer;\n    item def FreedSlot;\n    item def PatientRecord;\n    item def StaffSession;\n    item def TimeBlock;\n    item def Credential;\n    item def SmsMessage;\n\n    // ---------------- Ports ----------------\n    port def BookingPort {\n        inout item bookingRequest : BookingRequest;\n        inout item appointment : Appointment;\n    }\n    port def AvailabilityPort {\n        inout item slotOffer : SlotOffer;\n    }\n    port def HisTransferPort {\n        out item appointment : Appointment;\n    }\n    port def HisLinkPort {\n        out item appointment : Appointment;\n    }\n    port def WaitingListPort {\n        inout item freedSlot : FreedSlot;\n    }\n    port def DataAccessPort {\n        inout item appointment : Appointment;\n        inout item patientRecord : PatientRecord;\n    }\n    port def SmsPort {\n        out item smsMessage : SmsMessage;\n    }\n    port def StaffAuthPort {\n        in item credential : Credential;\n    }\n    port def StaffSessionPort {\n        out item staffSession : StaffSession;\n    }\n    port def StaffBlockPort {\n        in item timeBlock : TimeBlock;\n    }\n\n    // ---------------- Interfaces ----------------\n    interface def HisTransferInterface {\n        end sourceEnd : HisTransferPort;\n        end targetEnd : ~HisLinkPort;\n    }\n    interface def SmsDeliveryInterface {\n        end sourceEnd : SmsPort;\n        end targetEnd : ~SmsPort;\n    }\n\n    // ---------------- External actors ----------------\n    part def Patient {\n        port bookingPort : BookingPort;\n    }\n    part def ClinicStaff {\n        port loginPort : StaffAuthPort;\n        port blockPort : StaffBlockPort;\n    }\n    part def HospitalInformationSystem {\n        port hisLink : ~HisLinkPort;\n    }\n    part def SmsGateway {\n        port smsPort : ~SmsPort;\n    }\n\n    // ---------------- Components ----------------\n    part def BookingPortal {\n        port bookingPort : BookingPort;\n        attribute targetPageLoadTime : DurationValue;\n    }\n    part def AppointmentService {\n        port bookingPort : BookingPort;\n        port availabilityPort : AvailabilityPort;\n        port hisPort : HisTransferPort;\n        port waitingPort : WaitingListPort;\n        port dataPort : DataAccessPort;\n    }\n    part def ResourceScheduler {\n        port availabilityPort : ~AvailabilityPort;\n        port staffSessionPort : ~StaffSessionPort;\n        port staffBlockPort : ~StaffBlockPort;\n    }\n    part def WaitingListManager {\n        port waitingPort : ~WaitingListPort;\n    }\n    part def ReminderService {\n        port dataPort : DataAccessPort;\n        port smsPort : SmsPort;\n        attribute reminderLeadTime : DurationValue = 48 [h];\n    }\n    part def HisGateway {\n        port hisPort : ~HisTransferPort;\n        port hisLink : HisLinkPort;\n    }\n    part def StaffAccessControl {\n        port loginPort : ~StaffAuthPort;\n        port sessionPort : StaffSessionPort;\n    }\n    part def AppointmentDataStore {\n        port dataPort : ~DataAccessPort;\n    }\n\n    // ---------------- System ----------------\n    part def OnlineAppointmentSystem {\n        part bookingPortal : BookingPortal;\n        part appointmentService : AppointmentService;\n        part resourceScheduler : ResourceScheduler;\n        part waitingListManager : WaitingListManager;\n        part reminderService : ReminderService;\n        part hisGateway : HisGateway;\n        part staffAccessControl : StaffAccessControl;\n        part appointmentDataStore : AppointmentDataStore;\n\n        connect bookingPortal.bookingPort to appointmentService.bookingPort;\n        connect appointmentService.waitingPort to waitingListManager.waitingPort;\n        connect reminderService.dataPort to appointmentDataStore.dataPort;\n        connect staffAccessControl.sessionPort to resourceScheduler.staffSessionPort;\n\n        interface confirmedToHis : HisTransferInterface connect\n            sourceEnd ::> appointmentService.hisPort to targetEnd ::> hisGateway.hisPort;\n        interface slotAvailability connect\n            appointmentService.availabilityPort to resourceScheduler.availabilityPort;\n        interface serviceData connect\n            appointmentService.dataPort to appointmentDataStore.dataPort;\n    }\n\n    // ---------------- Top-level usages ----------------\n    part onlineAppointmentSystem : OnlineAppointmentSystem;\n    part patient : Patient;\n    part clinicStaff : ClinicStaff;\n    part hospitalInformationSystem : HospitalInformationSystem;\n    part smsGateway : SmsGateway;\n\n    // ---------------- Requirements ----------------\n    requirement <'R-001'> onlineBooking {\n        doc /* Patients shall be able to book, reschedule and cancel appointments online. */\n    }\n\n    requirement <'R-002'> slotAvailabilityFilter {\n        doc /* The system shall only offer time slots in which the required clinician and examination room are both available. */\n    }\n\n    requirement <'R-003'> smsReminderLeadTime {\n        doc /* The system shall send an SMS reminder 48 hours before each appointment. */\n        subject reminderService : ReminderService;\n        attribute leadTimeLimit : DurationValue = 48 [h];\n        require constraint { reminderService.reminderLeadTime == leadTimeLimit }\n    }\n\n    requirement <'R-004'> staffTimeBlocking {\n        doc /* Clinic staff shall be able to block time slots for holidays and training. */\n    }\n\n    requirement <'R-005'> hisTransfer {\n        doc /* Confirmed appointments shall be transferred to the hospital information system. */\n    }\n\n    requirement <'R-006'> waitingListRelease {\n        doc /* When an appointment is cancelled, the system shall offer the freed slot to patients on the waiting list. */\n    }\n\n    requirement <'R-007'> bookingPageLoadPerformance {\n        doc /* The booking pages should load quickly even at peak times. */\n        subject bookingPortal : BookingPortal;\n        attribute targetLoadTime : DurationValue;\n    }\n\n    requirement <'R-008'> gdprPatientDataProcessing {\n        doc /* Patient data shall be processed in accordance with the GDPR. */\n    }\n\n    requirement <'R-009'> staffTwoFactorAuthentication {\n        doc /* Staff users shall log in with two-factor authentication. */\n    }\n\n    requirement <'R-010'> highAvailability {\n        doc /* The system should be highly available. */\n    }\n\n    // ---------------- Satisfaction ----------------\n    satisfy onlineBooking by onlineAppointmentSystem.bookingPortal;\n    satisfy onlineBooking by onlineAppointmentSystem.appointmentService;\n\n    satisfy slotAvailabilityFilter by onlineAppointmentSystem.resourceScheduler;\n\n    satisfy smsReminderLeadTime by onlineAppointmentSystem.reminderService;\n\n    satisfy staffTimeBlocking by onlineAppointmentSystem.resourceScheduler;\n\n    satisfy hisTransfer by onlineAppointmentSystem.hisGateway;\n\n    satisfy waitingListRelease by onlineAppointmentSystem.waitingListManager;\n\n    satisfy bookingPageLoadPerformance by onlineAppointmentSystem.bookingPortal;\n\n    satisfy gdprPatientDataProcessing by onlineAppointmentSystem.appointmentDataStore;\n\n    satisfy staffTwoFactorAuthentication by onlineAppointmentSystem.staffAccessControl;\n\n    satisfy highAvailability by onlineAppointmentSystem.appointmentService;\n    satisfy highAvailability by onlineAppointmentSystem.appointmentDataStore;\n\n    // ---------------- Verification ----------------\n    verification verifyOnlineBooking {\n        subject testSubject : OnlineAppointmentSystem;\n        objective {\n            verify onlineBooking;\n        }\n    }\n\n    verification verifySlotAvailability {\n        subject testSubject : OnlineAppointmentSystem;\n        objective {\n            verify slotAvailabilityFilter;\n        }\n    }\n\n    verification verifyReminderTiming {\n        subject testSubject : OnlineAppointmentSystem;\n        objective {\n            verify smsReminderLeadTime;\n        }\n    }\n\n    verification verifyStaffBlocking {\n        subject testSubject : OnlineAppointmentSystem;\n        objective {\n            verify staffTimeBlocking;\n        }\n    }\n\n    verification verifyHisTransfer {\n        subject testSubject : OnlineAppointmentSystem;\n        objective {\n            verify hisTransfer;\n        }\n    }\n\n    verification verifyWaitingListOffer {\n        subject testSubject : OnlineAppointmentSystem;\n        objective {\n            verify waitingListRelease;\n        }\n    }\n\n    verification verifyPageLoadPerformance {\n        subject testSubject : OnlineAppointmentSystem;\n        objective {\n            verify bookingPageLoadPerformance;\n        }\n    }\n\n    verification verifyGdprCompliance {\n        subject testSubject : OnlineAppointmentSystem;\n        objective {\n            verify gdprPatientDataProcessing;\n        }\n    }\n\n    verification verifyStaffTwoFactor {\n        subject testSubject : OnlineAppointmentSystem;\n        objective {\n            verify staffTwoFactorAuthentication;\n        }\n    }\n\n    verification verifyHighAvailability {\n        subject testSubject : OnlineAppointmentSystem;\n        objective {\n            verify highAvailability;\n        }\n    }\n}\n",
+  "model_versions": [
+    "results/runs/haiku-5.5/hospital_scheduling/rep1/agentic/models/model_v0.sysml",
+    "results/runs/haiku-5.5/hospital_scheduling/rep1/agentic/models/model_v1.sysml"
+  ],
+  "validation": {
+    "validator": "sysml-v2-pilot-implementation",
+    "validator_version": "0.64.0",
+    "valid": true,
+    "syntax_ok": true,
+    "diagnostics": [
+      {
+        "severity": "warning",
+        "category": "semantic",
+        "message": "Duplicate of inherited member name 'appointment' from HisLinkPort, HisTransferPort",
+        "line": 130,
+        "column": 57,
+        "end_line": 130,
+        "end_column": 89,
+        "code": "validateNamespaceDistinguishablity"
+      }
+    ],
+    "model": {
+      "elements": [
+        {
+          "kind": "Package",
+          "name": "OnlineAppointmentSystemModel",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel",
+          "owner": null,
+          "types": [],
+          "line": 1
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "BookingRequest",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::BookingRequest",
+          "owner": "OnlineAppointmentSystemModel",
+          "types": [],
+          "line": 7
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "Appointment",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::Appointment",
+          "owner": "OnlineAppointmentSystemModel",
+          "types": [],
+          "line": 8
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "SlotOffer",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::SlotOffer",
+          "owner": "OnlineAppointmentSystemModel",
+          "types": [],
+          "line": 9
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "FreedSlot",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::FreedSlot",
+          "owner": "OnlineAppointmentSystemModel",
+          "types": [],
+          "line": 10
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "PatientRecord",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::PatientRecord",
+          "owner": "OnlineAppointmentSystemModel",
+          "types": [],
+          "line": 11
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "StaffSession",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::StaffSession",
+          "owner": "OnlineAppointmentSystemModel",
+          "types": [],
+          "line": 12
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "TimeBlock",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::TimeBlock",
+          "owner": "OnlineAppointmentSystemModel",
+          "types": [],
+          "line": 13
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "Credential",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::Credential",
+          "owner": "OnlineAppointmentSystemModel",
+          "types": [],
+          "line": 14
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "SmsMessage",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::SmsMessage",
+          "owner": "OnlineAppointmentSystemModel",
+          "types": [],
+          "line": 15
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "BookingPort",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::BookingPort",
+          "owner": "OnlineAppointmentSystemModel",
+          "types": [],
+          "line": 18
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "bookingRequest",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::BookingPort::bookingRequest",
+          "owner": "OnlineAppointmentSystemModel::BookingPort",
+          "types": [
+            "OnlineAppointmentSystemModel::BookingRequest"
+          ],
+          "line": 19
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "appointment",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::BookingPort::appointment",
+          "owner": "OnlineAppointmentSystemModel::BookingPort",
+          "types": [
+            "OnlineAppointmentSystemModel::Appointment"
+          ],
+          "line": 20
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "AvailabilityPort",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::AvailabilityPort",
+          "owner": "OnlineAppointmentSystemModel",
+          "types": [],
+          "line": 22
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "slotOffer",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::AvailabilityPort::slotOffer",
+          "owner": "OnlineAppointmentSystemModel::AvailabilityPort",
+          "types": [
+            "OnlineAppointmentSystemModel::SlotOffer"
+          ],
+          "line": 23
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "HisTransferPort",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::HisTransferPort",
+          "owner": "OnlineAppointmentSystemModel",
+          "types": [],
+          "line": 25
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "appointment",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::HisTransferPort::appointment",
+          "owner": "OnlineAppointmentSystemModel::HisTransferPort",
+          "types": [
+            "OnlineAppointmentSystemModel::Appointment"
+          ],
+          "line": 26
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "HisLinkPort",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::HisLinkPort",
+          "owner": "OnlineAppointmentSystemModel",
+          "types": [],
+          "line": 28
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "appointment",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::HisLinkPort::appointment",
+          "owner": "OnlineAppointmentSystemModel::HisLinkPort",
+          "types": [
+            "OnlineAppointmentSystemModel::Appointment"
+          ],
+          "line": 29
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "WaitingListPort",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::WaitingListPort",
+          "owner": "OnlineAppointmentSystemModel",
+          "types": [],
+          "line": 31
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "freedSlot",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::WaitingListPort::freedSlot",
+          "owner": "OnlineAppointmentSystemModel::WaitingListPort",
+          "types": [
+            "OnlineAppointmentSystemModel::FreedSlot"
+          ],
+          "line": 32
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "DataAccessPort",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::DataAccessPort",
+          "owner": "OnlineAppointmentSystemModel",
+          "types": [],
+          "line": 34
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "appointment",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::DataAccessPort::appointment",
+          "owner": "OnlineAppointmentSystemModel::DataAccessPort",
+          "types": [
+            "OnlineAppointmentSystemModel::Appointment"
+          ],
+          "line": 35
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "patientRecord",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::DataAccessPort::patientRecord",
+          "owner": "OnlineAppointmentSystemModel::DataAccessPort",
+          "types": [
+            "OnlineAppointmentSystemModel::PatientRecord"
+          ],
+          "line": 36
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "SmsPort",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::SmsPort",
+          "owner": "OnlineAppointmentSystemModel",
+          "types": [],
+          "line": 38
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "smsMessage",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::SmsPort::smsMessage",
+          "owner": "OnlineAppointmentSystemModel::SmsPort",
+          "types": [
+            "OnlineAppointmentSystemModel::SmsMessage"
+          ],
+          "line": 39
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "StaffAuthPort",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::StaffAuthPort",
+          "owner": "OnlineAppointmentSystemModel",
+          "types": [],
+          "line": 41
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "credential",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::StaffAuthPort::credential",
+          "owner": "OnlineAppointmentSystemModel::StaffAuthPort",
+          "types": [
+            "OnlineAppointmentSystemModel::Credential"
+          ],
+          "line": 42
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "StaffSessionPort",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::StaffSessionPort",
+          "owner": "OnlineAppointmentSystemModel",
+          "types": [],
+          "line": 44
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "staffSession",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::StaffSessionPort::staffSession",
+          "owner": "OnlineAppointmentSystemModel::StaffSessionPort",
+          "types": [
+            "OnlineAppointmentSystemModel::StaffSession"
+          ],
+          "line": 45
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "StaffBlockPort",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::StaffBlockPort",
+          "owner": "OnlineAppointmentSystemModel",
+          "types": [],
+          "line": 47
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "timeBlock",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::StaffBlockPort::timeBlock",
+          "owner": "OnlineAppointmentSystemModel::StaffBlockPort",
+          "types": [
+            "OnlineAppointmentSystemModel::TimeBlock"
+          ],
+          "line": 48
+        },
+        {
+          "kind": "InterfaceDefinition",
+          "name": "HisTransferInterface",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::HisTransferInterface",
+          "owner": "OnlineAppointmentSystemModel",
+          "types": [],
+          "line": 52
+        },
+        {
+          "kind": "PortUsage",
+          "name": "sourceEnd",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::HisTransferInterface::sourceEnd",
+          "owner": "OnlineAppointmentSystemModel::HisTransferInterface",
+          "types": [
+            "OnlineAppointmentSystemModel::HisTransferPort"
+          ],
+          "line": 53
+        },
+        {
+          "kind": "PortUsage",
+          "name": "targetEnd",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::HisTransferInterface::targetEnd",
+          "owner": "OnlineAppointmentSystemModel::HisTransferInterface",
+          "types": [
+            "OnlineAppointmentSystemModel::HisLinkPort::'~HisLinkPort'"
+          ],
+          "line": 54
+        },
+        {
+          "kind": "InterfaceDefinition",
+          "name": "SmsDeliveryInterface",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::SmsDeliveryInterface",
+          "owner": "OnlineAppointmentSystemModel",
+          "types": [],
+          "line": 56
+        },
+        {
+          "kind": "PortUsage",
+          "name": "sourceEnd",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::SmsDeliveryInterface::sourceEnd",
+          "owner": "OnlineAppointmentSystemModel::SmsDeliveryInterface",
+          "types": [
+            "OnlineAppointmentSystemModel::SmsPort"
+          ],
+          "line": 57
+        },
+        {
+          "kind": "PortUsage",
+          "name": "targetEnd",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::SmsDeliveryInterface::targetEnd",
+          "owner": "OnlineAppointmentSystemModel::SmsDeliveryInterface",
+          "types": [
+            "OnlineAppointmentSystemModel::SmsPort::'~SmsPort'"
+          ],
+          "line": 58
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "Patient",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::Patient",
+          "owner": "OnlineAppointmentSystemModel",
+          "types": [],
+          "line": 62
+        },
+        {
+          "kind": "PortUsage",
+          "name": "bookingPort",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::Patient::bookingPort",
+          "owner": "OnlineAppointmentSystemModel::Patient",
+          "types": [
+            "OnlineAppointmentSystemModel::BookingPort"
+          ],
+          "line": 63
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "ClinicStaff",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::ClinicStaff",
+          "owner": "OnlineAppointmentSystemModel",
+          "types": [],
+          "line": 65
+        },
+        {
+          "kind": "PortUsage",
+          "name": "loginPort",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::ClinicStaff::loginPort",
+          "owner": "OnlineAppointmentSystemModel::ClinicStaff",
+          "types": [
+            "OnlineAppointmentSystemModel::StaffAuthPort"
+          ],
+          "line": 66
+        },
+        {
+          "kind": "PortUsage",
+          "name": "blockPort",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::ClinicStaff::blockPort",
+          "owner": "OnlineAppointmentSystemModel::ClinicStaff",
+          "types": [
+            "OnlineAppointmentSystemModel::StaffBlockPort"
+          ],
+          "line": 67
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "HospitalInformationSystem",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::HospitalInformationSystem",
+          "owner": "OnlineAppointmentSystemModel",
+          "types": [],
+          "line": 69
+        },
+        {
+          "kind": "PortUsage",
+          "name": "hisLink",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::HospitalInformationSystem::hisLink",
+          "owner": "OnlineAppointmentSystemModel::HospitalInformationSystem",
+          "types": [
+            "OnlineAppointmentSystemModel::HisLinkPort::'~HisLinkPort'"
+          ],
+          "line": 70
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "SmsGateway",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::SmsGateway",
+          "owner": "OnlineAppointmentSystemModel",
+          "types": [],
+          "line": 72
+        },
+        {
+          "kind": "PortUsage",
+          "name": "smsPort",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::SmsGateway::smsPort",
+          "owner": "OnlineAppointmentSystemModel::SmsGateway",
+          "types": [
+            "OnlineAppointmentSystemModel::SmsPort::'~SmsPort'"
+          ],
+          "line": 73
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "BookingPortal",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::BookingPortal",
+          "owner": "OnlineAppointmentSystemModel",
+          "types": [],
+          "line": 77
+        },
+        {
+          "kind": "PortUsage",
+          "name": "bookingPort",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::BookingPortal::bookingPort",
+          "owner": "OnlineAppointmentSystemModel::BookingPortal",
+          "types": [
+            "OnlineAppointmentSystemModel::BookingPort"
+          ],
+          "line": 78
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "targetPageLoadTime",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::BookingPortal::targetPageLoadTime",
+          "owner": "OnlineAppointmentSystemModel::BookingPortal",
+          "types": [
+            "ISQBase::DurationValue"
+          ],
+          "line": 79
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "AppointmentService",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::AppointmentService",
+          "owner": "OnlineAppointmentSystemModel",
+          "types": [],
+          "line": 81
+        },
+        {
+          "kind": "PortUsage",
+          "name": "bookingPort",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::AppointmentService::bookingPort",
+          "owner": "OnlineAppointmentSystemModel::AppointmentService",
+          "types": [
+            "OnlineAppointmentSystemModel::BookingPort"
+          ],
+          "line": 82
+        },
+        {
+          "kind": "PortUsage",
+          "name": "availabilityPort",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::AppointmentService::availabilityPort",
+          "owner": "OnlineAppointmentSystemModel::AppointmentService",
+          "types": [
+            "OnlineAppointmentSystemModel::AvailabilityPort"
+          ],
+          "line": 83
+        },
+        {
+          "kind": "PortUsage",
+          "name": "hisPort",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::AppointmentService::hisPort",
+          "owner": "OnlineAppointmentSystemModel::AppointmentService",
+          "types": [
+            "OnlineAppointmentSystemModel::HisTransferPort"
+          ],
+          "line": 84
+        },
+        {
+          "kind": "PortUsage",
+          "name": "waitingPort",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::AppointmentService::waitingPort",
+          "owner": "OnlineAppointmentSystemModel::AppointmentService",
+          "types": [
+            "OnlineAppointmentSystemModel::WaitingListPort"
+          ],
+          "line": 85
+        },
+        {
+          "kind": "PortUsage",
+          "name": "dataPort",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::AppointmentService::dataPort",
+          "owner": "OnlineAppointmentSystemModel::AppointmentService",
+          "types": [
+            "OnlineAppointmentSystemModel::DataAccessPort"
+          ],
+          "line": 86
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "ResourceScheduler",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::ResourceScheduler",
+          "owner": "OnlineAppointmentSystemModel",
+          "types": [],
+          "line": 88
+        },
+        {
+          "kind": "PortUsage",
+          "name": "availabilityPort",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::ResourceScheduler::availabilityPort",
+          "owner": "OnlineAppointmentSystemModel::ResourceScheduler",
+          "types": [
+            "OnlineAppointmentSystemModel::AvailabilityPort::'~AvailabilityPort'"
+          ],
+          "line": 89
+        },
+        {
+          "kind": "PortUsage",
+          "name": "staffSessionPort",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::ResourceScheduler::staffSessionPort",
+          "owner": "OnlineAppointmentSystemModel::ResourceScheduler",
+          "types": [
+            "OnlineAppointmentSystemModel::StaffSessionPort::'~StaffSessionPort'"
+          ],
+          "line": 90
+        },
+        {
+          "kind": "PortUsage",
+          "name": "staffBlockPort",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::ResourceScheduler::staffBlockPort",
+          "owner": "OnlineAppointmentSystemModel::ResourceScheduler",
+          "types": [
+            "OnlineAppointmentSystemModel::StaffBlockPort::'~StaffBlockPort'"
+          ],
+          "line": 91
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "WaitingListManager",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::WaitingListManager",
+          "owner": "OnlineAppointmentSystemModel",
+          "types": [],
+          "line": 93
+        },
+        {
+          "kind": "PortUsage",
+          "name": "waitingPort",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::WaitingListManager::waitingPort",
+          "owner": "OnlineAppointmentSystemModel::WaitingListManager",
+          "types": [
+            "OnlineAppointmentSystemModel::WaitingListPort::'~WaitingListPort'"
+          ],
+          "line": 94
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "ReminderService",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::ReminderService",
+          "owner": "OnlineAppointmentSystemModel",
+          "types": [],
+          "line": 96
+        },
+        {
+          "kind": "PortUsage",
+          "name": "dataPort",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::ReminderService::dataPort",
+          "owner": "OnlineAppointmentSystemModel::ReminderService",
+          "types": [
+            "OnlineAppointmentSystemModel::DataAccessPort"
+          ],
+          "line": 97
+        },
+        {
+          "kind": "PortUsage",
+          "name": "smsPort",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::ReminderService::smsPort",
+          "owner": "OnlineAppointmentSystemModel::ReminderService",
+          "types": [
+            "OnlineAppointmentSystemModel::SmsPort"
+          ],
+          "line": 98
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "reminderLeadTime",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::ReminderService::reminderLeadTime",
+          "owner": "OnlineAppointmentSystemModel::ReminderService",
+          "types": [
+            "ISQBase::DurationValue"
+          ],
+          "line": 99
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "HisGateway",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::HisGateway",
+          "owner": "OnlineAppointmentSystemModel",
+          "types": [],
+          "line": 101
+        },
+        {
+          "kind": "PortUsage",
+          "name": "hisPort",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::HisGateway::hisPort",
+          "owner": "OnlineAppointmentSystemModel::HisGateway",
+          "types": [
+            "OnlineAppointmentSystemModel::HisTransferPort::'~HisTransferPort'"
+          ],
+          "line": 102
+        },
+        {
+          "kind": "PortUsage",
+          "name": "hisLink",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::HisGateway::hisLink",
+          "owner": "OnlineAppointmentSystemModel::HisGateway",
+          "types": [
+            "OnlineAppointmentSystemModel::HisLinkPort"
+          ],
+          "line": 103
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "StaffAccessControl",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::StaffAccessControl",
+          "owner": "OnlineAppointmentSystemModel",
+          "types": [],
+          "line": 105
+        },
+        {
+          "kind": "PortUsage",
+          "name": "loginPort",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::StaffAccessControl::loginPort",
+          "owner": "OnlineAppointmentSystemModel::StaffAccessControl",
+          "types": [
+            "OnlineAppointmentSystemModel::StaffAuthPort::'~StaffAuthPort'"
+          ],
+          "line": 106
+        },
+        {
+          "kind": "PortUsage",
+          "name": "sessionPort",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::StaffAccessControl::sessionPort",
+          "owner": "OnlineAppointmentSystemModel::StaffAccessControl",
+          "types": [
+            "OnlineAppointmentSystemModel::StaffSessionPort"
+          ],
+          "line": 107
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "AppointmentDataStore",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::AppointmentDataStore",
+          "owner": "OnlineAppointmentSystemModel",
+          "types": [],
+          "line": 109
+        },
+        {
+          "kind": "PortUsage",
+          "name": "dataPort",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::AppointmentDataStore::dataPort",
+          "owner": "OnlineAppointmentSystemModel::AppointmentDataStore",
+          "types": [
+            "OnlineAppointmentSystemModel::DataAccessPort::'~DataAccessPort'"
+          ],
+          "line": 110
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "OnlineAppointmentSystem",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::OnlineAppointmentSystem",
+          "owner": "OnlineAppointmentSystemModel",
+          "types": [],
+          "line": 114
+        },
+        {
+          "kind": "PartUsage",
+          "name": "bookingPortal",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::OnlineAppointmentSystem::bookingPortal",
+          "owner": "OnlineAppointmentSystemModel::OnlineAppointmentSystem",
+          "types": [
+            "OnlineAppointmentSystemModel::BookingPortal"
+          ],
+          "line": 115
+        },
+        {
+          "kind": "PartUsage",
+          "name": "appointmentService",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::OnlineAppointmentSystem::appointmentService",
+          "owner": "OnlineAppointmentSystemModel::OnlineAppointmentSystem",
+          "types": [
+            "OnlineAppointmentSystemModel::AppointmentService"
+          ],
+          "line": 116
+        },
+        {
+          "kind": "PartUsage",
+          "name": "resourceScheduler",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::OnlineAppointmentSystem::resourceScheduler",
+          "owner": "OnlineAppointmentSystemModel::OnlineAppointmentSystem",
+          "types": [
+            "OnlineAppointmentSystemModel::ResourceScheduler"
+          ],
+          "line": 117
+        },
+        {
+          "kind": "PartUsage",
+          "name": "waitingListManager",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::OnlineAppointmentSystem::waitingListManager",
+          "owner": "OnlineAppointmentSystemModel::OnlineAppointmentSystem",
+          "types": [
+            "OnlineAppointmentSystemModel::WaitingListManager"
+          ],
+          "line": 118
+        },
+        {
+          "kind": "PartUsage",
+          "name": "reminderService",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::OnlineAppointmentSystem::reminderService",
+          "owner": "OnlineAppointmentSystemModel::OnlineAppointmentSystem",
+          "types": [
+            "OnlineAppointmentSystemModel::ReminderService"
+          ],
+          "line": 119
+        },
+        {
+          "kind": "PartUsage",
+          "name": "hisGateway",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::OnlineAppointmentSystem::hisGateway",
+          "owner": "OnlineAppointmentSystemModel::OnlineAppointmentSystem",
+          "types": [
+            "OnlineAppointmentSystemModel::HisGateway"
+          ],
+          "line": 120
+        },
+        {
+          "kind": "PartUsage",
+          "name": "staffAccessControl",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::OnlineAppointmentSystem::staffAccessControl",
+          "owner": "OnlineAppointmentSystemModel::OnlineAppointmentSystem",
+          "types": [
+            "OnlineAppointmentSystemModel::StaffAccessControl"
+          ],
+          "line": 121
+        },
+        {
+          "kind": "PartUsage",
+          "name": "appointmentDataStore",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::OnlineAppointmentSystem::appointmentDataStore",
+          "owner": "OnlineAppointmentSystemModel::OnlineAppointmentSystem",
+          "types": [
+            "OnlineAppointmentSystemModel::AppointmentDataStore"
+          ],
+          "line": 122
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "OnlineAppointmentSystemModel::OnlineAppointmentSystem",
+          "types": [],
+          "line": 124
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "OnlineAppointmentSystemModel::OnlineAppointmentSystem",
+          "types": [],
+          "line": 125
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "OnlineAppointmentSystemModel::OnlineAppointmentSystem",
+          "types": [],
+          "line": 126
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "OnlineAppointmentSystemModel::OnlineAppointmentSystem",
+          "types": [],
+          "line": 127
+        },
+        {
+          "kind": "InterfaceUsage",
+          "name": "confirmedToHis",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::OnlineAppointmentSystem::confirmedToHis",
+          "owner": "OnlineAppointmentSystemModel::OnlineAppointmentSystem",
+          "types": [
+            "OnlineAppointmentSystemModel::HisTransferInterface"
+          ],
+          "line": 129
+        },
+        {
+          "kind": "PortUsage",
+          "name": "sourceEnd",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::OnlineAppointmentSystem::confirmedToHis::sourceEnd",
+          "owner": "OnlineAppointmentSystemModel::OnlineAppointmentSystem::confirmedToHis",
+          "types": [],
+          "line": 130
+        },
+        {
+          "kind": "PortUsage",
+          "name": "targetEnd",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::OnlineAppointmentSystem::confirmedToHis::targetEnd",
+          "owner": "OnlineAppointmentSystemModel::OnlineAppointmentSystem::confirmedToHis",
+          "types": [],
+          "line": 130
+        },
+        {
+          "kind": "InterfaceUsage",
+          "name": "slotAvailability",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::OnlineAppointmentSystem::slotAvailability",
+          "owner": "OnlineAppointmentSystemModel::OnlineAppointmentSystem",
+          "types": [],
+          "line": 131
+        },
+        {
+          "kind": "PortUsage",
+          "name": "source",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::OnlineAppointmentSystem::slotAvailability::source",
+          "owner": "OnlineAppointmentSystemModel::OnlineAppointmentSystem::slotAvailability",
+          "types": [],
+          "line": 132
+        },
+        {
+          "kind": "PortUsage",
+          "name": "target",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::OnlineAppointmentSystem::slotAvailability::target",
+          "owner": "OnlineAppointmentSystemModel::OnlineAppointmentSystem::slotAvailability",
+          "types": [],
+          "line": 132
+        },
+        {
+          "kind": "InterfaceUsage",
+          "name": "serviceData",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::OnlineAppointmentSystem::serviceData",
+          "owner": "OnlineAppointmentSystemModel::OnlineAppointmentSystem",
+          "types": [],
+          "line": 133
+        },
+        {
+          "kind": "PortUsage",
+          "name": "source",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::OnlineAppointmentSystem::serviceData::source",
+          "owner": "OnlineAppointmentSystemModel::OnlineAppointmentSystem::serviceData",
+          "types": [],
+          "line": 134
+        },
+        {
+          "kind": "PortUsage",
+          "name": "target",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::OnlineAppointmentSystem::serviceData::target",
+          "owner": "OnlineAppointmentSystemModel::OnlineAppointmentSystem::serviceData",
+          "types": [],
+          "line": 134
+        },
+        {
+          "kind": "PartUsage",
+          "name": "onlineAppointmentSystem",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::onlineAppointmentSystem",
+          "owner": "OnlineAppointmentSystemModel",
+          "types": [
+            "OnlineAppointmentSystemModel::OnlineAppointmentSystem"
+          ],
+          "line": 138
+        },
+        {
+          "kind": "PartUsage",
+          "name": "patient",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::patient",
+          "owner": "OnlineAppointmentSystemModel",
+          "types": [
+            "OnlineAppointmentSystemModel::Patient"
+          ],
+          "line": 139
+        },
+        {
+          "kind": "PartUsage",
+          "name": "clinicStaff",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::clinicStaff",
+          "owner": "OnlineAppointmentSystemModel",
+          "types": [
+            "OnlineAppointmentSystemModel::ClinicStaff"
+          ],
+          "line": 140
+        },
+        {
+          "kind": "PartUsage",
+          "name": "hospitalInformationSystem",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::hospitalInformationSystem",
+          "owner": "OnlineAppointmentSystemModel",
+          "types": [
+            "OnlineAppointmentSystemModel::HospitalInformationSystem"
+          ],
+          "line": 141
+        },
+        {
+          "kind": "PartUsage",
+          "name": "smsGateway",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::smsGateway",
+          "owner": "OnlineAppointmentSystemModel",
+          "types": [
+            "OnlineAppointmentSystemModel::SmsGateway"
+          ],
+          "line": 142
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "onlineBooking",
+          "short_name": "R-001",
+          "qualified_name": "OnlineAppointmentSystemModel::onlineBooking",
+          "owner": "OnlineAppointmentSystemModel",
+          "types": [],
+          "line": 145
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "slotAvailabilityFilter",
+          "short_name": "R-002",
+          "qualified_name": "OnlineAppointmentSystemModel::slotAvailabilityFilter",
+          "owner": "OnlineAppointmentSystemModel",
+          "types": [],
+          "line": 149
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "smsReminderLeadTime",
+          "short_name": "R-003",
+          "qualified_name": "OnlineAppointmentSystemModel::smsReminderLeadTime",
+          "owner": "OnlineAppointmentSystemModel",
+          "types": [],
+          "line": 153
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "leadTimeLimit",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::smsReminderLeadTime::leadTimeLimit",
+          "owner": "OnlineAppointmentSystemModel::smsReminderLeadTime",
+          "types": [
+            "ISQBase::DurationValue"
+          ],
+          "line": 156
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "OnlineAppointmentSystemModel::smsReminderLeadTime",
+          "types": [],
+          "line": 157
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "staffTimeBlocking",
+          "short_name": "R-004",
+          "qualified_name": "OnlineAppointmentSystemModel::staffTimeBlocking",
+          "owner": "OnlineAppointmentSystemModel",
+          "types": [],
+          "line": 160
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "hisTransfer",
+          "short_name": "R-005",
+          "qualified_name": "OnlineAppointmentSystemModel::hisTransfer",
+          "owner": "OnlineAppointmentSystemModel",
+          "types": [],
+          "line": 164
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "waitingListRelease",
+          "short_name": "R-006",
+          "qualified_name": "OnlineAppointmentSystemModel::waitingListRelease",
+          "owner": "OnlineAppointmentSystemModel",
+          "types": [],
+          "line": 168
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "bookingPageLoadPerformance",
+          "short_name": "R-007",
+          "qualified_name": "OnlineAppointmentSystemModel::bookingPageLoadPerformance",
+          "owner": "OnlineAppointmentSystemModel",
+          "types": [],
+          "line": 172
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "targetLoadTime",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::bookingPageLoadPerformance::targetLoadTime",
+          "owner": "OnlineAppointmentSystemModel::bookingPageLoadPerformance",
+          "types": [
+            "ISQBase::DurationValue"
+          ],
+          "line": 175
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "gdprPatientDataProcessing",
+          "short_name": "R-008",
+          "qualified_name": "OnlineAppointmentSystemModel::gdprPatientDataProcessing",
+          "owner": "OnlineAppointmentSystemModel",
+          "types": [],
+          "line": 178
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "staffTwoFactorAuthentication",
+          "short_name": "R-009",
+          "qualified_name": "OnlineAppointmentSystemModel::staffTwoFactorAuthentication",
+          "owner": "OnlineAppointmentSystemModel",
+          "types": [],
+          "line": 182
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "highAvailability",
+          "short_name": "R-010",
+          "qualified_name": "OnlineAppointmentSystemModel::highAvailability",
+          "owner": "OnlineAppointmentSystemModel",
+          "types": [],
+          "line": 186
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifyOnlineBooking",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::verifyOnlineBooking",
+          "owner": "OnlineAppointmentSystemModel",
+          "types": [],
+          "line": 214
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::verifyOnlineBooking::obj",
+          "owner": "OnlineAppointmentSystemModel::verifyOnlineBooking",
+          "types": [],
+          "line": 216
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifySlotAvailability",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::verifySlotAvailability",
+          "owner": "OnlineAppointmentSystemModel",
+          "types": [],
+          "line": 221
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::verifySlotAvailability::obj",
+          "owner": "OnlineAppointmentSystemModel::verifySlotAvailability",
+          "types": [],
+          "line": 223
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifyReminderTiming",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::verifyReminderTiming",
+          "owner": "OnlineAppointmentSystemModel",
+          "types": [],
+          "line": 228
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::verifyReminderTiming::obj",
+          "owner": "OnlineAppointmentSystemModel::verifyReminderTiming",
+          "types": [],
+          "line": 230
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifyStaffBlocking",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::verifyStaffBlocking",
+          "owner": "OnlineAppointmentSystemModel",
+          "types": [],
+          "line": 235
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::verifyStaffBlocking::obj",
+          "owner": "OnlineAppointmentSystemModel::verifyStaffBlocking",
+          "types": [],
+          "line": 237
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifyHisTransfer",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::verifyHisTransfer",
+          "owner": "OnlineAppointmentSystemModel",
+          "types": [],
+          "line": 242
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::verifyHisTransfer::obj",
+          "owner": "OnlineAppointmentSystemModel::verifyHisTransfer",
+          "types": [],
+          "line": 244
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifyWaitingListOffer",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::verifyWaitingListOffer",
+          "owner": "OnlineAppointmentSystemModel",
+          "types": [],
+          "line": 249
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::verifyWaitingListOffer::obj",
+          "owner": "OnlineAppointmentSystemModel::verifyWaitingListOffer",
+          "types": [],
+          "line": 251
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifyPageLoadPerformance",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::verifyPageLoadPerformance",
+          "owner": "OnlineAppointmentSystemModel",
+          "types": [],
+          "line": 256
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::verifyPageLoadPerformance::obj",
+          "owner": "OnlineAppointmentSystemModel::verifyPageLoadPerformance",
+          "types": [],
+          "line": 258
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifyGdprCompliance",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::verifyGdprCompliance",
+          "owner": "OnlineAppointmentSystemModel",
+          "types": [],
+          "line": 263
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::verifyGdprCompliance::obj",
+          "owner": "OnlineAppointmentSystemModel::verifyGdprCompliance",
+          "types": [],
+          "line": 265
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifyStaffTwoFactor",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::verifyStaffTwoFactor",
+          "owner": "OnlineAppointmentSystemModel",
+          "types": [],
+          "line": 270
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::verifyStaffTwoFactor::obj",
+          "owner": "OnlineAppointmentSystemModel::verifyStaffTwoFactor",
+          "types": [],
+          "line": 272
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifyHighAvailability",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::verifyHighAvailability",
+          "owner": "OnlineAppointmentSystemModel",
+          "types": [],
+          "line": 277
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::verifyHighAvailability::obj",
+          "owner": "OnlineAppointmentSystemModel::verifyHighAvailability",
+          "types": [],
+          "line": 279
+        }
+      ],
+      "requirements": [
+        {
+          "role": "usage",
+          "name": "onlineBooking",
+          "short_name": "R-001",
+          "qualified_name": "OnlineAppointmentSystemModel::onlineBooking",
+          "req_id": "R-001",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "Patients shall be able to book, reschedule and cancel appointments online. "
+          ],
+          "line": 145
+        },
+        {
+          "role": "usage",
+          "name": "slotAvailabilityFilter",
+          "short_name": "R-002",
+          "qualified_name": "OnlineAppointmentSystemModel::slotAvailabilityFilter",
+          "req_id": "R-002",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The system shall only offer time slots in which the required clinician and examination room are both available. "
+          ],
+          "line": 149
+        },
+        {
+          "role": "usage",
+          "name": "smsReminderLeadTime",
+          "short_name": "R-003",
+          "qualified_name": "OnlineAppointmentSystemModel::smsReminderLeadTime",
+          "req_id": "R-003",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The system shall send an SMS reminder 48 hours before each appointment. "
+          ],
+          "line": 153
+        },
+        {
+          "role": "usage",
+          "name": "staffTimeBlocking",
+          "short_name": "R-004",
+          "qualified_name": "OnlineAppointmentSystemModel::staffTimeBlocking",
+          "req_id": "R-004",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "Clinic staff shall be able to block time slots for holidays and training. "
+          ],
+          "line": 160
+        },
+        {
+          "role": "usage",
+          "name": "hisTransfer",
+          "short_name": "R-005",
+          "qualified_name": "OnlineAppointmentSystemModel::hisTransfer",
+          "req_id": "R-005",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "Confirmed appointments shall be transferred to the hospital information system. "
+          ],
+          "line": 164
+        },
+        {
+          "role": "usage",
+          "name": "waitingListRelease",
+          "short_name": "R-006",
+          "qualified_name": "OnlineAppointmentSystemModel::waitingListRelease",
+          "req_id": "R-006",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "When an appointment is cancelled, the system shall offer the freed slot to patients on the waiting list. "
+          ],
+          "line": 168
+        },
+        {
+          "role": "usage",
+          "name": "bookingPageLoadPerformance",
+          "short_name": "R-007",
+          "qualified_name": "OnlineAppointmentSystemModel::bookingPageLoadPerformance",
+          "req_id": "R-007",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The booking pages should load quickly even at peak times. "
+          ],
+          "line": 172
+        },
+        {
+          "role": "usage",
+          "name": "gdprPatientDataProcessing",
+          "short_name": "R-008",
+          "qualified_name": "OnlineAppointmentSystemModel::gdprPatientDataProcessing",
+          "req_id": "R-008",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "Patient data shall be processed in accordance with the GDPR. "
+          ],
+          "line": 178
+        },
+        {
+          "role": "usage",
+          "name": "staffTwoFactorAuthentication",
+          "short_name": "R-009",
+          "qualified_name": "OnlineAppointmentSystemModel::staffTwoFactorAuthentication",
+          "req_id": "R-009",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "Staff users shall log in with two-factor authentication. "
+          ],
+          "line": 182
+        },
+        {
+          "role": "usage",
+          "name": "highAvailability",
+          "short_name": "R-010",
+          "qualified_name": "OnlineAppointmentSystemModel::highAvailability",
+          "req_id": "R-010",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The system should be highly available. "
+          ],
+          "line": 186
+        }
+      ],
+      "satisfy": [
+        {
+          "requirement": "OnlineAppointmentSystemModel::onlineBooking",
+          "requirement_req_id": "R-001",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "OnlineAppointmentSystemModel::OnlineAppointmentSystem::bookingPortal",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "OnlineAppointmentSystemModel::BookingPortal"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "OnlineAppointmentSystemModel",
+          "source_text": "satisfy onlineBooking by onlineAppointmentSystem.bookingPortal;",
+          "line": 191
+        },
+        {
+          "requirement": "OnlineAppointmentSystemModel::onlineBooking",
+          "requirement_req_id": "R-001",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "OnlineAppointmentSystemModel::OnlineAppointmentSystem::appointmentService",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "OnlineAppointmentSystemModel::AppointmentService"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "OnlineAppointmentSystemModel",
+          "source_text": "satisfy onlineBooking by onlineAppointmentSystem.appointmentService;",
+          "line": 192
+        },
+        {
+          "requirement": "OnlineAppointmentSystemModel::slotAvailabilityFilter",
+          "requirement_req_id": "R-002",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "OnlineAppointmentSystemModel::OnlineAppointmentSystem::resourceScheduler",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "OnlineAppointmentSystemModel::ResourceScheduler"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "OnlineAppointmentSystemModel",
+          "source_text": "satisfy slotAvailabilityFilter by onlineAppointmentSystem.resourceScheduler;",
+          "line": 194
+        },
+        {
+          "requirement": "OnlineAppointmentSystemModel::smsReminderLeadTime",
+          "requirement_req_id": "R-003",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "OnlineAppointmentSystemModel::OnlineAppointmentSystem::reminderService",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "OnlineAppointmentSystemModel::ReminderService"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "OnlineAppointmentSystemModel",
+          "source_text": "satisfy smsReminderLeadTime by onlineAppointmentSystem.reminderService;",
+          "line": 196
+        },
+        {
+          "requirement": "OnlineAppointmentSystemModel::staffTimeBlocking",
+          "requirement_req_id": "R-004",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "OnlineAppointmentSystemModel::OnlineAppointmentSystem::resourceScheduler",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "OnlineAppointmentSystemModel::ResourceScheduler"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "OnlineAppointmentSystemModel",
+          "source_text": "satisfy staffTimeBlocking by onlineAppointmentSystem.resourceScheduler;",
+          "line": 198
+        },
+        {
+          "requirement": "OnlineAppointmentSystemModel::hisTransfer",
+          "requirement_req_id": "R-005",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "OnlineAppointmentSystemModel::OnlineAppointmentSystem::hisGateway",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "OnlineAppointmentSystemModel::HisGateway"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "OnlineAppointmentSystemModel",
+          "source_text": "satisfy hisTransfer by onlineAppointmentSystem.hisGateway;",
+          "line": 200
+        },
+        {
+          "requirement": "OnlineAppointmentSystemModel::waitingListRelease",
+          "requirement_req_id": "R-006",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "OnlineAppointmentSystemModel::OnlineAppointmentSystem::waitingListManager",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "OnlineAppointmentSystemModel::WaitingListManager"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "OnlineAppointmentSystemModel",
+          "source_text": "satisfy waitingListRelease by onlineAppointmentSystem.waitingListManager;",
+          "line": 202
+        },
+        {
+          "requirement": "OnlineAppointmentSystemModel::bookingPageLoadPerformance",
+          "requirement_req_id": "R-007",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "OnlineAppointmentSystemModel::OnlineAppointmentSystem::bookingPortal",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "OnlineAppointmentSystemModel::BookingPortal"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "OnlineAppointmentSystemModel",
+          "source_text": "satisfy bookingPageLoadPerformance by onlineAppointmentSystem.bookingPortal;",
+          "line": 204
+        },
+        {
+          "requirement": "OnlineAppointmentSystemModel::gdprPatientDataProcessing",
+          "requirement_req_id": "R-008",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "OnlineAppointmentSystemModel::OnlineAppointmentSystem::appointmentDataStore",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "OnlineAppointmentSystemModel::AppointmentDataStore"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "OnlineAppointmentSystemModel",
+          "source_text": "satisfy gdprPatientDataProcessing by onlineAppointmentSystem.appointmentDataStore;",
+          "line": 206
+        },
+        {
+          "requirement": "OnlineAppointmentSystemModel::staffTwoFactorAuthentication",
+          "requirement_req_id": "R-009",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "OnlineAppointmentSystemModel::OnlineAppointmentSystem::staffAccessControl",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "OnlineAppointmentSystemModel::StaffAccessControl"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "OnlineAppointmentSystemModel",
+          "source_text": "satisfy staffTwoFactorAuthentication by onlineAppointmentSystem.staffAccessControl;",
+          "line": 208
+        },
+        {
+          "requirement": "OnlineAppointmentSystemModel::highAvailability",
+          "requirement_req_id": "R-010",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "OnlineAppointmentSystemModel::OnlineAppointmentSystem::appointmentService",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "OnlineAppointmentSystemModel::AppointmentService"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "OnlineAppointmentSystemModel",
+          "source_text": "satisfy highAvailability by onlineAppointmentSystem.appointmentService;",
+          "line": 210
+        },
+        {
+          "requirement": "OnlineAppointmentSystemModel::highAvailability",
+          "requirement_req_id": "R-010",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "OnlineAppointmentSystemModel::OnlineAppointmentSystem::appointmentDataStore",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "OnlineAppointmentSystemModel::AppointmentDataStore"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "OnlineAppointmentSystemModel",
+          "source_text": "satisfy highAvailability by onlineAppointmentSystem.appointmentDataStore;",
+          "line": 211
+        }
+      ],
+      "verify": [
+        {
+          "verification_case": "OnlineAppointmentSystemModel::verifyOnlineBooking",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "OnlineAppointmentSystemModel::onlineBooking",
+          "requirement_req_id": "R-001",
+          "requirement_resolved": true,
+          "source_text": "onlineBooking;",
+          "line": 217
+        },
+        {
+          "verification_case": "OnlineAppointmentSystemModel::verifySlotAvailability",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "OnlineAppointmentSystemModel::slotAvailabilityFilter",
+          "requirement_req_id": "R-002",
+          "requirement_resolved": true,
+          "source_text": "slotAvailabilityFilter;",
+          "line": 224
+        },
+        {
+          "verification_case": "OnlineAppointmentSystemModel::verifyReminderTiming",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "OnlineAppointmentSystemModel::smsReminderLeadTime",
+          "requirement_req_id": "R-003",
+          "requirement_resolved": true,
+          "source_text": "smsReminderLeadTime;",
+          "line": 231
+        },
+        {
+          "verification_case": "OnlineAppointmentSystemModel::verifyStaffBlocking",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "OnlineAppointmentSystemModel::staffTimeBlocking",
+          "requirement_req_id": "R-004",
+          "requirement_resolved": true,
+          "source_text": "staffTimeBlocking;",
+          "line": 238
+        },
+        {
+          "verification_case": "OnlineAppointmentSystemModel::verifyHisTransfer",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "OnlineAppointmentSystemModel::hisTransfer",
+          "requirement_req_id": "R-005",
+          "requirement_resolved": true,
+          "source_text": "hisTransfer;",
+          "line": 245
+        },
+        {
+          "verification_case": "OnlineAppointmentSystemModel::verifyWaitingListOffer",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "OnlineAppointmentSystemModel::waitingListRelease",
+          "requirement_req_id": "R-006",
+          "requirement_resolved": true,
+          "source_text": "waitingListRelease;",
+          "line": 252
+        },
+        {
+          "verification_case": "OnlineAppointmentSystemModel::verifyPageLoadPerformance",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "OnlineAppointmentSystemModel::bookingPageLoadPerformance",
+          "requirement_req_id": "R-007",
+          "requirement_resolved": true,
+          "source_text": "bookingPageLoadPerformance;",
+          "line": 259
+        },
+        {
+          "verification_case": "OnlineAppointmentSystemModel::verifyGdprCompliance",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "OnlineAppointmentSystemModel::gdprPatientDataProcessing",
+          "requirement_req_id": "R-008",
+          "requirement_resolved": true,
+          "source_text": "gdprPatientDataProcessing;",
+          "line": 266
+        },
+        {
+          "verification_case": "OnlineAppointmentSystemModel::verifyStaffTwoFactor",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "OnlineAppointmentSystemModel::staffTwoFactorAuthentication",
+          "requirement_req_id": "R-009",
+          "requirement_resolved": true,
+          "source_text": "staffTwoFactorAuthentication;",
+          "line": 273
+        },
+        {
+          "verification_case": "OnlineAppointmentSystemModel::verifyHighAvailability",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "OnlineAppointmentSystemModel::highAvailability",
+          "requirement_req_id": "R-010",
+          "requirement_resolved": true,
+          "source_text": "highAvailability;",
+          "line": 280
+        }
+      ]
+    },
+    "exception": null,
+    "elapsed_ms": 374.13709
+  },
+  "initial_validation": {
+    "validator": "sysml-v2-pilot-implementation",
+    "validator_version": "0.64.0",
+    "valid": false,
+    "syntax_ok": false,
+    "diagnostics": [
+      {
+        "severity": "error",
+        "category": "syntax",
+        "message": "no viable alternative at input 'require'",
+        "line": 157,
+        "column": 9,
+        "end_line": 157,
+        "end_column": 16,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Syntax"
+      },
+      {
+        "severity": "error",
+        "category": "syntax",
+        "message": "no viable alternative at input '='",
+        "line": 157,
+        "column": 30,
+        "end_line": 157,
+        "end_column": 45,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Syntax"
+      },
+      {
+        "severity": "error",
+        "category": "syntax",
+        "message": "no viable alternative at input '.'",
+        "line": 157,
+        "column": 45,
+        "end_line": 157,
+        "end_column": 46,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Syntax"
+      },
+      {
+        "severity": "error",
+        "category": "syntax",
+        "message": "no viable alternative at input '}'",
+        "line": 157,
+        "column": 79,
+        "end_line": 157,
+        "end_column": 80,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Syntax"
+      },
+      {
+        "severity": "error",
+        "category": "syntax",
+        "message": "missing EOF at '}'",
+        "line": 158,
+        "column": 5,
+        "end_line": 158,
+        "end_column": 6,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Syntax"
+      },
+      {
+        "severity": "error",
+        "category": "unresolved_reference",
+        "message": "Couldn't resolve reference to Element 'leadTimeLimit'.",
+        "line": 157,
+        "column": 65,
+        "end_line": 157,
+        "end_column": 78,
+        "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking"
+      },
+      {
+        "severity": "warning",
+        "category": "semantic",
+        "message": "Duplicate of inherited member name 'appointment' from HisLinkPort, HisTransferPort",
+        "line": 130,
+        "column": 57,
+        "end_line": 130,
+        "end_column": 89,
+        "code": "validateNamespaceDistinguishablity"
+      },
+      {
+        "severity": "warning",
+        "category": "semantic",
+        "message": "Bound features should have conforming types",
+        "line": 157,
+        "column": 65,
+        "end_line": 157,
+        "end_column": 78,
+        "code": "validateBindingConnectorTypeConformance"
+      }
+    ],
+    "model": {
+      "elements": [
+        {
+          "kind": "Package",
+          "name": "OnlineAppointmentSystemModel",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel",
+          "owner": null,
+          "types": [],
+          "line": 1
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "BookingRequest",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::BookingRequest",
+          "owner": "OnlineAppointmentSystemModel",
+          "types": [],
+          "line": 7
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "Appointment",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::Appointment",
+          "owner": "OnlineAppointmentSystemModel",
+          "types": [],
+          "line": 8
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "SlotOffer",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::SlotOffer",
+          "owner": "OnlineAppointmentSystemModel",
+          "types": [],
+          "line": 9
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "FreedSlot",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::FreedSlot",
+          "owner": "OnlineAppointmentSystemModel",
+          "types": [],
+          "line": 10
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "PatientRecord",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::PatientRecord",
+          "owner": "OnlineAppointmentSystemModel",
+          "types": [],
+          "line": 11
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "StaffSession",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::StaffSession",
+          "owner": "OnlineAppointmentSystemModel",
+          "types": [],
+          "line": 12
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "TimeBlock",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::TimeBlock",
+          "owner": "OnlineAppointmentSystemModel",
+          "types": [],
+          "line": 13
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "Credential",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::Credential",
+          "owner": "OnlineAppointmentSystemModel",
+          "types": [],
+          "line": 14
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "SmsMessage",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::SmsMessage",
+          "owner": "OnlineAppointmentSystemModel",
+          "types": [],
+          "line": 15
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "BookingPort",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::BookingPort",
+          "owner": "OnlineAppointmentSystemModel",
+          "types": [],
+          "line": 18
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "bookingRequest",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::BookingPort::bookingRequest",
+          "owner": "OnlineAppointmentSystemModel::BookingPort",
+          "types": [
+            "OnlineAppointmentSystemModel::BookingRequest"
+          ],
+          "line": 19
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "appointment",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::BookingPort::appointment",
+          "owner": "OnlineAppointmentSystemModel::BookingPort",
+          "types": [
+            "OnlineAppointmentSystemModel::Appointment"
+          ],
+          "line": 20
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "AvailabilityPort",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::AvailabilityPort",
+          "owner": "OnlineAppointmentSystemModel",
+          "types": [],
+          "line": 22
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "slotOffer",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::AvailabilityPort::slotOffer",
+          "owner": "OnlineAppointmentSystemModel::AvailabilityPort",
+          "types": [
+            "OnlineAppointmentSystemModel::SlotOffer"
+          ],
+          "line": 23
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "HisTransferPort",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::HisTransferPort",
+          "owner": "OnlineAppointmentSystemModel",
+          "types": [],
+          "line": 25
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "appointment",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::HisTransferPort::appointment",
+          "owner": "OnlineAppointmentSystemModel::HisTransferPort",
+          "types": [
+            "OnlineAppointmentSystemModel::Appointment"
+          ],
+          "line": 26
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "HisLinkPort",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::HisLinkPort",
+          "owner": "OnlineAppointmentSystemModel",
+          "types": [],
+          "line": 28
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "appointment",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::HisLinkPort::appointment",
+          "owner": "OnlineAppointmentSystemModel::HisLinkPort",
+          "types": [
+            "OnlineAppointmentSystemModel::Appointment"
+          ],
+          "line": 29
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "WaitingListPort",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::WaitingListPort",
+          "owner": "OnlineAppointmentSystemModel",
+          "types": [],
+          "line": 31
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "freedSlot",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::WaitingListPort::freedSlot",
+          "owner": "OnlineAppointmentSystemModel::WaitingListPort",
+          "types": [
+            "OnlineAppointmentSystemModel::FreedSlot"
+          ],
+          "line": 32
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "DataAccessPort",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::DataAccessPort",
+          "owner": "OnlineAppointmentSystemModel",
+          "types": [],
+          "line": 34
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "appointment",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::DataAccessPort::appointment",
+          "owner": "OnlineAppointmentSystemModel::DataAccessPort",
+          "types": [
+            "OnlineAppointmentSystemModel::Appointment"
+          ],
+          "line": 35
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "patientRecord",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::DataAccessPort::patientRecord",
+          "owner": "OnlineAppointmentSystemModel::DataAccessPort",
+          "types": [
+            "OnlineAppointmentSystemModel::PatientRecord"
+          ],
+          "line": 36
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "SmsPort",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::SmsPort",
+          "owner": "OnlineAppointmentSystemModel",
+          "types": [],
+          "line": 38
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "smsMessage",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::SmsPort::smsMessage",
+          "owner": "OnlineAppointmentSystemModel::SmsPort",
+          "types": [
+            "OnlineAppointmentSystemModel::SmsMessage"
+          ],
+          "line": 39
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "StaffAuthPort",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::StaffAuthPort",
+          "owner": "OnlineAppointmentSystemModel",
+          "types": [],
+          "line": 41
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "credential",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::StaffAuthPort::credential",
+          "owner": "OnlineAppointmentSystemModel::StaffAuthPort",
+          "types": [
+            "OnlineAppointmentSystemModel::Credential"
+          ],
+          "line": 42
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "StaffSessionPort",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::StaffSessionPort",
+          "owner": "OnlineAppointmentSystemModel",
+          "types": [],
+          "line": 44
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "staffSession",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::StaffSessionPort::staffSession",
+          "owner": "OnlineAppointmentSystemModel::StaffSessionPort",
+          "types": [
+            "OnlineAppointmentSystemModel::StaffSession"
+          ],
+          "line": 45
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "StaffBlockPort",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::StaffBlockPort",
+          "owner": "OnlineAppointmentSystemModel",
+          "types": [],
+          "line": 47
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "timeBlock",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::StaffBlockPort::timeBlock",
+          "owner": "OnlineAppointmentSystemModel::StaffBlockPort",
+          "types": [
+            "OnlineAppointmentSystemModel::TimeBlock"
+          ],
+          "line": 48
+        },
+        {
+          "kind": "InterfaceDefinition",
+          "name": "HisTransferInterface",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::HisTransferInterface",
+          "owner": "OnlineAppointmentSystemModel",
+          "types": [],
+          "line": 52
+        },
+        {
+          "kind": "PortUsage",
+          "name": "sourceEnd",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::HisTransferInterface::sourceEnd",
+          "owner": "OnlineAppointmentSystemModel::HisTransferInterface",
+          "types": [
+            "OnlineAppointmentSystemModel::HisTransferPort"
+          ],
+          "line": 53
+        },
+        {
+          "kind": "PortUsage",
+          "name": "targetEnd",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::HisTransferInterface::targetEnd",
+          "owner": "OnlineAppointmentSystemModel::HisTransferInterface",
+          "types": [
+            "OnlineAppointmentSystemModel::HisLinkPort::'~HisLinkPort'"
+          ],
+          "line": 54
+        },
+        {
+          "kind": "InterfaceDefinition",
+          "name": "SmsDeliveryInterface",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::SmsDeliveryInterface",
+          "owner": "OnlineAppointmentSystemModel",
+          "types": [],
+          "line": 56
+        },
+        {
+          "kind": "PortUsage",
+          "name": "sourceEnd",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::SmsDeliveryInterface::sourceEnd",
+          "owner": "OnlineAppointmentSystemModel::SmsDeliveryInterface",
+          "types": [
+            "OnlineAppointmentSystemModel::SmsPort"
+          ],
+          "line": 57
+        },
+        {
+          "kind": "PortUsage",
+          "name": "targetEnd",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::SmsDeliveryInterface::targetEnd",
+          "owner": "OnlineAppointmentSystemModel::SmsDeliveryInterface",
+          "types": [
+            "OnlineAppointmentSystemModel::SmsPort::'~SmsPort'"
+          ],
+          "line": 58
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "Patient",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::Patient",
+          "owner": "OnlineAppointmentSystemModel",
+          "types": [],
+          "line": 62
+        },
+        {
+          "kind": "PortUsage",
+          "name": "bookingPort",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::Patient::bookingPort",
+          "owner": "OnlineAppointmentSystemModel::Patient",
+          "types": [
+            "OnlineAppointmentSystemModel::BookingPort"
+          ],
+          "line": 63
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "ClinicStaff",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::ClinicStaff",
+          "owner": "OnlineAppointmentSystemModel",
+          "types": [],
+          "line": 65
+        },
+        {
+          "kind": "PortUsage",
+          "name": "loginPort",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::ClinicStaff::loginPort",
+          "owner": "OnlineAppointmentSystemModel::ClinicStaff",
+          "types": [
+            "OnlineAppointmentSystemModel::StaffAuthPort"
+          ],
+          "line": 66
+        },
+        {
+          "kind": "PortUsage",
+          "name": "blockPort",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::ClinicStaff::blockPort",
+          "owner": "OnlineAppointmentSystemModel::ClinicStaff",
+          "types": [
+            "OnlineAppointmentSystemModel::StaffBlockPort"
+          ],
+          "line": 67
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "HospitalInformationSystem",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::HospitalInformationSystem",
+          "owner": "OnlineAppointmentSystemModel",
+          "types": [],
+          "line": 69
+        },
+        {
+          "kind": "PortUsage",
+          "name": "hisLink",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::HospitalInformationSystem::hisLink",
+          "owner": "OnlineAppointmentSystemModel::HospitalInformationSystem",
+          "types": [
+            "OnlineAppointmentSystemModel::HisLinkPort::'~HisLinkPort'"
+          ],
+          "line": 70
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "SmsGateway",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::SmsGateway",
+          "owner": "OnlineAppointmentSystemModel",
+          "types": [],
+          "line": 72
+        },
+        {
+          "kind": "PortUsage",
+          "name": "smsPort",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::SmsGateway::smsPort",
+          "owner": "OnlineAppointmentSystemModel::SmsGateway",
+          "types": [
+            "OnlineAppointmentSystemModel::SmsPort::'~SmsPort'"
+          ],
+          "line": 73
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "BookingPortal",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::BookingPortal",
+          "owner": "OnlineAppointmentSystemModel",
+          "types": [],
+          "line": 77
+        },
+        {
+          "kind": "PortUsage",
+          "name": "bookingPort",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::BookingPortal::bookingPort",
+          "owner": "OnlineAppointmentSystemModel::BookingPortal",
+          "types": [
+            "OnlineAppointmentSystemModel::BookingPort"
+          ],
+          "line": 78
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "targetPageLoadTime",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::BookingPortal::targetPageLoadTime",
+          "owner": "OnlineAppointmentSystemModel::BookingPortal",
+          "types": [
+            "ISQBase::DurationValue"
+          ],
+          "line": 79
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "AppointmentService",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::AppointmentService",
+          "owner": "OnlineAppointmentSystemModel",
+          "types": [],
+          "line": 81
+        },
+        {
+          "kind": "PortUsage",
+          "name": "bookingPort",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::AppointmentService::bookingPort",
+          "owner": "OnlineAppointmentSystemModel::AppointmentService",
+          "types": [
+            "OnlineAppointmentSystemModel::BookingPort"
+          ],
+          "line": 82
+        },
+        {
+          "kind": "PortUsage",
+          "name": "availabilityPort",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::AppointmentService::availabilityPort",
+          "owner": "OnlineAppointmentSystemModel::AppointmentService",
+          "types": [
+            "OnlineAppointmentSystemModel::AvailabilityPort"
+          ],
+          "line": 83
+        },
+        {
+          "kind": "PortUsage",
+          "name": "hisPort",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::AppointmentService::hisPort",
+          "owner": "OnlineAppointmentSystemModel::AppointmentService",
+          "types": [
+            "OnlineAppointmentSystemModel::HisTransferPort"
+          ],
+          "line": 84
+        },
+        {
+          "kind": "PortUsage",
+          "name": "waitingPort",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::AppointmentService::waitingPort",
+          "owner": "OnlineAppointmentSystemModel::AppointmentService",
+          "types": [
+            "OnlineAppointmentSystemModel::WaitingListPort"
+          ],
+          "line": 85
+        },
+        {
+          "kind": "PortUsage",
+          "name": "dataPort",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::AppointmentService::dataPort",
+          "owner": "OnlineAppointmentSystemModel::AppointmentService",
+          "types": [
+            "OnlineAppointmentSystemModel::DataAccessPort"
+          ],
+          "line": 86
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "ResourceScheduler",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::ResourceScheduler",
+          "owner": "OnlineAppointmentSystemModel",
+          "types": [],
+          "line": 88
+        },
+        {
+          "kind": "PortUsage",
+          "name": "availabilityPort",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::ResourceScheduler::availabilityPort",
+          "owner": "OnlineAppointmentSystemModel::ResourceScheduler",
+          "types": [
+            "OnlineAppointmentSystemModel::AvailabilityPort::'~AvailabilityPort'"
+          ],
+          "line": 89
+        },
+        {
+          "kind": "PortUsage",
+          "name": "staffSessionPort",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::ResourceScheduler::staffSessionPort",
+          "owner": "OnlineAppointmentSystemModel::ResourceScheduler",
+          "types": [
+            "OnlineAppointmentSystemModel::StaffSessionPort::'~StaffSessionPort'"
+          ],
+          "line": 90
+        },
+        {
+          "kind": "PortUsage",
+          "name": "staffBlockPort",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::ResourceScheduler::staffBlockPort",
+          "owner": "OnlineAppointmentSystemModel::ResourceScheduler",
+          "types": [
+            "OnlineAppointmentSystemModel::StaffBlockPort::'~StaffBlockPort'"
+          ],
+          "line": 91
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "WaitingListManager",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::WaitingListManager",
+          "owner": "OnlineAppointmentSystemModel",
+          "types": [],
+          "line": 93
+        },
+        {
+          "kind": "PortUsage",
+          "name": "waitingPort",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::WaitingListManager::waitingPort",
+          "owner": "OnlineAppointmentSystemModel::WaitingListManager",
+          "types": [
+            "OnlineAppointmentSystemModel::WaitingListPort::'~WaitingListPort'"
+          ],
+          "line": 94
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "ReminderService",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::ReminderService",
+          "owner": "OnlineAppointmentSystemModel",
+          "types": [],
+          "line": 96
+        },
+        {
+          "kind": "PortUsage",
+          "name": "dataPort",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::ReminderService::dataPort",
+          "owner": "OnlineAppointmentSystemModel::ReminderService",
+          "types": [
+            "OnlineAppointmentSystemModel::DataAccessPort"
+          ],
+          "line": 97
+        },
+        {
+          "kind": "PortUsage",
+          "name": "smsPort",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::ReminderService::smsPort",
+          "owner": "OnlineAppointmentSystemModel::ReminderService",
+          "types": [
+            "OnlineAppointmentSystemModel::SmsPort"
+          ],
+          "line": 98
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "reminderLeadTime",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::ReminderService::reminderLeadTime",
+          "owner": "OnlineAppointmentSystemModel::ReminderService",
+          "types": [
+            "ISQBase::DurationValue"
+          ],
+          "line": 99
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "HisGateway",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::HisGateway",
+          "owner": "OnlineAppointmentSystemModel",
+          "types": [],
+          "line": 101
+        },
+        {
+          "kind": "PortUsage",
+          "name": "hisPort",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::HisGateway::hisPort",
+          "owner": "OnlineAppointmentSystemModel::HisGateway",
+          "types": [
+            "OnlineAppointmentSystemModel::HisTransferPort::'~HisTransferPort'"
+          ],
+          "line": 102
+        },
+        {
+          "kind": "PortUsage",
+          "name": "hisLink",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::HisGateway::hisLink",
+          "owner": "OnlineAppointmentSystemModel::HisGateway",
+          "types": [
+            "OnlineAppointmentSystemModel::HisLinkPort"
+          ],
+          "line": 103
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "StaffAccessControl",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::StaffAccessControl",
+          "owner": "OnlineAppointmentSystemModel",
+          "types": [],
+          "line": 105
+        },
+        {
+          "kind": "PortUsage",
+          "name": "loginPort",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::StaffAccessControl::loginPort",
+          "owner": "OnlineAppointmentSystemModel::StaffAccessControl",
+          "types": [
+            "OnlineAppointmentSystemModel::StaffAuthPort::'~StaffAuthPort'"
+          ],
+          "line": 106
+        },
+        {
+          "kind": "PortUsage",
+          "name": "sessionPort",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::StaffAccessControl::sessionPort",
+          "owner": "OnlineAppointmentSystemModel::StaffAccessControl",
+          "types": [
+            "OnlineAppointmentSystemModel::StaffSessionPort"
+          ],
+          "line": 107
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "AppointmentDataStore",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::AppointmentDataStore",
+          "owner": "OnlineAppointmentSystemModel",
+          "types": [],
+          "line": 109
+        },
+        {
+          "kind": "PortUsage",
+          "name": "dataPort",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::AppointmentDataStore::dataPort",
+          "owner": "OnlineAppointmentSystemModel::AppointmentDataStore",
+          "types": [
+            "OnlineAppointmentSystemModel::DataAccessPort::'~DataAccessPort'"
+          ],
+          "line": 110
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "OnlineAppointmentSystem",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::OnlineAppointmentSystem",
+          "owner": "OnlineAppointmentSystemModel",
+          "types": [],
+          "line": 114
+        },
+        {
+          "kind": "PartUsage",
+          "name": "bookingPortal",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::OnlineAppointmentSystem::bookingPortal",
+          "owner": "OnlineAppointmentSystemModel::OnlineAppointmentSystem",
+          "types": [
+            "OnlineAppointmentSystemModel::BookingPortal"
+          ],
+          "line": 115
+        },
+        {
+          "kind": "PartUsage",
+          "name": "appointmentService",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::OnlineAppointmentSystem::appointmentService",
+          "owner": "OnlineAppointmentSystemModel::OnlineAppointmentSystem",
+          "types": [
+            "OnlineAppointmentSystemModel::AppointmentService"
+          ],
+          "line": 116
+        },
+        {
+          "kind": "PartUsage",
+          "name": "resourceScheduler",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::OnlineAppointmentSystem::resourceScheduler",
+          "owner": "OnlineAppointmentSystemModel::OnlineAppointmentSystem",
+          "types": [
+            "OnlineAppointmentSystemModel::ResourceScheduler"
+          ],
+          "line": 117
+        },
+        {
+          "kind": "PartUsage",
+          "name": "waitingListManager",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::OnlineAppointmentSystem::waitingListManager",
+          "owner": "OnlineAppointmentSystemModel::OnlineAppointmentSystem",
+          "types": [
+            "OnlineAppointmentSystemModel::WaitingListManager"
+          ],
+          "line": 118
+        },
+        {
+          "kind": "PartUsage",
+          "name": "reminderService",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::OnlineAppointmentSystem::reminderService",
+          "owner": "OnlineAppointmentSystemModel::OnlineAppointmentSystem",
+          "types": [
+            "OnlineAppointmentSystemModel::ReminderService"
+          ],
+          "line": 119
+        },
+        {
+          "kind": "PartUsage",
+          "name": "hisGateway",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::OnlineAppointmentSystem::hisGateway",
+          "owner": "OnlineAppointmentSystemModel::OnlineAppointmentSystem",
+          "types": [
+            "OnlineAppointmentSystemModel::HisGateway"
+          ],
+          "line": 120
+        },
+        {
+          "kind": "PartUsage",
+          "name": "staffAccessControl",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::OnlineAppointmentSystem::staffAccessControl",
+          "owner": "OnlineAppointmentSystemModel::OnlineAppointmentSystem",
+          "types": [
+            "OnlineAppointmentSystemModel::StaffAccessControl"
+          ],
+          "line": 121
+        },
+        {
+          "kind": "PartUsage",
+          "name": "appointmentDataStore",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::OnlineAppointmentSystem::appointmentDataStore",
+          "owner": "OnlineAppointmentSystemModel::OnlineAppointmentSystem",
+          "types": [
+            "OnlineAppointmentSystemModel::AppointmentDataStore"
+          ],
+          "line": 122
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "OnlineAppointmentSystemModel::OnlineAppointmentSystem",
+          "types": [],
+          "line": 124
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "OnlineAppointmentSystemModel::OnlineAppointmentSystem",
+          "types": [],
+          "line": 125
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "OnlineAppointmentSystemModel::OnlineAppointmentSystem",
+          "types": [],
+          "line": 126
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "OnlineAppointmentSystemModel::OnlineAppointmentSystem",
+          "types": [],
+          "line": 127
+        },
+        {
+          "kind": "InterfaceUsage",
+          "name": "confirmedToHis",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::OnlineAppointmentSystem::confirmedToHis",
+          "owner": "OnlineAppointmentSystemModel::OnlineAppointmentSystem",
+          "types": [
+            "OnlineAppointmentSystemModel::HisTransferInterface"
+          ],
+          "line": 129
+        },
+        {
+          "kind": "PortUsage",
+          "name": "sourceEnd",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::OnlineAppointmentSystem::confirmedToHis::sourceEnd",
+          "owner": "OnlineAppointmentSystemModel::OnlineAppointmentSystem::confirmedToHis",
+          "types": [],
+          "line": 130
+        },
+        {
+          "kind": "PortUsage",
+          "name": "targetEnd",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::OnlineAppointmentSystem::confirmedToHis::targetEnd",
+          "owner": "OnlineAppointmentSystemModel::OnlineAppointmentSystem::confirmedToHis",
+          "types": [],
+          "line": 130
+        },
+        {
+          "kind": "InterfaceUsage",
+          "name": "slotAvailability",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::OnlineAppointmentSystem::slotAvailability",
+          "owner": "OnlineAppointmentSystemModel::OnlineAppointmentSystem",
+          "types": [],
+          "line": 131
+        },
+        {
+          "kind": "PortUsage",
+          "name": "source",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::OnlineAppointmentSystem::slotAvailability::source",
+          "owner": "OnlineAppointmentSystemModel::OnlineAppointmentSystem::slotAvailability",
+          "types": [],
+          "line": 132
+        },
+        {
+          "kind": "PortUsage",
+          "name": "target",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::OnlineAppointmentSystem::slotAvailability::target",
+          "owner": "OnlineAppointmentSystemModel::OnlineAppointmentSystem::slotAvailability",
+          "types": [],
+          "line": 132
+        },
+        {
+          "kind": "InterfaceUsage",
+          "name": "serviceData",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::OnlineAppointmentSystem::serviceData",
+          "owner": "OnlineAppointmentSystemModel::OnlineAppointmentSystem",
+          "types": [],
+          "line": 133
+        },
+        {
+          "kind": "PortUsage",
+          "name": "source",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::OnlineAppointmentSystem::serviceData::source",
+          "owner": "OnlineAppointmentSystemModel::OnlineAppointmentSystem::serviceData",
+          "types": [],
+          "line": 134
+        },
+        {
+          "kind": "PortUsage",
+          "name": "target",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::OnlineAppointmentSystem::serviceData::target",
+          "owner": "OnlineAppointmentSystemModel::OnlineAppointmentSystem::serviceData",
+          "types": [],
+          "line": 134
+        },
+        {
+          "kind": "PartUsage",
+          "name": "onlineAppointmentSystem",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::onlineAppointmentSystem",
+          "owner": "OnlineAppointmentSystemModel",
+          "types": [
+            "OnlineAppointmentSystemModel::OnlineAppointmentSystem"
+          ],
+          "line": 138
+        },
+        {
+          "kind": "PartUsage",
+          "name": "patient",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::patient",
+          "owner": "OnlineAppointmentSystemModel",
+          "types": [
+            "OnlineAppointmentSystemModel::Patient"
+          ],
+          "line": 139
+        },
+        {
+          "kind": "PartUsage",
+          "name": "clinicStaff",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::clinicStaff",
+          "owner": "OnlineAppointmentSystemModel",
+          "types": [
+            "OnlineAppointmentSystemModel::ClinicStaff"
+          ],
+          "line": 140
+        },
+        {
+          "kind": "PartUsage",
+          "name": "hospitalInformationSystem",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::hospitalInformationSystem",
+          "owner": "OnlineAppointmentSystemModel",
+          "types": [
+            "OnlineAppointmentSystemModel::HospitalInformationSystem"
+          ],
+          "line": 141
+        },
+        {
+          "kind": "PartUsage",
+          "name": "smsGateway",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::smsGateway",
+          "owner": "OnlineAppointmentSystemModel",
+          "types": [
+            "OnlineAppointmentSystemModel::SmsGateway"
+          ],
+          "line": 142
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "onlineBooking",
+          "short_name": "R-001",
+          "qualified_name": "OnlineAppointmentSystemModel::onlineBooking",
+          "owner": "OnlineAppointmentSystemModel",
+          "types": [],
+          "line": 145
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "slotAvailabilityFilter",
+          "short_name": "R-002",
+          "qualified_name": "OnlineAppointmentSystemModel::slotAvailabilityFilter",
+          "owner": "OnlineAppointmentSystemModel",
+          "types": [],
+          "line": 149
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "smsReminderLeadTime",
+          "short_name": "R-003",
+          "qualified_name": "OnlineAppointmentSystemModel::smsReminderLeadTime",
+          "owner": "OnlineAppointmentSystemModel",
+          "types": [],
+          "line": 153
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "leadTimeLimit",
+          "short_name": null,
+          "qualified_name": "OnlineAppointmentSystemModel::smsReminderLeadTime::leadTimeLimit",
+          "owner": "OnlineAppointmentSystemModel::smsReminderLeadTime",
+          "types": [
+            "ISQBase::DurationValue"
+          ],
+          "line": 156
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "OnlineAppointmentSystemModel",
+          "types": [],
+          "line": 157
+        }
+      ],
+      "requirements": [
+        {
+          "role": "usage",
+          "name": "onlineBooking",
+          "short_name": "R-001",
+          "qualified_name": "OnlineAppointmentSystemModel::onlineBooking",
+          "req_id": "R-001",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "Patients shall be able to book, reschedule and cancel appointments online. "
+          ],
+          "line": 145
+        },
+        {
+          "role": "usage",
+          "name": "slotAvailabilityFilter",
+          "short_name": "R-002",
+          "qualified_name": "OnlineAppointmentSystemModel::slotAvailabilityFilter",
+          "req_id": "R-002",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The system shall only offer time slots in which the required clinician and examination room are both available. "
+          ],
+          "line": 149
+        },
+        {
+          "role": "usage",
+          "name": "smsReminderLeadTime",
+          "short_name": "R-003",
+          "qualified_name": "OnlineAppointmentSystemModel::smsReminderLeadTime",
+          "req_id": "R-003",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The system shall send an SMS reminder 48 hours before each appointment. "
+          ],
+          "line": 153
+        }
+      ],
+      "satisfy": [],
+      "verify": []
+    },
+    "exception": null,
+    "elapsed_ms": 138.863085
+  },
+  "repair_attempts": [
+    {
+      "iteration": 0,
+      "model_path": "results/runs/haiku-5.5/hospital_scheduling/rep1/agentic/models/model_v0.sysml",
+      "diagnostics_path": "results/runs/haiku-5.5/hospital_scheduling/rep1/agentic/models/model_v0.diagnostics.json",
+      "valid": false,
+      "error_count": 6,
+      "error_signatures": [
+        "syntax|missing EOF at '}'",
+        "syntax|no viable alternative at input '.'",
+        "syntax|no viable alternative at input '='",
+        "syntax|no viable alternative at input 'require'",
+        "syntax|no viable alternative at input '}'",
+        "unresolved_reference|Couldn't resolve reference to Element 'leadTimeLimit'."
+      ],
+      "unchanged_from_previous": false,
+      "lost_requirement_ids": [],
+      "note": null
+    },
+    {
+      "iteration": 1,
+      "model_path": "results/runs/haiku-5.5/hospital_scheduling/rep1/agentic/models/model_v1.sysml",
+      "diagnostics_path": "results/runs/haiku-5.5/hospital_scheduling/rep1/agentic/models/model_v1.diagnostics.json",
+      "valid": true,
+      "error_count": 0,
+      "error_signatures": [],
+      "unchanged_from_previous": false,
+      "lost_requirement_ids": [],
+      "note": null
+    }
+  ],
+  "repair_count": 1,
+  "repair_stop_reason": "valid",
+  "traceability": {
+    "analysis_basis": "parser_semantic_model",
+    "rows": [
+      {
+        "requirement_id": "R-001",
+        "requirement_text": "The system shall allow patients to book, reschedule and cancel appointments online.",
+        "classification": "functional",
+        "model_element": "onlineBooking",
+        "satisfied_by": [
+          "OnlineAppointmentSystem::appointmentService",
+          "OnlineAppointmentSystem::bookingPortal"
+        ],
+        "verified_by": [
+          "verifyOnlineBooking"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "R-002",
+        "requirement_text": "The system shall offer only time slots in which both the required clinician and the required examination room are available.",
+        "classification": "functional",
+        "model_element": "slotAvailabilityFilter",
+        "satisfied_by": [
+          "OnlineAppointmentSystem::resourceScheduler"
+        ],
+        "verified_by": [
+          "verifySlotAvailability"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "R-003",
+        "requirement_text": "The system shall send an SMS reminder 48 hours before each appointment.",
+        "classification": "functional",
+        "model_element": "smsReminderLeadTime",
+        "satisfied_by": [
+          "OnlineAppointmentSystem::reminderService"
+        ],
+        "verified_by": [
+          "verifyReminderTiming"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "R-004",
+        "requirement_text": "The system shall allow clinic staff to block time slots for holidays and training.",
+        "classification": "functional",
+        "model_element": "staffTimeBlocking",
+        "satisfied_by": [
+          "OnlineAppointmentSystem::resourceScheduler"
+        ],
+        "verified_by": [
+          "verifyStaffBlocking"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "R-005",
+        "requirement_text": "The system shall transfer confirmed appointments to the hospital information system (HIS).",
+        "classification": "functional",
+        "model_element": "hisTransfer",
+        "satisfied_by": [
+          "OnlineAppointmentSystem::hisGateway"
+        ],
+        "verified_by": [
+          "verifyHisTransfer"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "R-006",
+        "requirement_text": "When an appointment is cancelled, the system shall offer the freed slot to patients on the waiting list.",
+        "classification": "functional",
+        "model_element": "waitingListRelease",
+        "satisfied_by": [
+          "OnlineAppointmentSystem::waitingListManager"
+        ],
+        "verified_by": [
+          "verifyWaitingListOffer"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "R-007",
+        "requirement_text": "The booking pages should load quickly, including at peak times.",
+        "classification": "non-functional (performance)",
+        "model_element": "bookingPageLoadPerformance",
+        "satisfied_by": [
+          "OnlineAppointmentSystem::bookingPortal"
+        ],
+        "verified_by": [
+          "verifyPageLoadPerformance"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "R-008",
+        "requirement_text": "The system shall process patient data in accordance with the GDPR.",
+        "classification": "non-functional (privacy)",
+        "model_element": "gdprPatientDataProcessing",
+        "satisfied_by": [
+          "OnlineAppointmentSystem::appointmentDataStore"
+        ],
+        "verified_by": [
+          "verifyGdprCompliance"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "R-009",
+        "requirement_text": "The system shall require staff users to log in using two-factor authentication.",
+        "classification": "non-functional (security)",
+        "model_element": "staffTwoFactorAuthentication",
+        "satisfied_by": [
+          "OnlineAppointmentSystem::staffAccessControl"
+        ],
+        "verified_by": [
+          "verifyStaffTwoFactor"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "R-010",
+        "requirement_text": "The system should be highly available.",
+        "classification": "non-functional (availability)",
+        "model_element": "highAvailability",
+        "satisfied_by": [
+          "OnlineAppointmentSystem::appointmentDataStore",
+          "OnlineAppointmentSystem::appointmentService"
+        ],
+        "verified_by": [
+          "verifyHighAvailability"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      }
+    ],
+    "issues": [],
+    "satisfaction_coverage": 1.0,
+    "verification_coverage": 1.0,
+    "requirement_element_coverage": 1.0,
+    "n_requirements": 10,
+    "note": "Coverage measures the *existence* of well-formed, resolved links in the parsed model. It does not establish that a link is semantically correct, and a modeled verification case does not mean the real system has passed verification."
+  },
+  "llm_calls": [
+    {
+      "stage": "extract",
+      "provider": "claude-cli",
+      "model": "claude-haiku-5-5",
+      "input_tokens": 2,
+      "output_tokens": 4603,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 2144,
+      "cost_usd": 0.0027305000000000003,
+      "latency_s": 19.087,
+      "prompt_path": "results/runs/haiku-5.5/hospital_scheduling/rep1/agentic/llm/01_extract.prompt.md",
+      "response_path": "results/runs/haiku-5.5/hospital_scheduling/rep1/agentic/llm/01_extract.response.md",
+      "error": null
+    },
+    {
+      "stage": "classify",
+      "provider": "claude-cli",
+      "model": "claude-haiku-5-5",
+      "input_tokens": 2,
+      "output_tokens": 1060,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 1405,
+      "cost_usd": 0.0008112,
+      "latency_s": 6.931,
+      "prompt_path": "results/runs/haiku-5.5/hospital_scheduling/rep1/agentic/llm/02_classify.prompt.md",
+      "response_path": "results/runs/haiku-5.5/hospital_scheduling/rep1/agentic/llm/02_classify.response.md",
+      "error": null
+    },
+    {
+      "stage": "architecture",
+      "provider": "claude-cli",
+      "model": "claude-haiku-5-5",
+      "input_tokens": 2,
+      "output_tokens": 10396,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 2549,
+      "cost_usd": 0.005708,
+      "latency_s": 39.736,
+      "prompt_path": "results/runs/haiku-5.5/hospital_scheduling/rep1/agentic/llm/03_architecture.prompt.md",
+      "response_path": "results/runs/haiku-5.5/hospital_scheduling/rep1/agentic/llm/03_architecture.response.md",
+      "error": null
+    },
+    {
+      "stage": "generate",
+      "provider": "claude-cli",
+      "model": "claude-haiku-5-5",
+      "input_tokens": 2,
+      "output_tokens": 3555,
+      "cache_read_tokens": 3080,
+      "cache_write_tokens": 8648,
+      "cost_usd": 0.0035380999999999998,
+      "latency_s": 12.64,
+      "prompt_path": "results/runs/haiku-5.5/hospital_scheduling/rep1/agentic/llm/04_generate.prompt.md",
+      "response_path": "results/runs/haiku-5.5/hospital_scheduling/rep1/agentic/llm/04_generate.response.md",
+      "error": null
+    },
+    {
+      "stage": "repair",
+      "provider": "claude-cli",
+      "model": "claude-haiku-5-5",
+      "input_tokens": 2,
+      "output_tokens": 4830,
+      "cache_read_tokens": 3161,
+      "cache_write_tokens": 5930,
+      "cost_usd": 0.00363281,
+      "latency_s": 17.073,
+      "prompt_path": "results/runs/haiku-5.5/hospital_scheduling/rep1/agentic/llm/05_repair.prompt.md",
+      "response_path": "results/runs/haiku-5.5/hospital_scheduling/rep1/agentic/llm/05_repair.response.md",
+      "error": null
+    }
+  ],
+  "errors": [],
+  "elapsed_s": 100.386
+}
