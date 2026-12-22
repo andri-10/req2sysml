@@ -1,0 +1,16 @@
+# Main experiment: held-out TEST split, strategies A/B/C, two LLMs.
+name: req2sysml-main
+split: test                 # dev | test | all
+output_dir: results/runs
+strategies: [single-shot, pipeline, agentic]
+# B is evaluated on the pre-repair model of the C run (paired design, see docs/methodology.md)
+paired_pipeline: true
+repetitions: 1
+workers: 3
+models:
+  - {label: haiku-5.5, provider: claude-cli, model: claude-haiku-5-5}
+  - {label: sonnet-5.5, provider: claude-cli, model: claude-sonnet-5-5}
+pipeline:
+  max_repairs: 5
+  separate_classification: true
+  repeated_error_patience: 2

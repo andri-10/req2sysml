@@ -1,0 +1,13 @@
+# Example: local open-weight model through an OpenAI-compatible server (e.g. Ollama).
+#   ollama pull qwen2.5-coder:7b && ollama serve
+name: req2sysml-local
+split: test
+output_dir: results/local_runs
+strategies: [single-shot, pipeline, agentic]
+paired_pipeline: true
+repetitions: 1
+workers: 1
+models:
+  - {label: qwen2.5-coder-7b, provider: openai, model: "qwen2.5-coder:7b", base_url: "http://localhost:11434/v1"}
+pipeline:
+  max_repairs: 5
