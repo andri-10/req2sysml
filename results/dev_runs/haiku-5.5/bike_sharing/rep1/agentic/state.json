@@ -1,0 +1,4288 @@
+{
+  "run_id": "haiku-5.5/bike_sharing/rep1/agentic",
+  "started_at": "2026-12-22T16:53:21.565793+00:00",
+  "finished_at": "2026-12-22T17:55:16+0100",
+  "strategy": "agentic",
+  "config": {
+    "llm": {
+      "provider": "claude-cli",
+      "model": "claude-haiku-5-5",
+      "temperature": 0.0,
+      "max_tokens": 16000,
+      "timeout_s": 900.0,
+      "base_url": null,
+      "max_retries": 2,
+      "input_price_per_mtok": null,
+      "output_price_per_mtok": null
+    },
+    "pipeline": {
+      "strategy": "agentic",
+      "max_repairs": 5,
+      "separate_classification": true,
+      "repeated_error_patience": 2,
+      "max_document_chars": 60000
+    },
+    "validator": {
+      "kind": "pilot",
+      "pilot_version": "0.64.0",
+      "pilot_release": "2026-10",
+      "home": "~/.cache/req2sysml/pilot-0.64.0",
+      "java": "java",
+      "javac": "javac",
+      "timeout_s": 120.0,
+      "jvm_args": [
+        "-Xmx2g"
+      ]
+    },
+    "output_dir": "results/dev_runs",
+    "log_level": "INFO",
+    "llm_resolved": {
+      "provider": "claude-cli",
+      "model": "claude-haiku-5-5",
+      "temperature": 0.0,
+      "max_tokens": 16000
+    }
+  },
+  "stage": "done",
+  "stage_history": [
+    {
+      "stage": "ingest",
+      "started": 1797958401.5659065,
+      "elapsed_s": 0.0,
+      "blocks": 11
+    },
+    {
+      "stage": "extract",
+      "started": 1797958401.5664136,
+      "elapsed_s": 18.609,
+      "requirements": 9
+    },
+    {
+      "stage": "classify",
+      "started": 1797958420.1754634,
+      "elapsed_s": 6.767,
+      "separate_pass": true
+    },
+    {
+      "stage": "architect",
+      "started": 1797958426.9424367,
+      "elapsed_s": 40.689,
+      "components": 10
+    },
+    {
+      "stage": "generate",
+      "started": 1797958467.6312249,
+      "elapsed_s": 48.655,
+      "lines": 264
+    },
+    {
+      "stage": "validate",
+      "started": 1797958516.2861297,
+      "elapsed_s": 0.467,
+      "valid": true,
+      "errors": 0
+    },
+    {
+      "stage": "repair",
+      "started": 1797958516.7537873,
+      "elapsed_s": 0.0,
+      "repairs": 0,
+      "stop_reason": "valid"
+    },
+    {
+      "stage": "trace",
+      "started": 1797958516.7551818,
+      "elapsed_s": 0.001,
+      "satisfaction": 1.0,
+      "verification": 1.0
+    },
+    {
+      "stage": "report",
+      "started": 1797958516.7632585,
+      "elapsed_s": 0.0
+    }
+  ],
+  "document": {
+    "path": "benchmarks/datasets/bike_sharing/requirements.md",
+    "name": "requirements.md",
+    "format": "markdown",
+    "text": "# Station-Based E-Bike Sharing System - Requirements\n\nThe e-bike sharing system offers 500 electric bicycles at 50 docking stations. Payments are processed by an external payment service provider (PSP).\n\n## 1. Background\n\nThe service is operated by the municipal transport company.\n\n## 2. Functional requirements\n\n- **BS-01**: Users shall be able to unlock a bike with the app or with a contactless card at the station terminal.\n- **BS-02**: The system shall end a rental when the bike is locked into any docking point.\n- **BS-03**: Docking stations shall charge the battery of each docked e-bike.\n- **BS-04**: The app shall show the number of available bikes and free docks at each station in real time.\n- **BS-05**: The system shall charge the user through the PSP at the end of each rental.\n\n## 3. Non-functional requirements\n\n- **BS-06**: A bike shall be released within 3 seconds after a valid unlock request.\n- **BS-07**: A fully charged e-bike shall provide at least 50 km of assisted range.\n- **BS-08**: Payment card data shall never be stored by the operator's systems.\n- **BS-09**: Stations and bikes shall be weatherproof to IP65.\n",
+    "blocks": [
+      {
+        "text": "The e-bike sharing system offers 500 electric bicycles at 50 docking stations. Payments are processed by an external payment service provider (PSP).",
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "Station-Based E-Bike Sharing System - Requirements",
+          "line_start": 3,
+          "line_end": 3
+        },
+        "candidate_id": null
+      },
+      {
+        "text": "The service is operated by the municipal transport company.",
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "1. Background",
+          "line_start": 7,
+          "line_end": 7
+        },
+        "candidate_id": null
+      },
+      {
+        "text": "- **BS-01**: Users shall be able to unlock a bike with the app or with a contactless card at the station terminal.",
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "2. Functional requirements",
+          "line_start": 11,
+          "line_end": 11
+        },
+        "candidate_id": "BS-01"
+      },
+      {
+        "text": "- **BS-02**: The system shall end a rental when the bike is locked into any docking point.",
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "2. Functional requirements",
+          "line_start": 12,
+          "line_end": 12
+        },
+        "candidate_id": "BS-02"
+      },
+      {
+        "text": "- **BS-03**: Docking stations shall charge the battery of each docked e-bike.",
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "2. Functional requirements",
+          "line_start": 13,
+          "line_end": 13
+        },
+        "candidate_id": "BS-03"
+      },
+      {
+        "text": "- **BS-04**: The app shall show the number of available bikes and free docks at each station in real time.",
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "2. Functional requirements",
+          "line_start": 14,
+          "line_end": 14
+        },
+        "candidate_id": "BS-04"
+      },
+      {
+        "text": "- **BS-05**: The system shall charge the user through the PSP at the end of each rental.",
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "2. Functional requirements",
+          "line_start": 15,
+          "line_end": 15
+        },
+        "candidate_id": "BS-05"
+      },
+      {
+        "text": "- **BS-06**: A bike shall be released within 3 seconds after a valid unlock request.",
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "3. Non-functional requirements",
+          "line_start": 19,
+          "line_end": 19
+        },
+        "candidate_id": "BS-06"
+      },
+      {
+        "text": "- **BS-07**: A fully charged e-bike shall provide at least 50 km of assisted range.",
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "3. Non-functional requirements",
+          "line_start": 20,
+          "line_end": 20
+        },
+        "candidate_id": "BS-07"
+      },
+      {
+        "text": "- **BS-08**: Payment card data shall never be stored by the operator's systems.",
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "3. Non-functional requirements",
+          "line_start": 21,
+          "line_end": 21
+        },
+        "candidate_id": "BS-08"
+      },
+      {
+        "text": "- **BS-09**: Stations and bikes shall be weatherproof to IP65.",
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "3. Non-functional requirements",
+          "line_start": 22,
+          "line_end": 22
+        },
+        "candidate_id": "BS-09"
+      }
+    ],
+    "page_count": null,
+    "sha256": "30d673113f35fd3bd304b51b4321ee3456c402263fc2e107654e8d71b242a311"
+  },
+  "requirements": {
+    "document": "requirements.md",
+    "requirements": [
+      {
+        "id": "BS-01",
+        "id_from_source": true,
+        "original_text": "Users shall be able to unlock a bike with the app or with a contactless card at the station terminal.",
+        "normalized_text": "The system shall allow users to unlock a bike with the app or with a contactless card at the station terminal.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "2. Functional requirements",
+          "line_start": 11,
+          "line_end": 11
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [
+          "contactless card type and accepted card standards are not specified"
+        ],
+        "confidence": 0.9,
+        "inferred_notes": []
+      },
+      {
+        "id": "BS-02",
+        "id_from_source": true,
+        "original_text": "The system shall end a rental when the bike is locked into any docking point.",
+        "normalized_text": "The system shall end a rental when the bike is locked into any docking point.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "2. Functional requirements",
+          "line_start": 12,
+          "line_end": 12
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [
+          "'docking point' and 'docking station' are used inconsistently across the document; the relationship between them is not defined"
+        ],
+        "confidence": 0.85,
+        "inferred_notes": []
+      },
+      {
+        "id": "BS-03",
+        "id_from_source": true,
+        "original_text": "Docking stations shall charge the battery of each docked e-bike.",
+        "normalized_text": "Docking stations shall charge the battery of each docked e-bike.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "2. Functional requirements",
+          "line_start": 13,
+          "line_end": 13
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [
+          "charging rate, charge completion criteria and charging power are not specified"
+        ],
+        "confidence": 0.9,
+        "inferred_notes": []
+      },
+      {
+        "id": "BS-04",
+        "id_from_source": true,
+        "original_text": "The app shall show the number of available bikes and free docks at each station in real time.",
+        "normalized_text": "The app shall show the number of available bikes and free docks at each station in real time.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "2. Functional requirements",
+          "line_start": 14,
+          "line_end": 14
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [
+          "'in real time' has no measurable latency or refresh value"
+        ],
+        "confidence": 0.85,
+        "inferred_notes": []
+      },
+      {
+        "id": "BS-05",
+        "id_from_source": true,
+        "original_text": "The system shall charge the user through the PSP at the end of each rental.",
+        "normalized_text": "The system shall charge the user through the external payment service provider (PSP) at the end of each rental.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "2. Functional requirements",
+          "line_start": 15,
+          "line_end": 15
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [
+          "the amount to be charged and the charging basis (e.g., time or distance) are not specified"
+        ],
+        "confidence": 0.9,
+        "inferred_notes": []
+      },
+      {
+        "id": "BS-06",
+        "id_from_source": true,
+        "original_text": "A bike shall be released within 3 seconds after a valid unlock request.",
+        "normalized_text": "The system shall release a bike within 3 seconds after a valid unlock request.",
+        "type": "non-functional",
+        "subtype": "performance",
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "3. Non-functional requirements",
+          "line_start": 19,
+          "line_end": 19
+        },
+        "constraints": [
+          {
+            "parameter": "bike release time after valid unlock request",
+            "operator": "<=",
+            "value": "3",
+            "unit": "s",
+            "source_quote": "A bike shall be released within 3 seconds after a valid unlock request.",
+            "verified_in_source": true
+          }
+        ],
+        "acceptance_criteria": [
+          "A bike is released within 3 seconds after a valid unlock request."
+        ],
+        "ambiguity": [
+          "'valid unlock request' is not defined"
+        ],
+        "confidence": 0.9,
+        "inferred_notes": []
+      },
+      {
+        "id": "BS-07",
+        "id_from_source": true,
+        "original_text": "A fully charged e-bike shall provide at least 50 km of assisted range.",
+        "normalized_text": "The system shall provide at least 50 km of assisted range for a fully charged e-bike.",
+        "type": "non-functional",
+        "subtype": "performance",
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "3. Non-functional requirements",
+          "line_start": 20,
+          "line_end": 20
+        },
+        "constraints": [
+          {
+            "parameter": "assisted range of fully charged e-bike",
+            "operator": ">=",
+            "value": "50",
+            "unit": "km",
+            "source_quote": "A fully charged e-bike shall provide at least 50 km of assisted range.",
+            "verified_in_source": true
+          }
+        ],
+        "acceptance_criteria": [
+          "A fully charged e-bike provides at least 50 km of assisted range."
+        ],
+        "ambiguity": [
+          "'assisted range' test conditions are not defined (e.g., rider weight, terrain, assistance level, temperature)"
+        ],
+        "confidence": 0.85,
+        "inferred_notes": []
+      },
+      {
+        "id": "BS-08",
+        "id_from_source": true,
+        "original_text": "Payment card data shall never be stored by the operator's systems.",
+        "normalized_text": "The operator's systems shall never store payment card data.",
+        "type": "non-functional",
+        "subtype": "security",
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "3. Non-functional requirements",
+          "line_start": 21,
+          "line_end": 21
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [
+          "'never' is absolute and no verification method is stated",
+          "it is not stated whether the external PSP is in scope of this restriction"
+        ],
+        "confidence": 0.85,
+        "inferred_notes": []
+      },
+      {
+        "id": "BS-09",
+        "id_from_source": true,
+        "original_text": "Stations and bikes shall be weatherproof to IP65.",
+        "normalized_text": "Stations and bikes shall be weatherproof to IP65.",
+        "type": "non-functional",
+        "subtype": "physical",
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "3. Non-functional requirements",
+          "line_start": 22,
+          "line_end": 22
+        },
+        "constraints": [
+          {
+            "parameter": "ingress protection rating",
+            "operator": "=",
+            "value": "IP65",
+            "unit": null,
+            "source_quote": "Stations and bikes shall be weatherproof to IP65.",
+            "verified_in_source": true
+          }
+        ],
+        "acceptance_criteria": [],
+        "ambiguity": [
+          "'weatherproof' is not defined beyond the IP65 reference",
+          "the IP65 rating is stated without a test method or reference to its standard version"
+        ],
+        "confidence": 0.85,
+        "inferred_notes": []
+      }
+    ],
+    "notes": [
+      "Block B1 contains descriptive context (500 bikes, 50 stations, external PSP) with no 'shall' statement, so it was not extracted as a requirement. Its PSP statement is relevant to BS-05 and BS-08.",
+      "Block B2 (Background) is context and was not extracted.",
+      "Requirements BS-01 to BS-05 are functional; BS-06 to BS-09 are non-functional, under the sections as labelled in the source.",
+      "No acceptance criteria beyond the stated values are given for BS-01 to BS-05 and BS-08 to BS-09.",
+      "Terminology is inconsistent: 'docking point' (BS-02) and 'docking station' (BS-03, BS-04) are used for related concepts.",
+      "No actors are missing: each requirement names the system, users, docking stations, or the app."
+    ]
+  },
+  "architecture": {
+    "system_name": "BikeSharingSystem",
+    "description": "The BikeSharingSystem is a station-based e-bike rental system. Users unlock bikes through a customer app or a contactless card at a station terminal. A rental service validates unlock requests, commands the docking station to release the bike, and ends the rental when the bike is locked into any docking point. Docking stations charge the batteries of docked e-bikes and report dock occupancy to an availability service, which publishes real-time bike and free-dock counts to the app. At rental end, the rental service instructs a payment adapter to charge the user through an external payment service provider (PSP). The payment adapter relays only tokenised payment data, so the operator's systems never store card data. The bikes and stations are designed to IP65 ingress protection.",
+    "boundary": [
+      "Inside: customerApp, stationTerminal, dockingStation, ebike, rentalService, availabilityService, paymentAdapter",
+      "Outside: user (external actor who interacts with the app and terminal)",
+      "Outside: paymentServiceProvider (external PSP that processes charges and holds card data)",
+      "Outside: physical environment (weather) and the electrical grid supplying the docking stations"
+    ],
+    "components": [
+      {
+        "name": "BikeSharingSystem",
+        "usage_name": "bikeSharingSystem",
+        "description": "Root system of interest containing all internal parts.",
+        "parent": null,
+        "ports": [],
+        "attributes": [],
+        "multiplicity": null,
+        "external": false
+      },
+      {
+        "name": "CustomerApp",
+        "usage_name": "customerApp",
+        "description": "Mobile application used by the user to request bike unlocks and to display real-time bike and dock availability per station.",
+        "parent": "bikeSharingSystem",
+        "ports": [
+          {
+            "name": "unlockRequestOut",
+            "port_type": "UnlockRequestPort",
+            "direction": "out",
+            "items": [
+              "UnlockRequest"
+            ]
+          },
+          {
+            "name": "availabilityIn",
+            "port_type": "AvailabilityPort",
+            "direction": "in",
+            "items": [
+              "AvailabilityReport"
+            ]
+          }
+        ],
+        "attributes": [],
+        "multiplicity": null,
+        "external": false
+      },
+      {
+        "name": "StationTerminal",
+        "usage_name": "stationTerminal",
+        "description": "Terminal at each station with a contactless card reader used to submit unlock requests.",
+        "parent": "bikeSharingSystem",
+        "ports": [
+          {
+            "name": "cardReadOut",
+            "port_type": "UnlockRequestPort",
+            "direction": "out",
+            "items": [
+              "UnlockRequest"
+            ]
+          }
+        ],
+        "attributes": [],
+        "multiplicity": null,
+        "external": false
+      },
+      {
+        "name": "DockingStation",
+        "usage_name": "dockingStation",
+        "description": "Station hardware with docking points that releases and locks bikes, detects docking events, charges docked e-bikes, and is weatherproof to IP65.",
+        "parent": "bikeSharingSystem",
+        "ports": [
+          {
+            "name": "unlockCmdIn",
+            "port_type": "UnlockRequestPort",
+            "direction": "in",
+            "items": [
+              "UnlockRequest"
+            ]
+          },
+          {
+            "name": "dockEventOut",
+            "port_type": "DockEventPort",
+            "direction": "out",
+            "items": [
+              "DockEvent"
+            ]
+          },
+          {
+            "name": "bikeLink",
+            "port_type": "BikeLinkPort",
+            "direction": "inout",
+            "items": [
+              "BikeLockCommand"
+            ]
+          },
+          {
+            "name": "chargeOut",
+            "port_type": "ChargingPort",
+            "direction": "out",
+            "items": [
+              "ChargeSupply"
+            ]
+          }
+        ],
+        "attributes": [
+          {
+            "name": "releaseTimeLimit",
+            "type": "DurationValue",
+            "value": "3",
+            "unit": "s",
+            "source_requirement": "BS-06"
+          },
+          {
+            "name": "ingressProtection",
+            "type": "String",
+            "value": "IP65",
+            "unit": null,
+            "source_requirement": "BS-09"
+          }
+        ],
+        "multiplicity": null,
+        "external": false
+      },
+      {
+        "name": "Ebike",
+        "usage_name": "ebike",
+        "description": "Electric bike with a battery, assisted drive, and a dock-compatible lock, weatherproof to IP65.",
+        "parent": "bikeSharingSystem",
+        "ports": [
+          {
+            "name": "bikeLink",
+            "port_type": "BikeLinkPort",
+            "direction": "inout",
+            "items": [
+              "BikeLockCommand"
+            ]
+          },
+          {
+            "name": "chargeIn",
+            "port_type": "ChargingPort",
+            "direction": "in",
+            "items": [
+              "ChargeSupply"
+            ]
+          }
+        ],
+        "attributes": [
+          {
+            "name": "assistedRangeMin",
+            "type": "Real",
+            "value": "50",
+            "unit": "km",
+            "source_requirement": "BS-07"
+          },
+          {
+            "name": "ingressProtection",
+            "type": "String",
+            "value": "IP65",
+            "unit": null,
+            "source_requirement": "BS-09"
+          }
+        ],
+        "multiplicity": null,
+        "external": false
+      },
+      {
+        "name": "RentalService",
+        "usage_name": "rentalService",
+        "description": "Back-end service that validates unlock requests, issues unlock commands, tracks rental state, ends rentals on docking events, and triggers the end-of-rental charge.",
+        "parent": "bikeSharingSystem",
+        "ports": [
+          {
+            "name": "unlockRequestIn",
+            "port_type": "UnlockRequestPort",
+            "direction": "in",
+            "items": [
+              "UnlockRequest"
+            ]
+          },
+          {
+            "name": "unlockCmdOut",
+            "port_type": "UnlockRequestPort",
+            "direction": "out",
+            "items": [
+              "UnlockRequest"
+            ]
+          },
+          {
+            "name": "dockEventIn",
+            "port_type": "DockEventPort",
+            "direction": "in",
+            "items": [
+              "DockEvent"
+            ]
+          },
+          {
+            "name": "paymentOut",
+            "port_type": "PaymentPort",
+            "direction": "out",
+            "items": [
+              "PaymentRequest"
+            ]
+          }
+        ],
+        "attributes": [],
+        "multiplicity": null,
+        "external": false
+      },
+      {
+        "name": "AvailabilityService",
+        "usage_name": "availabilityService",
+        "description": "Service that aggregates dock events into per-station counts of available bikes and free docks and pushes them in real time to the app.",
+        "parent": "bikeSharingSystem",
+        "ports": [
+          {
+            "name": "dockEventIn",
+            "port_type": "DockEventPort",
+            "direction": "in",
+            "items": [
+              "DockEvent"
+            ]
+          },
+          {
+            "name": "availabilityOut",
+            "port_type": "AvailabilityPort",
+            "direction": "out",
+            "items": [
+              "AvailabilityReport"
+            ]
+          }
+        ],
+        "attributes": [],
+        "multiplicity": null,
+        "external": false
+      },
+      {
+        "name": "PaymentAdapter",
+        "usage_name": "paymentAdapter",
+        "description": "Adapter that forwards end-of-rental charge requests to the external PSP using tokenised payment references only and never stores card data.",
+        "parent": "bikeSharingSystem",
+        "ports": [
+          {
+            "name": "paymentRequestIn",
+            "port_type": "PaymentPort",
+            "direction": "in",
+            "items": [
+              "PaymentRequest"
+            ]
+          },
+          {
+            "name": "pspLink",
+            "port_type": "PspLinkPort",
+            "direction": "inout",
+            "items": [
+              "PaymentRequest",
+              "PaymentResult"
+            ]
+          }
+        ],
+        "attributes": [],
+        "multiplicity": null,
+        "external": false
+      },
+      {
+        "name": "PaymentServiceProvider",
+        "usage_name": "paymentServiceProvider",
+        "description": "External PSP that processes card payments and holds the card data.",
+        "parent": null,
+        "ports": [
+          {
+            "name": "pspLink",
+            "port_type": "PspLinkPort",
+            "direction": "inout",
+            "items": [
+              "PaymentRequest",
+              "PaymentResult"
+            ]
+          }
+        ],
+        "attributes": [],
+        "multiplicity": null,
+        "external": true
+      },
+      {
+        "name": "User",
+        "usage_name": "user",
+        "description": "Person renting bikes using the app or a contactless card.",
+        "parent": null,
+        "ports": [],
+        "attributes": [],
+        "multiplicity": null,
+        "external": true
+      }
+    ],
+    "port_types": [
+      "UnlockRequestPort",
+      "DockEventPort",
+      "BikeLinkPort",
+      "ChargingPort",
+      "AvailabilityPort",
+      "PaymentPort",
+      "PspLinkPort"
+    ],
+    "interfaces": [],
+    "connections": [
+      {
+        "name": "appUnlockRequest",
+        "source": "customerApp.unlockRequestOut",
+        "target": "rentalService.unlockRequestIn",
+        "interface": null,
+        "description": "App-originated unlock request for validation."
+      },
+      {
+        "name": "cardUnlockRequest",
+        "source": "stationTerminal.cardReadOut",
+        "target": "rentalService.unlockRequestIn",
+        "interface": null,
+        "description": "Card-originated unlock request from the station terminal for validation."
+      },
+      {
+        "name": "unlockCommand",
+        "source": "rentalService.unlockCmdOut",
+        "target": "dockingStation.unlockCmdIn",
+        "interface": null,
+        "description": "Validated unlock command sent to the docking point holding the bike."
+      },
+      {
+        "name": "dockEventToRental",
+        "source": "dockingStation.dockEventOut",
+        "target": "rentalService.dockEventIn",
+        "interface": null,
+        "description": "Docking and undocking events used to end rentals when a bike is locked into any docking point."
+      },
+      {
+        "name": "dockEventToAvailability",
+        "source": "dockingStation.dockEventOut",
+        "target": "availabilityService.dockEventIn",
+        "interface": null,
+        "description": "Dock occupancy events used to compute station availability."
+      },
+      {
+        "name": "availabilityFeed",
+        "source": "availabilityService.availabilityOut",
+        "target": "customerApp.availabilityIn",
+        "interface": null,
+        "description": "Real-time per-station bike and free-dock counts pushed to the app."
+      },
+      {
+        "name": "endOfRentalPayment",
+        "source": "rentalService.paymentOut",
+        "target": "paymentAdapter.paymentRequestIn",
+        "interface": null,
+        "description": "Charge request issued at the end of each rental."
+      },
+      {
+        "name": "pspChannel",
+        "source": "paymentAdapter.pspLink",
+        "target": "paymentServiceProvider.pspLink",
+        "interface": null,
+        "description": "Tokenised charge request and result exchange with the external PSP."
+      },
+      {
+        "name": "bikeDockLink",
+        "source": "dockingStation.bikeLink",
+        "target": "ebike.bikeLink",
+        "interface": null,
+        "description": "Mechanical lock and release command link between the dock and the bike."
+      },
+      {
+        "name": "dockChargeLink",
+        "source": "dockingStation.chargeOut",
+        "target": "ebike.chargeIn",
+        "interface": null,
+        "description": "Charging supply from the docking point to the docked e-bike battery."
+      }
+    ],
+    "allocations": [
+      {
+        "requirement_id": "BS-01",
+        "components": [
+          "customerApp",
+          "stationTerminal",
+          "rentalService"
+        ],
+        "rationale": "Unlock requests originate in the app or the station terminal; the rental service validates them before release. The unlock origin is shared, so several components realise the requirement."
+      },
+      {
+        "requirement_id": "BS-02",
+        "components": [
+          "dockingStation",
+          "rentalService"
+        ],
+        "rationale": "The docking station detects the lock event; the rental service ends the rental on that event. Both are needed, so the requirement is shared."
+      },
+      {
+        "requirement_id": "BS-03",
+        "components": [
+          "dockingStation"
+        ],
+        "rationale": "Charging of docked e-bike batteries is performed by the docking point hardware."
+      },
+      {
+        "requirement_id": "BS-04",
+        "components": [
+          "availabilityService"
+        ],
+        "rationale": "Aggregation of dock occupancy into real-time station counts is the single responsibility of the availability service, which feeds the app."
+      },
+      {
+        "requirement_id": "BS-05",
+        "components": [
+          "paymentAdapter"
+        ],
+        "rationale": "The payment adapter is the only component that interfaces with the external PSP for end-of-rental charging."
+      },
+      {
+        "requirement_id": "BS-06",
+        "components": [
+          "dockingStation"
+        ],
+        "rationale": "The bike is physically released by the docking point after a valid unlock command, so the release time limit is realised there."
+      },
+      {
+        "requirement_id": "BS-07",
+        "components": [
+          "ebike"
+        ],
+        "rationale": "Assisted range is a property of the e-bike battery and drive system."
+      },
+      {
+        "requirement_id": "BS-08",
+        "components": [
+          "paymentAdapter"
+        ],
+        "rationale": "The adapter relays only tokenised references to the PSP, so card data never enters the operator's systems."
+      },
+      {
+        "requirement_id": "BS-09",
+        "components": [
+          "dockingStation",
+          "ebike"
+        ],
+        "rationale": "Both stations and bikes must meet the IP65 rating, so the requirement is shared between the two physical components."
+      }
+    ],
+    "verifications": [
+      {
+        "name": "verifyUnlockViaAppAndCard",
+        "requirement_ids": [
+          "BS-01"
+        ],
+        "method": "test",
+        "description": "Execute end-to-end unlock scenarios using the app and a contactless card at a station terminal, and confirm that valid requests release a bike and invalid requests do not."
+      },
+      {
+        "name": "verifyRentalEndOnDocking",
+        "requirement_ids": [
+          "BS-02"
+        ],
+        "method": "test",
+        "description": "Lock a bike into each docking point type and confirm the rental ends and the end time is recorded."
+      },
+      {
+        "name": "verifyDockedBatteryCharging",
+        "requirement_ids": [
+          "BS-03"
+        ],
+        "method": "test",
+        "description": "Dock discharged e-bikes and measure battery state of charge over time to confirm charging occurs."
+      },
+      {
+        "name": "verifyRealTimeAvailability",
+        "requirement_ids": [
+          "BS-04"
+        ],
+        "method": "test",
+        "description": "Change dock occupancy and confirm the app shows updated bike and free-dock counts within the real-time latency budget."
+      },
+      {
+        "name": "verifyEndOfRentalCharge",
+        "requirement_ids": [
+          "BS-05"
+        ],
+        "method": "demonstration",
+        "description": "Complete rentals against the PSP sandbox and confirm one charge per rental is requested at rental end."
+      },
+      {
+        "name": "verifyBikeReleaseTime",
+        "requirement_ids": [
+          "BS-06"
+        ],
+        "method": "test",
+        "description": "Measure elapsed time from a valid unlock request to physical release over repeated trials and confirm it is at most 3 s."
+      },
+      {
+        "name": "verifyAssistedRange",
+        "requirement_ids": [
+          "BS-07"
+        ],
+        "method": "test",
+        "description": "Run a fully charged e-bike under the standard assisted-range test cycle and confirm at least 50 km is achieved."
+      },
+      {
+        "name": "verifyNoCardDataStorage",
+        "requirement_ids": [
+          "BS-08"
+        ],
+        "method": "inspection",
+        "description": "Inspect the data model, persistence layer, logs, and PSP messages to confirm no card data is stored or transmitted through operator systems."
+      },
+      {
+        "name": "verifyIp65Rating",
+        "requirement_ids": [
+          "BS-09"
+        ],
+        "method": "test",
+        "description": "Test sample stations and bikes against IEC 60529 IP65 dust and water jet procedures."
+      }
+    ],
+    "assumptions": [
+      "The docking points detect a bike lock event reliably and report it to the rental service as the end-of-rental trigger.",
+      "Unlock requests from the app and the card terminal are validated by the same rental service instance.",
+      "The contactless card is tokenised by the PSP or card scheme, so the terminal forwards only a payment token or card identifier, not the card data.",
+      "Payment is charged once per rental at rental end and the PSP returns a result that the payment adapter reports back.",
+      "Real-time availability means updates are pushed to the app within a few seconds of a dock event; the exact latency target is not specified.",
+      "The docking station's power supply is grid-connected and sufficient to charge all docked e-bikes concurrently.",
+      "Each e-bike is identified uniquely and its lock can be commanded only by the docking point that holds it.",
+      "The user is identified by an account in the app; card-only users are identified by their card token.",
+      "The e-bike battery capacity is sized to meet the 50 km assisted-range requirement; the capacity value is not stated in the source.",
+      "Weatherproofing applies to the operating enclosure; connectors and cabling are covered by the same IP65 rating."
+    ]
+  },
+  "current_model": "package BikeSharingSystemModel {\n    private import ScalarValues::*;\n    private import ISQ::*;\n    private import SI::*;\n\n    // ---------------- Items ----------------\n    item def UnlockRequest;\n    item def DockEvent;\n    item def AvailabilityReport;\n    item def PaymentRequest;\n    item def PaymentResult;\n    item def BikeLockCommand;\n    item def ChargeSupply;\n\n    // ---------------- Port and interface definitions ----------------\n    port def UnlockRequestPort {\n        out item unlockRequest : UnlockRequest;\n    }\n    port def DockEventPort {\n        out item dockEvent : DockEvent;\n    }\n    port def AvailabilityPort {\n        out item availabilityReport : AvailabilityReport;\n    }\n    port def PaymentPort {\n        out item paymentRequest : PaymentRequest;\n    }\n    port def PspLinkPort {\n        inout item pspRequest : PaymentRequest;\n        inout item pspResult : PaymentResult;\n    }\n    port def BikeLinkPort {\n        inout item bikeLockCommand : BikeLockCommand;\n    }\n    port def ChargingPort {\n        out item chargeSupply : ChargeSupply;\n    }\n\n    interface def PspInterface {\n        end pspEnd : PspLinkPort;\n        end pspExtEnd : ~PspLinkPort;\n    }\n\n    // ---------------- Component part definitions ----------------\n    part def CustomerApp {\n        port unlockRequestOut : UnlockRequestPort;\n        port availabilityIn : ~AvailabilityPort;\n    }\n\n    part def StationTerminal {\n        port cardReadOut : UnlockRequestPort;\n    }\n\n    part def DockingStation {\n        attribute releaseTimeLimit : DurationValue = 3 [s];\n        attribute ingressProtection : String = \"IP65\";\n        port unlockCmdIn : ~UnlockRequestPort;\n        port dockEventOut : DockEventPort;\n        port bikeLink : BikeLinkPort;\n        port chargeOut : ChargingPort;\n    }\n\n    part def Ebike {\n        attribute assistedRangeMin : LengthValue = 50 [km];\n        attribute ingressProtection : String = \"IP65\";\n        port bikeLink : ~BikeLinkPort;\n        port chargeIn : ~ChargingPort;\n    }\n\n    part def RentalService {\n        port unlockRequestIn : ~UnlockRequestPort;\n        port unlockCmdOut : UnlockRequestPort;\n        port dockEventIn : ~DockEventPort;\n        port paymentOut : PaymentPort;\n    }\n\n    part def AvailabilityService {\n        port dockEventIn : ~DockEventPort;\n        port availabilityOut : AvailabilityPort;\n    }\n\n    part def PaymentAdapter {\n        port paymentRequestIn : ~PaymentPort;\n        port pspLink : PspLinkPort;\n    }\n\n    part def PaymentServiceProvider {\n        port pspLink : ~PspLinkPort;\n    }\n\n    part def User;\n\n    // ---------------- System part definition ----------------\n    part def BikeSharingSystem {\n        part customerApp : CustomerApp;\n        part stationTerminal : StationTerminal;\n        part dockingStation : DockingStation;\n        part ebike : Ebike;\n        part rentalService : RentalService;\n        part availabilityService : AvailabilityService;\n        part paymentAdapter : PaymentAdapter;\n\n        connect customerApp.unlockRequestOut to rentalService.unlockRequestIn;\n        connect stationTerminal.cardReadOut to rentalService.unlockRequestIn;\n        connect rentalService.unlockCmdOut to dockingStation.unlockCmdIn;\n        connect dockingStation.dockEventOut to rentalService.dockEventIn;\n        connect dockingStation.dockEventOut to availabilityService.dockEventIn;\n        connect availabilityService.availabilityOut to customerApp.availabilityIn;\n        connect rentalService.paymentOut to paymentAdapter.paymentRequestIn;\n        connect dockingStation.bikeLink to ebike.bikeLink;\n        connect dockingStation.chargeOut to ebike.chargeIn;\n    }\n\n    // ---------------- Top-level usages ----------------\n    part bikeSharingSystem : BikeSharingSystem;\n    part user : User;\n    part paymentServiceProvider : PaymentServiceProvider;\n\n    interface pspChannel : PspInterface connect\n        pspEnd ::> bikeSharingSystem.paymentAdapter.pspLink\n        to pspExtEnd ::> paymentServiceProvider.pspLink;\n\n    // ---------------- Requirements ----------------\n    requirement <'BS-01'> unlockByAppOrCard {\n        doc /* Users shall be able to unlock a bike with the app or with a contactless card at the station terminal. */\n    }\n\n    requirement <'BS-02'> rentalEndOnDocking {\n        doc /* The system shall end a rental when the bike is locked into any docking point. */\n    }\n\n    requirement <'BS-03'> dockedBatteryCharging {\n        doc /* Docking stations shall charge the battery of each docked e-bike. */\n    }\n\n    requirement <'BS-04'> realTimeAvailability {\n        doc /* The app shall show the number of available bikes and free docks at each station in real time. */\n    }\n\n    requirement <'BS-05'> endOfRentalCharge {\n        doc /* The system shall charge the user through the PSP at the end of each rental. */\n    }\n\n    requirement <'BS-06'> bikeReleaseTime {\n        doc /* A bike shall be released within 3 seconds after a valid unlock request. */\n        subject dockingStation : DockingStation;\n        attribute maxReleaseTime : DurationValue = 3 [s];\n        require constraint { dockingStation.releaseTimeLimit <= maxReleaseTime }\n    }\n\n    requirement <'BS-07'> assistedRange {\n        doc /* A fully charged e-bike shall provide at least 50 km of assisted range. */\n        subject ebike : Ebike;\n        attribute minAssistedRange : LengthValue = 50 [km];\n        require constraint { ebike.assistedRangeMin >= minAssistedRange }\n    }\n\n    requirement <'BS-08'> noCardDataStorage {\n        doc /* Payment card data shall never be stored by the operator's systems. */\n    }\n\n    requirement <'BS-09'> ingressProtectionRating {\n        doc /* Stations and bikes shall be weatherproof to IP65. */\n        subject dockingStation : DockingStation;\n        attribute requiredIngressRating : String = \"IP65\";\n        require constraint { dockingStation.ingressProtection == requiredIngressRating }\n    }\n\n    // ---------------- Satisfaction ----------------\n    satisfy unlockByAppOrCard by bikeSharingSystem.customerApp;\n    satisfy unlockByAppOrCard by bikeSharingSystem.stationTerminal;\n    satisfy unlockByAppOrCard by bikeSharingSystem.rentalService;\n\n    satisfy rentalEndOnDocking by bikeSharingSystem.dockingStation;\n    satisfy rentalEndOnDocking by bikeSharingSystem.rentalService;\n\n    satisfy dockedBatteryCharging by bikeSharingSystem.dockingStation;\n\n    satisfy realTimeAvailability by bikeSharingSystem.availabilityService;\n\n    satisfy endOfRentalCharge by bikeSharingSystem.paymentAdapter;\n\n    satisfy bikeReleaseTime by bikeSharingSystem.dockingStation;\n\n    satisfy assistedRange by bikeSharingSystem.ebike;\n\n    satisfy noCardDataStorage by bikeSharingSystem.paymentAdapter;\n\n    satisfy ingressProtectionRating by bikeSharingSystem.dockingStation;\n    satisfy ingressProtectionRating by bikeSharingSystem.ebike;\n\n    // ---------------- Verification ----------------\n    verification verifyUnlockViaAppAndCard {\n        doc /* Method: test. Execute end-to-end unlock scenarios using the app and a contactless card at a station terminal, and confirm that valid requests release a bike and invalid requests do not. */\n        subject testSubject : BikeSharingSystem;\n        objective {\n            verify unlockByAppOrCard;\n        }\n    }\n\n    verification verifyRentalEndOnDocking {\n        doc /* Method: test. Lock a bike into each docking point type and confirm the rental ends and the end time is recorded. */\n        subject testSubject : BikeSharingSystem;\n        objective {\n            verify rentalEndOnDocking;\n        }\n    }\n\n    verification verifyDockedBatteryCharging {\n        doc /* Method: test. Dock discharged e-bikes and measure battery state of charge over time to confirm charging occurs. */\n        subject testSubject : DockingStation;\n        objective {\n            verify dockedBatteryCharging;\n        }\n    }\n\n    verification verifyRealTimeAvailability {\n        doc /* Method: test. Change dock occupancy and confirm the app shows updated bike and free-dock counts within the real-time latency budget. */\n        subject testSubject : BikeSharingSystem;\n        objective {\n            verify realTimeAvailability;\n        }\n    }\n\n    verification verifyEndOfRentalCharge {\n        doc /* Method: demonstration. Complete rentals against the PSP sandbox and confirm one charge per rental is requested at rental end. */\n        subject testSubject : BikeSharingSystem;\n        objective {\n            verify endOfRentalCharge;\n        }\n    }\n\n    verification verifyBikeReleaseTime {\n        doc /* Method: test. Measure elapsed time from a valid unlock request to physical release over repeated trials and confirm it is at most 3 s. */\n        subject testSubject : DockingStation;\n        objective {\n            verify bikeReleaseTime;\n        }\n    }\n\n    verification verifyAssistedRange {\n        doc /* Method: test. Run a fully charged e-bike under the standard assisted-range test cycle and confirm at least 50 km is achieved. */\n        subject testSubject : Ebike;\n        objective {\n            verify assistedRange;\n        }\n    }\n\n    verification verifyNoCardDataStorage {\n        doc /* Method: inspection. Inspect the data model, persistence layer, logs, and PSP messages to confirm no card data is stored or transmitted through operator systems. */\n        subject testSubject : BikeSharingSystem;\n        objective {\n            verify noCardDataStorage;\n        }\n    }\n\n    verification verifyIp65Rating {\n        doc /* Method: test. Test sample stations and bikes against IEC 60529 IP65 dust and water jet procedures. */\n        subject testSubject : BikeSharingSystem;\n        objective {\n            verify ingressProtectionRating;\n        }\n    }\n}\n",
+  "model_versions": [
+    "results/dev_runs/haiku-5.5/bike_sharing/rep1/agentic/models/model_v0.sysml"
+  ],
+  "validation": {
+    "validator": "sysml-v2-pilot-implementation",
+    "validator_version": "0.64.0",
+    "valid": true,
+    "syntax_ok": true,
+    "diagnostics": [
+      {
+        "severity": "warning",
+        "category": "semantic",
+        "message": "Bound features should have conforming types",
+        "line": 190,
+        "column": 40,
+        "end_line": 190,
+        "end_column": 63,
+        "code": "validateBindingConnectorTypeConformance"
+      }
+    ],
+    "model": {
+      "elements": [
+        {
+          "kind": "Package",
+          "name": "BikeSharingSystemModel",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel",
+          "owner": null,
+          "types": [],
+          "line": 1
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "UnlockRequest",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::UnlockRequest",
+          "owner": "BikeSharingSystemModel",
+          "types": [],
+          "line": 7
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "DockEvent",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::DockEvent",
+          "owner": "BikeSharingSystemModel",
+          "types": [],
+          "line": 8
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "AvailabilityReport",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::AvailabilityReport",
+          "owner": "BikeSharingSystemModel",
+          "types": [],
+          "line": 9
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "PaymentRequest",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::PaymentRequest",
+          "owner": "BikeSharingSystemModel",
+          "types": [],
+          "line": 10
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "PaymentResult",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::PaymentResult",
+          "owner": "BikeSharingSystemModel",
+          "types": [],
+          "line": 11
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "BikeLockCommand",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::BikeLockCommand",
+          "owner": "BikeSharingSystemModel",
+          "types": [],
+          "line": 12
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "ChargeSupply",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::ChargeSupply",
+          "owner": "BikeSharingSystemModel",
+          "types": [],
+          "line": 13
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "UnlockRequestPort",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::UnlockRequestPort",
+          "owner": "BikeSharingSystemModel",
+          "types": [],
+          "line": 16
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "unlockRequest",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::UnlockRequestPort::unlockRequest",
+          "owner": "BikeSharingSystemModel::UnlockRequestPort",
+          "types": [
+            "BikeSharingSystemModel::UnlockRequest"
+          ],
+          "line": 17
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "DockEventPort",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::DockEventPort",
+          "owner": "BikeSharingSystemModel",
+          "types": [],
+          "line": 19
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "dockEvent",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::DockEventPort::dockEvent",
+          "owner": "BikeSharingSystemModel::DockEventPort",
+          "types": [
+            "BikeSharingSystemModel::DockEvent"
+          ],
+          "line": 20
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "AvailabilityPort",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::AvailabilityPort",
+          "owner": "BikeSharingSystemModel",
+          "types": [],
+          "line": 22
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "availabilityReport",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::AvailabilityPort::availabilityReport",
+          "owner": "BikeSharingSystemModel::AvailabilityPort",
+          "types": [
+            "BikeSharingSystemModel::AvailabilityReport"
+          ],
+          "line": 23
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "PaymentPort",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::PaymentPort",
+          "owner": "BikeSharingSystemModel",
+          "types": [],
+          "line": 25
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "paymentRequest",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::PaymentPort::paymentRequest",
+          "owner": "BikeSharingSystemModel::PaymentPort",
+          "types": [
+            "BikeSharingSystemModel::PaymentRequest"
+          ],
+          "line": 26
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "PspLinkPort",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::PspLinkPort",
+          "owner": "BikeSharingSystemModel",
+          "types": [],
+          "line": 28
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "pspRequest",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::PspLinkPort::pspRequest",
+          "owner": "BikeSharingSystemModel::PspLinkPort",
+          "types": [
+            "BikeSharingSystemModel::PaymentRequest"
+          ],
+          "line": 29
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "pspResult",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::PspLinkPort::pspResult",
+          "owner": "BikeSharingSystemModel::PspLinkPort",
+          "types": [
+            "BikeSharingSystemModel::PaymentResult"
+          ],
+          "line": 30
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "BikeLinkPort",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::BikeLinkPort",
+          "owner": "BikeSharingSystemModel",
+          "types": [],
+          "line": 32
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "bikeLockCommand",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::BikeLinkPort::bikeLockCommand",
+          "owner": "BikeSharingSystemModel::BikeLinkPort",
+          "types": [
+            "BikeSharingSystemModel::BikeLockCommand"
+          ],
+          "line": 33
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "ChargingPort",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::ChargingPort",
+          "owner": "BikeSharingSystemModel",
+          "types": [],
+          "line": 35
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "chargeSupply",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::ChargingPort::chargeSupply",
+          "owner": "BikeSharingSystemModel::ChargingPort",
+          "types": [
+            "BikeSharingSystemModel::ChargeSupply"
+          ],
+          "line": 36
+        },
+        {
+          "kind": "InterfaceDefinition",
+          "name": "PspInterface",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::PspInterface",
+          "owner": "BikeSharingSystemModel",
+          "types": [],
+          "line": 39
+        },
+        {
+          "kind": "PortUsage",
+          "name": "pspEnd",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::PspInterface::pspEnd",
+          "owner": "BikeSharingSystemModel::PspInterface",
+          "types": [
+            "BikeSharingSystemModel::PspLinkPort"
+          ],
+          "line": 40
+        },
+        {
+          "kind": "PortUsage",
+          "name": "pspExtEnd",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::PspInterface::pspExtEnd",
+          "owner": "BikeSharingSystemModel::PspInterface",
+          "types": [
+            "BikeSharingSystemModel::PspLinkPort::'~PspLinkPort'"
+          ],
+          "line": 41
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "CustomerApp",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::CustomerApp",
+          "owner": "BikeSharingSystemModel",
+          "types": [],
+          "line": 45
+        },
+        {
+          "kind": "PortUsage",
+          "name": "unlockRequestOut",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::CustomerApp::unlockRequestOut",
+          "owner": "BikeSharingSystemModel::CustomerApp",
+          "types": [
+            "BikeSharingSystemModel::UnlockRequestPort"
+          ],
+          "line": 46
+        },
+        {
+          "kind": "PortUsage",
+          "name": "availabilityIn",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::CustomerApp::availabilityIn",
+          "owner": "BikeSharingSystemModel::CustomerApp",
+          "types": [
+            "BikeSharingSystemModel::AvailabilityPort::'~AvailabilityPort'"
+          ],
+          "line": 47
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "StationTerminal",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::StationTerminal",
+          "owner": "BikeSharingSystemModel",
+          "types": [],
+          "line": 50
+        },
+        {
+          "kind": "PortUsage",
+          "name": "cardReadOut",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::StationTerminal::cardReadOut",
+          "owner": "BikeSharingSystemModel::StationTerminal",
+          "types": [
+            "BikeSharingSystemModel::UnlockRequestPort"
+          ],
+          "line": 51
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "DockingStation",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::DockingStation",
+          "owner": "BikeSharingSystemModel",
+          "types": [],
+          "line": 54
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "releaseTimeLimit",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::DockingStation::releaseTimeLimit",
+          "owner": "BikeSharingSystemModel::DockingStation",
+          "types": [
+            "ISQBase::DurationValue"
+          ],
+          "line": 55
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "ingressProtection",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::DockingStation::ingressProtection",
+          "owner": "BikeSharingSystemModel::DockingStation",
+          "types": [
+            "ScalarValues::String"
+          ],
+          "line": 56
+        },
+        {
+          "kind": "PortUsage",
+          "name": "unlockCmdIn",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::DockingStation::unlockCmdIn",
+          "owner": "BikeSharingSystemModel::DockingStation",
+          "types": [
+            "BikeSharingSystemModel::UnlockRequestPort::'~UnlockRequestPort'"
+          ],
+          "line": 57
+        },
+        {
+          "kind": "PortUsage",
+          "name": "dockEventOut",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::DockingStation::dockEventOut",
+          "owner": "BikeSharingSystemModel::DockingStation",
+          "types": [
+            "BikeSharingSystemModel::DockEventPort"
+          ],
+          "line": 58
+        },
+        {
+          "kind": "PortUsage",
+          "name": "bikeLink",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::DockingStation::bikeLink",
+          "owner": "BikeSharingSystemModel::DockingStation",
+          "types": [
+            "BikeSharingSystemModel::BikeLinkPort"
+          ],
+          "line": 59
+        },
+        {
+          "kind": "PortUsage",
+          "name": "chargeOut",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::DockingStation::chargeOut",
+          "owner": "BikeSharingSystemModel::DockingStation",
+          "types": [
+            "BikeSharingSystemModel::ChargingPort"
+          ],
+          "line": 60
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "Ebike",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::Ebike",
+          "owner": "BikeSharingSystemModel",
+          "types": [],
+          "line": 63
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "assistedRangeMin",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::Ebike::assistedRangeMin",
+          "owner": "BikeSharingSystemModel::Ebike",
+          "types": [
+            "ISQBase::LengthValue"
+          ],
+          "line": 64
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "ingressProtection",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::Ebike::ingressProtection",
+          "owner": "BikeSharingSystemModel::Ebike",
+          "types": [
+            "ScalarValues::String"
+          ],
+          "line": 65
+        },
+        {
+          "kind": "PortUsage",
+          "name": "bikeLink",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::Ebike::bikeLink",
+          "owner": "BikeSharingSystemModel::Ebike",
+          "types": [
+            "BikeSharingSystemModel::BikeLinkPort::'~BikeLinkPort'"
+          ],
+          "line": 66
+        },
+        {
+          "kind": "PortUsage",
+          "name": "chargeIn",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::Ebike::chargeIn",
+          "owner": "BikeSharingSystemModel::Ebike",
+          "types": [
+            "BikeSharingSystemModel::ChargingPort::'~ChargingPort'"
+          ],
+          "line": 67
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "RentalService",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::RentalService",
+          "owner": "BikeSharingSystemModel",
+          "types": [],
+          "line": 70
+        },
+        {
+          "kind": "PortUsage",
+          "name": "unlockRequestIn",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::RentalService::unlockRequestIn",
+          "owner": "BikeSharingSystemModel::RentalService",
+          "types": [
+            "BikeSharingSystemModel::UnlockRequestPort::'~UnlockRequestPort'"
+          ],
+          "line": 71
+        },
+        {
+          "kind": "PortUsage",
+          "name": "unlockCmdOut",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::RentalService::unlockCmdOut",
+          "owner": "BikeSharingSystemModel::RentalService",
+          "types": [
+            "BikeSharingSystemModel::UnlockRequestPort"
+          ],
+          "line": 72
+        },
+        {
+          "kind": "PortUsage",
+          "name": "dockEventIn",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::RentalService::dockEventIn",
+          "owner": "BikeSharingSystemModel::RentalService",
+          "types": [
+            "BikeSharingSystemModel::DockEventPort::'~DockEventPort'"
+          ],
+          "line": 73
+        },
+        {
+          "kind": "PortUsage",
+          "name": "paymentOut",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::RentalService::paymentOut",
+          "owner": "BikeSharingSystemModel::RentalService",
+          "types": [
+            "BikeSharingSystemModel::PaymentPort"
+          ],
+          "line": 74
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "AvailabilityService",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::AvailabilityService",
+          "owner": "BikeSharingSystemModel",
+          "types": [],
+          "line": 77
+        },
+        {
+          "kind": "PortUsage",
+          "name": "dockEventIn",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::AvailabilityService::dockEventIn",
+          "owner": "BikeSharingSystemModel::AvailabilityService",
+          "types": [
+            "BikeSharingSystemModel::DockEventPort::'~DockEventPort'"
+          ],
+          "line": 78
+        },
+        {
+          "kind": "PortUsage",
+          "name": "availabilityOut",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::AvailabilityService::availabilityOut",
+          "owner": "BikeSharingSystemModel::AvailabilityService",
+          "types": [
+            "BikeSharingSystemModel::AvailabilityPort"
+          ],
+          "line": 79
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "PaymentAdapter",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::PaymentAdapter",
+          "owner": "BikeSharingSystemModel",
+          "types": [],
+          "line": 82
+        },
+        {
+          "kind": "PortUsage",
+          "name": "paymentRequestIn",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::PaymentAdapter::paymentRequestIn",
+          "owner": "BikeSharingSystemModel::PaymentAdapter",
+          "types": [
+            "BikeSharingSystemModel::PaymentPort::'~PaymentPort'"
+          ],
+          "line": 83
+        },
+        {
+          "kind": "PortUsage",
+          "name": "pspLink",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::PaymentAdapter::pspLink",
+          "owner": "BikeSharingSystemModel::PaymentAdapter",
+          "types": [
+            "BikeSharingSystemModel::PspLinkPort"
+          ],
+          "line": 84
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "PaymentServiceProvider",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::PaymentServiceProvider",
+          "owner": "BikeSharingSystemModel",
+          "types": [],
+          "line": 87
+        },
+        {
+          "kind": "PortUsage",
+          "name": "pspLink",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::PaymentServiceProvider::pspLink",
+          "owner": "BikeSharingSystemModel::PaymentServiceProvider",
+          "types": [
+            "BikeSharingSystemModel::PspLinkPort::'~PspLinkPort'"
+          ],
+          "line": 88
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "User",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::User",
+          "owner": "BikeSharingSystemModel",
+          "types": [],
+          "line": 91
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "BikeSharingSystem",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::BikeSharingSystem",
+          "owner": "BikeSharingSystemModel",
+          "types": [],
+          "line": 94
+        },
+        {
+          "kind": "PartUsage",
+          "name": "customerApp",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::BikeSharingSystem::customerApp",
+          "owner": "BikeSharingSystemModel::BikeSharingSystem",
+          "types": [
+            "BikeSharingSystemModel::CustomerApp"
+          ],
+          "line": 95
+        },
+        {
+          "kind": "PartUsage",
+          "name": "stationTerminal",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::BikeSharingSystem::stationTerminal",
+          "owner": "BikeSharingSystemModel::BikeSharingSystem",
+          "types": [
+            "BikeSharingSystemModel::StationTerminal"
+          ],
+          "line": 96
+        },
+        {
+          "kind": "PartUsage",
+          "name": "dockingStation",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::BikeSharingSystem::dockingStation",
+          "owner": "BikeSharingSystemModel::BikeSharingSystem",
+          "types": [
+            "BikeSharingSystemModel::DockingStation"
+          ],
+          "line": 97
+        },
+        {
+          "kind": "PartUsage",
+          "name": "ebike",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::BikeSharingSystem::ebike",
+          "owner": "BikeSharingSystemModel::BikeSharingSystem",
+          "types": [
+            "BikeSharingSystemModel::Ebike"
+          ],
+          "line": 98
+        },
+        {
+          "kind": "PartUsage",
+          "name": "rentalService",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::BikeSharingSystem::rentalService",
+          "owner": "BikeSharingSystemModel::BikeSharingSystem",
+          "types": [
+            "BikeSharingSystemModel::RentalService"
+          ],
+          "line": 99
+        },
+        {
+          "kind": "PartUsage",
+          "name": "availabilityService",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::BikeSharingSystem::availabilityService",
+          "owner": "BikeSharingSystemModel::BikeSharingSystem",
+          "types": [
+            "BikeSharingSystemModel::AvailabilityService"
+          ],
+          "line": 100
+        },
+        {
+          "kind": "PartUsage",
+          "name": "paymentAdapter",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::BikeSharingSystem::paymentAdapter",
+          "owner": "BikeSharingSystemModel::BikeSharingSystem",
+          "types": [
+            "BikeSharingSystemModel::PaymentAdapter"
+          ],
+          "line": 101
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "BikeSharingSystemModel::BikeSharingSystem",
+          "types": [],
+          "line": 103
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "BikeSharingSystemModel::BikeSharingSystem",
+          "types": [],
+          "line": 104
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "BikeSharingSystemModel::BikeSharingSystem",
+          "types": [],
+          "line": 105
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "BikeSharingSystemModel::BikeSharingSystem",
+          "types": [],
+          "line": 106
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "BikeSharingSystemModel::BikeSharingSystem",
+          "types": [],
+          "line": 107
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "BikeSharingSystemModel::BikeSharingSystem",
+          "types": [],
+          "line": 108
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "BikeSharingSystemModel::BikeSharingSystem",
+          "types": [],
+          "line": 109
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "BikeSharingSystemModel::BikeSharingSystem",
+          "types": [],
+          "line": 110
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "BikeSharingSystemModel::BikeSharingSystem",
+          "types": [],
+          "line": 111
+        },
+        {
+          "kind": "PartUsage",
+          "name": "bikeSharingSystem",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::bikeSharingSystem",
+          "owner": "BikeSharingSystemModel",
+          "types": [
+            "BikeSharingSystemModel::BikeSharingSystem"
+          ],
+          "line": 115
+        },
+        {
+          "kind": "PartUsage",
+          "name": "user",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::user",
+          "owner": "BikeSharingSystemModel",
+          "types": [
+            "BikeSharingSystemModel::User"
+          ],
+          "line": 116
+        },
+        {
+          "kind": "PartUsage",
+          "name": "paymentServiceProvider",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::paymentServiceProvider",
+          "owner": "BikeSharingSystemModel",
+          "types": [
+            "BikeSharingSystemModel::PaymentServiceProvider"
+          ],
+          "line": 117
+        },
+        {
+          "kind": "InterfaceUsage",
+          "name": "pspChannel",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::pspChannel",
+          "owner": "BikeSharingSystemModel",
+          "types": [
+            "BikeSharingSystemModel::PspInterface"
+          ],
+          "line": 119
+        },
+        {
+          "kind": "PortUsage",
+          "name": "pspEnd",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::pspChannel::pspEnd",
+          "owner": "BikeSharingSystemModel::pspChannel",
+          "types": [],
+          "line": 120
+        },
+        {
+          "kind": "PortUsage",
+          "name": "pspExtEnd",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::pspChannel::pspExtEnd",
+          "owner": "BikeSharingSystemModel::pspChannel",
+          "types": [],
+          "line": 121
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "unlockByAppOrCard",
+          "short_name": "BS-01",
+          "qualified_name": "BikeSharingSystemModel::unlockByAppOrCard",
+          "owner": "BikeSharingSystemModel",
+          "types": [],
+          "line": 124
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "rentalEndOnDocking",
+          "short_name": "BS-02",
+          "qualified_name": "BikeSharingSystemModel::rentalEndOnDocking",
+          "owner": "BikeSharingSystemModel",
+          "types": [],
+          "line": 128
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "dockedBatteryCharging",
+          "short_name": "BS-03",
+          "qualified_name": "BikeSharingSystemModel::dockedBatteryCharging",
+          "owner": "BikeSharingSystemModel",
+          "types": [],
+          "line": 132
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "realTimeAvailability",
+          "short_name": "BS-04",
+          "qualified_name": "BikeSharingSystemModel::realTimeAvailability",
+          "owner": "BikeSharingSystemModel",
+          "types": [],
+          "line": 136
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "endOfRentalCharge",
+          "short_name": "BS-05",
+          "qualified_name": "BikeSharingSystemModel::endOfRentalCharge",
+          "owner": "BikeSharingSystemModel",
+          "types": [],
+          "line": 140
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "bikeReleaseTime",
+          "short_name": "BS-06",
+          "qualified_name": "BikeSharingSystemModel::bikeReleaseTime",
+          "owner": "BikeSharingSystemModel",
+          "types": [],
+          "line": 144
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "maxReleaseTime",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::bikeReleaseTime::maxReleaseTime",
+          "owner": "BikeSharingSystemModel::bikeReleaseTime",
+          "types": [
+            "ISQBase::DurationValue"
+          ],
+          "line": 147
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "BikeSharingSystemModel::bikeReleaseTime",
+          "types": [],
+          "line": 148
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "assistedRange",
+          "short_name": "BS-07",
+          "qualified_name": "BikeSharingSystemModel::assistedRange",
+          "owner": "BikeSharingSystemModel",
+          "types": [],
+          "line": 151
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "minAssistedRange",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::assistedRange::minAssistedRange",
+          "owner": "BikeSharingSystemModel::assistedRange",
+          "types": [
+            "ISQBase::LengthValue"
+          ],
+          "line": 154
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "BikeSharingSystemModel::assistedRange",
+          "types": [],
+          "line": 155
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "noCardDataStorage",
+          "short_name": "BS-08",
+          "qualified_name": "BikeSharingSystemModel::noCardDataStorage",
+          "owner": "BikeSharingSystemModel",
+          "types": [],
+          "line": 158
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "ingressProtectionRating",
+          "short_name": "BS-09",
+          "qualified_name": "BikeSharingSystemModel::ingressProtectionRating",
+          "owner": "BikeSharingSystemModel",
+          "types": [],
+          "line": 162
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "requiredIngressRating",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::ingressProtectionRating::requiredIngressRating",
+          "owner": "BikeSharingSystemModel::ingressProtectionRating",
+          "types": [
+            "ScalarValues::String"
+          ],
+          "line": 165
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "BikeSharingSystemModel::ingressProtectionRating",
+          "types": [],
+          "line": 166
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifyUnlockViaAppAndCard",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::verifyUnlockViaAppAndCard",
+          "owner": "BikeSharingSystemModel",
+          "types": [],
+          "line": 193
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::verifyUnlockViaAppAndCard::obj",
+          "owner": "BikeSharingSystemModel::verifyUnlockViaAppAndCard",
+          "types": [],
+          "line": 196
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifyRentalEndOnDocking",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::verifyRentalEndOnDocking",
+          "owner": "BikeSharingSystemModel",
+          "types": [],
+          "line": 201
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::verifyRentalEndOnDocking::obj",
+          "owner": "BikeSharingSystemModel::verifyRentalEndOnDocking",
+          "types": [],
+          "line": 204
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifyDockedBatteryCharging",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::verifyDockedBatteryCharging",
+          "owner": "BikeSharingSystemModel",
+          "types": [],
+          "line": 209
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::verifyDockedBatteryCharging::obj",
+          "owner": "BikeSharingSystemModel::verifyDockedBatteryCharging",
+          "types": [],
+          "line": 212
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifyRealTimeAvailability",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::verifyRealTimeAvailability",
+          "owner": "BikeSharingSystemModel",
+          "types": [],
+          "line": 217
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::verifyRealTimeAvailability::obj",
+          "owner": "BikeSharingSystemModel::verifyRealTimeAvailability",
+          "types": [],
+          "line": 220
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifyEndOfRentalCharge",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::verifyEndOfRentalCharge",
+          "owner": "BikeSharingSystemModel",
+          "types": [],
+          "line": 225
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::verifyEndOfRentalCharge::obj",
+          "owner": "BikeSharingSystemModel::verifyEndOfRentalCharge",
+          "types": [],
+          "line": 228
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifyBikeReleaseTime",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::verifyBikeReleaseTime",
+          "owner": "BikeSharingSystemModel",
+          "types": [],
+          "line": 233
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::verifyBikeReleaseTime::obj",
+          "owner": "BikeSharingSystemModel::verifyBikeReleaseTime",
+          "types": [],
+          "line": 236
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifyAssistedRange",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::verifyAssistedRange",
+          "owner": "BikeSharingSystemModel",
+          "types": [],
+          "line": 241
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::verifyAssistedRange::obj",
+          "owner": "BikeSharingSystemModel::verifyAssistedRange",
+          "types": [],
+          "line": 244
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifyNoCardDataStorage",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::verifyNoCardDataStorage",
+          "owner": "BikeSharingSystemModel",
+          "types": [],
+          "line": 249
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::verifyNoCardDataStorage::obj",
+          "owner": "BikeSharingSystemModel::verifyNoCardDataStorage",
+          "types": [],
+          "line": 252
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifyIp65Rating",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::verifyIp65Rating",
+          "owner": "BikeSharingSystemModel",
+          "types": [],
+          "line": 257
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::verifyIp65Rating::obj",
+          "owner": "BikeSharingSystemModel::verifyIp65Rating",
+          "types": [],
+          "line": 260
+        }
+      ],
+      "requirements": [
+        {
+          "role": "usage",
+          "name": "unlockByAppOrCard",
+          "short_name": "BS-01",
+          "qualified_name": "BikeSharingSystemModel::unlockByAppOrCard",
+          "req_id": "BS-01",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "Users shall be able to unlock a bike with the app or with a contactless card at the station terminal. "
+          ],
+          "line": 124
+        },
+        {
+          "role": "usage",
+          "name": "rentalEndOnDocking",
+          "short_name": "BS-02",
+          "qualified_name": "BikeSharingSystemModel::rentalEndOnDocking",
+          "req_id": "BS-02",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The system shall end a rental when the bike is locked into any docking point. "
+          ],
+          "line": 128
+        },
+        {
+          "role": "usage",
+          "name": "dockedBatteryCharging",
+          "short_name": "BS-03",
+          "qualified_name": "BikeSharingSystemModel::dockedBatteryCharging",
+          "req_id": "BS-03",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "Docking stations shall charge the battery of each docked e-bike. "
+          ],
+          "line": 132
+        },
+        {
+          "role": "usage",
+          "name": "realTimeAvailability",
+          "short_name": "BS-04",
+          "qualified_name": "BikeSharingSystemModel::realTimeAvailability",
+          "req_id": "BS-04",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The app shall show the number of available bikes and free docks at each station in real time. "
+          ],
+          "line": 136
+        },
+        {
+          "role": "usage",
+          "name": "endOfRentalCharge",
+          "short_name": "BS-05",
+          "qualified_name": "BikeSharingSystemModel::endOfRentalCharge",
+          "req_id": "BS-05",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The system shall charge the user through the PSP at the end of each rental. "
+          ],
+          "line": 140
+        },
+        {
+          "role": "usage",
+          "name": "bikeReleaseTime",
+          "short_name": "BS-06",
+          "qualified_name": "BikeSharingSystemModel::bikeReleaseTime",
+          "req_id": "BS-06",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "A bike shall be released within 3 seconds after a valid unlock request. "
+          ],
+          "line": 144
+        },
+        {
+          "role": "usage",
+          "name": "assistedRange",
+          "short_name": "BS-07",
+          "qualified_name": "BikeSharingSystemModel::assistedRange",
+          "req_id": "BS-07",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "A fully charged e-bike shall provide at least 50 km of assisted range. "
+          ],
+          "line": 151
+        },
+        {
+          "role": "usage",
+          "name": "noCardDataStorage",
+          "short_name": "BS-08",
+          "qualified_name": "BikeSharingSystemModel::noCardDataStorage",
+          "req_id": "BS-08",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "Payment card data shall never be stored by the operator's systems. "
+          ],
+          "line": 158
+        },
+        {
+          "role": "usage",
+          "name": "ingressProtectionRating",
+          "short_name": "BS-09",
+          "qualified_name": "BikeSharingSystemModel::ingressProtectionRating",
+          "req_id": "BS-09",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "Stations and bikes shall be weatherproof to IP65. "
+          ],
+          "line": 162
+        }
+      ],
+      "satisfy": [
+        {
+          "requirement": "BikeSharingSystemModel::unlockByAppOrCard",
+          "requirement_req_id": "BS-01",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "BikeSharingSystemModel::BikeSharingSystem::customerApp",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "BikeSharingSystemModel::CustomerApp"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "BikeSharingSystemModel",
+          "source_text": "satisfy unlockByAppOrCard by bikeSharingSystem.customerApp;",
+          "line": 170
+        },
+        {
+          "requirement": "BikeSharingSystemModel::unlockByAppOrCard",
+          "requirement_req_id": "BS-01",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "BikeSharingSystemModel::BikeSharingSystem::stationTerminal",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "BikeSharingSystemModel::StationTerminal"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "BikeSharingSystemModel",
+          "source_text": "satisfy unlockByAppOrCard by bikeSharingSystem.stationTerminal;",
+          "line": 171
+        },
+        {
+          "requirement": "BikeSharingSystemModel::unlockByAppOrCard",
+          "requirement_req_id": "BS-01",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "BikeSharingSystemModel::BikeSharingSystem::rentalService",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "BikeSharingSystemModel::RentalService"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "BikeSharingSystemModel",
+          "source_text": "satisfy unlockByAppOrCard by bikeSharingSystem.rentalService;",
+          "line": 172
+        },
+        {
+          "requirement": "BikeSharingSystemModel::rentalEndOnDocking",
+          "requirement_req_id": "BS-02",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "BikeSharingSystemModel::BikeSharingSystem::dockingStation",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "BikeSharingSystemModel::DockingStation"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "BikeSharingSystemModel",
+          "source_text": "satisfy rentalEndOnDocking by bikeSharingSystem.dockingStation;",
+          "line": 174
+        },
+        {
+          "requirement": "BikeSharingSystemModel::rentalEndOnDocking",
+          "requirement_req_id": "BS-02",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "BikeSharingSystemModel::BikeSharingSystem::rentalService",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "BikeSharingSystemModel::RentalService"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "BikeSharingSystemModel",
+          "source_text": "satisfy rentalEndOnDocking by bikeSharingSystem.rentalService;",
+          "line": 175
+        },
+        {
+          "requirement": "BikeSharingSystemModel::dockedBatteryCharging",
+          "requirement_req_id": "BS-03",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "BikeSharingSystemModel::BikeSharingSystem::dockingStation",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "BikeSharingSystemModel::DockingStation"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "BikeSharingSystemModel",
+          "source_text": "satisfy dockedBatteryCharging by bikeSharingSystem.dockingStation;",
+          "line": 177
+        },
+        {
+          "requirement": "BikeSharingSystemModel::realTimeAvailability",
+          "requirement_req_id": "BS-04",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "BikeSharingSystemModel::BikeSharingSystem::availabilityService",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "BikeSharingSystemModel::AvailabilityService"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "BikeSharingSystemModel",
+          "source_text": "satisfy realTimeAvailability by bikeSharingSystem.availabilityService;",
+          "line": 179
+        },
+        {
+          "requirement": "BikeSharingSystemModel::endOfRentalCharge",
+          "requirement_req_id": "BS-05",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "BikeSharingSystemModel::BikeSharingSystem::paymentAdapter",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "BikeSharingSystemModel::PaymentAdapter"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "BikeSharingSystemModel",
+          "source_text": "satisfy endOfRentalCharge by bikeSharingSystem.paymentAdapter;",
+          "line": 181
+        },
+        {
+          "requirement": "BikeSharingSystemModel::bikeReleaseTime",
+          "requirement_req_id": "BS-06",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "BikeSharingSystemModel::BikeSharingSystem::dockingStation",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "BikeSharingSystemModel::DockingStation"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "BikeSharingSystemModel",
+          "source_text": "satisfy bikeReleaseTime by bikeSharingSystem.dockingStation;",
+          "line": 183
+        },
+        {
+          "requirement": "BikeSharingSystemModel::assistedRange",
+          "requirement_req_id": "BS-07",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "BikeSharingSystemModel::BikeSharingSystem::ebike",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "BikeSharingSystemModel::Ebike"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "BikeSharingSystemModel",
+          "source_text": "satisfy assistedRange by bikeSharingSystem.ebike;",
+          "line": 185
+        },
+        {
+          "requirement": "BikeSharingSystemModel::noCardDataStorage",
+          "requirement_req_id": "BS-08",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "BikeSharingSystemModel::BikeSharingSystem::paymentAdapter",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "BikeSharingSystemModel::PaymentAdapter"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "BikeSharingSystemModel",
+          "source_text": "satisfy noCardDataStorage by bikeSharingSystem.paymentAdapter;",
+          "line": 187
+        },
+        {
+          "requirement": "BikeSharingSystemModel::ingressProtectionRating",
+          "requirement_req_id": "BS-09",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "BikeSharingSystemModel::BikeSharingSystem::dockingStation",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "BikeSharingSystemModel::DockingStation"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "BikeSharingSystemModel",
+          "source_text": "satisfy ingressProtectionRating by bikeSharingSystem.dockingStation;",
+          "line": 189
+        },
+        {
+          "requirement": "BikeSharingSystemModel::ingressProtectionRating",
+          "requirement_req_id": "BS-09",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "BikeSharingSystemModel::BikeSharingSystem::ebike",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "BikeSharingSystemModel::Ebike"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "BikeSharingSystemModel",
+          "source_text": "satisfy ingressProtectionRating by bikeSharingSystem.ebike;",
+          "line": 190
+        }
+      ],
+      "verify": [
+        {
+          "verification_case": "BikeSharingSystemModel::verifyUnlockViaAppAndCard",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "BikeSharingSystemModel::unlockByAppOrCard",
+          "requirement_req_id": "BS-01",
+          "requirement_resolved": true,
+          "source_text": "unlockByAppOrCard;",
+          "line": 197
+        },
+        {
+          "verification_case": "BikeSharingSystemModel::verifyRentalEndOnDocking",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "BikeSharingSystemModel::rentalEndOnDocking",
+          "requirement_req_id": "BS-02",
+          "requirement_resolved": true,
+          "source_text": "rentalEndOnDocking;",
+          "line": 205
+        },
+        {
+          "verification_case": "BikeSharingSystemModel::verifyDockedBatteryCharging",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "BikeSharingSystemModel::dockedBatteryCharging",
+          "requirement_req_id": "BS-03",
+          "requirement_resolved": true,
+          "source_text": "dockedBatteryCharging;",
+          "line": 213
+        },
+        {
+          "verification_case": "BikeSharingSystemModel::verifyRealTimeAvailability",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "BikeSharingSystemModel::realTimeAvailability",
+          "requirement_req_id": "BS-04",
+          "requirement_resolved": true,
+          "source_text": "realTimeAvailability;",
+          "line": 221
+        },
+        {
+          "verification_case": "BikeSharingSystemModel::verifyEndOfRentalCharge",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "BikeSharingSystemModel::endOfRentalCharge",
+          "requirement_req_id": "BS-05",
+          "requirement_resolved": true,
+          "source_text": "endOfRentalCharge;",
+          "line": 229
+        },
+        {
+          "verification_case": "BikeSharingSystemModel::verifyBikeReleaseTime",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "BikeSharingSystemModel::bikeReleaseTime",
+          "requirement_req_id": "BS-06",
+          "requirement_resolved": true,
+          "source_text": "bikeReleaseTime;",
+          "line": 237
+        },
+        {
+          "verification_case": "BikeSharingSystemModel::verifyAssistedRange",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "BikeSharingSystemModel::assistedRange",
+          "requirement_req_id": "BS-07",
+          "requirement_resolved": true,
+          "source_text": "assistedRange;",
+          "line": 245
+        },
+        {
+          "verification_case": "BikeSharingSystemModel::verifyNoCardDataStorage",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "BikeSharingSystemModel::noCardDataStorage",
+          "requirement_req_id": "BS-08",
+          "requirement_resolved": true,
+          "source_text": "noCardDataStorage;",
+          "line": 253
+        },
+        {
+          "verification_case": "BikeSharingSystemModel::verifyIp65Rating",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "BikeSharingSystemModel::ingressProtectionRating",
+          "requirement_req_id": "BS-09",
+          "requirement_resolved": true,
+          "source_text": "ingressProtectionRating;",
+          "line": 261
+        }
+      ]
+    },
+    "exception": null,
+    "elapsed_ms": 464.390318
+  },
+  "initial_validation": {
+    "validator": "sysml-v2-pilot-implementation",
+    "validator_version": "0.64.0",
+    "valid": true,
+    "syntax_ok": true,
+    "diagnostics": [
+      {
+        "severity": "warning",
+        "category": "semantic",
+        "message": "Bound features should have conforming types",
+        "line": 190,
+        "column": 40,
+        "end_line": 190,
+        "end_column": 63,
+        "code": "validateBindingConnectorTypeConformance"
+      }
+    ],
+    "model": {
+      "elements": [
+        {
+          "kind": "Package",
+          "name": "BikeSharingSystemModel",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel",
+          "owner": null,
+          "types": [],
+          "line": 1
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "UnlockRequest",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::UnlockRequest",
+          "owner": "BikeSharingSystemModel",
+          "types": [],
+          "line": 7
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "DockEvent",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::DockEvent",
+          "owner": "BikeSharingSystemModel",
+          "types": [],
+          "line": 8
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "AvailabilityReport",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::AvailabilityReport",
+          "owner": "BikeSharingSystemModel",
+          "types": [],
+          "line": 9
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "PaymentRequest",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::PaymentRequest",
+          "owner": "BikeSharingSystemModel",
+          "types": [],
+          "line": 10
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "PaymentResult",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::PaymentResult",
+          "owner": "BikeSharingSystemModel",
+          "types": [],
+          "line": 11
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "BikeLockCommand",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::BikeLockCommand",
+          "owner": "BikeSharingSystemModel",
+          "types": [],
+          "line": 12
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "ChargeSupply",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::ChargeSupply",
+          "owner": "BikeSharingSystemModel",
+          "types": [],
+          "line": 13
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "UnlockRequestPort",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::UnlockRequestPort",
+          "owner": "BikeSharingSystemModel",
+          "types": [],
+          "line": 16
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "unlockRequest",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::UnlockRequestPort::unlockRequest",
+          "owner": "BikeSharingSystemModel::UnlockRequestPort",
+          "types": [
+            "BikeSharingSystemModel::UnlockRequest"
+          ],
+          "line": 17
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "DockEventPort",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::DockEventPort",
+          "owner": "BikeSharingSystemModel",
+          "types": [],
+          "line": 19
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "dockEvent",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::DockEventPort::dockEvent",
+          "owner": "BikeSharingSystemModel::DockEventPort",
+          "types": [
+            "BikeSharingSystemModel::DockEvent"
+          ],
+          "line": 20
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "AvailabilityPort",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::AvailabilityPort",
+          "owner": "BikeSharingSystemModel",
+          "types": [],
+          "line": 22
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "availabilityReport",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::AvailabilityPort::availabilityReport",
+          "owner": "BikeSharingSystemModel::AvailabilityPort",
+          "types": [
+            "BikeSharingSystemModel::AvailabilityReport"
+          ],
+          "line": 23
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "PaymentPort",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::PaymentPort",
+          "owner": "BikeSharingSystemModel",
+          "types": [],
+          "line": 25
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "paymentRequest",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::PaymentPort::paymentRequest",
+          "owner": "BikeSharingSystemModel::PaymentPort",
+          "types": [
+            "BikeSharingSystemModel::PaymentRequest"
+          ],
+          "line": 26
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "PspLinkPort",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::PspLinkPort",
+          "owner": "BikeSharingSystemModel",
+          "types": [],
+          "line": 28
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "pspRequest",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::PspLinkPort::pspRequest",
+          "owner": "BikeSharingSystemModel::PspLinkPort",
+          "types": [
+            "BikeSharingSystemModel::PaymentRequest"
+          ],
+          "line": 29
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "pspResult",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::PspLinkPort::pspResult",
+          "owner": "BikeSharingSystemModel::PspLinkPort",
+          "types": [
+            "BikeSharingSystemModel::PaymentResult"
+          ],
+          "line": 30
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "BikeLinkPort",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::BikeLinkPort",
+          "owner": "BikeSharingSystemModel",
+          "types": [],
+          "line": 32
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "bikeLockCommand",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::BikeLinkPort::bikeLockCommand",
+          "owner": "BikeSharingSystemModel::BikeLinkPort",
+          "types": [
+            "BikeSharingSystemModel::BikeLockCommand"
+          ],
+          "line": 33
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "ChargingPort",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::ChargingPort",
+          "owner": "BikeSharingSystemModel",
+          "types": [],
+          "line": 35
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "chargeSupply",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::ChargingPort::chargeSupply",
+          "owner": "BikeSharingSystemModel::ChargingPort",
+          "types": [
+            "BikeSharingSystemModel::ChargeSupply"
+          ],
+          "line": 36
+        },
+        {
+          "kind": "InterfaceDefinition",
+          "name": "PspInterface",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::PspInterface",
+          "owner": "BikeSharingSystemModel",
+          "types": [],
+          "line": 39
+        },
+        {
+          "kind": "PortUsage",
+          "name": "pspEnd",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::PspInterface::pspEnd",
+          "owner": "BikeSharingSystemModel::PspInterface",
+          "types": [
+            "BikeSharingSystemModel::PspLinkPort"
+          ],
+          "line": 40
+        },
+        {
+          "kind": "PortUsage",
+          "name": "pspExtEnd",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::PspInterface::pspExtEnd",
+          "owner": "BikeSharingSystemModel::PspInterface",
+          "types": [
+            "BikeSharingSystemModel::PspLinkPort::'~PspLinkPort'"
+          ],
+          "line": 41
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "CustomerApp",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::CustomerApp",
+          "owner": "BikeSharingSystemModel",
+          "types": [],
+          "line": 45
+        },
+        {
+          "kind": "PortUsage",
+          "name": "unlockRequestOut",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::CustomerApp::unlockRequestOut",
+          "owner": "BikeSharingSystemModel::CustomerApp",
+          "types": [
+            "BikeSharingSystemModel::UnlockRequestPort"
+          ],
+          "line": 46
+        },
+        {
+          "kind": "PortUsage",
+          "name": "availabilityIn",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::CustomerApp::availabilityIn",
+          "owner": "BikeSharingSystemModel::CustomerApp",
+          "types": [
+            "BikeSharingSystemModel::AvailabilityPort::'~AvailabilityPort'"
+          ],
+          "line": 47
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "StationTerminal",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::StationTerminal",
+          "owner": "BikeSharingSystemModel",
+          "types": [],
+          "line": 50
+        },
+        {
+          "kind": "PortUsage",
+          "name": "cardReadOut",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::StationTerminal::cardReadOut",
+          "owner": "BikeSharingSystemModel::StationTerminal",
+          "types": [
+            "BikeSharingSystemModel::UnlockRequestPort"
+          ],
+          "line": 51
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "DockingStation",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::DockingStation",
+          "owner": "BikeSharingSystemModel",
+          "types": [],
+          "line": 54
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "releaseTimeLimit",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::DockingStation::releaseTimeLimit",
+          "owner": "BikeSharingSystemModel::DockingStation",
+          "types": [
+            "ISQBase::DurationValue"
+          ],
+          "line": 55
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "ingressProtection",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::DockingStation::ingressProtection",
+          "owner": "BikeSharingSystemModel::DockingStation",
+          "types": [
+            "ScalarValues::String"
+          ],
+          "line": 56
+        },
+        {
+          "kind": "PortUsage",
+          "name": "unlockCmdIn",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::DockingStation::unlockCmdIn",
+          "owner": "BikeSharingSystemModel::DockingStation",
+          "types": [
+            "BikeSharingSystemModel::UnlockRequestPort::'~UnlockRequestPort'"
+          ],
+          "line": 57
+        },
+        {
+          "kind": "PortUsage",
+          "name": "dockEventOut",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::DockingStation::dockEventOut",
+          "owner": "BikeSharingSystemModel::DockingStation",
+          "types": [
+            "BikeSharingSystemModel::DockEventPort"
+          ],
+          "line": 58
+        },
+        {
+          "kind": "PortUsage",
+          "name": "bikeLink",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::DockingStation::bikeLink",
+          "owner": "BikeSharingSystemModel::DockingStation",
+          "types": [
+            "BikeSharingSystemModel::BikeLinkPort"
+          ],
+          "line": 59
+        },
+        {
+          "kind": "PortUsage",
+          "name": "chargeOut",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::DockingStation::chargeOut",
+          "owner": "BikeSharingSystemModel::DockingStation",
+          "types": [
+            "BikeSharingSystemModel::ChargingPort"
+          ],
+          "line": 60
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "Ebike",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::Ebike",
+          "owner": "BikeSharingSystemModel",
+          "types": [],
+          "line": 63
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "assistedRangeMin",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::Ebike::assistedRangeMin",
+          "owner": "BikeSharingSystemModel::Ebike",
+          "types": [
+            "ISQBase::LengthValue"
+          ],
+          "line": 64
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "ingressProtection",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::Ebike::ingressProtection",
+          "owner": "BikeSharingSystemModel::Ebike",
+          "types": [
+            "ScalarValues::String"
+          ],
+          "line": 65
+        },
+        {
+          "kind": "PortUsage",
+          "name": "bikeLink",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::Ebike::bikeLink",
+          "owner": "BikeSharingSystemModel::Ebike",
+          "types": [
+            "BikeSharingSystemModel::BikeLinkPort::'~BikeLinkPort'"
+          ],
+          "line": 66
+        },
+        {
+          "kind": "PortUsage",
+          "name": "chargeIn",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::Ebike::chargeIn",
+          "owner": "BikeSharingSystemModel::Ebike",
+          "types": [
+            "BikeSharingSystemModel::ChargingPort::'~ChargingPort'"
+          ],
+          "line": 67
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "RentalService",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::RentalService",
+          "owner": "BikeSharingSystemModel",
+          "types": [],
+          "line": 70
+        },
+        {
+          "kind": "PortUsage",
+          "name": "unlockRequestIn",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::RentalService::unlockRequestIn",
+          "owner": "BikeSharingSystemModel::RentalService",
+          "types": [
+            "BikeSharingSystemModel::UnlockRequestPort::'~UnlockRequestPort'"
+          ],
+          "line": 71
+        },
+        {
+          "kind": "PortUsage",
+          "name": "unlockCmdOut",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::RentalService::unlockCmdOut",
+          "owner": "BikeSharingSystemModel::RentalService",
+          "types": [
+            "BikeSharingSystemModel::UnlockRequestPort"
+          ],
+          "line": 72
+        },
+        {
+          "kind": "PortUsage",
+          "name": "dockEventIn",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::RentalService::dockEventIn",
+          "owner": "BikeSharingSystemModel::RentalService",
+          "types": [
+            "BikeSharingSystemModel::DockEventPort::'~DockEventPort'"
+          ],
+          "line": 73
+        },
+        {
+          "kind": "PortUsage",
+          "name": "paymentOut",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::RentalService::paymentOut",
+          "owner": "BikeSharingSystemModel::RentalService",
+          "types": [
+            "BikeSharingSystemModel::PaymentPort"
+          ],
+          "line": 74
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "AvailabilityService",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::AvailabilityService",
+          "owner": "BikeSharingSystemModel",
+          "types": [],
+          "line": 77
+        },
+        {
+          "kind": "PortUsage",
+          "name": "dockEventIn",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::AvailabilityService::dockEventIn",
+          "owner": "BikeSharingSystemModel::AvailabilityService",
+          "types": [
+            "BikeSharingSystemModel::DockEventPort::'~DockEventPort'"
+          ],
+          "line": 78
+        },
+        {
+          "kind": "PortUsage",
+          "name": "availabilityOut",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::AvailabilityService::availabilityOut",
+          "owner": "BikeSharingSystemModel::AvailabilityService",
+          "types": [
+            "BikeSharingSystemModel::AvailabilityPort"
+          ],
+          "line": 79
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "PaymentAdapter",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::PaymentAdapter",
+          "owner": "BikeSharingSystemModel",
+          "types": [],
+          "line": 82
+        },
+        {
+          "kind": "PortUsage",
+          "name": "paymentRequestIn",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::PaymentAdapter::paymentRequestIn",
+          "owner": "BikeSharingSystemModel::PaymentAdapter",
+          "types": [
+            "BikeSharingSystemModel::PaymentPort::'~PaymentPort'"
+          ],
+          "line": 83
+        },
+        {
+          "kind": "PortUsage",
+          "name": "pspLink",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::PaymentAdapter::pspLink",
+          "owner": "BikeSharingSystemModel::PaymentAdapter",
+          "types": [
+            "BikeSharingSystemModel::PspLinkPort"
+          ],
+          "line": 84
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "PaymentServiceProvider",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::PaymentServiceProvider",
+          "owner": "BikeSharingSystemModel",
+          "types": [],
+          "line": 87
+        },
+        {
+          "kind": "PortUsage",
+          "name": "pspLink",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::PaymentServiceProvider::pspLink",
+          "owner": "BikeSharingSystemModel::PaymentServiceProvider",
+          "types": [
+            "BikeSharingSystemModel::PspLinkPort::'~PspLinkPort'"
+          ],
+          "line": 88
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "User",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::User",
+          "owner": "BikeSharingSystemModel",
+          "types": [],
+          "line": 91
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "BikeSharingSystem",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::BikeSharingSystem",
+          "owner": "BikeSharingSystemModel",
+          "types": [],
+          "line": 94
+        },
+        {
+          "kind": "PartUsage",
+          "name": "customerApp",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::BikeSharingSystem::customerApp",
+          "owner": "BikeSharingSystemModel::BikeSharingSystem",
+          "types": [
+            "BikeSharingSystemModel::CustomerApp"
+          ],
+          "line": 95
+        },
+        {
+          "kind": "PartUsage",
+          "name": "stationTerminal",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::BikeSharingSystem::stationTerminal",
+          "owner": "BikeSharingSystemModel::BikeSharingSystem",
+          "types": [
+            "BikeSharingSystemModel::StationTerminal"
+          ],
+          "line": 96
+        },
+        {
+          "kind": "PartUsage",
+          "name": "dockingStation",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::BikeSharingSystem::dockingStation",
+          "owner": "BikeSharingSystemModel::BikeSharingSystem",
+          "types": [
+            "BikeSharingSystemModel::DockingStation"
+          ],
+          "line": 97
+        },
+        {
+          "kind": "PartUsage",
+          "name": "ebike",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::BikeSharingSystem::ebike",
+          "owner": "BikeSharingSystemModel::BikeSharingSystem",
+          "types": [
+            "BikeSharingSystemModel::Ebike"
+          ],
+          "line": 98
+        },
+        {
+          "kind": "PartUsage",
+          "name": "rentalService",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::BikeSharingSystem::rentalService",
+          "owner": "BikeSharingSystemModel::BikeSharingSystem",
+          "types": [
+            "BikeSharingSystemModel::RentalService"
+          ],
+          "line": 99
+        },
+        {
+          "kind": "PartUsage",
+          "name": "availabilityService",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::BikeSharingSystem::availabilityService",
+          "owner": "BikeSharingSystemModel::BikeSharingSystem",
+          "types": [
+            "BikeSharingSystemModel::AvailabilityService"
+          ],
+          "line": 100
+        },
+        {
+          "kind": "PartUsage",
+          "name": "paymentAdapter",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::BikeSharingSystem::paymentAdapter",
+          "owner": "BikeSharingSystemModel::BikeSharingSystem",
+          "types": [
+            "BikeSharingSystemModel::PaymentAdapter"
+          ],
+          "line": 101
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "BikeSharingSystemModel::BikeSharingSystem",
+          "types": [],
+          "line": 103
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "BikeSharingSystemModel::BikeSharingSystem",
+          "types": [],
+          "line": 104
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "BikeSharingSystemModel::BikeSharingSystem",
+          "types": [],
+          "line": 105
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "BikeSharingSystemModel::BikeSharingSystem",
+          "types": [],
+          "line": 106
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "BikeSharingSystemModel::BikeSharingSystem",
+          "types": [],
+          "line": 107
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "BikeSharingSystemModel::BikeSharingSystem",
+          "types": [],
+          "line": 108
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "BikeSharingSystemModel::BikeSharingSystem",
+          "types": [],
+          "line": 109
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "BikeSharingSystemModel::BikeSharingSystem",
+          "types": [],
+          "line": 110
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "BikeSharingSystemModel::BikeSharingSystem",
+          "types": [],
+          "line": 111
+        },
+        {
+          "kind": "PartUsage",
+          "name": "bikeSharingSystem",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::bikeSharingSystem",
+          "owner": "BikeSharingSystemModel",
+          "types": [
+            "BikeSharingSystemModel::BikeSharingSystem"
+          ],
+          "line": 115
+        },
+        {
+          "kind": "PartUsage",
+          "name": "user",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::user",
+          "owner": "BikeSharingSystemModel",
+          "types": [
+            "BikeSharingSystemModel::User"
+          ],
+          "line": 116
+        },
+        {
+          "kind": "PartUsage",
+          "name": "paymentServiceProvider",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::paymentServiceProvider",
+          "owner": "BikeSharingSystemModel",
+          "types": [
+            "BikeSharingSystemModel::PaymentServiceProvider"
+          ],
+          "line": 117
+        },
+        {
+          "kind": "InterfaceUsage",
+          "name": "pspChannel",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::pspChannel",
+          "owner": "BikeSharingSystemModel",
+          "types": [
+            "BikeSharingSystemModel::PspInterface"
+          ],
+          "line": 119
+        },
+        {
+          "kind": "PortUsage",
+          "name": "pspEnd",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::pspChannel::pspEnd",
+          "owner": "BikeSharingSystemModel::pspChannel",
+          "types": [],
+          "line": 120
+        },
+        {
+          "kind": "PortUsage",
+          "name": "pspExtEnd",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::pspChannel::pspExtEnd",
+          "owner": "BikeSharingSystemModel::pspChannel",
+          "types": [],
+          "line": 121
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "unlockByAppOrCard",
+          "short_name": "BS-01",
+          "qualified_name": "BikeSharingSystemModel::unlockByAppOrCard",
+          "owner": "BikeSharingSystemModel",
+          "types": [],
+          "line": 124
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "rentalEndOnDocking",
+          "short_name": "BS-02",
+          "qualified_name": "BikeSharingSystemModel::rentalEndOnDocking",
+          "owner": "BikeSharingSystemModel",
+          "types": [],
+          "line": 128
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "dockedBatteryCharging",
+          "short_name": "BS-03",
+          "qualified_name": "BikeSharingSystemModel::dockedBatteryCharging",
+          "owner": "BikeSharingSystemModel",
+          "types": [],
+          "line": 132
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "realTimeAvailability",
+          "short_name": "BS-04",
+          "qualified_name": "BikeSharingSystemModel::realTimeAvailability",
+          "owner": "BikeSharingSystemModel",
+          "types": [],
+          "line": 136
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "endOfRentalCharge",
+          "short_name": "BS-05",
+          "qualified_name": "BikeSharingSystemModel::endOfRentalCharge",
+          "owner": "BikeSharingSystemModel",
+          "types": [],
+          "line": 140
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "bikeReleaseTime",
+          "short_name": "BS-06",
+          "qualified_name": "BikeSharingSystemModel::bikeReleaseTime",
+          "owner": "BikeSharingSystemModel",
+          "types": [],
+          "line": 144
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "maxReleaseTime",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::bikeReleaseTime::maxReleaseTime",
+          "owner": "BikeSharingSystemModel::bikeReleaseTime",
+          "types": [
+            "ISQBase::DurationValue"
+          ],
+          "line": 147
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "BikeSharingSystemModel::bikeReleaseTime",
+          "types": [],
+          "line": 148
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "assistedRange",
+          "short_name": "BS-07",
+          "qualified_name": "BikeSharingSystemModel::assistedRange",
+          "owner": "BikeSharingSystemModel",
+          "types": [],
+          "line": 151
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "minAssistedRange",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::assistedRange::minAssistedRange",
+          "owner": "BikeSharingSystemModel::assistedRange",
+          "types": [
+            "ISQBase::LengthValue"
+          ],
+          "line": 154
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "BikeSharingSystemModel::assistedRange",
+          "types": [],
+          "line": 155
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "noCardDataStorage",
+          "short_name": "BS-08",
+          "qualified_name": "BikeSharingSystemModel::noCardDataStorage",
+          "owner": "BikeSharingSystemModel",
+          "types": [],
+          "line": 158
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "ingressProtectionRating",
+          "short_name": "BS-09",
+          "qualified_name": "BikeSharingSystemModel::ingressProtectionRating",
+          "owner": "BikeSharingSystemModel",
+          "types": [],
+          "line": 162
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "requiredIngressRating",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::ingressProtectionRating::requiredIngressRating",
+          "owner": "BikeSharingSystemModel::ingressProtectionRating",
+          "types": [
+            "ScalarValues::String"
+          ],
+          "line": 165
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "BikeSharingSystemModel::ingressProtectionRating",
+          "types": [],
+          "line": 166
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifyUnlockViaAppAndCard",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::verifyUnlockViaAppAndCard",
+          "owner": "BikeSharingSystemModel",
+          "types": [],
+          "line": 193
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::verifyUnlockViaAppAndCard::obj",
+          "owner": "BikeSharingSystemModel::verifyUnlockViaAppAndCard",
+          "types": [],
+          "line": 196
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifyRentalEndOnDocking",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::verifyRentalEndOnDocking",
+          "owner": "BikeSharingSystemModel",
+          "types": [],
+          "line": 201
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::verifyRentalEndOnDocking::obj",
+          "owner": "BikeSharingSystemModel::verifyRentalEndOnDocking",
+          "types": [],
+          "line": 204
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifyDockedBatteryCharging",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::verifyDockedBatteryCharging",
+          "owner": "BikeSharingSystemModel",
+          "types": [],
+          "line": 209
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::verifyDockedBatteryCharging::obj",
+          "owner": "BikeSharingSystemModel::verifyDockedBatteryCharging",
+          "types": [],
+          "line": 212
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifyRealTimeAvailability",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::verifyRealTimeAvailability",
+          "owner": "BikeSharingSystemModel",
+          "types": [],
+          "line": 217
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::verifyRealTimeAvailability::obj",
+          "owner": "BikeSharingSystemModel::verifyRealTimeAvailability",
+          "types": [],
+          "line": 220
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifyEndOfRentalCharge",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::verifyEndOfRentalCharge",
+          "owner": "BikeSharingSystemModel",
+          "types": [],
+          "line": 225
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::verifyEndOfRentalCharge::obj",
+          "owner": "BikeSharingSystemModel::verifyEndOfRentalCharge",
+          "types": [],
+          "line": 228
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifyBikeReleaseTime",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::verifyBikeReleaseTime",
+          "owner": "BikeSharingSystemModel",
+          "types": [],
+          "line": 233
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::verifyBikeReleaseTime::obj",
+          "owner": "BikeSharingSystemModel::verifyBikeReleaseTime",
+          "types": [],
+          "line": 236
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifyAssistedRange",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::verifyAssistedRange",
+          "owner": "BikeSharingSystemModel",
+          "types": [],
+          "line": 241
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::verifyAssistedRange::obj",
+          "owner": "BikeSharingSystemModel::verifyAssistedRange",
+          "types": [],
+          "line": 244
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifyNoCardDataStorage",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::verifyNoCardDataStorage",
+          "owner": "BikeSharingSystemModel",
+          "types": [],
+          "line": 249
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::verifyNoCardDataStorage::obj",
+          "owner": "BikeSharingSystemModel::verifyNoCardDataStorage",
+          "types": [],
+          "line": 252
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifyIp65Rating",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::verifyIp65Rating",
+          "owner": "BikeSharingSystemModel",
+          "types": [],
+          "line": 257
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "BikeSharingSystemModel::verifyIp65Rating::obj",
+          "owner": "BikeSharingSystemModel::verifyIp65Rating",
+          "types": [],
+          "line": 260
+        }
+      ],
+      "requirements": [
+        {
+          "role": "usage",
+          "name": "unlockByAppOrCard",
+          "short_name": "BS-01",
+          "qualified_name": "BikeSharingSystemModel::unlockByAppOrCard",
+          "req_id": "BS-01",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "Users shall be able to unlock a bike with the app or with a contactless card at the station terminal. "
+          ],
+          "line": 124
+        },
+        {
+          "role": "usage",
+          "name": "rentalEndOnDocking",
+          "short_name": "BS-02",
+          "qualified_name": "BikeSharingSystemModel::rentalEndOnDocking",
+          "req_id": "BS-02",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The system shall end a rental when the bike is locked into any docking point. "
+          ],
+          "line": 128
+        },
+        {
+          "role": "usage",
+          "name": "dockedBatteryCharging",
+          "short_name": "BS-03",
+          "qualified_name": "BikeSharingSystemModel::dockedBatteryCharging",
+          "req_id": "BS-03",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "Docking stations shall charge the battery of each docked e-bike. "
+          ],
+          "line": 132
+        },
+        {
+          "role": "usage",
+          "name": "realTimeAvailability",
+          "short_name": "BS-04",
+          "qualified_name": "BikeSharingSystemModel::realTimeAvailability",
+          "req_id": "BS-04",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The app shall show the number of available bikes and free docks at each station in real time. "
+          ],
+          "line": 136
+        },
+        {
+          "role": "usage",
+          "name": "endOfRentalCharge",
+          "short_name": "BS-05",
+          "qualified_name": "BikeSharingSystemModel::endOfRentalCharge",
+          "req_id": "BS-05",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The system shall charge the user through the PSP at the end of each rental. "
+          ],
+          "line": 140
+        },
+        {
+          "role": "usage",
+          "name": "bikeReleaseTime",
+          "short_name": "BS-06",
+          "qualified_name": "BikeSharingSystemModel::bikeReleaseTime",
+          "req_id": "BS-06",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "A bike shall be released within 3 seconds after a valid unlock request. "
+          ],
+          "line": 144
+        },
+        {
+          "role": "usage",
+          "name": "assistedRange",
+          "short_name": "BS-07",
+          "qualified_name": "BikeSharingSystemModel::assistedRange",
+          "req_id": "BS-07",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "A fully charged e-bike shall provide at least 50 km of assisted range. "
+          ],
+          "line": 151
+        },
+        {
+          "role": "usage",
+          "name": "noCardDataStorage",
+          "short_name": "BS-08",
+          "qualified_name": "BikeSharingSystemModel::noCardDataStorage",
+          "req_id": "BS-08",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "Payment card data shall never be stored by the operator's systems. "
+          ],
+          "line": 158
+        },
+        {
+          "role": "usage",
+          "name": "ingressProtectionRating",
+          "short_name": "BS-09",
+          "qualified_name": "BikeSharingSystemModel::ingressProtectionRating",
+          "req_id": "BS-09",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "Stations and bikes shall be weatherproof to IP65. "
+          ],
+          "line": 162
+        }
+      ],
+      "satisfy": [
+        {
+          "requirement": "BikeSharingSystemModel::unlockByAppOrCard",
+          "requirement_req_id": "BS-01",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "BikeSharingSystemModel::BikeSharingSystem::customerApp",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "BikeSharingSystemModel::CustomerApp"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "BikeSharingSystemModel",
+          "source_text": "satisfy unlockByAppOrCard by bikeSharingSystem.customerApp;",
+          "line": 170
+        },
+        {
+          "requirement": "BikeSharingSystemModel::unlockByAppOrCard",
+          "requirement_req_id": "BS-01",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "BikeSharingSystemModel::BikeSharingSystem::stationTerminal",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "BikeSharingSystemModel::StationTerminal"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "BikeSharingSystemModel",
+          "source_text": "satisfy unlockByAppOrCard by bikeSharingSystem.stationTerminal;",
+          "line": 171
+        },
+        {
+          "requirement": "BikeSharingSystemModel::unlockByAppOrCard",
+          "requirement_req_id": "BS-01",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "BikeSharingSystemModel::BikeSharingSystem::rentalService",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "BikeSharingSystemModel::RentalService"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "BikeSharingSystemModel",
+          "source_text": "satisfy unlockByAppOrCard by bikeSharingSystem.rentalService;",
+          "line": 172
+        },
+        {
+          "requirement": "BikeSharingSystemModel::rentalEndOnDocking",
+          "requirement_req_id": "BS-02",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "BikeSharingSystemModel::BikeSharingSystem::dockingStation",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "BikeSharingSystemModel::DockingStation"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "BikeSharingSystemModel",
+          "source_text": "satisfy rentalEndOnDocking by bikeSharingSystem.dockingStation;",
+          "line": 174
+        },
+        {
+          "requirement": "BikeSharingSystemModel::rentalEndOnDocking",
+          "requirement_req_id": "BS-02",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "BikeSharingSystemModel::BikeSharingSystem::rentalService",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "BikeSharingSystemModel::RentalService"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "BikeSharingSystemModel",
+          "source_text": "satisfy rentalEndOnDocking by bikeSharingSystem.rentalService;",
+          "line": 175
+        },
+        {
+          "requirement": "BikeSharingSystemModel::dockedBatteryCharging",
+          "requirement_req_id": "BS-03",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "BikeSharingSystemModel::BikeSharingSystem::dockingStation",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "BikeSharingSystemModel::DockingStation"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "BikeSharingSystemModel",
+          "source_text": "satisfy dockedBatteryCharging by bikeSharingSystem.dockingStation;",
+          "line": 177
+        },
+        {
+          "requirement": "BikeSharingSystemModel::realTimeAvailability",
+          "requirement_req_id": "BS-04",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "BikeSharingSystemModel::BikeSharingSystem::availabilityService",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "BikeSharingSystemModel::AvailabilityService"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "BikeSharingSystemModel",
+          "source_text": "satisfy realTimeAvailability by bikeSharingSystem.availabilityService;",
+          "line": 179
+        },
+        {
+          "requirement": "BikeSharingSystemModel::endOfRentalCharge",
+          "requirement_req_id": "BS-05",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "BikeSharingSystemModel::BikeSharingSystem::paymentAdapter",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "BikeSharingSystemModel::PaymentAdapter"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "BikeSharingSystemModel",
+          "source_text": "satisfy endOfRentalCharge by bikeSharingSystem.paymentAdapter;",
+          "line": 181
+        },
+        {
+          "requirement": "BikeSharingSystemModel::bikeReleaseTime",
+          "requirement_req_id": "BS-06",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "BikeSharingSystemModel::BikeSharingSystem::dockingStation",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "BikeSharingSystemModel::DockingStation"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "BikeSharingSystemModel",
+          "source_text": "satisfy bikeReleaseTime by bikeSharingSystem.dockingStation;",
+          "line": 183
+        },
+        {
+          "requirement": "BikeSharingSystemModel::assistedRange",
+          "requirement_req_id": "BS-07",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "BikeSharingSystemModel::BikeSharingSystem::ebike",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "BikeSharingSystemModel::Ebike"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "BikeSharingSystemModel",
+          "source_text": "satisfy assistedRange by bikeSharingSystem.ebike;",
+          "line": 185
+        },
+        {
+          "requirement": "BikeSharingSystemModel::noCardDataStorage",
+          "requirement_req_id": "BS-08",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "BikeSharingSystemModel::BikeSharingSystem::paymentAdapter",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "BikeSharingSystemModel::PaymentAdapter"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "BikeSharingSystemModel",
+          "source_text": "satisfy noCardDataStorage by bikeSharingSystem.paymentAdapter;",
+          "line": 187
+        },
+        {
+          "requirement": "BikeSharingSystemModel::ingressProtectionRating",
+          "requirement_req_id": "BS-09",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "BikeSharingSystemModel::BikeSharingSystem::dockingStation",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "BikeSharingSystemModel::DockingStation"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "BikeSharingSystemModel",
+          "source_text": "satisfy ingressProtectionRating by bikeSharingSystem.dockingStation;",
+          "line": 189
+        },
+        {
+          "requirement": "BikeSharingSystemModel::ingressProtectionRating",
+          "requirement_req_id": "BS-09",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "BikeSharingSystemModel::BikeSharingSystem::ebike",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "BikeSharingSystemModel::Ebike"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "BikeSharingSystemModel",
+          "source_text": "satisfy ingressProtectionRating by bikeSharingSystem.ebike;",
+          "line": 190
+        }
+      ],
+      "verify": [
+        {
+          "verification_case": "BikeSharingSystemModel::verifyUnlockViaAppAndCard",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "BikeSharingSystemModel::unlockByAppOrCard",
+          "requirement_req_id": "BS-01",
+          "requirement_resolved": true,
+          "source_text": "unlockByAppOrCard;",
+          "line": 197
+        },
+        {
+          "verification_case": "BikeSharingSystemModel::verifyRentalEndOnDocking",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "BikeSharingSystemModel::rentalEndOnDocking",
+          "requirement_req_id": "BS-02",
+          "requirement_resolved": true,
+          "source_text": "rentalEndOnDocking;",
+          "line": 205
+        },
+        {
+          "verification_case": "BikeSharingSystemModel::verifyDockedBatteryCharging",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "BikeSharingSystemModel::dockedBatteryCharging",
+          "requirement_req_id": "BS-03",
+          "requirement_resolved": true,
+          "source_text": "dockedBatteryCharging;",
+          "line": 213
+        },
+        {
+          "verification_case": "BikeSharingSystemModel::verifyRealTimeAvailability",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "BikeSharingSystemModel::realTimeAvailability",
+          "requirement_req_id": "BS-04",
+          "requirement_resolved": true,
+          "source_text": "realTimeAvailability;",
+          "line": 221
+        },
+        {
+          "verification_case": "BikeSharingSystemModel::verifyEndOfRentalCharge",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "BikeSharingSystemModel::endOfRentalCharge",
+          "requirement_req_id": "BS-05",
+          "requirement_resolved": true,
+          "source_text": "endOfRentalCharge;",
+          "line": 229
+        },
+        {
+          "verification_case": "BikeSharingSystemModel::verifyBikeReleaseTime",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "BikeSharingSystemModel::bikeReleaseTime",
+          "requirement_req_id": "BS-06",
+          "requirement_resolved": true,
+          "source_text": "bikeReleaseTime;",
+          "line": 237
+        },
+        {
+          "verification_case": "BikeSharingSystemModel::verifyAssistedRange",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "BikeSharingSystemModel::assistedRange",
+          "requirement_req_id": "BS-07",
+          "requirement_resolved": true,
+          "source_text": "assistedRange;",
+          "line": 245
+        },
+        {
+          "verification_case": "BikeSharingSystemModel::verifyNoCardDataStorage",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "BikeSharingSystemModel::noCardDataStorage",
+          "requirement_req_id": "BS-08",
+          "requirement_resolved": true,
+          "source_text": "noCardDataStorage;",
+          "line": 253
+        },
+        {
+          "verification_case": "BikeSharingSystemModel::verifyIp65Rating",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "BikeSharingSystemModel::ingressProtectionRating",
+          "requirement_req_id": "BS-09",
+          "requirement_resolved": true,
+          "source_text": "ingressProtectionRating;",
+          "line": 261
+        }
+      ]
+    },
+    "exception": null,
+    "elapsed_ms": 464.390318
+  },
+  "repair_attempts": [
+    {
+      "iteration": 0,
+      "model_path": "results/dev_runs/haiku-5.5/bike_sharing/rep1/agentic/models/model_v0.sysml",
+      "diagnostics_path": "results/dev_runs/haiku-5.5/bike_sharing/rep1/agentic/models/model_v0.diagnostics.json",
+      "valid": true,
+      "error_count": 0,
+      "error_signatures": [],
+      "unchanged_from_previous": false,
+      "lost_requirement_ids": [],
+      "note": null
+    }
+  ],
+  "repair_count": 0,
+  "repair_stop_reason": "valid",
+  "traceability": {
+    "analysis_basis": "parser_semantic_model",
+    "rows": [
+      {
+        "requirement_id": "BS-01",
+        "requirement_text": "The system shall allow users to unlock a bike with the app or with a contactless card at the station terminal.",
+        "classification": "functional",
+        "model_element": "unlockByAppOrCard",
+        "satisfied_by": [
+          "BikeSharingSystem::customerApp",
+          "BikeSharingSystem::rentalService",
+          "BikeSharingSystem::stationTerminal"
+        ],
+        "verified_by": [
+          "verifyUnlockViaAppAndCard"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "BS-02",
+        "requirement_text": "The system shall end a rental when the bike is locked into any docking point.",
+        "classification": "functional",
+        "model_element": "rentalEndOnDocking",
+        "satisfied_by": [
+          "BikeSharingSystem::dockingStation",
+          "BikeSharingSystem::rentalService"
+        ],
+        "verified_by": [
+          "verifyRentalEndOnDocking"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "BS-03",
+        "requirement_text": "Docking stations shall charge the battery of each docked e-bike.",
+        "classification": "functional",
+        "model_element": "dockedBatteryCharging",
+        "satisfied_by": [
+          "BikeSharingSystem::dockingStation"
+        ],
+        "verified_by": [
+          "verifyDockedBatteryCharging"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "BS-04",
+        "requirement_text": "The app shall show the number of available bikes and free docks at each station in real time.",
+        "classification": "functional",
+        "model_element": "realTimeAvailability",
+        "satisfied_by": [
+          "BikeSharingSystem::availabilityService"
+        ],
+        "verified_by": [
+          "verifyRealTimeAvailability"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "BS-05",
+        "requirement_text": "The system shall charge the user through the external payment service provider (PSP) at the end of each rental.",
+        "classification": "functional",
+        "model_element": "endOfRentalCharge",
+        "satisfied_by": [
+          "BikeSharingSystem::paymentAdapter"
+        ],
+        "verified_by": [
+          "verifyEndOfRentalCharge"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "BS-06",
+        "requirement_text": "The system shall release a bike within 3 seconds after a valid unlock request.",
+        "classification": "non-functional (performance)",
+        "model_element": "bikeReleaseTime",
+        "satisfied_by": [
+          "BikeSharingSystem::dockingStation"
+        ],
+        "verified_by": [
+          "verifyBikeReleaseTime"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "BS-07",
+        "requirement_text": "The system shall provide at least 50 km of assisted range for a fully charged e-bike.",
+        "classification": "non-functional (performance)",
+        "model_element": "assistedRange",
+        "satisfied_by": [
+          "BikeSharingSystem::ebike"
+        ],
+        "verified_by": [
+          "verifyAssistedRange"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "BS-08",
+        "requirement_text": "The operator's systems shall never store payment card data.",
+        "classification": "non-functional (security)",
+        "model_element": "noCardDataStorage",
+        "satisfied_by": [
+          "BikeSharingSystem::paymentAdapter"
+        ],
+        "verified_by": [
+          "verifyNoCardDataStorage"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "BS-09",
+        "requirement_text": "Stations and bikes shall be weatherproof to IP65.",
+        "classification": "non-functional (physical)",
+        "model_element": "ingressProtectionRating",
+        "satisfied_by": [
+          "BikeSharingSystem::dockingStation",
+          "BikeSharingSystem::ebike"
+        ],
+        "verified_by": [
+          "verifyIp65Rating"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      }
+    ],
+    "issues": [],
+    "satisfaction_coverage": 1.0,
+    "verification_coverage": 1.0,
+    "requirement_element_coverage": 1.0,
+    "n_requirements": 9,
+    "note": "Coverage measures the *existence* of well-formed, resolved links in the parsed model. It does not establish that a link is semantically correct, and a modeled verification case does not mean the real system has passed verification."
+  },
+  "llm_calls": [
+    {
+      "stage": "extract",
+      "provider": "claude-cli",
+      "model": "claude-haiku-5-5",
+      "input_tokens": 2,
+      "output_tokens": 4004,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 2309,
+      "cost_usd": 0.002464,
+      "latency_s": 17.786,
+      "prompt_path": "results/dev_runs/haiku-5.5/bike_sharing/rep1/agentic/llm/01_extract.prompt.md",
+      "response_path": "results/dev_runs/haiku-5.5/bike_sharing/rep1/agentic/llm/01_extract.response.md",
+      "error": null
+    },
+    {
+      "stage": "classify",
+      "provider": "claude-cli",
+      "model": "claude-haiku-5-5",
+      "input_tokens": 2,
+      "output_tokens": 885,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 1397,
+      "cost_usd": 0.0007221,
+      "latency_s": 5.851,
+      "prompt_path": "results/dev_runs/haiku-5.5/bike_sharing/rep1/agentic/llm/02_classify.prompt.md",
+      "response_path": "results/dev_runs/haiku-5.5/bike_sharing/rep1/agentic/llm/02_classify.response.md",
+      "error": null
+    },
+    {
+      "stage": "architecture",
+      "provider": "claude-cli",
+      "model": "claude-haiku-5-5",
+      "input_tokens": 2,
+      "output_tokens": 10264,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 2712,
+      "cost_usd": 0.0056746,
+      "latency_s": 39.885,
+      "prompt_path": "results/dev_runs/haiku-5.5/bike_sharing/rep1/agentic/llm/03_architecture.prompt.md",
+      "response_path": "results/dev_runs/haiku-5.5/bike_sharing/rep1/agentic/llm/03_architecture.response.md",
+      "error": null
+    },
+    {
+      "stage": "generate",
+      "provider": "claude-cli",
+      "model": "claude-haiku-5-5",
+      "input_tokens": 2,
+      "output_tokens": 12849,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 11508,
+      "cost_usd": 0.0087263,
+      "latency_s": 47.891,
+      "prompt_path": "results/dev_runs/haiku-5.5/bike_sharing/rep1/agentic/llm/04_generate.prompt.md",
+      "response_path": "results/dev_runs/haiku-5.5/bike_sharing/rep1/agentic/llm/04_generate.response.md",
+      "error": null
+    }
+  ],
+  "errors": [],
+  "elapsed_s": 115.198
+}

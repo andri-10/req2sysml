@@ -1,4 +1,5 @@
-# Main experiment: held-out TEST split, strategies A/B/C, two LLMs.
+# Main experiment: held-out TEST split (19 cases), strategies A/B/C, two LLMs,
+# each with and without the validated SysML v2 syntax guide in the prompts (ablation).
 name: req2sysml-main
 split: test                 # dev | test | all
 output_dir: results/runs
@@ -6,10 +7,12 @@ strategies: [single-shot, pipeline, agentic]
 # B is evaluated on the pre-repair model of the C run (paired design, see docs/methodology.md)
 paired_pipeline: true
 repetitions: 1
-workers: 3
+workers: 4
 models:
-  - {label: haiku-5.5, provider: claude-cli, model: claude-haiku-5-5}
-  - {label: sonnet-5.5, provider: claude-cli, model: claude-sonnet-5-5}
+  - {label: haiku-5.5, provider: claude-cli, model: claude-haiku-5-5, syntax_guide: true}
+  - {label: sonnet-5.5, provider: claude-cli, model: claude-sonnet-5-5, syntax_guide: true}
+  - {label: haiku-5.5-noguide, provider: claude-cli, model: claude-haiku-5-5, syntax_guide: false}
+  - {label: sonnet-5.5-noguide, provider: claude-cli, model: claude-sonnet-5-5, syntax_guide: false}
 pipeline:
   max_repairs: 5
   separate_classification: true

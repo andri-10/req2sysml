@@ -1,0 +1,2699 @@
+{
+  "run_id": "haiku-5.5/library_management/rep1/single-shot",
+  "started_at": "2026-12-22T16:54:04.877462+00:00",
+  "finished_at": "2026-12-22T17:54:34+0100",
+  "strategy": "single-shot",
+  "config": {
+    "llm": {
+      "provider": "claude-cli",
+      "model": "claude-haiku-5-5",
+      "temperature": 0.0,
+      "max_tokens": 16000,
+      "timeout_s": 900.0,
+      "base_url": null,
+      "max_retries": 2,
+      "input_price_per_mtok": null,
+      "output_price_per_mtok": null
+    },
+    "pipeline": {
+      "strategy": "single-shot",
+      "max_repairs": 5,
+      "separate_classification": true,
+      "repeated_error_patience": 2,
+      "max_document_chars": 60000
+    },
+    "validator": {
+      "kind": "pilot",
+      "pilot_version": "0.64.0",
+      "pilot_release": "2026-10",
+      "home": "~/.cache/req2sysml/pilot-0.64.0",
+      "java": "java",
+      "javac": "javac",
+      "timeout_s": 120.0,
+      "jvm_args": [
+        "-Xmx2g"
+      ]
+    },
+    "output_dir": "results/dev_runs",
+    "log_level": "INFO",
+    "llm_resolved": {
+      "provider": "claude-cli",
+      "model": "claude-haiku-5-5",
+      "temperature": 0.0,
+      "max_tokens": 16000
+    }
+  },
+  "stage": "done",
+  "stage_history": [
+    {
+      "stage": "ingest",
+      "started": 1797958444.877536,
+      "elapsed_s": 0.0,
+      "blocks": 13
+    },
+    {
+      "stage": "generate_single_shot",
+      "started": 1797958444.877882,
+      "elapsed_s": 28.767,
+      "lines": 169
+    },
+    {
+      "stage": "validate",
+      "started": 1797958473.6446736,
+      "elapsed_s": 0.362,
+      "valid": true,
+      "errors": 0
+    },
+    {
+      "stage": "trace",
+      "started": 1797958474.0068023,
+      "elapsed_s": 0.001,
+      "satisfaction": 1.0,
+      "verification": 1.0
+    },
+    {
+      "stage": "report",
+      "started": 1797958474.00864,
+      "elapsed_s": 0.0
+    }
+  ],
+  "document": {
+    "path": "benchmarks/datasets/library_management/requirements.md",
+    "name": "requirements.md",
+    "format": "markdown",
+    "text": "# University Library Self-Service System - Requirements\n\nThe self-service system lets university members borrow and return books without staff assistance. It integrates with the existing library catalogue and the university single sign-on (SSO) service.\n\n## 1. Background\n\nThe library holds about 800,000 items.\n\n## 2. Functional requirements\n\n- **LIB-01**: The kiosk shall identify the borrower by reading the university ID card.\n- **LIB-02**: The kiosk shall register a loan for every item placed on the RFID pad and deactivate its security tag.\n- **LIB-03**: The kiosk shall refuse a loan if the borrower has overdue items or unpaid fees above 10 EUR.\n- **LIB-04**: The kiosk shall print or email a receipt listing all borrowed items and their due dates.\n- **LIB-05**: The return machine shall accept returned items at any time and reactivate their security tags.\n- **LIB-06**: The security gate shall raise an alarm when an item with an active security tag passes through it.\n- **LIB-07**: The system shall send a reminder email three days before the due date of each loan.\n\n## 3. Non-functional requirements\n\n- **LIB-08**: A complete loan transaction of up to five items shall take less than 30 seconds.\n- **LIB-09**: Borrowers shall authenticate via the university SSO service before viewing their loan history.\n- **LIB-10**: The kiosk user interface shall conform to WCAG 2.1 level AA.\n- **LIB-11**: The self-service system shall be available during all library opening hours.\n",
+    "blocks": [
+      {
+        "text": "The self-service system lets university members borrow and return books without staff assistance. It integrates with the existing library catalogue and the university single sign-on (SSO) service.",
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "University Library Self-Service System - Requirements",
+          "line_start": 3,
+          "line_end": 3
+        },
+        "candidate_id": null
+      },
+      {
+        "text": "The library holds about 800,000 items.",
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "1. Background",
+          "line_start": 7,
+          "line_end": 7
+        },
+        "candidate_id": null
+      },
+      {
+        "text": "- **LIB-01**: The kiosk shall identify the borrower by reading the university ID card.",
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "2. Functional requirements",
+          "line_start": 11,
+          "line_end": 11
+        },
+        "candidate_id": "LIB-01"
+      },
+      {
+        "text": "- **LIB-02**: The kiosk shall register a loan for every item placed on the RFID pad and deactivate its security tag.",
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "2. Functional requirements",
+          "line_start": 12,
+          "line_end": 12
+        },
+        "candidate_id": "LIB-02"
+      },
+      {
+        "text": "- **LIB-03**: The kiosk shall refuse a loan if the borrower has overdue items or unpaid fees above 10 EUR.",
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "2. Functional requirements",
+          "line_start": 13,
+          "line_end": 13
+        },
+        "candidate_id": "LIB-03"
+      },
+      {
+        "text": "- **LIB-04**: The kiosk shall print or email a receipt listing all borrowed items and their due dates.",
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "2. Functional requirements",
+          "line_start": 14,
+          "line_end": 14
+        },
+        "candidate_id": "LIB-04"
+      },
+      {
+        "text": "- **LIB-05**: The return machine shall accept returned items at any time and reactivate their security tags.",
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "2. Functional requirements",
+          "line_start": 15,
+          "line_end": 15
+        },
+        "candidate_id": "LIB-05"
+      },
+      {
+        "text": "- **LIB-06**: The security gate shall raise an alarm when an item with an active security tag passes through it.",
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "2. Functional requirements",
+          "line_start": 16,
+          "line_end": 16
+        },
+        "candidate_id": "LIB-06"
+      },
+      {
+        "text": "- **LIB-07**: The system shall send a reminder email three days before the due date of each loan.",
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "2. Functional requirements",
+          "line_start": 17,
+          "line_end": 17
+        },
+        "candidate_id": "LIB-07"
+      },
+      {
+        "text": "- **LIB-08**: A complete loan transaction of up to five items shall take less than 30 seconds.",
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "3. Non-functional requirements",
+          "line_start": 21,
+          "line_end": 21
+        },
+        "candidate_id": "LIB-08"
+      },
+      {
+        "text": "- **LIB-09**: Borrowers shall authenticate via the university SSO service before viewing their loan history.",
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "3. Non-functional requirements",
+          "line_start": 22,
+          "line_end": 22
+        },
+        "candidate_id": "LIB-09"
+      },
+      {
+        "text": "- **LIB-10**: The kiosk user interface shall conform to WCAG 2.1 level AA.",
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "3. Non-functional requirements",
+          "line_start": 23,
+          "line_end": 23
+        },
+        "candidate_id": "LIB-10"
+      },
+      {
+        "text": "- **LIB-11**: The self-service system shall be available during all library opening hours.",
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "3. Non-functional requirements",
+          "line_start": 24,
+          "line_end": 24
+        },
+        "candidate_id": "LIB-11"
+      }
+    ],
+    "page_count": null,
+    "sha256": "703fe73a64ccc3914e528c6a961bab1dea0acf52f89a30b5ab4c7dddeaf22567"
+  },
+  "requirements": {
+    "document": "requirements.md",
+    "requirements": [
+      {
+        "id": "LIB-01",
+        "id_from_source": false,
+        "original_text": "The kiosk shall identify the borrower by reading the university ID card.",
+        "normalized_text": "The kiosk shall identify the borrower by reading the university ID card.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": null,
+          "page": null,
+          "section": null,
+          "line_start": null,
+          "line_end": null
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [],
+        "confidence": null,
+        "inferred_notes": [
+          "recovered from the generated model (single-shot); type not classified"
+        ]
+      },
+      {
+        "id": "LIB-02",
+        "id_from_source": false,
+        "original_text": "The kiosk shall register a loan for every item placed on the RFID pad and deactivate its security tag.",
+        "normalized_text": "The kiosk shall register a loan for every item placed on the RFID pad and deactivate its security tag.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": null,
+          "page": null,
+          "section": null,
+          "line_start": null,
+          "line_end": null
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [],
+        "confidence": null,
+        "inferred_notes": [
+          "recovered from the generated model (single-shot); type not classified"
+        ]
+      },
+      {
+        "id": "LIB-03",
+        "id_from_source": false,
+        "original_text": "The kiosk shall refuse a loan if the borrower has overdue items or unpaid fees above 10 EUR.",
+        "normalized_text": "The kiosk shall refuse a loan if the borrower has overdue items or unpaid fees above 10 EUR.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": null,
+          "page": null,
+          "section": null,
+          "line_start": null,
+          "line_end": null
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [],
+        "confidence": null,
+        "inferred_notes": [
+          "recovered from the generated model (single-shot); type not classified"
+        ]
+      },
+      {
+        "id": "LIB-04",
+        "id_from_source": false,
+        "original_text": "The kiosk shall print or email a receipt listing all borrowed items and their due dates.",
+        "normalized_text": "The kiosk shall print or email a receipt listing all borrowed items and their due dates.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": null,
+          "page": null,
+          "section": null,
+          "line_start": null,
+          "line_end": null
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [],
+        "confidence": null,
+        "inferred_notes": [
+          "recovered from the generated model (single-shot); type not classified"
+        ]
+      },
+      {
+        "id": "LIB-05",
+        "id_from_source": false,
+        "original_text": "The return machine shall accept returned items at any time and reactivate their security tags.",
+        "normalized_text": "The return machine shall accept returned items at any time and reactivate their security tags.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": null,
+          "page": null,
+          "section": null,
+          "line_start": null,
+          "line_end": null
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [],
+        "confidence": null,
+        "inferred_notes": [
+          "recovered from the generated model (single-shot); type not classified"
+        ]
+      },
+      {
+        "id": "LIB-06",
+        "id_from_source": false,
+        "original_text": "The security gate shall raise an alarm when an item with an active security tag passes through it.",
+        "normalized_text": "The security gate shall raise an alarm when an item with an active security tag passes through it.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": null,
+          "page": null,
+          "section": null,
+          "line_start": null,
+          "line_end": null
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [],
+        "confidence": null,
+        "inferred_notes": [
+          "recovered from the generated model (single-shot); type not classified"
+        ]
+      },
+      {
+        "id": "LIB-07",
+        "id_from_source": false,
+        "original_text": "The system shall send a reminder email three days before the due date of each loan.",
+        "normalized_text": "The system shall send a reminder email three days before the due date of each loan.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": null,
+          "page": null,
+          "section": null,
+          "line_start": null,
+          "line_end": null
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [],
+        "confidence": null,
+        "inferred_notes": [
+          "recovered from the generated model (single-shot); type not classified"
+        ]
+      },
+      {
+        "id": "LIB-08",
+        "id_from_source": false,
+        "original_text": "A complete loan transaction of up to five items shall take less than 30 seconds.",
+        "normalized_text": "A complete loan transaction of up to five items shall take less than 30 seconds.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": null,
+          "page": null,
+          "section": null,
+          "line_start": null,
+          "line_end": null
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [],
+        "confidence": null,
+        "inferred_notes": [
+          "recovered from the generated model (single-shot); type not classified"
+        ]
+      },
+      {
+        "id": "LIB-09",
+        "id_from_source": false,
+        "original_text": "Borrowers shall authenticate via the university SSO service before viewing their loan history.",
+        "normalized_text": "Borrowers shall authenticate via the university SSO service before viewing their loan history.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": null,
+          "page": null,
+          "section": null,
+          "line_start": null,
+          "line_end": null
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [],
+        "confidence": null,
+        "inferred_notes": [
+          "recovered from the generated model (single-shot); type not classified"
+        ]
+      },
+      {
+        "id": "LIB-10",
+        "id_from_source": false,
+        "original_text": "The kiosk user interface shall conform to WCAG 2.1 level AA.",
+        "normalized_text": "The kiosk user interface shall conform to WCAG 2.1 level AA.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": null,
+          "page": null,
+          "section": null,
+          "line_start": null,
+          "line_end": null
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [],
+        "confidence": null,
+        "inferred_notes": [
+          "recovered from the generated model (single-shot); type not classified"
+        ]
+      },
+      {
+        "id": "LIB-11",
+        "id_from_source": false,
+        "original_text": "The self-service system shall be available during all library opening hours.",
+        "normalized_text": "The self-service system shall be available during all library opening hours.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": null,
+          "page": null,
+          "section": null,
+          "line_start": null,
+          "line_end": null
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [],
+        "confidence": null,
+        "inferred_notes": [
+          "recovered from the generated model (single-shot); type not classified"
+        ]
+      }
+    ],
+    "notes": [
+      "requirements recovered from the parsed single-shot model"
+    ]
+  },
+  "architecture": null,
+  "current_model": "package LibrarySelfServiceModel {\n    private import ScalarValues::*;\n    private import ISQ::*;\n    private import SI::*;\n\n    // ---------------- Items ----------------\n    item def IdCard;\n    item def LoanRecord;\n    item def SsoAssertion;\n\n    // ---------------- Ports ----------------\n    port def CardReaderPort {\n        out item card : IdCard;\n    }\n    port def LoanPort {\n        out item loan : LoanRecord;\n    }\n    port def SsoPort {\n        out item assertion : SsoAssertion;\n    }\n\n    // ---------------- Structure ----------------\n    part def LibraryKiosk {\n        port cardReader : CardReaderPort;\n        port loanOut : LoanPort;\n        attribute transactionTime : DurationValue;\n    }\n\n    part def ReturnMachine {\n        port returnOut : LoanPort;\n    }\n\n    part def SecurityGate {\n    }\n\n    part def LoanService {\n        port kioskIn : ~LoanPort;\n        port returnIn : ~LoanPort;\n        port reminderOut : LoanPort;\n        port ssoIn : ~SsoPort;\n    }\n\n    part def ReminderService {\n        port reminderIn : ~LoanPort;\n    }\n\n    part def SsoService {\n        port ssoOut : SsoPort;\n    }\n\n    part def SelfServiceSystem {\n        part kiosk : LibraryKiosk;\n        part returnMachine : ReturnMachine;\n        part securityGate : SecurityGate;\n        part loanService : LoanService;\n        part reminderService : ReminderService;\n        part ssoService : SsoService;\n\n        connect kiosk.loanOut to loanService.kioskIn;\n        connect returnMachine.returnOut to loanService.returnIn;\n        connect loanService.reminderOut to reminderService.reminderIn;\n        connect loanService.ssoIn to ssoService.ssoOut;\n    }\n\n    part librarySelfService : SelfServiceSystem;\n\n    // ---------------- Requirements ----------------\n    requirement <'LIB-01'> identifyBorrower {\n        doc /* The kiosk shall identify the borrower by reading the university ID card. */\n    }\n\n    requirement <'LIB-02'> registerLoan {\n        doc /* The kiosk shall register a loan for every item placed on the RFID pad and deactivate its security tag. */\n    }\n\n    requirement <'LIB-03'> refuseLoanForOverdueOrFees {\n        doc /* The kiosk shall refuse a loan if the borrower has overdue items or unpaid fees above 10 EUR. */\n    }\n\n    requirement <'LIB-04'> receiptForLoan {\n        doc /* The kiosk shall print or email a receipt listing all borrowed items and their due dates. */\n    }\n\n    requirement <'LIB-05'> acceptReturn {\n        doc /* The return machine shall accept returned items at any time and reactivate their security tags. */\n    }\n\n    requirement <'LIB-06'> securityGateAlarm {\n        doc /* The security gate shall raise an alarm when an item with an active security tag passes through it. */\n    }\n\n    requirement <'LIB-07'> dueDateReminder {\n        doc /* The system shall send a reminder email three days before the due date of each loan. */\n    }\n\n    requirement <'LIB-08'> transactionLatency {\n        doc /* A complete loan transaction of up to five items shall take less than 30 seconds. */\n        subject kiosk : LibraryKiosk;\n        attribute maxTransactionTime : DurationValue = 30 [s];\n        require constraint { kiosk.transactionTime < maxTransactionTime }\n    }\n\n    requirement <'LIB-09'> ssoAuthentication {\n        doc /* Borrowers shall authenticate via the university SSO service before viewing their loan history. */\n    }\n\n    requirement <'LIB-10'> wcagConformance {\n        doc /* The kiosk user interface shall conform to WCAG 2.1 level AA. */\n    }\n\n    requirement <'LIB-11'> availability {\n        doc /* The self-service system shall be available during all library opening hours. */\n    }\n\n    // ---------------- Satisfaction ----------------\n    satisfy identifyBorrower by librarySelfService.kiosk;\n\n    satisfy registerLoan by librarySelfService.kiosk;\n    satisfy registerLoan by librarySelfService.loanService;\n\n    satisfy refuseLoanForOverdueOrFees by librarySelfService.loanService;\n\n    satisfy receiptForLoan by librarySelfService.kiosk;\n\n    satisfy acceptReturn by librarySelfService.returnMachine;\n\n    satisfy securityGateAlarm by librarySelfService.securityGate;\n\n    satisfy dueDateReminder by librarySelfService.reminderService;\n\n    satisfy transactionLatency by librarySelfService.kiosk;\n\n    satisfy ssoAuthentication by librarySelfService.loanService;\n    satisfy ssoAuthentication by librarySelfService.ssoService;\n\n    satisfy wcagConformance by librarySelfService.kiosk;\n\n    satisfy availability by librarySelfService;\n\n    // ---------------- Verification ----------------\n    verification loanFunctionalTest {\n        subject testSubject : SelfServiceSystem;\n        objective {\n            verify identifyBorrower;\n            verify registerLoan;\n            verify refuseLoanForOverdueOrFees;\n            verify receiptForLoan;\n        }\n    }\n\n    verification returnAndAlarmTest {\n        subject testSubject : SelfServiceSystem;\n        objective {\n            verify acceptReturn;\n            verify securityGateAlarm;\n            verify dueDateReminder;\n        }\n    }\n\n    verification nonFunctionalTest {\n        subject testSubject : SelfServiceSystem;\n        objective {\n            verify transactionLatency;\n            verify ssoAuthentication;\n            verify wcagConformance;\n            verify availability;\n        }\n    }\n}\n",
+  "model_versions": [
+    "results/dev_runs/haiku-5.5/library_management/rep1/single-shot/models/model_v0.sysml"
+  ],
+  "validation": {
+    "validator": "sysml-v2-pilot-implementation",
+    "validator_version": "0.64.0",
+    "valid": true,
+    "syntax_ok": true,
+    "diagnostics": [],
+    "model": {
+      "elements": [
+        {
+          "kind": "Package",
+          "name": "LibrarySelfServiceModel",
+          "short_name": null,
+          "qualified_name": "LibrarySelfServiceModel",
+          "owner": null,
+          "types": [],
+          "line": 1
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "IdCard",
+          "short_name": null,
+          "qualified_name": "LibrarySelfServiceModel::IdCard",
+          "owner": "LibrarySelfServiceModel",
+          "types": [],
+          "line": 7
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "LoanRecord",
+          "short_name": null,
+          "qualified_name": "LibrarySelfServiceModel::LoanRecord",
+          "owner": "LibrarySelfServiceModel",
+          "types": [],
+          "line": 8
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "SsoAssertion",
+          "short_name": null,
+          "qualified_name": "LibrarySelfServiceModel::SsoAssertion",
+          "owner": "LibrarySelfServiceModel",
+          "types": [],
+          "line": 9
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "CardReaderPort",
+          "short_name": null,
+          "qualified_name": "LibrarySelfServiceModel::CardReaderPort",
+          "owner": "LibrarySelfServiceModel",
+          "types": [],
+          "line": 12
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "card",
+          "short_name": null,
+          "qualified_name": "LibrarySelfServiceModel::CardReaderPort::card",
+          "owner": "LibrarySelfServiceModel::CardReaderPort",
+          "types": [
+            "LibrarySelfServiceModel::IdCard"
+          ],
+          "line": 13
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "LoanPort",
+          "short_name": null,
+          "qualified_name": "LibrarySelfServiceModel::LoanPort",
+          "owner": "LibrarySelfServiceModel",
+          "types": [],
+          "line": 15
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "loan",
+          "short_name": null,
+          "qualified_name": "LibrarySelfServiceModel::LoanPort::loan",
+          "owner": "LibrarySelfServiceModel::LoanPort",
+          "types": [
+            "LibrarySelfServiceModel::LoanRecord"
+          ],
+          "line": 16
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "SsoPort",
+          "short_name": null,
+          "qualified_name": "LibrarySelfServiceModel::SsoPort",
+          "owner": "LibrarySelfServiceModel",
+          "types": [],
+          "line": 18
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "assertion",
+          "short_name": null,
+          "qualified_name": "LibrarySelfServiceModel::SsoPort::assertion",
+          "owner": "LibrarySelfServiceModel::SsoPort",
+          "types": [
+            "LibrarySelfServiceModel::SsoAssertion"
+          ],
+          "line": 19
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "LibraryKiosk",
+          "short_name": null,
+          "qualified_name": "LibrarySelfServiceModel::LibraryKiosk",
+          "owner": "LibrarySelfServiceModel",
+          "types": [],
+          "line": 23
+        },
+        {
+          "kind": "PortUsage",
+          "name": "cardReader",
+          "short_name": null,
+          "qualified_name": "LibrarySelfServiceModel::LibraryKiosk::cardReader",
+          "owner": "LibrarySelfServiceModel::LibraryKiosk",
+          "types": [
+            "LibrarySelfServiceModel::CardReaderPort"
+          ],
+          "line": 24
+        },
+        {
+          "kind": "PortUsage",
+          "name": "loanOut",
+          "short_name": null,
+          "qualified_name": "LibrarySelfServiceModel::LibraryKiosk::loanOut",
+          "owner": "LibrarySelfServiceModel::LibraryKiosk",
+          "types": [
+            "LibrarySelfServiceModel::LoanPort"
+          ],
+          "line": 25
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "transactionTime",
+          "short_name": null,
+          "qualified_name": "LibrarySelfServiceModel::LibraryKiosk::transactionTime",
+          "owner": "LibrarySelfServiceModel::LibraryKiosk",
+          "types": [
+            "ISQBase::DurationValue"
+          ],
+          "line": 26
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "ReturnMachine",
+          "short_name": null,
+          "qualified_name": "LibrarySelfServiceModel::ReturnMachine",
+          "owner": "LibrarySelfServiceModel",
+          "types": [],
+          "line": 29
+        },
+        {
+          "kind": "PortUsage",
+          "name": "returnOut",
+          "short_name": null,
+          "qualified_name": "LibrarySelfServiceModel::ReturnMachine::returnOut",
+          "owner": "LibrarySelfServiceModel::ReturnMachine",
+          "types": [
+            "LibrarySelfServiceModel::LoanPort"
+          ],
+          "line": 30
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "SecurityGate",
+          "short_name": null,
+          "qualified_name": "LibrarySelfServiceModel::SecurityGate",
+          "owner": "LibrarySelfServiceModel",
+          "types": [],
+          "line": 33
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "LoanService",
+          "short_name": null,
+          "qualified_name": "LibrarySelfServiceModel::LoanService",
+          "owner": "LibrarySelfServiceModel",
+          "types": [],
+          "line": 36
+        },
+        {
+          "kind": "PortUsage",
+          "name": "kioskIn",
+          "short_name": null,
+          "qualified_name": "LibrarySelfServiceModel::LoanService::kioskIn",
+          "owner": "LibrarySelfServiceModel::LoanService",
+          "types": [
+            "LibrarySelfServiceModel::LoanPort::'~LoanPort'"
+          ],
+          "line": 37
+        },
+        {
+          "kind": "PortUsage",
+          "name": "returnIn",
+          "short_name": null,
+          "qualified_name": "LibrarySelfServiceModel::LoanService::returnIn",
+          "owner": "LibrarySelfServiceModel::LoanService",
+          "types": [
+            "LibrarySelfServiceModel::LoanPort::'~LoanPort'"
+          ],
+          "line": 38
+        },
+        {
+          "kind": "PortUsage",
+          "name": "reminderOut",
+          "short_name": null,
+          "qualified_name": "LibrarySelfServiceModel::LoanService::reminderOut",
+          "owner": "LibrarySelfServiceModel::LoanService",
+          "types": [
+            "LibrarySelfServiceModel::LoanPort"
+          ],
+          "line": 39
+        },
+        {
+          "kind": "PortUsage",
+          "name": "ssoIn",
+          "short_name": null,
+          "qualified_name": "LibrarySelfServiceModel::LoanService::ssoIn",
+          "owner": "LibrarySelfServiceModel::LoanService",
+          "types": [
+            "LibrarySelfServiceModel::SsoPort::'~SsoPort'"
+          ],
+          "line": 40
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "ReminderService",
+          "short_name": null,
+          "qualified_name": "LibrarySelfServiceModel::ReminderService",
+          "owner": "LibrarySelfServiceModel",
+          "types": [],
+          "line": 43
+        },
+        {
+          "kind": "PortUsage",
+          "name": "reminderIn",
+          "short_name": null,
+          "qualified_name": "LibrarySelfServiceModel::ReminderService::reminderIn",
+          "owner": "LibrarySelfServiceModel::ReminderService",
+          "types": [
+            "LibrarySelfServiceModel::LoanPort::'~LoanPort'"
+          ],
+          "line": 44
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "SsoService",
+          "short_name": null,
+          "qualified_name": "LibrarySelfServiceModel::SsoService",
+          "owner": "LibrarySelfServiceModel",
+          "types": [],
+          "line": 47
+        },
+        {
+          "kind": "PortUsage",
+          "name": "ssoOut",
+          "short_name": null,
+          "qualified_name": "LibrarySelfServiceModel::SsoService::ssoOut",
+          "owner": "LibrarySelfServiceModel::SsoService",
+          "types": [
+            "LibrarySelfServiceModel::SsoPort"
+          ],
+          "line": 48
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "SelfServiceSystem",
+          "short_name": null,
+          "qualified_name": "LibrarySelfServiceModel::SelfServiceSystem",
+          "owner": "LibrarySelfServiceModel",
+          "types": [],
+          "line": 51
+        },
+        {
+          "kind": "PartUsage",
+          "name": "kiosk",
+          "short_name": null,
+          "qualified_name": "LibrarySelfServiceModel::SelfServiceSystem::kiosk",
+          "owner": "LibrarySelfServiceModel::SelfServiceSystem",
+          "types": [
+            "LibrarySelfServiceModel::LibraryKiosk"
+          ],
+          "line": 52
+        },
+        {
+          "kind": "PartUsage",
+          "name": "returnMachine",
+          "short_name": null,
+          "qualified_name": "LibrarySelfServiceModel::SelfServiceSystem::returnMachine",
+          "owner": "LibrarySelfServiceModel::SelfServiceSystem",
+          "types": [
+            "LibrarySelfServiceModel::ReturnMachine"
+          ],
+          "line": 53
+        },
+        {
+          "kind": "PartUsage",
+          "name": "securityGate",
+          "short_name": null,
+          "qualified_name": "LibrarySelfServiceModel::SelfServiceSystem::securityGate",
+          "owner": "LibrarySelfServiceModel::SelfServiceSystem",
+          "types": [
+            "LibrarySelfServiceModel::SecurityGate"
+          ],
+          "line": 54
+        },
+        {
+          "kind": "PartUsage",
+          "name": "loanService",
+          "short_name": null,
+          "qualified_name": "LibrarySelfServiceModel::SelfServiceSystem::loanService",
+          "owner": "LibrarySelfServiceModel::SelfServiceSystem",
+          "types": [
+            "LibrarySelfServiceModel::LoanService"
+          ],
+          "line": 55
+        },
+        {
+          "kind": "PartUsage",
+          "name": "reminderService",
+          "short_name": null,
+          "qualified_name": "LibrarySelfServiceModel::SelfServiceSystem::reminderService",
+          "owner": "LibrarySelfServiceModel::SelfServiceSystem",
+          "types": [
+            "LibrarySelfServiceModel::ReminderService"
+          ],
+          "line": 56
+        },
+        {
+          "kind": "PartUsage",
+          "name": "ssoService",
+          "short_name": null,
+          "qualified_name": "LibrarySelfServiceModel::SelfServiceSystem::ssoService",
+          "owner": "LibrarySelfServiceModel::SelfServiceSystem",
+          "types": [
+            "LibrarySelfServiceModel::SsoService"
+          ],
+          "line": 57
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "LibrarySelfServiceModel::SelfServiceSystem",
+          "types": [],
+          "line": 59
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "LibrarySelfServiceModel::SelfServiceSystem",
+          "types": [],
+          "line": 60
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "LibrarySelfServiceModel::SelfServiceSystem",
+          "types": [],
+          "line": 61
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "LibrarySelfServiceModel::SelfServiceSystem",
+          "types": [],
+          "line": 62
+        },
+        {
+          "kind": "PartUsage",
+          "name": "librarySelfService",
+          "short_name": null,
+          "qualified_name": "LibrarySelfServiceModel::librarySelfService",
+          "owner": "LibrarySelfServiceModel",
+          "types": [
+            "LibrarySelfServiceModel::SelfServiceSystem"
+          ],
+          "line": 65
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "identifyBorrower",
+          "short_name": "LIB-01",
+          "qualified_name": "LibrarySelfServiceModel::identifyBorrower",
+          "owner": "LibrarySelfServiceModel",
+          "types": [],
+          "line": 68
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "registerLoan",
+          "short_name": "LIB-02",
+          "qualified_name": "LibrarySelfServiceModel::registerLoan",
+          "owner": "LibrarySelfServiceModel",
+          "types": [],
+          "line": 72
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "refuseLoanForOverdueOrFees",
+          "short_name": "LIB-03",
+          "qualified_name": "LibrarySelfServiceModel::refuseLoanForOverdueOrFees",
+          "owner": "LibrarySelfServiceModel",
+          "types": [],
+          "line": 76
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "receiptForLoan",
+          "short_name": "LIB-04",
+          "qualified_name": "LibrarySelfServiceModel::receiptForLoan",
+          "owner": "LibrarySelfServiceModel",
+          "types": [],
+          "line": 80
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "acceptReturn",
+          "short_name": "LIB-05",
+          "qualified_name": "LibrarySelfServiceModel::acceptReturn",
+          "owner": "LibrarySelfServiceModel",
+          "types": [],
+          "line": 84
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "securityGateAlarm",
+          "short_name": "LIB-06",
+          "qualified_name": "LibrarySelfServiceModel::securityGateAlarm",
+          "owner": "LibrarySelfServiceModel",
+          "types": [],
+          "line": 88
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "dueDateReminder",
+          "short_name": "LIB-07",
+          "qualified_name": "LibrarySelfServiceModel::dueDateReminder",
+          "owner": "LibrarySelfServiceModel",
+          "types": [],
+          "line": 92
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "transactionLatency",
+          "short_name": "LIB-08",
+          "qualified_name": "LibrarySelfServiceModel::transactionLatency",
+          "owner": "LibrarySelfServiceModel",
+          "types": [],
+          "line": 96
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "maxTransactionTime",
+          "short_name": null,
+          "qualified_name": "LibrarySelfServiceModel::transactionLatency::maxTransactionTime",
+          "owner": "LibrarySelfServiceModel::transactionLatency",
+          "types": [
+            "ISQBase::DurationValue"
+          ],
+          "line": 99
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "LibrarySelfServiceModel::transactionLatency",
+          "types": [],
+          "line": 100
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "ssoAuthentication",
+          "short_name": "LIB-09",
+          "qualified_name": "LibrarySelfServiceModel::ssoAuthentication",
+          "owner": "LibrarySelfServiceModel",
+          "types": [],
+          "line": 103
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "wcagConformance",
+          "short_name": "LIB-10",
+          "qualified_name": "LibrarySelfServiceModel::wcagConformance",
+          "owner": "LibrarySelfServiceModel",
+          "types": [],
+          "line": 107
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "availability",
+          "short_name": "LIB-11",
+          "qualified_name": "LibrarySelfServiceModel::availability",
+          "owner": "LibrarySelfServiceModel",
+          "types": [],
+          "line": 111
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "loanFunctionalTest",
+          "short_name": null,
+          "qualified_name": "LibrarySelfServiceModel::loanFunctionalTest",
+          "owner": "LibrarySelfServiceModel",
+          "types": [],
+          "line": 141
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "LibrarySelfServiceModel::loanFunctionalTest::obj",
+          "owner": "LibrarySelfServiceModel::loanFunctionalTest",
+          "types": [],
+          "line": 143
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "returnAndAlarmTest",
+          "short_name": null,
+          "qualified_name": "LibrarySelfServiceModel::returnAndAlarmTest",
+          "owner": "LibrarySelfServiceModel",
+          "types": [],
+          "line": 151
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "LibrarySelfServiceModel::returnAndAlarmTest::obj",
+          "owner": "LibrarySelfServiceModel::returnAndAlarmTest",
+          "types": [],
+          "line": 153
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "nonFunctionalTest",
+          "short_name": null,
+          "qualified_name": "LibrarySelfServiceModel::nonFunctionalTest",
+          "owner": "LibrarySelfServiceModel",
+          "types": [],
+          "line": 160
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "LibrarySelfServiceModel::nonFunctionalTest::obj",
+          "owner": "LibrarySelfServiceModel::nonFunctionalTest",
+          "types": [],
+          "line": 162
+        }
+      ],
+      "requirements": [
+        {
+          "role": "usage",
+          "name": "identifyBorrower",
+          "short_name": "LIB-01",
+          "qualified_name": "LibrarySelfServiceModel::identifyBorrower",
+          "req_id": "LIB-01",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The kiosk shall identify the borrower by reading the university ID card. "
+          ],
+          "line": 68
+        },
+        {
+          "role": "usage",
+          "name": "registerLoan",
+          "short_name": "LIB-02",
+          "qualified_name": "LibrarySelfServiceModel::registerLoan",
+          "req_id": "LIB-02",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The kiosk shall register a loan for every item placed on the RFID pad and deactivate its security tag. "
+          ],
+          "line": 72
+        },
+        {
+          "role": "usage",
+          "name": "refuseLoanForOverdueOrFees",
+          "short_name": "LIB-03",
+          "qualified_name": "LibrarySelfServiceModel::refuseLoanForOverdueOrFees",
+          "req_id": "LIB-03",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The kiosk shall refuse a loan if the borrower has overdue items or unpaid fees above 10 EUR. "
+          ],
+          "line": 76
+        },
+        {
+          "role": "usage",
+          "name": "receiptForLoan",
+          "short_name": "LIB-04",
+          "qualified_name": "LibrarySelfServiceModel::receiptForLoan",
+          "req_id": "LIB-04",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The kiosk shall print or email a receipt listing all borrowed items and their due dates. "
+          ],
+          "line": 80
+        },
+        {
+          "role": "usage",
+          "name": "acceptReturn",
+          "short_name": "LIB-05",
+          "qualified_name": "LibrarySelfServiceModel::acceptReturn",
+          "req_id": "LIB-05",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The return machine shall accept returned items at any time and reactivate their security tags. "
+          ],
+          "line": 84
+        },
+        {
+          "role": "usage",
+          "name": "securityGateAlarm",
+          "short_name": "LIB-06",
+          "qualified_name": "LibrarySelfServiceModel::securityGateAlarm",
+          "req_id": "LIB-06",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The security gate shall raise an alarm when an item with an active security tag passes through it. "
+          ],
+          "line": 88
+        },
+        {
+          "role": "usage",
+          "name": "dueDateReminder",
+          "short_name": "LIB-07",
+          "qualified_name": "LibrarySelfServiceModel::dueDateReminder",
+          "req_id": "LIB-07",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The system shall send a reminder email three days before the due date of each loan. "
+          ],
+          "line": 92
+        },
+        {
+          "role": "usage",
+          "name": "transactionLatency",
+          "short_name": "LIB-08",
+          "qualified_name": "LibrarySelfServiceModel::transactionLatency",
+          "req_id": "LIB-08",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "A complete loan transaction of up to five items shall take less than 30 seconds. "
+          ],
+          "line": 96
+        },
+        {
+          "role": "usage",
+          "name": "ssoAuthentication",
+          "short_name": "LIB-09",
+          "qualified_name": "LibrarySelfServiceModel::ssoAuthentication",
+          "req_id": "LIB-09",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "Borrowers shall authenticate via the university SSO service before viewing their loan history. "
+          ],
+          "line": 103
+        },
+        {
+          "role": "usage",
+          "name": "wcagConformance",
+          "short_name": "LIB-10",
+          "qualified_name": "LibrarySelfServiceModel::wcagConformance",
+          "req_id": "LIB-10",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The kiosk user interface shall conform to WCAG 2.1 level AA. "
+          ],
+          "line": 107
+        },
+        {
+          "role": "usage",
+          "name": "availability",
+          "short_name": "LIB-11",
+          "qualified_name": "LibrarySelfServiceModel::availability",
+          "req_id": "LIB-11",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The self-service system shall be available during all library opening hours. "
+          ],
+          "line": 111
+        }
+      ],
+      "satisfy": [
+        {
+          "requirement": "LibrarySelfServiceModel::identifyBorrower",
+          "requirement_req_id": "LIB-01",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "LibrarySelfServiceModel::SelfServiceSystem::kiosk",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "LibrarySelfServiceModel::LibraryKiosk"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "LibrarySelfServiceModel",
+          "source_text": "satisfy identifyBorrower by librarySelfService.kiosk;",
+          "line": 116
+        },
+        {
+          "requirement": "LibrarySelfServiceModel::registerLoan",
+          "requirement_req_id": "LIB-02",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "LibrarySelfServiceModel::SelfServiceSystem::kiosk",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "LibrarySelfServiceModel::LibraryKiosk"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "LibrarySelfServiceModel",
+          "source_text": "satisfy registerLoan by librarySelfService.kiosk;",
+          "line": 118
+        },
+        {
+          "requirement": "LibrarySelfServiceModel::registerLoan",
+          "requirement_req_id": "LIB-02",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "LibrarySelfServiceModel::SelfServiceSystem::loanService",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "LibrarySelfServiceModel::LoanService"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "LibrarySelfServiceModel",
+          "source_text": "satisfy registerLoan by librarySelfService.loanService;",
+          "line": 119
+        },
+        {
+          "requirement": "LibrarySelfServiceModel::refuseLoanForOverdueOrFees",
+          "requirement_req_id": "LIB-03",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "LibrarySelfServiceModel::SelfServiceSystem::loanService",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "LibrarySelfServiceModel::LoanService"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "LibrarySelfServiceModel",
+          "source_text": "satisfy refuseLoanForOverdueOrFees by librarySelfService.loanService;",
+          "line": 121
+        },
+        {
+          "requirement": "LibrarySelfServiceModel::receiptForLoan",
+          "requirement_req_id": "LIB-04",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "LibrarySelfServiceModel::SelfServiceSystem::kiosk",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "LibrarySelfServiceModel::LibraryKiosk"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "LibrarySelfServiceModel",
+          "source_text": "satisfy receiptForLoan by librarySelfService.kiosk;",
+          "line": 123
+        },
+        {
+          "requirement": "LibrarySelfServiceModel::acceptReturn",
+          "requirement_req_id": "LIB-05",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "LibrarySelfServiceModel::SelfServiceSystem::returnMachine",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "LibrarySelfServiceModel::ReturnMachine"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "LibrarySelfServiceModel",
+          "source_text": "satisfy acceptReturn by librarySelfService.returnMachine;",
+          "line": 125
+        },
+        {
+          "requirement": "LibrarySelfServiceModel::securityGateAlarm",
+          "requirement_req_id": "LIB-06",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "LibrarySelfServiceModel::SelfServiceSystem::securityGate",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "LibrarySelfServiceModel::SecurityGate"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "LibrarySelfServiceModel",
+          "source_text": "satisfy securityGateAlarm by librarySelfService.securityGate;",
+          "line": 127
+        },
+        {
+          "requirement": "LibrarySelfServiceModel::dueDateReminder",
+          "requirement_req_id": "LIB-07",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "LibrarySelfServiceModel::SelfServiceSystem::reminderService",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "LibrarySelfServiceModel::ReminderService"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "LibrarySelfServiceModel",
+          "source_text": "satisfy dueDateReminder by librarySelfService.reminderService;",
+          "line": 129
+        },
+        {
+          "requirement": "LibrarySelfServiceModel::transactionLatency",
+          "requirement_req_id": "LIB-08",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "LibrarySelfServiceModel::SelfServiceSystem::kiosk",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "LibrarySelfServiceModel::LibraryKiosk"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "LibrarySelfServiceModel",
+          "source_text": "satisfy transactionLatency by librarySelfService.kiosk;",
+          "line": 131
+        },
+        {
+          "requirement": "LibrarySelfServiceModel::ssoAuthentication",
+          "requirement_req_id": "LIB-09",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "LibrarySelfServiceModel::SelfServiceSystem::loanService",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "LibrarySelfServiceModel::LoanService"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "LibrarySelfServiceModel",
+          "source_text": "satisfy ssoAuthentication by librarySelfService.loanService;",
+          "line": 133
+        },
+        {
+          "requirement": "LibrarySelfServiceModel::ssoAuthentication",
+          "requirement_req_id": "LIB-09",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "LibrarySelfServiceModel::SelfServiceSystem::ssoService",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "LibrarySelfServiceModel::SsoService"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "LibrarySelfServiceModel",
+          "source_text": "satisfy ssoAuthentication by librarySelfService.ssoService;",
+          "line": 134
+        },
+        {
+          "requirement": "LibrarySelfServiceModel::wcagConformance",
+          "requirement_req_id": "LIB-10",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "LibrarySelfServiceModel::SelfServiceSystem::kiosk",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "LibrarySelfServiceModel::LibraryKiosk"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "LibrarySelfServiceModel",
+          "source_text": "satisfy wcagConformance by librarySelfService.kiosk;",
+          "line": 136
+        },
+        {
+          "requirement": "LibrarySelfServiceModel::availability",
+          "requirement_req_id": "LIB-11",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "LibrarySelfServiceModel::librarySelfService",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "LibrarySelfServiceModel::SelfServiceSystem"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "LibrarySelfServiceModel",
+          "source_text": "satisfy availability by librarySelfService;",
+          "line": 138
+        }
+      ],
+      "verify": [
+        {
+          "verification_case": "LibrarySelfServiceModel::loanFunctionalTest",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "LibrarySelfServiceModel::identifyBorrower",
+          "requirement_req_id": "LIB-01",
+          "requirement_resolved": true,
+          "source_text": "identifyBorrower;",
+          "line": 144
+        },
+        {
+          "verification_case": "LibrarySelfServiceModel::loanFunctionalTest",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "LibrarySelfServiceModel::registerLoan",
+          "requirement_req_id": "LIB-02",
+          "requirement_resolved": true,
+          "source_text": "registerLoan;",
+          "line": 145
+        },
+        {
+          "verification_case": "LibrarySelfServiceModel::loanFunctionalTest",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "LibrarySelfServiceModel::refuseLoanForOverdueOrFees",
+          "requirement_req_id": "LIB-03",
+          "requirement_resolved": true,
+          "source_text": "refuseLoanForOverdueOrFees;",
+          "line": 146
+        },
+        {
+          "verification_case": "LibrarySelfServiceModel::loanFunctionalTest",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "LibrarySelfServiceModel::receiptForLoan",
+          "requirement_req_id": "LIB-04",
+          "requirement_resolved": true,
+          "source_text": "receiptForLoan;",
+          "line": 147
+        },
+        {
+          "verification_case": "LibrarySelfServiceModel::returnAndAlarmTest",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "LibrarySelfServiceModel::acceptReturn",
+          "requirement_req_id": "LIB-05",
+          "requirement_resolved": true,
+          "source_text": "acceptReturn;",
+          "line": 154
+        },
+        {
+          "verification_case": "LibrarySelfServiceModel::returnAndAlarmTest",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "LibrarySelfServiceModel::securityGateAlarm",
+          "requirement_req_id": "LIB-06",
+          "requirement_resolved": true,
+          "source_text": "securityGateAlarm;",
+          "line": 155
+        },
+        {
+          "verification_case": "LibrarySelfServiceModel::returnAndAlarmTest",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "LibrarySelfServiceModel::dueDateReminder",
+          "requirement_req_id": "LIB-07",
+          "requirement_resolved": true,
+          "source_text": "dueDateReminder;",
+          "line": 156
+        },
+        {
+          "verification_case": "LibrarySelfServiceModel::nonFunctionalTest",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "LibrarySelfServiceModel::transactionLatency",
+          "requirement_req_id": "LIB-08",
+          "requirement_resolved": true,
+          "source_text": "transactionLatency;",
+          "line": 163
+        },
+        {
+          "verification_case": "LibrarySelfServiceModel::nonFunctionalTest",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "LibrarySelfServiceModel::ssoAuthentication",
+          "requirement_req_id": "LIB-09",
+          "requirement_resolved": true,
+          "source_text": "ssoAuthentication;",
+          "line": 164
+        },
+        {
+          "verification_case": "LibrarySelfServiceModel::nonFunctionalTest",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "LibrarySelfServiceModel::wcagConformance",
+          "requirement_req_id": "LIB-10",
+          "requirement_resolved": true,
+          "source_text": "wcagConformance;",
+          "line": 165
+        },
+        {
+          "verification_case": "LibrarySelfServiceModel::nonFunctionalTest",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "LibrarySelfServiceModel::availability",
+          "requirement_req_id": "LIB-11",
+          "requirement_resolved": true,
+          "source_text": "availability;",
+          "line": 166
+        }
+      ]
+    },
+    "exception": null,
+    "elapsed_ms": 358.24358
+  },
+  "initial_validation": {
+    "validator": "sysml-v2-pilot-implementation",
+    "validator_version": "0.64.0",
+    "valid": true,
+    "syntax_ok": true,
+    "diagnostics": [],
+    "model": {
+      "elements": [
+        {
+          "kind": "Package",
+          "name": "LibrarySelfServiceModel",
+          "short_name": null,
+          "qualified_name": "LibrarySelfServiceModel",
+          "owner": null,
+          "types": [],
+          "line": 1
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "IdCard",
+          "short_name": null,
+          "qualified_name": "LibrarySelfServiceModel::IdCard",
+          "owner": "LibrarySelfServiceModel",
+          "types": [],
+          "line": 7
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "LoanRecord",
+          "short_name": null,
+          "qualified_name": "LibrarySelfServiceModel::LoanRecord",
+          "owner": "LibrarySelfServiceModel",
+          "types": [],
+          "line": 8
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "SsoAssertion",
+          "short_name": null,
+          "qualified_name": "LibrarySelfServiceModel::SsoAssertion",
+          "owner": "LibrarySelfServiceModel",
+          "types": [],
+          "line": 9
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "CardReaderPort",
+          "short_name": null,
+          "qualified_name": "LibrarySelfServiceModel::CardReaderPort",
+          "owner": "LibrarySelfServiceModel",
+          "types": [],
+          "line": 12
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "card",
+          "short_name": null,
+          "qualified_name": "LibrarySelfServiceModel::CardReaderPort::card",
+          "owner": "LibrarySelfServiceModel::CardReaderPort",
+          "types": [
+            "LibrarySelfServiceModel::IdCard"
+          ],
+          "line": 13
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "LoanPort",
+          "short_name": null,
+          "qualified_name": "LibrarySelfServiceModel::LoanPort",
+          "owner": "LibrarySelfServiceModel",
+          "types": [],
+          "line": 15
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "loan",
+          "short_name": null,
+          "qualified_name": "LibrarySelfServiceModel::LoanPort::loan",
+          "owner": "LibrarySelfServiceModel::LoanPort",
+          "types": [
+            "LibrarySelfServiceModel::LoanRecord"
+          ],
+          "line": 16
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "SsoPort",
+          "short_name": null,
+          "qualified_name": "LibrarySelfServiceModel::SsoPort",
+          "owner": "LibrarySelfServiceModel",
+          "types": [],
+          "line": 18
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "assertion",
+          "short_name": null,
+          "qualified_name": "LibrarySelfServiceModel::SsoPort::assertion",
+          "owner": "LibrarySelfServiceModel::SsoPort",
+          "types": [
+            "LibrarySelfServiceModel::SsoAssertion"
+          ],
+          "line": 19
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "LibraryKiosk",
+          "short_name": null,
+          "qualified_name": "LibrarySelfServiceModel::LibraryKiosk",
+          "owner": "LibrarySelfServiceModel",
+          "types": [],
+          "line": 23
+        },
+        {
+          "kind": "PortUsage",
+          "name": "cardReader",
+          "short_name": null,
+          "qualified_name": "LibrarySelfServiceModel::LibraryKiosk::cardReader",
+          "owner": "LibrarySelfServiceModel::LibraryKiosk",
+          "types": [
+            "LibrarySelfServiceModel::CardReaderPort"
+          ],
+          "line": 24
+        },
+        {
+          "kind": "PortUsage",
+          "name": "loanOut",
+          "short_name": null,
+          "qualified_name": "LibrarySelfServiceModel::LibraryKiosk::loanOut",
+          "owner": "LibrarySelfServiceModel::LibraryKiosk",
+          "types": [
+            "LibrarySelfServiceModel::LoanPort"
+          ],
+          "line": 25
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "transactionTime",
+          "short_name": null,
+          "qualified_name": "LibrarySelfServiceModel::LibraryKiosk::transactionTime",
+          "owner": "LibrarySelfServiceModel::LibraryKiosk",
+          "types": [
+            "ISQBase::DurationValue"
+          ],
+          "line": 26
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "ReturnMachine",
+          "short_name": null,
+          "qualified_name": "LibrarySelfServiceModel::ReturnMachine",
+          "owner": "LibrarySelfServiceModel",
+          "types": [],
+          "line": 29
+        },
+        {
+          "kind": "PortUsage",
+          "name": "returnOut",
+          "short_name": null,
+          "qualified_name": "LibrarySelfServiceModel::ReturnMachine::returnOut",
+          "owner": "LibrarySelfServiceModel::ReturnMachine",
+          "types": [
+            "LibrarySelfServiceModel::LoanPort"
+          ],
+          "line": 30
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "SecurityGate",
+          "short_name": null,
+          "qualified_name": "LibrarySelfServiceModel::SecurityGate",
+          "owner": "LibrarySelfServiceModel",
+          "types": [],
+          "line": 33
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "LoanService",
+          "short_name": null,
+          "qualified_name": "LibrarySelfServiceModel::LoanService",
+          "owner": "LibrarySelfServiceModel",
+          "types": [],
+          "line": 36
+        },
+        {
+          "kind": "PortUsage",
+          "name": "kioskIn",
+          "short_name": null,
+          "qualified_name": "LibrarySelfServiceModel::LoanService::kioskIn",
+          "owner": "LibrarySelfServiceModel::LoanService",
+          "types": [
+            "LibrarySelfServiceModel::LoanPort::'~LoanPort'"
+          ],
+          "line": 37
+        },
+        {
+          "kind": "PortUsage",
+          "name": "returnIn",
+          "short_name": null,
+          "qualified_name": "LibrarySelfServiceModel::LoanService::returnIn",
+          "owner": "LibrarySelfServiceModel::LoanService",
+          "types": [
+            "LibrarySelfServiceModel::LoanPort::'~LoanPort'"
+          ],
+          "line": 38
+        },
+        {
+          "kind": "PortUsage",
+          "name": "reminderOut",
+          "short_name": null,
+          "qualified_name": "LibrarySelfServiceModel::LoanService::reminderOut",
+          "owner": "LibrarySelfServiceModel::LoanService",
+          "types": [
+            "LibrarySelfServiceModel::LoanPort"
+          ],
+          "line": 39
+        },
+        {
+          "kind": "PortUsage",
+          "name": "ssoIn",
+          "short_name": null,
+          "qualified_name": "LibrarySelfServiceModel::LoanService::ssoIn",
+          "owner": "LibrarySelfServiceModel::LoanService",
+          "types": [
+            "LibrarySelfServiceModel::SsoPort::'~SsoPort'"
+          ],
+          "line": 40
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "ReminderService",
+          "short_name": null,
+          "qualified_name": "LibrarySelfServiceModel::ReminderService",
+          "owner": "LibrarySelfServiceModel",
+          "types": [],
+          "line": 43
+        },
+        {
+          "kind": "PortUsage",
+          "name": "reminderIn",
+          "short_name": null,
+          "qualified_name": "LibrarySelfServiceModel::ReminderService::reminderIn",
+          "owner": "LibrarySelfServiceModel::ReminderService",
+          "types": [
+            "LibrarySelfServiceModel::LoanPort::'~LoanPort'"
+          ],
+          "line": 44
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "SsoService",
+          "short_name": null,
+          "qualified_name": "LibrarySelfServiceModel::SsoService",
+          "owner": "LibrarySelfServiceModel",
+          "types": [],
+          "line": 47
+        },
+        {
+          "kind": "PortUsage",
+          "name": "ssoOut",
+          "short_name": null,
+          "qualified_name": "LibrarySelfServiceModel::SsoService::ssoOut",
+          "owner": "LibrarySelfServiceModel::SsoService",
+          "types": [
+            "LibrarySelfServiceModel::SsoPort"
+          ],
+          "line": 48
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "SelfServiceSystem",
+          "short_name": null,
+          "qualified_name": "LibrarySelfServiceModel::SelfServiceSystem",
+          "owner": "LibrarySelfServiceModel",
+          "types": [],
+          "line": 51
+        },
+        {
+          "kind": "PartUsage",
+          "name": "kiosk",
+          "short_name": null,
+          "qualified_name": "LibrarySelfServiceModel::SelfServiceSystem::kiosk",
+          "owner": "LibrarySelfServiceModel::SelfServiceSystem",
+          "types": [
+            "LibrarySelfServiceModel::LibraryKiosk"
+          ],
+          "line": 52
+        },
+        {
+          "kind": "PartUsage",
+          "name": "returnMachine",
+          "short_name": null,
+          "qualified_name": "LibrarySelfServiceModel::SelfServiceSystem::returnMachine",
+          "owner": "LibrarySelfServiceModel::SelfServiceSystem",
+          "types": [
+            "LibrarySelfServiceModel::ReturnMachine"
+          ],
+          "line": 53
+        },
+        {
+          "kind": "PartUsage",
+          "name": "securityGate",
+          "short_name": null,
+          "qualified_name": "LibrarySelfServiceModel::SelfServiceSystem::securityGate",
+          "owner": "LibrarySelfServiceModel::SelfServiceSystem",
+          "types": [
+            "LibrarySelfServiceModel::SecurityGate"
+          ],
+          "line": 54
+        },
+        {
+          "kind": "PartUsage",
+          "name": "loanService",
+          "short_name": null,
+          "qualified_name": "LibrarySelfServiceModel::SelfServiceSystem::loanService",
+          "owner": "LibrarySelfServiceModel::SelfServiceSystem",
+          "types": [
+            "LibrarySelfServiceModel::LoanService"
+          ],
+          "line": 55
+        },
+        {
+          "kind": "PartUsage",
+          "name": "reminderService",
+          "short_name": null,
+          "qualified_name": "LibrarySelfServiceModel::SelfServiceSystem::reminderService",
+          "owner": "LibrarySelfServiceModel::SelfServiceSystem",
+          "types": [
+            "LibrarySelfServiceModel::ReminderService"
+          ],
+          "line": 56
+        },
+        {
+          "kind": "PartUsage",
+          "name": "ssoService",
+          "short_name": null,
+          "qualified_name": "LibrarySelfServiceModel::SelfServiceSystem::ssoService",
+          "owner": "LibrarySelfServiceModel::SelfServiceSystem",
+          "types": [
+            "LibrarySelfServiceModel::SsoService"
+          ],
+          "line": 57
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "LibrarySelfServiceModel::SelfServiceSystem",
+          "types": [],
+          "line": 59
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "LibrarySelfServiceModel::SelfServiceSystem",
+          "types": [],
+          "line": 60
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "LibrarySelfServiceModel::SelfServiceSystem",
+          "types": [],
+          "line": 61
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "LibrarySelfServiceModel::SelfServiceSystem",
+          "types": [],
+          "line": 62
+        },
+        {
+          "kind": "PartUsage",
+          "name": "librarySelfService",
+          "short_name": null,
+          "qualified_name": "LibrarySelfServiceModel::librarySelfService",
+          "owner": "LibrarySelfServiceModel",
+          "types": [
+            "LibrarySelfServiceModel::SelfServiceSystem"
+          ],
+          "line": 65
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "identifyBorrower",
+          "short_name": "LIB-01",
+          "qualified_name": "LibrarySelfServiceModel::identifyBorrower",
+          "owner": "LibrarySelfServiceModel",
+          "types": [],
+          "line": 68
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "registerLoan",
+          "short_name": "LIB-02",
+          "qualified_name": "LibrarySelfServiceModel::registerLoan",
+          "owner": "LibrarySelfServiceModel",
+          "types": [],
+          "line": 72
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "refuseLoanForOverdueOrFees",
+          "short_name": "LIB-03",
+          "qualified_name": "LibrarySelfServiceModel::refuseLoanForOverdueOrFees",
+          "owner": "LibrarySelfServiceModel",
+          "types": [],
+          "line": 76
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "receiptForLoan",
+          "short_name": "LIB-04",
+          "qualified_name": "LibrarySelfServiceModel::receiptForLoan",
+          "owner": "LibrarySelfServiceModel",
+          "types": [],
+          "line": 80
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "acceptReturn",
+          "short_name": "LIB-05",
+          "qualified_name": "LibrarySelfServiceModel::acceptReturn",
+          "owner": "LibrarySelfServiceModel",
+          "types": [],
+          "line": 84
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "securityGateAlarm",
+          "short_name": "LIB-06",
+          "qualified_name": "LibrarySelfServiceModel::securityGateAlarm",
+          "owner": "LibrarySelfServiceModel",
+          "types": [],
+          "line": 88
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "dueDateReminder",
+          "short_name": "LIB-07",
+          "qualified_name": "LibrarySelfServiceModel::dueDateReminder",
+          "owner": "LibrarySelfServiceModel",
+          "types": [],
+          "line": 92
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "transactionLatency",
+          "short_name": "LIB-08",
+          "qualified_name": "LibrarySelfServiceModel::transactionLatency",
+          "owner": "LibrarySelfServiceModel",
+          "types": [],
+          "line": 96
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "maxTransactionTime",
+          "short_name": null,
+          "qualified_name": "LibrarySelfServiceModel::transactionLatency::maxTransactionTime",
+          "owner": "LibrarySelfServiceModel::transactionLatency",
+          "types": [
+            "ISQBase::DurationValue"
+          ],
+          "line": 99
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "LibrarySelfServiceModel::transactionLatency",
+          "types": [],
+          "line": 100
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "ssoAuthentication",
+          "short_name": "LIB-09",
+          "qualified_name": "LibrarySelfServiceModel::ssoAuthentication",
+          "owner": "LibrarySelfServiceModel",
+          "types": [],
+          "line": 103
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "wcagConformance",
+          "short_name": "LIB-10",
+          "qualified_name": "LibrarySelfServiceModel::wcagConformance",
+          "owner": "LibrarySelfServiceModel",
+          "types": [],
+          "line": 107
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "availability",
+          "short_name": "LIB-11",
+          "qualified_name": "LibrarySelfServiceModel::availability",
+          "owner": "LibrarySelfServiceModel",
+          "types": [],
+          "line": 111
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "loanFunctionalTest",
+          "short_name": null,
+          "qualified_name": "LibrarySelfServiceModel::loanFunctionalTest",
+          "owner": "LibrarySelfServiceModel",
+          "types": [],
+          "line": 141
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "LibrarySelfServiceModel::loanFunctionalTest::obj",
+          "owner": "LibrarySelfServiceModel::loanFunctionalTest",
+          "types": [],
+          "line": 143
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "returnAndAlarmTest",
+          "short_name": null,
+          "qualified_name": "LibrarySelfServiceModel::returnAndAlarmTest",
+          "owner": "LibrarySelfServiceModel",
+          "types": [],
+          "line": 151
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "LibrarySelfServiceModel::returnAndAlarmTest::obj",
+          "owner": "LibrarySelfServiceModel::returnAndAlarmTest",
+          "types": [],
+          "line": 153
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "nonFunctionalTest",
+          "short_name": null,
+          "qualified_name": "LibrarySelfServiceModel::nonFunctionalTest",
+          "owner": "LibrarySelfServiceModel",
+          "types": [],
+          "line": 160
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "LibrarySelfServiceModel::nonFunctionalTest::obj",
+          "owner": "LibrarySelfServiceModel::nonFunctionalTest",
+          "types": [],
+          "line": 162
+        }
+      ],
+      "requirements": [
+        {
+          "role": "usage",
+          "name": "identifyBorrower",
+          "short_name": "LIB-01",
+          "qualified_name": "LibrarySelfServiceModel::identifyBorrower",
+          "req_id": "LIB-01",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The kiosk shall identify the borrower by reading the university ID card. "
+          ],
+          "line": 68
+        },
+        {
+          "role": "usage",
+          "name": "registerLoan",
+          "short_name": "LIB-02",
+          "qualified_name": "LibrarySelfServiceModel::registerLoan",
+          "req_id": "LIB-02",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The kiosk shall register a loan for every item placed on the RFID pad and deactivate its security tag. "
+          ],
+          "line": 72
+        },
+        {
+          "role": "usage",
+          "name": "refuseLoanForOverdueOrFees",
+          "short_name": "LIB-03",
+          "qualified_name": "LibrarySelfServiceModel::refuseLoanForOverdueOrFees",
+          "req_id": "LIB-03",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The kiosk shall refuse a loan if the borrower has overdue items or unpaid fees above 10 EUR. "
+          ],
+          "line": 76
+        },
+        {
+          "role": "usage",
+          "name": "receiptForLoan",
+          "short_name": "LIB-04",
+          "qualified_name": "LibrarySelfServiceModel::receiptForLoan",
+          "req_id": "LIB-04",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The kiosk shall print or email a receipt listing all borrowed items and their due dates. "
+          ],
+          "line": 80
+        },
+        {
+          "role": "usage",
+          "name": "acceptReturn",
+          "short_name": "LIB-05",
+          "qualified_name": "LibrarySelfServiceModel::acceptReturn",
+          "req_id": "LIB-05",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The return machine shall accept returned items at any time and reactivate their security tags. "
+          ],
+          "line": 84
+        },
+        {
+          "role": "usage",
+          "name": "securityGateAlarm",
+          "short_name": "LIB-06",
+          "qualified_name": "LibrarySelfServiceModel::securityGateAlarm",
+          "req_id": "LIB-06",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The security gate shall raise an alarm when an item with an active security tag passes through it. "
+          ],
+          "line": 88
+        },
+        {
+          "role": "usage",
+          "name": "dueDateReminder",
+          "short_name": "LIB-07",
+          "qualified_name": "LibrarySelfServiceModel::dueDateReminder",
+          "req_id": "LIB-07",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The system shall send a reminder email three days before the due date of each loan. "
+          ],
+          "line": 92
+        },
+        {
+          "role": "usage",
+          "name": "transactionLatency",
+          "short_name": "LIB-08",
+          "qualified_name": "LibrarySelfServiceModel::transactionLatency",
+          "req_id": "LIB-08",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "A complete loan transaction of up to five items shall take less than 30 seconds. "
+          ],
+          "line": 96
+        },
+        {
+          "role": "usage",
+          "name": "ssoAuthentication",
+          "short_name": "LIB-09",
+          "qualified_name": "LibrarySelfServiceModel::ssoAuthentication",
+          "req_id": "LIB-09",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "Borrowers shall authenticate via the university SSO service before viewing their loan history. "
+          ],
+          "line": 103
+        },
+        {
+          "role": "usage",
+          "name": "wcagConformance",
+          "short_name": "LIB-10",
+          "qualified_name": "LibrarySelfServiceModel::wcagConformance",
+          "req_id": "LIB-10",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The kiosk user interface shall conform to WCAG 2.1 level AA. "
+          ],
+          "line": 107
+        },
+        {
+          "role": "usage",
+          "name": "availability",
+          "short_name": "LIB-11",
+          "qualified_name": "LibrarySelfServiceModel::availability",
+          "req_id": "LIB-11",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The self-service system shall be available during all library opening hours. "
+          ],
+          "line": 111
+        }
+      ],
+      "satisfy": [
+        {
+          "requirement": "LibrarySelfServiceModel::identifyBorrower",
+          "requirement_req_id": "LIB-01",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "LibrarySelfServiceModel::SelfServiceSystem::kiosk",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "LibrarySelfServiceModel::LibraryKiosk"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "LibrarySelfServiceModel",
+          "source_text": "satisfy identifyBorrower by librarySelfService.kiosk;",
+          "line": 116
+        },
+        {
+          "requirement": "LibrarySelfServiceModel::registerLoan",
+          "requirement_req_id": "LIB-02",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "LibrarySelfServiceModel::SelfServiceSystem::kiosk",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "LibrarySelfServiceModel::LibraryKiosk"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "LibrarySelfServiceModel",
+          "source_text": "satisfy registerLoan by librarySelfService.kiosk;",
+          "line": 118
+        },
+        {
+          "requirement": "LibrarySelfServiceModel::registerLoan",
+          "requirement_req_id": "LIB-02",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "LibrarySelfServiceModel::SelfServiceSystem::loanService",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "LibrarySelfServiceModel::LoanService"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "LibrarySelfServiceModel",
+          "source_text": "satisfy registerLoan by librarySelfService.loanService;",
+          "line": 119
+        },
+        {
+          "requirement": "LibrarySelfServiceModel::refuseLoanForOverdueOrFees",
+          "requirement_req_id": "LIB-03",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "LibrarySelfServiceModel::SelfServiceSystem::loanService",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "LibrarySelfServiceModel::LoanService"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "LibrarySelfServiceModel",
+          "source_text": "satisfy refuseLoanForOverdueOrFees by librarySelfService.loanService;",
+          "line": 121
+        },
+        {
+          "requirement": "LibrarySelfServiceModel::receiptForLoan",
+          "requirement_req_id": "LIB-04",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "LibrarySelfServiceModel::SelfServiceSystem::kiosk",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "LibrarySelfServiceModel::LibraryKiosk"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "LibrarySelfServiceModel",
+          "source_text": "satisfy receiptForLoan by librarySelfService.kiosk;",
+          "line": 123
+        },
+        {
+          "requirement": "LibrarySelfServiceModel::acceptReturn",
+          "requirement_req_id": "LIB-05",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "LibrarySelfServiceModel::SelfServiceSystem::returnMachine",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "LibrarySelfServiceModel::ReturnMachine"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "LibrarySelfServiceModel",
+          "source_text": "satisfy acceptReturn by librarySelfService.returnMachine;",
+          "line": 125
+        },
+        {
+          "requirement": "LibrarySelfServiceModel::securityGateAlarm",
+          "requirement_req_id": "LIB-06",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "LibrarySelfServiceModel::SelfServiceSystem::securityGate",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "LibrarySelfServiceModel::SecurityGate"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "LibrarySelfServiceModel",
+          "source_text": "satisfy securityGateAlarm by librarySelfService.securityGate;",
+          "line": 127
+        },
+        {
+          "requirement": "LibrarySelfServiceModel::dueDateReminder",
+          "requirement_req_id": "LIB-07",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "LibrarySelfServiceModel::SelfServiceSystem::reminderService",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "LibrarySelfServiceModel::ReminderService"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "LibrarySelfServiceModel",
+          "source_text": "satisfy dueDateReminder by librarySelfService.reminderService;",
+          "line": 129
+        },
+        {
+          "requirement": "LibrarySelfServiceModel::transactionLatency",
+          "requirement_req_id": "LIB-08",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "LibrarySelfServiceModel::SelfServiceSystem::kiosk",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "LibrarySelfServiceModel::LibraryKiosk"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "LibrarySelfServiceModel",
+          "source_text": "satisfy transactionLatency by librarySelfService.kiosk;",
+          "line": 131
+        },
+        {
+          "requirement": "LibrarySelfServiceModel::ssoAuthentication",
+          "requirement_req_id": "LIB-09",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "LibrarySelfServiceModel::SelfServiceSystem::loanService",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "LibrarySelfServiceModel::LoanService"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "LibrarySelfServiceModel",
+          "source_text": "satisfy ssoAuthentication by librarySelfService.loanService;",
+          "line": 133
+        },
+        {
+          "requirement": "LibrarySelfServiceModel::ssoAuthentication",
+          "requirement_req_id": "LIB-09",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "LibrarySelfServiceModel::SelfServiceSystem::ssoService",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "LibrarySelfServiceModel::SsoService"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "LibrarySelfServiceModel",
+          "source_text": "satisfy ssoAuthentication by librarySelfService.ssoService;",
+          "line": 134
+        },
+        {
+          "requirement": "LibrarySelfServiceModel::wcagConformance",
+          "requirement_req_id": "LIB-10",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "LibrarySelfServiceModel::SelfServiceSystem::kiosk",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "LibrarySelfServiceModel::LibraryKiosk"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "LibrarySelfServiceModel",
+          "source_text": "satisfy wcagConformance by librarySelfService.kiosk;",
+          "line": 136
+        },
+        {
+          "requirement": "LibrarySelfServiceModel::availability",
+          "requirement_req_id": "LIB-11",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "LibrarySelfServiceModel::librarySelfService",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "LibrarySelfServiceModel::SelfServiceSystem"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "LibrarySelfServiceModel",
+          "source_text": "satisfy availability by librarySelfService;",
+          "line": 138
+        }
+      ],
+      "verify": [
+        {
+          "verification_case": "LibrarySelfServiceModel::loanFunctionalTest",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "LibrarySelfServiceModel::identifyBorrower",
+          "requirement_req_id": "LIB-01",
+          "requirement_resolved": true,
+          "source_text": "identifyBorrower;",
+          "line": 144
+        },
+        {
+          "verification_case": "LibrarySelfServiceModel::loanFunctionalTest",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "LibrarySelfServiceModel::registerLoan",
+          "requirement_req_id": "LIB-02",
+          "requirement_resolved": true,
+          "source_text": "registerLoan;",
+          "line": 145
+        },
+        {
+          "verification_case": "LibrarySelfServiceModel::loanFunctionalTest",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "LibrarySelfServiceModel::refuseLoanForOverdueOrFees",
+          "requirement_req_id": "LIB-03",
+          "requirement_resolved": true,
+          "source_text": "refuseLoanForOverdueOrFees;",
+          "line": 146
+        },
+        {
+          "verification_case": "LibrarySelfServiceModel::loanFunctionalTest",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "LibrarySelfServiceModel::receiptForLoan",
+          "requirement_req_id": "LIB-04",
+          "requirement_resolved": true,
+          "source_text": "receiptForLoan;",
+          "line": 147
+        },
+        {
+          "verification_case": "LibrarySelfServiceModel::returnAndAlarmTest",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "LibrarySelfServiceModel::acceptReturn",
+          "requirement_req_id": "LIB-05",
+          "requirement_resolved": true,
+          "source_text": "acceptReturn;",
+          "line": 154
+        },
+        {
+          "verification_case": "LibrarySelfServiceModel::returnAndAlarmTest",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "LibrarySelfServiceModel::securityGateAlarm",
+          "requirement_req_id": "LIB-06",
+          "requirement_resolved": true,
+          "source_text": "securityGateAlarm;",
+          "line": 155
+        },
+        {
+          "verification_case": "LibrarySelfServiceModel::returnAndAlarmTest",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "LibrarySelfServiceModel::dueDateReminder",
+          "requirement_req_id": "LIB-07",
+          "requirement_resolved": true,
+          "source_text": "dueDateReminder;",
+          "line": 156
+        },
+        {
+          "verification_case": "LibrarySelfServiceModel::nonFunctionalTest",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "LibrarySelfServiceModel::transactionLatency",
+          "requirement_req_id": "LIB-08",
+          "requirement_resolved": true,
+          "source_text": "transactionLatency;",
+          "line": 163
+        },
+        {
+          "verification_case": "LibrarySelfServiceModel::nonFunctionalTest",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "LibrarySelfServiceModel::ssoAuthentication",
+          "requirement_req_id": "LIB-09",
+          "requirement_resolved": true,
+          "source_text": "ssoAuthentication;",
+          "line": 164
+        },
+        {
+          "verification_case": "LibrarySelfServiceModel::nonFunctionalTest",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "LibrarySelfServiceModel::wcagConformance",
+          "requirement_req_id": "LIB-10",
+          "requirement_resolved": true,
+          "source_text": "wcagConformance;",
+          "line": 165
+        },
+        {
+          "verification_case": "LibrarySelfServiceModel::nonFunctionalTest",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "LibrarySelfServiceModel::availability",
+          "requirement_req_id": "LIB-11",
+          "requirement_resolved": true,
+          "source_text": "availability;",
+          "line": 166
+        }
+      ]
+    },
+    "exception": null,
+    "elapsed_ms": 358.24358
+  },
+  "repair_attempts": [
+    {
+      "iteration": 0,
+      "model_path": "results/dev_runs/haiku-5.5/library_management/rep1/single-shot/models/model_v0.sysml",
+      "diagnostics_path": "results/dev_runs/haiku-5.5/library_management/rep1/single-shot/models/model_v0.diagnostics.json",
+      "valid": true,
+      "error_count": 0,
+      "error_signatures": [],
+      "unchanged_from_previous": false,
+      "lost_requirement_ids": [],
+      "note": null
+    }
+  ],
+  "repair_count": 0,
+  "repair_stop_reason": "valid",
+  "traceability": {
+    "analysis_basis": "parser_semantic_model",
+    "rows": [
+      {
+        "requirement_id": "LIB-01",
+        "requirement_text": "The kiosk shall identify the borrower by reading the university ID card.",
+        "classification": "functional",
+        "model_element": "identifyBorrower",
+        "satisfied_by": [
+          "SelfServiceSystem::kiosk"
+        ],
+        "verified_by": [
+          "loanFunctionalTest"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "LIB-02",
+        "requirement_text": "The kiosk shall register a loan for every item placed on the RFID pad and deactivate its security tag.",
+        "classification": "functional",
+        "model_element": "registerLoan",
+        "satisfied_by": [
+          "SelfServiceSystem::kiosk",
+          "SelfServiceSystem::loanService"
+        ],
+        "verified_by": [
+          "loanFunctionalTest"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "LIB-03",
+        "requirement_text": "The kiosk shall refuse a loan if the borrower has overdue items or unpaid fees above 10 EUR.",
+        "classification": "functional",
+        "model_element": "refuseLoanForOverdueOrFees",
+        "satisfied_by": [
+          "SelfServiceSystem::loanService"
+        ],
+        "verified_by": [
+          "loanFunctionalTest"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "LIB-04",
+        "requirement_text": "The kiosk shall print or email a receipt listing all borrowed items and their due dates.",
+        "classification": "functional",
+        "model_element": "receiptForLoan",
+        "satisfied_by": [
+          "SelfServiceSystem::kiosk"
+        ],
+        "verified_by": [
+          "loanFunctionalTest"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "LIB-05",
+        "requirement_text": "The return machine shall accept returned items at any time and reactivate their security tags.",
+        "classification": "functional",
+        "model_element": "acceptReturn",
+        "satisfied_by": [
+          "SelfServiceSystem::returnMachine"
+        ],
+        "verified_by": [
+          "returnAndAlarmTest"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "LIB-06",
+        "requirement_text": "The security gate shall raise an alarm when an item with an active security tag passes through it.",
+        "classification": "functional",
+        "model_element": "securityGateAlarm",
+        "satisfied_by": [
+          "SelfServiceSystem::securityGate"
+        ],
+        "verified_by": [
+          "returnAndAlarmTest"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "LIB-07",
+        "requirement_text": "The system shall send a reminder email three days before the due date of each loan.",
+        "classification": "functional",
+        "model_element": "dueDateReminder",
+        "satisfied_by": [
+          "SelfServiceSystem::reminderService"
+        ],
+        "verified_by": [
+          "returnAndAlarmTest"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "LIB-08",
+        "requirement_text": "A complete loan transaction of up to five items shall take less than 30 seconds.",
+        "classification": "functional",
+        "model_element": "transactionLatency",
+        "satisfied_by": [
+          "SelfServiceSystem::kiosk"
+        ],
+        "verified_by": [
+          "nonFunctionalTest"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "LIB-09",
+        "requirement_text": "Borrowers shall authenticate via the university SSO service before viewing their loan history.",
+        "classification": "functional",
+        "model_element": "ssoAuthentication",
+        "satisfied_by": [
+          "SelfServiceSystem::loanService",
+          "SelfServiceSystem::ssoService"
+        ],
+        "verified_by": [
+          "nonFunctionalTest"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "LIB-10",
+        "requirement_text": "The kiosk user interface shall conform to WCAG 2.1 level AA.",
+        "classification": "functional",
+        "model_element": "wcagConformance",
+        "satisfied_by": [
+          "SelfServiceSystem::kiosk"
+        ],
+        "verified_by": [
+          "nonFunctionalTest"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "LIB-11",
+        "requirement_text": "The self-service system shall be available during all library opening hours.",
+        "classification": "functional",
+        "model_element": "availability",
+        "satisfied_by": [
+          "librarySelfService"
+        ],
+        "verified_by": [
+          "nonFunctionalTest"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      }
+    ],
+    "issues": [],
+    "satisfaction_coverage": 1.0,
+    "verification_coverage": 1.0,
+    "requirement_element_coverage": 1.0,
+    "n_requirements": 11,
+    "note": "Coverage measures the *existence* of well-formed, resolved links in the parsed model. It does not establish that a link is semantically correct, and a modeled verification case does not mean the real system has passed verification."
+  },
+  "llm_calls": [
+    {
+      "stage": "single_shot",
+      "provider": "claude-cli",
+      "model": "claude-haiku-5-5",
+      "input_tokens": 2,
+      "output_tokens": 6993,
+      "cache_read_tokens": 3075,
+      "cache_write_tokens": 1517,
+      "cost_usd": 0.0038308500000000002,
+      "latency_s": 27.937,
+      "prompt_path": "results/dev_runs/haiku-5.5/library_management/rep1/single-shot/llm/01_single_shot.prompt.md",
+      "response_path": "results/dev_runs/haiku-5.5/library_management/rep1/single-shot/llm/01_single_shot.response.md",
+      "error": null
+    }
+  ],
+  "errors": [],
+  "elapsed_s": 29.138
+}

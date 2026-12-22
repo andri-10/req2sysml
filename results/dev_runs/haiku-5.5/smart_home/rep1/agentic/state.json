@@ -1,0 +1,4564 @@
+{
+  "run_id": "haiku-5.5/smart_home/rep1/agentic",
+  "started_at": "2026-12-22T16:55:44.384456+00:00",
+  "finished_at": "2026-12-22T17:57:57+0100",
+  "strategy": "agentic",
+  "config": {
+    "llm": {
+      "provider": "claude-cli",
+      "model": "claude-haiku-5-5",
+      "temperature": 0.0,
+      "max_tokens": 16000,
+      "timeout_s": 900.0,
+      "base_url": null,
+      "max_retries": 2,
+      "input_price_per_mtok": null,
+      "output_price_per_mtok": null
+    },
+    "pipeline": {
+      "strategy": "agentic",
+      "max_repairs": 5,
+      "separate_classification": true,
+      "repeated_error_patience": 2,
+      "max_document_chars": 60000
+    },
+    "validator": {
+      "kind": "pilot",
+      "pilot_version": "0.64.0",
+      "pilot_release": "2026-10",
+      "home": "~/.cache/req2sysml/pilot-0.64.0",
+      "java": "java",
+      "javac": "javac",
+      "timeout_s": 120.0,
+      "jvm_args": [
+        "-Xmx2g"
+      ]
+    },
+    "output_dir": "results/dev_runs",
+    "log_level": "INFO",
+    "llm_resolved": {
+      "provider": "claude-cli",
+      "model": "claude-haiku-5-5",
+      "temperature": 0.0,
+      "max_tokens": 16000
+    }
+  },
+  "stage": "done",
+  "stage_history": [
+    {
+      "stage": "ingest",
+      "started": 1797958544.38456,
+      "elapsed_s": 0.0,
+      "blocks": 13
+    },
+    {
+      "stage": "extract",
+      "started": 1797958544.384917,
+      "elapsed_s": 27.301,
+      "requirements": 11
+    },
+    {
+      "stage": "classify",
+      "started": 1797958571.6859846,
+      "elapsed_s": 8.718,
+      "separate_pass": true
+    },
+    {
+      "stage": "architect",
+      "started": 1797958580.4045174,
+      "elapsed_s": 42.175,
+      "components": 8
+    },
+    {
+      "stage": "generate",
+      "started": 1797958622.5794652,
+      "elapsed_s": 54.802,
+      "lines": 272
+    },
+    {
+      "stage": "validate",
+      "started": 1797958677.3816097,
+      "elapsed_s": 0.519,
+      "valid": true,
+      "errors": 0
+    },
+    {
+      "stage": "repair",
+      "started": 1797958677.9010346,
+      "elapsed_s": 0.0,
+      "repairs": 0,
+      "stop_reason": "valid"
+    },
+    {
+      "stage": "trace",
+      "started": 1797958677.902113,
+      "elapsed_s": 0.001,
+      "satisfaction": 1.0,
+      "verification": 1.0
+    },
+    {
+      "stage": "report",
+      "started": 1797958677.9102128,
+      "elapsed_s": 0.0
+    }
+  ],
+  "document": {
+    "path": "benchmarks/datasets/smart_home/requirements.md",
+    "name": "requirements.md",
+    "format": "markdown",
+    "text": "# Smart Home Automation Hub - Requirements\n\nThe Smart Home Automation Hub coordinates lighting, heating, door locks and security cameras in a single-family house. Residents interact through a mobile app. Cloud services from the device manufacturers are outside the scope of this system.\n\n## 1. Background\n\nThe house has two floors and eight rooms. Residents typically use iOS or Android phones.\n\n## 2. Functional requirements\n\n- **SH-01**: The resident shall be able to switch any light on or off from the mobile app.\n- **SH-02**: The system shall maintain each room at the temperature set point defined in the heating schedule.\n- **SH-03**: The system shall lock all external doors when the resident activates away mode.\n- **SH-04**: The system shall send a push notification to the resident when motion is detected while away mode is active.\n- **SH-05**: The system shall record a video clip of at least 30 seconds when a security camera detects motion.\n- **SH-06**: The system shall turn on the hallway lights at sunset and turn them off at 23:00.\n\n## 3. Non-functional requirements\n\n- **SH-07**: Commands issued from the mobile app shall take effect within 1 second on the local network.\n- **SH-08**: All communication between the mobile app and the hub shall be encrypted using TLS 1.3.\n- **SH-09**: The hub shall continue executing local automations when the internet connection is unavailable.\n- **SH-10**: The mobile app shall be intuitive for elderly residents.\n- **SH-11**: The hub shall consume less than 5 W in normal operation.\n",
+    "blocks": [
+      {
+        "text": "The Smart Home Automation Hub coordinates lighting, heating, door locks and security cameras in a single-family house. Residents interact through a mobile app. Cloud services from the device manufacturers are outside the scope of this system.",
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "Smart Home Automation Hub - Requirements",
+          "line_start": 3,
+          "line_end": 3
+        },
+        "candidate_id": null
+      },
+      {
+        "text": "The house has two floors and eight rooms. Residents typically use iOS or Android phones.",
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "1. Background",
+          "line_start": 7,
+          "line_end": 7
+        },
+        "candidate_id": null
+      },
+      {
+        "text": "- **SH-01**: The resident shall be able to switch any light on or off from the mobile app.",
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "2. Functional requirements",
+          "line_start": 11,
+          "line_end": 11
+        },
+        "candidate_id": "SH-01"
+      },
+      {
+        "text": "- **SH-02**: The system shall maintain each room at the temperature set point defined in the heating schedule.",
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "2. Functional requirements",
+          "line_start": 12,
+          "line_end": 12
+        },
+        "candidate_id": "SH-02"
+      },
+      {
+        "text": "- **SH-03**: The system shall lock all external doors when the resident activates away mode.",
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "2. Functional requirements",
+          "line_start": 13,
+          "line_end": 13
+        },
+        "candidate_id": "SH-03"
+      },
+      {
+        "text": "- **SH-04**: The system shall send a push notification to the resident when motion is detected while away mode is active.",
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "2. Functional requirements",
+          "line_start": 14,
+          "line_end": 14
+        },
+        "candidate_id": "SH-04"
+      },
+      {
+        "text": "- **SH-05**: The system shall record a video clip of at least 30 seconds when a security camera detects motion.",
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "2. Functional requirements",
+          "line_start": 15,
+          "line_end": 15
+        },
+        "candidate_id": "SH-05"
+      },
+      {
+        "text": "- **SH-06**: The system shall turn on the hallway lights at sunset and turn them off at 23:00.",
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "2. Functional requirements",
+          "line_start": 16,
+          "line_end": 16
+        },
+        "candidate_id": "SH-06"
+      },
+      {
+        "text": "- **SH-07**: Commands issued from the mobile app shall take effect within 1 second on the local network.",
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "3. Non-functional requirements",
+          "line_start": 20,
+          "line_end": 20
+        },
+        "candidate_id": "SH-07"
+      },
+      {
+        "text": "- **SH-08**: All communication between the mobile app and the hub shall be encrypted using TLS 1.3.",
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "3. Non-functional requirements",
+          "line_start": 21,
+          "line_end": 21
+        },
+        "candidate_id": "SH-08"
+      },
+      {
+        "text": "- **SH-09**: The hub shall continue executing local automations when the internet connection is unavailable.",
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "3. Non-functional requirements",
+          "line_start": 22,
+          "line_end": 22
+        },
+        "candidate_id": "SH-09"
+      },
+      {
+        "text": "- **SH-10**: The mobile app shall be intuitive for elderly residents.",
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "3. Non-functional requirements",
+          "line_start": 23,
+          "line_end": 23
+        },
+        "candidate_id": "SH-10"
+      },
+      {
+        "text": "- **SH-11**: The hub shall consume less than 5 W in normal operation.",
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "3. Non-functional requirements",
+          "line_start": 24,
+          "line_end": 24
+        },
+        "candidate_id": "SH-11"
+      }
+    ],
+    "page_count": null,
+    "sha256": "6c8989e34c635c4979d68bfa973018ef05131f58fc6579a8787538a5157c7226"
+  },
+  "requirements": {
+    "document": "requirements.md",
+    "requirements": [
+      {
+        "id": "SH-01",
+        "id_from_source": true,
+        "original_text": "The resident shall be able to switch any light on or off from the mobile app.",
+        "normalized_text": "The system shall enable the resident to switch any light on or off from the mobile app.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "2. Functional requirements",
+          "line_start": 11,
+          "line_end": 11
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [],
+        "confidence": 0.95,
+        "inferred_notes": []
+      },
+      {
+        "id": "SH-02",
+        "id_from_source": true,
+        "original_text": "The system shall maintain each room at the temperature set point defined in the heating schedule.",
+        "normalized_text": "The system shall maintain each room at the temperature set point defined in the heating schedule.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "2. Functional requirements",
+          "line_start": 12,
+          "line_end": 12
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [
+          "'heating schedule' is referenced but not defined or specified in the document",
+          "no temperature values or set point ranges are stated",
+          "no tolerance or time-to-reach criterion is stated for maintaining the set point"
+        ],
+        "confidence": 0.85,
+        "inferred_notes": []
+      },
+      {
+        "id": "SH-03",
+        "id_from_source": true,
+        "original_text": "The system shall lock all external doors when the resident activates away mode.",
+        "normalized_text": "The system shall lock all external doors when the resident activates away mode.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "2. Functional requirements",
+          "line_start": 13,
+          "line_end": 13
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [
+          "'away mode' is not defined in the document",
+          "'external doors' is not enumerated, so the set of doors in scope is unclear",
+          "no maximum time to lock is stated"
+        ],
+        "confidence": 0.9,
+        "inferred_notes": []
+      },
+      {
+        "id": "SH-04",
+        "id_from_source": true,
+        "original_text": "The system shall send a push notification to the resident when motion is detected while away mode is active.",
+        "normalized_text": "The system shall send a push notification to the resident when motion is detected while away mode is active.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "2. Functional requirements",
+          "line_start": 14,
+          "line_end": 14
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [
+          "'away mode' is not defined in the document",
+          "the source of the motion detection is not specified (which sensors or cameras)",
+          "no maximum notification delay is stated"
+        ],
+        "confidence": 0.85,
+        "inferred_notes": []
+      },
+      {
+        "id": "SH-05",
+        "id_from_source": true,
+        "original_text": "The system shall record a video clip of at least 30 seconds when a security camera detects motion.",
+        "normalized_text": "The system shall record a video clip of at least 30 seconds when a security camera detects motion.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "2. Functional requirements",
+          "line_start": 15,
+          "line_end": 15
+        },
+        "constraints": [
+          {
+            "parameter": "video clip duration",
+            "operator": ">=",
+            "value": "30",
+            "unit": "s",
+            "source_quote": "record a video clip of at least 30 seconds",
+            "verified_in_source": true
+          }
+        ],
+        "acceptance_criteria": [
+          "A video clip of at least 30 seconds is recorded when a security camera detects motion"
+        ],
+        "ambiguity": [
+          "'at least' gives no upper bound on clip duration",
+          "no video quality, resolution, format or retention period is stated",
+          "no pre-event or post-event recording window is specified relative to the motion detection"
+        ],
+        "confidence": 0.9,
+        "inferred_notes": []
+      },
+      {
+        "id": "SH-06",
+        "id_from_source": true,
+        "original_text": "The system shall turn on the hallway lights at sunset and turn them off at 23:00.",
+        "normalized_text": "The system shall turn on the hallway lights at sunset and turn them off at 23:00.",
+        "type": "functional",
+        "subtype": null,
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "2. Functional requirements",
+          "line_start": 16,
+          "line_end": 16
+        },
+        "constraints": [
+          {
+            "parameter": "hallway lights off time",
+            "operator": "=",
+            "value": "23:00",
+            "unit": "",
+            "source_quote": "turn them off at 23:00",
+            "verified_in_source": true
+          }
+        ],
+        "acceptance_criteria": [],
+        "ambiguity": [
+          "'sunset' is not tied to a location or data source, so the on-time is not determinable",
+          "the time zone for the 23:00 off time is not stated",
+          "behaviour is not specified if sunset occurs at or after 23:00"
+        ],
+        "confidence": 0.85,
+        "inferred_notes": [
+          "The off time '23:00' has no unit in the source. Its unit is left empty rather than invented; it is a 24-hour clock time."
+        ]
+      },
+      {
+        "id": "SH-07",
+        "id_from_source": true,
+        "original_text": "Commands issued from the mobile app shall take effect within 1 second on the local network.",
+        "normalized_text": "The system shall cause commands issued from the mobile app to take effect within 1 second on the local network.",
+        "type": "non-functional",
+        "subtype": "performance",
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "3. Non-functional requirements",
+          "line_start": 20,
+          "line_end": 20
+        },
+        "constraints": [
+          {
+            "parameter": "command effect latency",
+            "operator": "<=",
+            "value": "1",
+            "unit": "s",
+            "source_quote": "take effect within 1 second on the local network",
+            "verified_in_source": true
+          }
+        ],
+        "acceptance_criteria": [
+          "Commands issued from the mobile app take effect within 1 second on the local network"
+        ],
+        "ambiguity": [
+          "'take effect' is not defined, so the measurement end point is unclear",
+          "the measurement start point (issue of command or user tap) is not defined"
+        ],
+        "confidence": 0.9,
+        "inferred_notes": []
+      },
+      {
+        "id": "SH-08",
+        "id_from_source": true,
+        "original_text": "All communication between the mobile app and the hub shall be encrypted using TLS 1.3.",
+        "normalized_text": "The system shall encrypt all communication between the mobile app and the hub using TLS 1.3.",
+        "type": "non-functional",
+        "subtype": "security",
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "3. Non-functional requirements",
+          "line_start": 21,
+          "line_end": 21
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [],
+        "confidence": 0.9,
+        "inferred_notes": [
+          "TLS 1.3 is a protocol specification rather than a numeric quantity, so it is not recorded as a constraint.",
+          "Subtype 'security' is inferred from the encryption requirement."
+        ]
+      },
+      {
+        "id": "SH-09",
+        "id_from_source": true,
+        "original_text": "The hub shall continue executing local automations when the internet connection is unavailable.",
+        "normalized_text": "The hub shall continue executing local automations when the internet connection is unavailable.",
+        "type": "non-functional",
+        "subtype": "reliability",
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "3. Non-functional requirements",
+          "line_start": 22,
+          "line_end": 22
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [
+          "'local automations' is not defined, so the set of automations in scope is unclear",
+          "no duration of internet unavailability is specified"
+        ],
+        "confidence": 0.85,
+        "inferred_notes": [
+          "Subtype 'availability' is inferred. 'reliability' would also be a reasonable classification."
+        ]
+      },
+      {
+        "id": "SH-10",
+        "id_from_source": true,
+        "original_text": "The mobile app shall be intuitive for elderly residents.",
+        "normalized_text": "The mobile app shall be intuitive for elderly residents.",
+        "type": "non-functional",
+        "subtype": "usability",
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "3. Non-functional requirements",
+          "line_start": 23,
+          "line_end": 23
+        },
+        "constraints": [],
+        "acceptance_criteria": [],
+        "ambiguity": [
+          "'intuitive' is vague and has no measurable criterion",
+          "'elderly' is not defined (no age threshold)",
+          "no acceptance criteria, test method or user study is stated"
+        ],
+        "confidence": 0.9,
+        "inferred_notes": []
+      },
+      {
+        "id": "SH-11",
+        "id_from_source": true,
+        "original_text": "The hub shall consume less than 5 W in normal operation.",
+        "normalized_text": "The hub shall consume less than 5 W in normal operation.",
+        "type": "non-functional",
+        "subtype": "environmental",
+        "location": {
+          "document": "requirements.md",
+          "page": null,
+          "section": "3. Non-functional requirements",
+          "line_start": 24,
+          "line_end": 24
+        },
+        "constraints": [
+          {
+            "parameter": "power consumption",
+            "operator": "<",
+            "value": "5",
+            "unit": "W",
+            "source_quote": "consume less than 5 W in normal operation",
+            "verified_in_source": true
+          }
+        ],
+        "acceptance_criteria": [
+          "The hub consumes less than 5 W in normal operation"
+        ],
+        "ambiguity": [
+          "'normal operation' is not defined, so the operating state being measured is unclear",
+          "no measurement method or averaging period is stated"
+        ],
+        "confidence": 0.85,
+        "inferred_notes": [
+          "Subtype 'environmental' is inferred for the power consumption limit. 'physical' would also be a reasonable classification."
+        ]
+      }
+    ],
+    "notes": [
+      "Blocks B1 and B2 (title, system description, scope statement, and background) are context and were not extracted as requirements.",
+      "The document states that cloud services from device manufacturers are out of scope. Requirements are assessed against the hub and the mobile app on the local network.",
+      "The terms 'away mode', 'heating schedule', 'local automations', 'normal operation' and 'sunset' are used but not defined in the document.",
+      "The document uses 'system' (SH-01 to SH-06) and 'hub' (SH-09, SH-11) interchangeably. Normalized text uses 'system' or 'hub' to match each source sentence.",
+      "No TBD entries were found.",
+      "SH-06 gives an off time without a time zone, and SH-05 has no upper bound on clip duration.",
+      "SH-10 is not verifiable as written and has no acceptance criteria.",
+      "Requirements SH-01 to SH-06 are functional. SH-07 to SH-11 are non-functional. Subtypes are inferred where the source does not state one."
+    ]
+  },
+  "architecture": {
+    "system_name": "SmartHomeSystem",
+    "description": "A local-first residential smart home system in which a SmartHomeHub on the home network orchestrates lighting, heating, door locking, motion sensing and video recording. The resident controls the home through a ResidentMobileApp that communicates with the hub over TLS 1.3 on the local network. The hub executes schedules and away-mode behaviour locally so that automations keep working without internet access, and it uses an external push notification service only for alerts that require internet reachability. Commands from the app must take effect within 1 second on the local network, and the hub must stay under 5 W in normal operation.",
+    "boundary": [
+      "Inside: SmartHomeHub, ResidentMobileApp, LightingController, HeatingController, DoorLock, MotionSensor, SecurityCamera, and the local-network communication between them",
+      "Inside: hub-side automation logic for schedules (hallway lights, heating set points), away mode, and motion-triggered alerts",
+      "Outside: the resident (external actor who uses the app)",
+      "Outside: the internet connection and the external push notification service (used only to deliver alerts)",
+      "Outside: the physical building, the sun (sunset time source), and the room temperature physics",
+      "Outside: the power supply of the lamps, radiators, and locks other than the monitoring of the hub's own power draw"
+    ],
+    "components": [
+      {
+        "name": "SmartHomeHub",
+        "usage_name": "hub",
+        "description": "Central controller on the local network. Runs the local automation engine (schedules, away mode, motion-to-alert logic), relays commands from the mobile app to devices, and keeps executing automations when the internet is down.",
+        "parent": null,
+        "ports": [
+          {
+            "name": "appPort",
+            "port_type": "SecureAppPort",
+            "direction": "inout",
+            "items": [
+              "ApplicationCommand"
+            ]
+          },
+          {
+            "name": "lightingPort",
+            "port_type": "CommandPort",
+            "direction": "out",
+            "items": [
+              "SwitchCommand"
+            ]
+          },
+          {
+            "name": "heatingPort",
+            "port_type": "CommandPort",
+            "direction": "out",
+            "items": [
+              "SetPointCommand"
+            ]
+          },
+          {
+            "name": "lockPort",
+            "port_type": "CommandPort",
+            "direction": "out",
+            "items": [
+              "LockCommand"
+            ]
+          },
+          {
+            "name": "motionPort",
+            "port_type": "EventPort",
+            "direction": "in",
+            "items": [
+              "MotionEvent"
+            ]
+          },
+          {
+            "name": "cameraPort",
+            "port_type": "VideoRecordPort",
+            "direction": "inout",
+            "items": [
+              "VideoClip"
+            ]
+          },
+          {
+            "name": "pushPort",
+            "port_type": "NotificationPort",
+            "direction": "out",
+            "items": [
+              "PushNotification"
+            ]
+          }
+        ],
+        "attributes": [
+          {
+            "name": "maxCommandLatency",
+            "type": "DurationValue",
+            "value": "1",
+            "unit": "s",
+            "source_requirement": "SH-07"
+          },
+          {
+            "name": "hallwayLightsOffTime",
+            "type": "String",
+            "value": "23:00",
+            "unit": null,
+            "source_requirement": "SH-06"
+          },
+          {
+            "name": "powerLimit",
+            "type": "Real",
+            "value": "5",
+            "unit": "W",
+            "source_requirement": "SH-11"
+          },
+          {
+            "name": "awayModeActive",
+            "type": "Boolean",
+            "value": "false",
+            "unit": null,
+            "source_requirement": "SH-03"
+          }
+        ],
+        "multiplicity": "1",
+        "external": false
+      },
+      {
+        "name": "ResidentMobileApp",
+        "usage_name": "mobileApp",
+        "description": "Smartphone application used by the resident to switch lights, activate away mode, and set heating schedules. Its user interface is designed for elderly residents.",
+        "parent": null,
+        "ports": [
+          {
+            "name": "hubPort",
+            "port_type": "SecureAppPort",
+            "direction": "inout",
+            "items": [
+              "ApplicationCommand"
+            ]
+          }
+        ],
+        "attributes": [
+          {
+            "name": "commandEffectLatency",
+            "type": "DurationValue",
+            "value": "1",
+            "unit": "s",
+            "source_requirement": "SH-07"
+          }
+        ],
+        "multiplicity": "1",
+        "external": false
+      },
+      {
+        "name": "LightingController",
+        "usage_name": "lightingController",
+        "description": "Networked switch or dimmer actuator that turns individual lights on or off on command from the hub.",
+        "parent": null,
+        "ports": [
+          {
+            "name": "commandPort",
+            "port_type": "CommandPort",
+            "direction": "in",
+            "items": [
+              "SwitchCommand"
+            ]
+          }
+        ],
+        "attributes": [],
+        "multiplicity": "1..*",
+        "external": false
+      },
+      {
+        "name": "HeatingController",
+        "usage_name": "heatingController",
+        "description": "Room heating controller that regulates each room's temperature to the set point defined in the heating schedule held by the hub.",
+        "parent": null,
+        "ports": [
+          {
+            "name": "commandPort",
+            "port_type": "CommandPort",
+            "direction": "in",
+            "items": [
+              "SetPointCommand"
+            ]
+          }
+        ],
+        "attributes": [],
+        "multiplicity": "1..*",
+        "external": false
+      },
+      {
+        "name": "DoorLock",
+        "usage_name": "doorLock",
+        "description": "Electronic lock on an external door that can be locked on command from the hub.",
+        "parent": null,
+        "ports": [
+          {
+            "name": "commandPort",
+            "port_type": "CommandPort",
+            "direction": "in",
+            "items": [
+              "LockCommand"
+            ]
+          }
+        ],
+        "attributes": [],
+        "multiplicity": "1..*",
+        "external": false
+      },
+      {
+        "name": "MotionSensor",
+        "usage_name": "motionSensor",
+        "description": "Passive infrared sensor that reports motion events to the hub.",
+        "parent": null,
+        "ports": [
+          {
+            "name": "eventPort",
+            "port_type": "EventPort",
+            "direction": "out",
+            "items": [
+              "MotionEvent"
+            ]
+          }
+        ],
+        "attributes": [],
+        "multiplicity": "1..*",
+        "external": false
+      },
+      {
+        "name": "SecurityCamera",
+        "usage_name": "securityCamera",
+        "description": "Camera that records a video clip when it detects motion and sends the clip to the hub for storage.",
+        "parent": null,
+        "ports": [
+          {
+            "name": "videoPort",
+            "port_type": "VideoRecordPort",
+            "direction": "inout",
+            "items": [
+              "VideoClip"
+            ]
+          }
+        ],
+        "attributes": [
+          {
+            "name": "minClipDuration",
+            "type": "DurationValue",
+            "value": "30",
+            "unit": "s",
+            "source_requirement": "SH-05"
+          }
+        ],
+        "multiplicity": "1..*",
+        "external": false
+      },
+      {
+        "name": "PushNotificationService",
+        "usage_name": "pushNotificationService",
+        "description": "External cloud service that delivers push notifications to the resident's phone. Reached through the internet connection.",
+        "parent": null,
+        "ports": [
+          {
+            "name": "inPort",
+            "port_type": "NotificationPort",
+            "direction": "in",
+            "items": [
+              "PushNotification"
+            ]
+          }
+        ],
+        "attributes": [],
+        "multiplicity": "1",
+        "external": true
+      }
+    ],
+    "port_types": [
+      "CommandPort",
+      "EventPort",
+      "SecureAppPort",
+      "VideoRecordPort",
+      "NotificationPort"
+    ],
+    "interfaces": [
+      "LocalNetworkInterface"
+    ],
+    "connections": [
+      {
+        "name": "appLink",
+        "source": "mobileApp.hubPort",
+        "target": "hub.appPort",
+        "interface": "LocalNetworkInterface",
+        "description": "TLS 1.3 encrypted application command channel on the local network"
+      },
+      {
+        "name": "lightingLink",
+        "source": "hub.lightingPort",
+        "target": "lightingController.commandPort",
+        "interface": null,
+        "description": "Switch commands from hub to lights"
+      },
+      {
+        "name": "heatingLink",
+        "source": "hub.heatingPort",
+        "target": "heatingController.commandPort",
+        "interface": null,
+        "description": "Set point commands from hub to heating controllers"
+      },
+      {
+        "name": "lockLink",
+        "source": "hub.lockPort",
+        "target": "doorLock.commandPort",
+        "interface": null,
+        "description": "Lock commands from hub to external door locks"
+      },
+      {
+        "name": "motionLink",
+        "source": "motionSensor.eventPort",
+        "target": "hub.motionPort",
+        "interface": null,
+        "description": "Motion events from sensors to hub"
+      },
+      {
+        "name": "cameraLink",
+        "source": "securityCamera.videoPort",
+        "target": "hub.cameraPort",
+        "interface": null,
+        "description": "Recorded video clips from camera to hub"
+      },
+      {
+        "name": "pushLink",
+        "source": "hub.pushPort",
+        "target": "pushNotificationService.inPort",
+        "interface": null,
+        "description": "Push alerts from hub to external service via the internet connection; not needed for local automations"
+      }
+    ],
+    "allocations": [
+      {
+        "requirement_id": "SH-01",
+        "components": [
+          "mobileApp",
+          "lightingController"
+        ],
+        "rationale": "The app issues the on/off request and the lighting controller switches the light; the hub relays the command."
+      },
+      {
+        "requirement_id": "SH-02",
+        "components": [
+          "heatingController"
+        ],
+        "rationale": "Regulating room temperature to the scheduled set point is the heating controller's responsibility; the schedule is held by the hub."
+      },
+      {
+        "requirement_id": "SH-03",
+        "components": [
+          "hub",
+          "doorLock"
+        ],
+        "rationale": "The hub detects away mode and commands the locks; the door locks execute the locking."
+      },
+      {
+        "requirement_id": "SH-04",
+        "components": [
+          "motionSensor",
+          "hub"
+        ],
+        "rationale": "The sensor detects motion and reports it; the hub checks away mode and dispatches the push notification."
+      },
+      {
+        "requirement_id": "SH-05",
+        "components": [
+          "securityCamera"
+        ],
+        "rationale": "Motion-triggered recording with a minimum clip duration is an intrinsic camera function."
+      },
+      {
+        "requirement_id": "SH-06",
+        "components": [
+          "hub",
+          "lightingController"
+        ],
+        "rationale": "The hub holds the sunset and 23:00 schedule; the lighting controller switches the hallway lights."
+      },
+      {
+        "requirement_id": "SH-07",
+        "components": [
+          "hub",
+          "mobileApp"
+        ],
+        "rationale": "End-to-end command latency depends on the app issuing the command and the hub relaying it promptly over the local network."
+      },
+      {
+        "requirement_id": "SH-08",
+        "components": [
+          "hub",
+          "mobileApp"
+        ],
+        "rationale": "TLS 1.3 must be terminated at both the app and the hub endpoints of the app link."
+      },
+      {
+        "requirement_id": "SH-09",
+        "components": [
+          "hub"
+        ],
+        "rationale": "Automation execution is local to the hub, so it must not depend on internet connectivity."
+      },
+      {
+        "requirement_id": "SH-10",
+        "components": [
+          "mobileApp"
+        ],
+        "rationale": "Usability for elderly residents is a property of the app's user interface."
+      },
+      {
+        "requirement_id": "SH-11",
+        "components": [
+          "hub"
+        ],
+        "rationale": "Power draw is a property of the hub hardware and its operating mode."
+      }
+    ],
+    "verifications": [
+      {
+        "name": "verifyLightSwitching",
+        "requirement_ids": [
+          "SH-01"
+        ],
+        "method": "demonstration",
+        "description": "Switch each installed light on and off from the app and confirm the physical state changes."
+      },
+      {
+        "name": "verifyHeatingSetPoint",
+        "requirement_ids": [
+          "SH-02"
+        ],
+        "method": "test",
+        "description": "Program set points per room and confirm each room's temperature settles within tolerance of its scheduled set point."
+      },
+      {
+        "name": "verifyAwayModeLocking",
+        "requirement_ids": [
+          "SH-03"
+        ],
+        "method": "test",
+        "description": "Activate away mode and confirm every external door lock reports locked."
+      },
+      {
+        "name": "verifyMotionAlertInAwayMode",
+        "requirement_ids": [
+          "SH-04"
+        ],
+        "method": "test",
+        "description": "With away mode active, trigger a motion sensor and confirm a push notification is received by the resident's phone."
+      },
+      {
+        "name": "verifyClipRecording",
+        "requirement_ids": [
+          "SH-05"
+        ],
+        "method": "test",
+        "description": "Trigger camera motion and confirm a stored clip of at least 30 seconds is produced."
+      },
+      {
+        "name": "verifyHallwayLightSchedule",
+        "requirement_ids": [
+          "SH-06"
+        ],
+        "method": "test",
+        "description": "Use a simulated clock and sunset time to confirm hallway lights turn on at sunset and off at 23:00."
+      },
+      {
+        "name": "verifyCommandLatency",
+        "requirement_ids": [
+          "SH-07"
+        ],
+        "method": "test",
+        "description": "Measure time from app command issue to device state change on the local network across repeated trials; confirm all are within 1 second."
+      },
+      {
+        "name": "verifyTls13Encryption",
+        "requirement_ids": [
+          "SH-08"
+        ],
+        "method": "inspection",
+        "description": "Inspect the app-to-hub connection with a protocol analyser and confirm TLS 1.3 is negotiated and no plaintext traffic is present."
+      },
+      {
+        "name": "verifyOfflineAutomation",
+        "requirement_ids": [
+          "SH-09"
+        ],
+        "method": "test",
+        "description": "Disconnect the internet, then confirm scheduled and motion-triggered automations still execute on the hub."
+      },
+      {
+        "name": "verifyElderlyUsability",
+        "requirement_ids": [
+          "SH-10"
+        ],
+        "method": "demonstration",
+        "description": "Have elderly test users complete core tasks (light control, away mode, heating schedule) and measure task success and time against agreed criteria."
+      },
+      {
+        "name": "verifyHubPowerDraw",
+        "requirement_ids": [
+          "SH-11"
+        ],
+        "method": "test",
+        "description": "Measure hub power draw in normal operation with a power meter and confirm it is below 5 W."
+      }
+    ],
+    "assumptions": [
+      "The hub has a real-time clock and knows the local sunset time (for example through a configured location or a time-of-day table).",
+      "Devices (lights, radiators or valves, locks, cameras, sensors) communicate with the hub over the local network or a local protocol; the hub is the only controller of devices.",
+      "Heating set points are defined per room in a schedule stored on the hub.",
+      "Each room has a temperature sensor, or the heating controller provides temperature feedback, so the room temperature can be maintained at its set point.",
+      "Away mode is activated and deactivated from the mobile app and is stored on the hub.",
+      "Video clips are stored locally on the hub or on local storage; storage capacity and retention policy are not specified.",
+      "Push notifications require internet access; the external push service is therefore outside the boundary and only used for alerts.",
+      "Elderly-user suitability is assessed through usability testing with elderly residents; specific accessibility standards are not stated.",
+      "The mobile app runs on the resident's own smartphone and is not a separate hardware device.",
+      "The hub's power limit of 5 W applies to the hub hardware only, not to attached devices.",
+      "Only one hub is installed per home, so the hub has a multiplicity of 1."
+    ]
+  },
+  "current_model": "package SmartHomeSystemModel {\n    private import ScalarValues::*;\n    private import ISQ::*;\n    private import SI::*;\n\n    // ---------------- Items ----------------\n    item def ApplicationCommand;\n    item def Command;\n    item def SwitchCommand :> Command;\n    item def SetPointCommand :> Command;\n    item def LockCommand :> Command;\n    item def MotionEvent;\n    item def VideoClip;\n    item def PushNotification;\n\n    // ---------------- Ports and interfaces ----------------\n    port def SecureAppPort {\n        inout item appCommand : ApplicationCommand;\n    }\n    port def CommandPort {\n        out item command : Command;\n    }\n    port def EventPort {\n        out item motionEvent : MotionEvent;\n    }\n    port def VideoRecordPort {\n        inout item clip : VideoClip;\n    }\n    port def NotificationPort {\n        out item notification : PushNotification;\n    }\n\n    interface def LocalNetworkInterface {\n        end mobileEnd : SecureAppPort;\n        end hubEnd : ~SecureAppPort;\n    }\n\n    // ---------------- Structure ----------------\n    part def SmartHomeHub {\n        port appPort : ~SecureAppPort;\n        port lightingPort : CommandPort;\n        port heatingPort : CommandPort;\n        port lockPort : CommandPort;\n        port motionPort : ~EventPort;\n        port cameraPort : VideoRecordPort;\n        port pushPort : NotificationPort;\n\n        attribute maxCommandLatency : DurationValue = 1 [s];\n        attribute hallwayLightsOffTime : String = \"23:00\";\n        attribute powerLimit : PowerValue = 5 [W];\n        attribute powerDraw : PowerValue;\n        attribute awayModeActive : Boolean = false;\n    }\n\n    part def ResidentMobileApp {\n        port hubPort : SecureAppPort;\n\n        attribute commandEffectLatency : DurationValue = 1 [s];\n    }\n\n    part def LightingController {\n        port commandPort : ~CommandPort;\n    }\n\n    part def HeatingController {\n        port commandPort : ~CommandPort;\n    }\n\n    part def DoorLock {\n        port commandPort : ~CommandPort;\n    }\n\n    part def MotionSensor {\n        port eventPort : EventPort;\n    }\n\n    part def SecurityCamera {\n        port videoPort : ~VideoRecordPort;\n\n        attribute minClipDuration : DurationValue = 30 [s];\n    }\n\n    part def PushNotificationService {\n        port inPort : ~NotificationPort;\n    }\n\n    part def SmartHomeSystem {\n        part hub : SmartHomeHub;\n        part mobileApp : ResidentMobileApp;\n        part lightingController : LightingController;   // multiplicity 1..*\n        part heatingController : HeatingController;     // multiplicity 1..*\n        part doorLock : DoorLock;                       // multiplicity 1..*\n        part motionSensor : MotionSensor;               // multiplicity 1..*\n        part securityCamera : SecurityCamera;           // multiplicity 1..*\n        part pushNotificationService : PushNotificationService; // external\n\n        interface appLink : LocalNetworkInterface connect\n            mobileEnd ::> mobileApp.hubPort to hubEnd ::> hub.appPort;\n        connect hub.lightingPort to lightingController.commandPort;\n        connect hub.heatingPort to heatingController.commandPort;\n        connect hub.lockPort to doorLock.commandPort;\n        connect motionSensor.eventPort to hub.motionPort;\n        connect securityCamera.videoPort to hub.cameraPort;\n        connect hub.pushPort to pushNotificationService.inPort;\n    }\n\n    part smartHome : SmartHomeSystem;\n\n    // ---------------- Requirements ----------------\n    requirement <'SH-01'> lightSwitchingFromApp {\n        doc /* The resident shall be able to switch any light on or off from the mobile app. */\n    }\n\n    requirement <'SH-02'> heatingSetPointMaintenance {\n        doc /* The system shall maintain each room at the temperature set point defined in the heating schedule. */\n    }\n\n    requirement <'SH-03'> awayModeLocksDoors {\n        doc /* The system shall lock all external doors when the resident activates away mode. */\n    }\n\n    requirement <'SH-04'> motionAlertInAwayMode {\n        doc /* The system shall send a push notification to the resident when motion is detected while away mode is active. */\n    }\n\n    requirement <'SH-05'> clipRecordingOnMotion {\n        doc /* The system shall record a video clip of at least 30 seconds when a security camera detects motion. */\n        subject camera : SecurityCamera;\n        attribute minDuration : DurationValue = 30 [s];\n        require constraint { camera.minClipDuration >= minDuration }\n    }\n\n    requirement <'SH-06'> hallwayLightSchedule {\n        doc /* The system shall turn on the hallway lights at sunset and turn them off at 23:00. */\n        subject hub : SmartHomeHub;\n        attribute offTime : String = \"23:00\";\n        require constraint { hub.hallwayLightsOffTime == offTime }\n    }\n\n    requirement <'SH-07'> commandLatency {\n        doc /* Commands issued from the mobile app shall take effect within 1 second on the local network. */\n        subject mobileApp : ResidentMobileApp;\n        attribute maxLatency : DurationValue = 1 [s];\n        require constraint { mobileApp.commandEffectLatency <= maxLatency }\n    }\n\n    requirement <'SH-08'> appLinkEncryption {\n        doc /* All communication between the mobile app and the hub shall be encrypted using TLS 1.3. */\n    }\n\n    requirement <'SH-09'> offlineAutomation {\n        doc /* The hub shall continue executing local automations when the internet connection is unavailable. */\n    }\n\n    requirement <'SH-10'> elderlyUsability {\n        doc /* The mobile app shall be intuitive for elderly residents. */\n    }\n\n    requirement <'SH-11'> hubPowerConsumption {\n        doc /* The hub shall consume less than 5 W in normal operation. */\n        subject hub : SmartHomeHub;\n        attribute maxPower : PowerValue = 5 [W];\n        require constraint { hub.powerDraw < maxPower }\n    }\n\n    // ---------------- Satisfaction ----------------\n    satisfy lightSwitchingFromApp by smartHome.mobileApp;\n    satisfy lightSwitchingFromApp by smartHome.lightingController;\n\n    satisfy heatingSetPointMaintenance by smartHome.heatingController;\n\n    satisfy awayModeLocksDoors by smartHome.hub;\n    satisfy awayModeLocksDoors by smartHome.doorLock;\n\n    satisfy motionAlertInAwayMode by smartHome.motionSensor;\n    satisfy motionAlertInAwayMode by smartHome.hub;\n\n    satisfy clipRecordingOnMotion by smartHome.securityCamera;\n\n    satisfy hallwayLightSchedule by smartHome.hub;\n    satisfy hallwayLightSchedule by smartHome.lightingController;\n\n    satisfy commandLatency by smartHome.hub;\n    satisfy commandLatency by smartHome.mobileApp;\n\n    satisfy appLinkEncryption by smartHome.hub;\n    satisfy appLinkEncryption by smartHome.mobileApp;\n\n    satisfy offlineAutomation by smartHome.hub;\n\n    satisfy elderlyUsability by smartHome.mobileApp;\n\n    satisfy hubPowerConsumption by smartHome.hub;\n\n    // ---------------- Verification ----------------\n    verification verifyLightSwitching {\n        subject testSubject : SmartHomeSystem;\n        objective {\n            verify lightSwitchingFromApp;\n        }\n    }\n\n    verification verifyHeatingSetPoint {\n        subject testSubject : SmartHomeSystem;\n        objective {\n            verify heatingSetPointMaintenance;\n        }\n    }\n\n    verification verifyAwayModeLocking {\n        subject testSubject : SmartHomeSystem;\n        objective {\n            verify awayModeLocksDoors;\n        }\n    }\n\n    verification verifyMotionAlertInAwayMode {\n        subject testSubject : SmartHomeSystem;\n        objective {\n            verify motionAlertInAwayMode;\n        }\n    }\n\n    verification verifyClipRecording {\n        subject testSubject : SmartHomeSystem;\n        objective {\n            verify clipRecordingOnMotion;\n        }\n    }\n\n    verification verifyHallwayLightSchedule {\n        subject testSubject : SmartHomeSystem;\n        objective {\n            verify hallwayLightSchedule;\n        }\n    }\n\n    verification verifyCommandLatency {\n        subject testSubject : SmartHomeSystem;\n        objective {\n            verify commandLatency;\n        }\n    }\n\n    verification verifyTls13Encryption {\n        subject testSubject : SmartHomeSystem;\n        objective {\n            verify appLinkEncryption;\n        }\n    }\n\n    verification verifyOfflineAutomation {\n        subject testSubject : SmartHomeSystem;\n        objective {\n            verify offlineAutomation;\n        }\n    }\n\n    verification verifyElderlyUsability {\n        subject testSubject : SmartHomeSystem;\n        objective {\n            verify elderlyUsability;\n        }\n    }\n\n    verification verifyHubPowerDraw {\n        subject testSubject : SmartHomeSystem;\n        objective {\n            verify hubPowerConsumption;\n        }\n    }\n}\n",
+  "model_versions": [
+    "results/dev_runs/haiku-5.5/smart_home/rep1/agentic/models/model_v0.sysml"
+  ],
+  "validation": {
+    "validator": "sysml-v2-pilot-implementation",
+    "validator_version": "0.64.0",
+    "valid": true,
+    "syntax_ok": true,
+    "diagnostics": [
+      {
+        "severity": "warning",
+        "category": "semantic",
+        "message": "Bound features should have conforming types",
+        "line": 181,
+        "column": 37,
+        "end_line": 181,
+        "end_column": 65,
+        "code": "validateBindingConnectorTypeConformance"
+      },
+      {
+        "severity": "warning",
+        "category": "semantic",
+        "message": "Bound features should have conforming types",
+        "line": 183,
+        "column": 31,
+        "end_line": 183,
+        "end_column": 44,
+        "code": "validateBindingConnectorTypeConformance"
+      }
+    ],
+    "model": {
+      "elements": [
+        {
+          "kind": "Package",
+          "name": "SmartHomeSystemModel",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel",
+          "owner": null,
+          "types": [],
+          "line": 1
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "ApplicationCommand",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::ApplicationCommand",
+          "owner": "SmartHomeSystemModel",
+          "types": [],
+          "line": 7
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "Command",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::Command",
+          "owner": "SmartHomeSystemModel",
+          "types": [],
+          "line": 8
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "SwitchCommand",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::SwitchCommand",
+          "owner": "SmartHomeSystemModel",
+          "types": [],
+          "line": 9
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "SetPointCommand",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::SetPointCommand",
+          "owner": "SmartHomeSystemModel",
+          "types": [],
+          "line": 10
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "LockCommand",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::LockCommand",
+          "owner": "SmartHomeSystemModel",
+          "types": [],
+          "line": 11
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "MotionEvent",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::MotionEvent",
+          "owner": "SmartHomeSystemModel",
+          "types": [],
+          "line": 12
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "VideoClip",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::VideoClip",
+          "owner": "SmartHomeSystemModel",
+          "types": [],
+          "line": 13
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "PushNotification",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::PushNotification",
+          "owner": "SmartHomeSystemModel",
+          "types": [],
+          "line": 14
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "SecureAppPort",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::SecureAppPort",
+          "owner": "SmartHomeSystemModel",
+          "types": [],
+          "line": 17
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "appCommand",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::SecureAppPort::appCommand",
+          "owner": "SmartHomeSystemModel::SecureAppPort",
+          "types": [
+            "SmartHomeSystemModel::ApplicationCommand"
+          ],
+          "line": 18
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "CommandPort",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::CommandPort",
+          "owner": "SmartHomeSystemModel",
+          "types": [],
+          "line": 20
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "command",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::CommandPort::command",
+          "owner": "SmartHomeSystemModel::CommandPort",
+          "types": [
+            "SmartHomeSystemModel::Command"
+          ],
+          "line": 21
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "EventPort",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::EventPort",
+          "owner": "SmartHomeSystemModel",
+          "types": [],
+          "line": 23
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "motionEvent",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::EventPort::motionEvent",
+          "owner": "SmartHomeSystemModel::EventPort",
+          "types": [
+            "SmartHomeSystemModel::MotionEvent"
+          ],
+          "line": 24
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "VideoRecordPort",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::VideoRecordPort",
+          "owner": "SmartHomeSystemModel",
+          "types": [],
+          "line": 26
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "clip",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::VideoRecordPort::clip",
+          "owner": "SmartHomeSystemModel::VideoRecordPort",
+          "types": [
+            "SmartHomeSystemModel::VideoClip"
+          ],
+          "line": 27
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "NotificationPort",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::NotificationPort",
+          "owner": "SmartHomeSystemModel",
+          "types": [],
+          "line": 29
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "notification",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::NotificationPort::notification",
+          "owner": "SmartHomeSystemModel::NotificationPort",
+          "types": [
+            "SmartHomeSystemModel::PushNotification"
+          ],
+          "line": 30
+        },
+        {
+          "kind": "InterfaceDefinition",
+          "name": "LocalNetworkInterface",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::LocalNetworkInterface",
+          "owner": "SmartHomeSystemModel",
+          "types": [],
+          "line": 33
+        },
+        {
+          "kind": "PortUsage",
+          "name": "mobileEnd",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::LocalNetworkInterface::mobileEnd",
+          "owner": "SmartHomeSystemModel::LocalNetworkInterface",
+          "types": [
+            "SmartHomeSystemModel::SecureAppPort"
+          ],
+          "line": 34
+        },
+        {
+          "kind": "PortUsage",
+          "name": "hubEnd",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::LocalNetworkInterface::hubEnd",
+          "owner": "SmartHomeSystemModel::LocalNetworkInterface",
+          "types": [
+            "SmartHomeSystemModel::SecureAppPort::'~SecureAppPort'"
+          ],
+          "line": 35
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "SmartHomeHub",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::SmartHomeHub",
+          "owner": "SmartHomeSystemModel",
+          "types": [],
+          "line": 39
+        },
+        {
+          "kind": "PortUsage",
+          "name": "appPort",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::SmartHomeHub::appPort",
+          "owner": "SmartHomeSystemModel::SmartHomeHub",
+          "types": [
+            "SmartHomeSystemModel::SecureAppPort::'~SecureAppPort'"
+          ],
+          "line": 40
+        },
+        {
+          "kind": "PortUsage",
+          "name": "lightingPort",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::SmartHomeHub::lightingPort",
+          "owner": "SmartHomeSystemModel::SmartHomeHub",
+          "types": [
+            "SmartHomeSystemModel::CommandPort"
+          ],
+          "line": 41
+        },
+        {
+          "kind": "PortUsage",
+          "name": "heatingPort",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::SmartHomeHub::heatingPort",
+          "owner": "SmartHomeSystemModel::SmartHomeHub",
+          "types": [
+            "SmartHomeSystemModel::CommandPort"
+          ],
+          "line": 42
+        },
+        {
+          "kind": "PortUsage",
+          "name": "lockPort",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::SmartHomeHub::lockPort",
+          "owner": "SmartHomeSystemModel::SmartHomeHub",
+          "types": [
+            "SmartHomeSystemModel::CommandPort"
+          ],
+          "line": 43
+        },
+        {
+          "kind": "PortUsage",
+          "name": "motionPort",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::SmartHomeHub::motionPort",
+          "owner": "SmartHomeSystemModel::SmartHomeHub",
+          "types": [
+            "SmartHomeSystemModel::EventPort::'~EventPort'"
+          ],
+          "line": 44
+        },
+        {
+          "kind": "PortUsage",
+          "name": "cameraPort",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::SmartHomeHub::cameraPort",
+          "owner": "SmartHomeSystemModel::SmartHomeHub",
+          "types": [
+            "SmartHomeSystemModel::VideoRecordPort"
+          ],
+          "line": 45
+        },
+        {
+          "kind": "PortUsage",
+          "name": "pushPort",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::SmartHomeHub::pushPort",
+          "owner": "SmartHomeSystemModel::SmartHomeHub",
+          "types": [
+            "SmartHomeSystemModel::NotificationPort"
+          ],
+          "line": 46
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "maxCommandLatency",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::SmartHomeHub::maxCommandLatency",
+          "owner": "SmartHomeSystemModel::SmartHomeHub",
+          "types": [
+            "ISQBase::DurationValue"
+          ],
+          "line": 48
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "hallwayLightsOffTime",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::SmartHomeHub::hallwayLightsOffTime",
+          "owner": "SmartHomeSystemModel::SmartHomeHub",
+          "types": [
+            "ScalarValues::String"
+          ],
+          "line": 49
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "powerLimit",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::SmartHomeHub::powerLimit",
+          "owner": "SmartHomeSystemModel::SmartHomeHub",
+          "types": [
+            "ISQMechanics::PowerValue"
+          ],
+          "line": 50
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "powerDraw",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::SmartHomeHub::powerDraw",
+          "owner": "SmartHomeSystemModel::SmartHomeHub",
+          "types": [
+            "ISQMechanics::PowerValue"
+          ],
+          "line": 51
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "awayModeActive",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::SmartHomeHub::awayModeActive",
+          "owner": "SmartHomeSystemModel::SmartHomeHub",
+          "types": [
+            "ScalarValues::Boolean"
+          ],
+          "line": 52
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "ResidentMobileApp",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::ResidentMobileApp",
+          "owner": "SmartHomeSystemModel",
+          "types": [],
+          "line": 55
+        },
+        {
+          "kind": "PortUsage",
+          "name": "hubPort",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::ResidentMobileApp::hubPort",
+          "owner": "SmartHomeSystemModel::ResidentMobileApp",
+          "types": [
+            "SmartHomeSystemModel::SecureAppPort"
+          ],
+          "line": 56
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "commandEffectLatency",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::ResidentMobileApp::commandEffectLatency",
+          "owner": "SmartHomeSystemModel::ResidentMobileApp",
+          "types": [
+            "ISQBase::DurationValue"
+          ],
+          "line": 58
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "LightingController",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::LightingController",
+          "owner": "SmartHomeSystemModel",
+          "types": [],
+          "line": 61
+        },
+        {
+          "kind": "PortUsage",
+          "name": "commandPort",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::LightingController::commandPort",
+          "owner": "SmartHomeSystemModel::LightingController",
+          "types": [
+            "SmartHomeSystemModel::CommandPort::'~CommandPort'"
+          ],
+          "line": 62
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "HeatingController",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::HeatingController",
+          "owner": "SmartHomeSystemModel",
+          "types": [],
+          "line": 65
+        },
+        {
+          "kind": "PortUsage",
+          "name": "commandPort",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::HeatingController::commandPort",
+          "owner": "SmartHomeSystemModel::HeatingController",
+          "types": [
+            "SmartHomeSystemModel::CommandPort::'~CommandPort'"
+          ],
+          "line": 66
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "DoorLock",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::DoorLock",
+          "owner": "SmartHomeSystemModel",
+          "types": [],
+          "line": 69
+        },
+        {
+          "kind": "PortUsage",
+          "name": "commandPort",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::DoorLock::commandPort",
+          "owner": "SmartHomeSystemModel::DoorLock",
+          "types": [
+            "SmartHomeSystemModel::CommandPort::'~CommandPort'"
+          ],
+          "line": 70
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "MotionSensor",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::MotionSensor",
+          "owner": "SmartHomeSystemModel",
+          "types": [],
+          "line": 73
+        },
+        {
+          "kind": "PortUsage",
+          "name": "eventPort",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::MotionSensor::eventPort",
+          "owner": "SmartHomeSystemModel::MotionSensor",
+          "types": [
+            "SmartHomeSystemModel::EventPort"
+          ],
+          "line": 74
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "SecurityCamera",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::SecurityCamera",
+          "owner": "SmartHomeSystemModel",
+          "types": [],
+          "line": 77
+        },
+        {
+          "kind": "PortUsage",
+          "name": "videoPort",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::SecurityCamera::videoPort",
+          "owner": "SmartHomeSystemModel::SecurityCamera",
+          "types": [
+            "SmartHomeSystemModel::VideoRecordPort::'~VideoRecordPort'"
+          ],
+          "line": 78
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "minClipDuration",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::SecurityCamera::minClipDuration",
+          "owner": "SmartHomeSystemModel::SecurityCamera",
+          "types": [
+            "ISQBase::DurationValue"
+          ],
+          "line": 80
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "PushNotificationService",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::PushNotificationService",
+          "owner": "SmartHomeSystemModel",
+          "types": [],
+          "line": 83
+        },
+        {
+          "kind": "PortUsage",
+          "name": "inPort",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::PushNotificationService::inPort",
+          "owner": "SmartHomeSystemModel::PushNotificationService",
+          "types": [
+            "SmartHomeSystemModel::NotificationPort::'~NotificationPort'"
+          ],
+          "line": 84
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "SmartHomeSystem",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::SmartHomeSystem",
+          "owner": "SmartHomeSystemModel",
+          "types": [],
+          "line": 87
+        },
+        {
+          "kind": "PartUsage",
+          "name": "hub",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::SmartHomeSystem::hub",
+          "owner": "SmartHomeSystemModel::SmartHomeSystem",
+          "types": [
+            "SmartHomeSystemModel::SmartHomeHub"
+          ],
+          "line": 88
+        },
+        {
+          "kind": "PartUsage",
+          "name": "mobileApp",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::SmartHomeSystem::mobileApp",
+          "owner": "SmartHomeSystemModel::SmartHomeSystem",
+          "types": [
+            "SmartHomeSystemModel::ResidentMobileApp"
+          ],
+          "line": 89
+        },
+        {
+          "kind": "PartUsage",
+          "name": "lightingController",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::SmartHomeSystem::lightingController",
+          "owner": "SmartHomeSystemModel::SmartHomeSystem",
+          "types": [
+            "SmartHomeSystemModel::LightingController"
+          ],
+          "line": 90
+        },
+        {
+          "kind": "PartUsage",
+          "name": "heatingController",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::SmartHomeSystem::heatingController",
+          "owner": "SmartHomeSystemModel::SmartHomeSystem",
+          "types": [
+            "SmartHomeSystemModel::HeatingController"
+          ],
+          "line": 91
+        },
+        {
+          "kind": "PartUsage",
+          "name": "doorLock",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::SmartHomeSystem::doorLock",
+          "owner": "SmartHomeSystemModel::SmartHomeSystem",
+          "types": [
+            "SmartHomeSystemModel::DoorLock"
+          ],
+          "line": 92
+        },
+        {
+          "kind": "PartUsage",
+          "name": "motionSensor",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::SmartHomeSystem::motionSensor",
+          "owner": "SmartHomeSystemModel::SmartHomeSystem",
+          "types": [
+            "SmartHomeSystemModel::MotionSensor"
+          ],
+          "line": 93
+        },
+        {
+          "kind": "PartUsage",
+          "name": "securityCamera",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::SmartHomeSystem::securityCamera",
+          "owner": "SmartHomeSystemModel::SmartHomeSystem",
+          "types": [
+            "SmartHomeSystemModel::SecurityCamera"
+          ],
+          "line": 94
+        },
+        {
+          "kind": "PartUsage",
+          "name": "pushNotificationService",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::SmartHomeSystem::pushNotificationService",
+          "owner": "SmartHomeSystemModel::SmartHomeSystem",
+          "types": [
+            "SmartHomeSystemModel::PushNotificationService"
+          ],
+          "line": 95
+        },
+        {
+          "kind": "InterfaceUsage",
+          "name": "appLink",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::SmartHomeSystem::appLink",
+          "owner": "SmartHomeSystemModel::SmartHomeSystem",
+          "types": [
+            "SmartHomeSystemModel::LocalNetworkInterface"
+          ],
+          "line": 97
+        },
+        {
+          "kind": "PortUsage",
+          "name": "mobileEnd",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::SmartHomeSystem::appLink::mobileEnd",
+          "owner": "SmartHomeSystemModel::SmartHomeSystem::appLink",
+          "types": [],
+          "line": 98
+        },
+        {
+          "kind": "PortUsage",
+          "name": "hubEnd",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::SmartHomeSystem::appLink::hubEnd",
+          "owner": "SmartHomeSystemModel::SmartHomeSystem::appLink",
+          "types": [],
+          "line": 98
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "SmartHomeSystemModel::SmartHomeSystem",
+          "types": [],
+          "line": 99
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "SmartHomeSystemModel::SmartHomeSystem",
+          "types": [],
+          "line": 100
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "SmartHomeSystemModel::SmartHomeSystem",
+          "types": [],
+          "line": 101
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "SmartHomeSystemModel::SmartHomeSystem",
+          "types": [],
+          "line": 102
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "SmartHomeSystemModel::SmartHomeSystem",
+          "types": [],
+          "line": 103
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "SmartHomeSystemModel::SmartHomeSystem",
+          "types": [],
+          "line": 104
+        },
+        {
+          "kind": "PartUsage",
+          "name": "smartHome",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::smartHome",
+          "owner": "SmartHomeSystemModel",
+          "types": [
+            "SmartHomeSystemModel::SmartHomeSystem"
+          ],
+          "line": 107
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "lightSwitchingFromApp",
+          "short_name": "SH-01",
+          "qualified_name": "SmartHomeSystemModel::lightSwitchingFromApp",
+          "owner": "SmartHomeSystemModel",
+          "types": [],
+          "line": 110
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "heatingSetPointMaintenance",
+          "short_name": "SH-02",
+          "qualified_name": "SmartHomeSystemModel::heatingSetPointMaintenance",
+          "owner": "SmartHomeSystemModel",
+          "types": [],
+          "line": 114
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "awayModeLocksDoors",
+          "short_name": "SH-03",
+          "qualified_name": "SmartHomeSystemModel::awayModeLocksDoors",
+          "owner": "SmartHomeSystemModel",
+          "types": [],
+          "line": 118
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "motionAlertInAwayMode",
+          "short_name": "SH-04",
+          "qualified_name": "SmartHomeSystemModel::motionAlertInAwayMode",
+          "owner": "SmartHomeSystemModel",
+          "types": [],
+          "line": 122
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "clipRecordingOnMotion",
+          "short_name": "SH-05",
+          "qualified_name": "SmartHomeSystemModel::clipRecordingOnMotion",
+          "owner": "SmartHomeSystemModel",
+          "types": [],
+          "line": 126
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "minDuration",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::clipRecordingOnMotion::minDuration",
+          "owner": "SmartHomeSystemModel::clipRecordingOnMotion",
+          "types": [
+            "ISQBase::DurationValue"
+          ],
+          "line": 129
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "SmartHomeSystemModel::clipRecordingOnMotion",
+          "types": [],
+          "line": 130
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "hallwayLightSchedule",
+          "short_name": "SH-06",
+          "qualified_name": "SmartHomeSystemModel::hallwayLightSchedule",
+          "owner": "SmartHomeSystemModel",
+          "types": [],
+          "line": 133
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "offTime",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::hallwayLightSchedule::offTime",
+          "owner": "SmartHomeSystemModel::hallwayLightSchedule",
+          "types": [
+            "ScalarValues::String"
+          ],
+          "line": 136
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "SmartHomeSystemModel::hallwayLightSchedule",
+          "types": [],
+          "line": 137
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "commandLatency",
+          "short_name": "SH-07",
+          "qualified_name": "SmartHomeSystemModel::commandLatency",
+          "owner": "SmartHomeSystemModel",
+          "types": [],
+          "line": 140
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "maxLatency",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::commandLatency::maxLatency",
+          "owner": "SmartHomeSystemModel::commandLatency",
+          "types": [
+            "ISQBase::DurationValue"
+          ],
+          "line": 143
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "SmartHomeSystemModel::commandLatency",
+          "types": [],
+          "line": 144
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "appLinkEncryption",
+          "short_name": "SH-08",
+          "qualified_name": "SmartHomeSystemModel::appLinkEncryption",
+          "owner": "SmartHomeSystemModel",
+          "types": [],
+          "line": 147
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "offlineAutomation",
+          "short_name": "SH-09",
+          "qualified_name": "SmartHomeSystemModel::offlineAutomation",
+          "owner": "SmartHomeSystemModel",
+          "types": [],
+          "line": 151
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "elderlyUsability",
+          "short_name": "SH-10",
+          "qualified_name": "SmartHomeSystemModel::elderlyUsability",
+          "owner": "SmartHomeSystemModel",
+          "types": [],
+          "line": 155
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "hubPowerConsumption",
+          "short_name": "SH-11",
+          "qualified_name": "SmartHomeSystemModel::hubPowerConsumption",
+          "owner": "SmartHomeSystemModel",
+          "types": [],
+          "line": 159
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "maxPower",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::hubPowerConsumption::maxPower",
+          "owner": "SmartHomeSystemModel::hubPowerConsumption",
+          "types": [
+            "ISQMechanics::PowerValue"
+          ],
+          "line": 162
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "SmartHomeSystemModel::hubPowerConsumption",
+          "types": [],
+          "line": 163
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifyLightSwitching",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::verifyLightSwitching",
+          "owner": "SmartHomeSystemModel",
+          "types": [],
+          "line": 196
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::verifyLightSwitching::obj",
+          "owner": "SmartHomeSystemModel::verifyLightSwitching",
+          "types": [],
+          "line": 198
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifyHeatingSetPoint",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::verifyHeatingSetPoint",
+          "owner": "SmartHomeSystemModel",
+          "types": [],
+          "line": 203
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::verifyHeatingSetPoint::obj",
+          "owner": "SmartHomeSystemModel::verifyHeatingSetPoint",
+          "types": [],
+          "line": 205
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifyAwayModeLocking",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::verifyAwayModeLocking",
+          "owner": "SmartHomeSystemModel",
+          "types": [],
+          "line": 210
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::verifyAwayModeLocking::obj",
+          "owner": "SmartHomeSystemModel::verifyAwayModeLocking",
+          "types": [],
+          "line": 212
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifyMotionAlertInAwayMode",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::verifyMotionAlertInAwayMode",
+          "owner": "SmartHomeSystemModel",
+          "types": [],
+          "line": 217
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::verifyMotionAlertInAwayMode::obj",
+          "owner": "SmartHomeSystemModel::verifyMotionAlertInAwayMode",
+          "types": [],
+          "line": 219
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifyClipRecording",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::verifyClipRecording",
+          "owner": "SmartHomeSystemModel",
+          "types": [],
+          "line": 224
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::verifyClipRecording::obj",
+          "owner": "SmartHomeSystemModel::verifyClipRecording",
+          "types": [],
+          "line": 226
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifyHallwayLightSchedule",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::verifyHallwayLightSchedule",
+          "owner": "SmartHomeSystemModel",
+          "types": [],
+          "line": 231
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::verifyHallwayLightSchedule::obj",
+          "owner": "SmartHomeSystemModel::verifyHallwayLightSchedule",
+          "types": [],
+          "line": 233
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifyCommandLatency",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::verifyCommandLatency",
+          "owner": "SmartHomeSystemModel",
+          "types": [],
+          "line": 238
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::verifyCommandLatency::obj",
+          "owner": "SmartHomeSystemModel::verifyCommandLatency",
+          "types": [],
+          "line": 240
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifyTls13Encryption",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::verifyTls13Encryption",
+          "owner": "SmartHomeSystemModel",
+          "types": [],
+          "line": 245
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::verifyTls13Encryption::obj",
+          "owner": "SmartHomeSystemModel::verifyTls13Encryption",
+          "types": [],
+          "line": 247
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifyOfflineAutomation",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::verifyOfflineAutomation",
+          "owner": "SmartHomeSystemModel",
+          "types": [],
+          "line": 252
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::verifyOfflineAutomation::obj",
+          "owner": "SmartHomeSystemModel::verifyOfflineAutomation",
+          "types": [],
+          "line": 254
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifyElderlyUsability",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::verifyElderlyUsability",
+          "owner": "SmartHomeSystemModel",
+          "types": [],
+          "line": 259
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::verifyElderlyUsability::obj",
+          "owner": "SmartHomeSystemModel::verifyElderlyUsability",
+          "types": [],
+          "line": 261
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifyHubPowerDraw",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::verifyHubPowerDraw",
+          "owner": "SmartHomeSystemModel",
+          "types": [],
+          "line": 266
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::verifyHubPowerDraw::obj",
+          "owner": "SmartHomeSystemModel::verifyHubPowerDraw",
+          "types": [],
+          "line": 268
+        }
+      ],
+      "requirements": [
+        {
+          "role": "usage",
+          "name": "lightSwitchingFromApp",
+          "short_name": "SH-01",
+          "qualified_name": "SmartHomeSystemModel::lightSwitchingFromApp",
+          "req_id": "SH-01",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The resident shall be able to switch any light on or off from the mobile app. "
+          ],
+          "line": 110
+        },
+        {
+          "role": "usage",
+          "name": "heatingSetPointMaintenance",
+          "short_name": "SH-02",
+          "qualified_name": "SmartHomeSystemModel::heatingSetPointMaintenance",
+          "req_id": "SH-02",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The system shall maintain each room at the temperature set point defined in the heating schedule. "
+          ],
+          "line": 114
+        },
+        {
+          "role": "usage",
+          "name": "awayModeLocksDoors",
+          "short_name": "SH-03",
+          "qualified_name": "SmartHomeSystemModel::awayModeLocksDoors",
+          "req_id": "SH-03",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The system shall lock all external doors when the resident activates away mode. "
+          ],
+          "line": 118
+        },
+        {
+          "role": "usage",
+          "name": "motionAlertInAwayMode",
+          "short_name": "SH-04",
+          "qualified_name": "SmartHomeSystemModel::motionAlertInAwayMode",
+          "req_id": "SH-04",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The system shall send a push notification to the resident when motion is detected while away mode is active. "
+          ],
+          "line": 122
+        },
+        {
+          "role": "usage",
+          "name": "clipRecordingOnMotion",
+          "short_name": "SH-05",
+          "qualified_name": "SmartHomeSystemModel::clipRecordingOnMotion",
+          "req_id": "SH-05",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The system shall record a video clip of at least 30 seconds when a security camera detects motion. "
+          ],
+          "line": 126
+        },
+        {
+          "role": "usage",
+          "name": "hallwayLightSchedule",
+          "short_name": "SH-06",
+          "qualified_name": "SmartHomeSystemModel::hallwayLightSchedule",
+          "req_id": "SH-06",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The system shall turn on the hallway lights at sunset and turn them off at 23:00. "
+          ],
+          "line": 133
+        },
+        {
+          "role": "usage",
+          "name": "commandLatency",
+          "short_name": "SH-07",
+          "qualified_name": "SmartHomeSystemModel::commandLatency",
+          "req_id": "SH-07",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "Commands issued from the mobile app shall take effect within 1 second on the local network. "
+          ],
+          "line": 140
+        },
+        {
+          "role": "usage",
+          "name": "appLinkEncryption",
+          "short_name": "SH-08",
+          "qualified_name": "SmartHomeSystemModel::appLinkEncryption",
+          "req_id": "SH-08",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "All communication between the mobile app and the hub shall be encrypted using TLS 1.3. "
+          ],
+          "line": 147
+        },
+        {
+          "role": "usage",
+          "name": "offlineAutomation",
+          "short_name": "SH-09",
+          "qualified_name": "SmartHomeSystemModel::offlineAutomation",
+          "req_id": "SH-09",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The hub shall continue executing local automations when the internet connection is unavailable. "
+          ],
+          "line": 151
+        },
+        {
+          "role": "usage",
+          "name": "elderlyUsability",
+          "short_name": "SH-10",
+          "qualified_name": "SmartHomeSystemModel::elderlyUsability",
+          "req_id": "SH-10",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The mobile app shall be intuitive for elderly residents. "
+          ],
+          "line": 155
+        },
+        {
+          "role": "usage",
+          "name": "hubPowerConsumption",
+          "short_name": "SH-11",
+          "qualified_name": "SmartHomeSystemModel::hubPowerConsumption",
+          "req_id": "SH-11",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The hub shall consume less than 5 W in normal operation. "
+          ],
+          "line": 159
+        }
+      ],
+      "satisfy": [
+        {
+          "requirement": "SmartHomeSystemModel::lightSwitchingFromApp",
+          "requirement_req_id": "SH-01",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "SmartHomeSystemModel::SmartHomeSystem::mobileApp",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "SmartHomeSystemModel::ResidentMobileApp"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "SmartHomeSystemModel",
+          "source_text": "satisfy lightSwitchingFromApp by smartHome.mobileApp;",
+          "line": 167
+        },
+        {
+          "requirement": "SmartHomeSystemModel::lightSwitchingFromApp",
+          "requirement_req_id": "SH-01",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "SmartHomeSystemModel::SmartHomeSystem::lightingController",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "SmartHomeSystemModel::LightingController"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "SmartHomeSystemModel",
+          "source_text": "satisfy lightSwitchingFromApp by smartHome.lightingController;",
+          "line": 168
+        },
+        {
+          "requirement": "SmartHomeSystemModel::heatingSetPointMaintenance",
+          "requirement_req_id": "SH-02",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "SmartHomeSystemModel::SmartHomeSystem::heatingController",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "SmartHomeSystemModel::HeatingController"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "SmartHomeSystemModel",
+          "source_text": "satisfy heatingSetPointMaintenance by smartHome.heatingController;",
+          "line": 170
+        },
+        {
+          "requirement": "SmartHomeSystemModel::awayModeLocksDoors",
+          "requirement_req_id": "SH-03",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "SmartHomeSystemModel::SmartHomeSystem::hub",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "SmartHomeSystemModel::SmartHomeHub"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "SmartHomeSystemModel",
+          "source_text": "satisfy awayModeLocksDoors by smartHome.hub;",
+          "line": 172
+        },
+        {
+          "requirement": "SmartHomeSystemModel::awayModeLocksDoors",
+          "requirement_req_id": "SH-03",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "SmartHomeSystemModel::SmartHomeSystem::doorLock",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "SmartHomeSystemModel::DoorLock"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "SmartHomeSystemModel",
+          "source_text": "satisfy awayModeLocksDoors by smartHome.doorLock;",
+          "line": 173
+        },
+        {
+          "requirement": "SmartHomeSystemModel::motionAlertInAwayMode",
+          "requirement_req_id": "SH-04",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "SmartHomeSystemModel::SmartHomeSystem::motionSensor",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "SmartHomeSystemModel::MotionSensor"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "SmartHomeSystemModel",
+          "source_text": "satisfy motionAlertInAwayMode by smartHome.motionSensor;",
+          "line": 175
+        },
+        {
+          "requirement": "SmartHomeSystemModel::motionAlertInAwayMode",
+          "requirement_req_id": "SH-04",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "SmartHomeSystemModel::SmartHomeSystem::hub",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "SmartHomeSystemModel::SmartHomeHub"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "SmartHomeSystemModel",
+          "source_text": "satisfy motionAlertInAwayMode by smartHome.hub;",
+          "line": 176
+        },
+        {
+          "requirement": "SmartHomeSystemModel::clipRecordingOnMotion",
+          "requirement_req_id": "SH-05",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "SmartHomeSystemModel::SmartHomeSystem::securityCamera",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "SmartHomeSystemModel::SecurityCamera"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "SmartHomeSystemModel",
+          "source_text": "satisfy clipRecordingOnMotion by smartHome.securityCamera;",
+          "line": 178
+        },
+        {
+          "requirement": "SmartHomeSystemModel::hallwayLightSchedule",
+          "requirement_req_id": "SH-06",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "SmartHomeSystemModel::SmartHomeSystem::hub",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "SmartHomeSystemModel::SmartHomeHub"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "SmartHomeSystemModel",
+          "source_text": "satisfy hallwayLightSchedule by smartHome.hub;",
+          "line": 180
+        },
+        {
+          "requirement": "SmartHomeSystemModel::hallwayLightSchedule",
+          "requirement_req_id": "SH-06",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "SmartHomeSystemModel::SmartHomeSystem::lightingController",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "SmartHomeSystemModel::LightingController"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "SmartHomeSystemModel",
+          "source_text": "satisfy hallwayLightSchedule by smartHome.lightingController;",
+          "line": 181
+        },
+        {
+          "requirement": "SmartHomeSystemModel::commandLatency",
+          "requirement_req_id": "SH-07",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "SmartHomeSystemModel::SmartHomeSystem::hub",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "SmartHomeSystemModel::SmartHomeHub"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "SmartHomeSystemModel",
+          "source_text": "satisfy commandLatency by smartHome.hub;",
+          "line": 183
+        },
+        {
+          "requirement": "SmartHomeSystemModel::commandLatency",
+          "requirement_req_id": "SH-07",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "SmartHomeSystemModel::SmartHomeSystem::mobileApp",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "SmartHomeSystemModel::ResidentMobileApp"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "SmartHomeSystemModel",
+          "source_text": "satisfy commandLatency by smartHome.mobileApp;",
+          "line": 184
+        },
+        {
+          "requirement": "SmartHomeSystemModel::appLinkEncryption",
+          "requirement_req_id": "SH-08",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "SmartHomeSystemModel::SmartHomeSystem::hub",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "SmartHomeSystemModel::SmartHomeHub"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "SmartHomeSystemModel",
+          "source_text": "satisfy appLinkEncryption by smartHome.hub;",
+          "line": 186
+        },
+        {
+          "requirement": "SmartHomeSystemModel::appLinkEncryption",
+          "requirement_req_id": "SH-08",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "SmartHomeSystemModel::SmartHomeSystem::mobileApp",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "SmartHomeSystemModel::ResidentMobileApp"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "SmartHomeSystemModel",
+          "source_text": "satisfy appLinkEncryption by smartHome.mobileApp;",
+          "line": 187
+        },
+        {
+          "requirement": "SmartHomeSystemModel::offlineAutomation",
+          "requirement_req_id": "SH-09",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "SmartHomeSystemModel::SmartHomeSystem::hub",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "SmartHomeSystemModel::SmartHomeHub"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "SmartHomeSystemModel",
+          "source_text": "satisfy offlineAutomation by smartHome.hub;",
+          "line": 189
+        },
+        {
+          "requirement": "SmartHomeSystemModel::elderlyUsability",
+          "requirement_req_id": "SH-10",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "SmartHomeSystemModel::SmartHomeSystem::mobileApp",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "SmartHomeSystemModel::ResidentMobileApp"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "SmartHomeSystemModel",
+          "source_text": "satisfy elderlyUsability by smartHome.mobileApp;",
+          "line": 191
+        },
+        {
+          "requirement": "SmartHomeSystemModel::hubPowerConsumption",
+          "requirement_req_id": "SH-11",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "SmartHomeSystemModel::SmartHomeSystem::hub",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "SmartHomeSystemModel::SmartHomeHub"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "SmartHomeSystemModel",
+          "source_text": "satisfy hubPowerConsumption by smartHome.hub;",
+          "line": 193
+        }
+      ],
+      "verify": [
+        {
+          "verification_case": "SmartHomeSystemModel::verifyLightSwitching",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "SmartHomeSystemModel::lightSwitchingFromApp",
+          "requirement_req_id": "SH-01",
+          "requirement_resolved": true,
+          "source_text": "lightSwitchingFromApp;",
+          "line": 199
+        },
+        {
+          "verification_case": "SmartHomeSystemModel::verifyHeatingSetPoint",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "SmartHomeSystemModel::heatingSetPointMaintenance",
+          "requirement_req_id": "SH-02",
+          "requirement_resolved": true,
+          "source_text": "heatingSetPointMaintenance;",
+          "line": 206
+        },
+        {
+          "verification_case": "SmartHomeSystemModel::verifyAwayModeLocking",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "SmartHomeSystemModel::awayModeLocksDoors",
+          "requirement_req_id": "SH-03",
+          "requirement_resolved": true,
+          "source_text": "awayModeLocksDoors;",
+          "line": 213
+        },
+        {
+          "verification_case": "SmartHomeSystemModel::verifyMotionAlertInAwayMode",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "SmartHomeSystemModel::motionAlertInAwayMode",
+          "requirement_req_id": "SH-04",
+          "requirement_resolved": true,
+          "source_text": "motionAlertInAwayMode;",
+          "line": 220
+        },
+        {
+          "verification_case": "SmartHomeSystemModel::verifyClipRecording",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "SmartHomeSystemModel::clipRecordingOnMotion",
+          "requirement_req_id": "SH-05",
+          "requirement_resolved": true,
+          "source_text": "clipRecordingOnMotion;",
+          "line": 227
+        },
+        {
+          "verification_case": "SmartHomeSystemModel::verifyHallwayLightSchedule",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "SmartHomeSystemModel::hallwayLightSchedule",
+          "requirement_req_id": "SH-06",
+          "requirement_resolved": true,
+          "source_text": "hallwayLightSchedule;",
+          "line": 234
+        },
+        {
+          "verification_case": "SmartHomeSystemModel::verifyCommandLatency",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "SmartHomeSystemModel::commandLatency",
+          "requirement_req_id": "SH-07",
+          "requirement_resolved": true,
+          "source_text": "commandLatency;",
+          "line": 241
+        },
+        {
+          "verification_case": "SmartHomeSystemModel::verifyTls13Encryption",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "SmartHomeSystemModel::appLinkEncryption",
+          "requirement_req_id": "SH-08",
+          "requirement_resolved": true,
+          "source_text": "appLinkEncryption;",
+          "line": 248
+        },
+        {
+          "verification_case": "SmartHomeSystemModel::verifyOfflineAutomation",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "SmartHomeSystemModel::offlineAutomation",
+          "requirement_req_id": "SH-09",
+          "requirement_resolved": true,
+          "source_text": "offlineAutomation;",
+          "line": 255
+        },
+        {
+          "verification_case": "SmartHomeSystemModel::verifyElderlyUsability",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "SmartHomeSystemModel::elderlyUsability",
+          "requirement_req_id": "SH-10",
+          "requirement_resolved": true,
+          "source_text": "elderlyUsability;",
+          "line": 262
+        },
+        {
+          "verification_case": "SmartHomeSystemModel::verifyHubPowerDraw",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "SmartHomeSystemModel::hubPowerConsumption",
+          "requirement_req_id": "SH-11",
+          "requirement_resolved": true,
+          "source_text": "hubPowerConsumption;",
+          "line": 269
+        }
+      ]
+    },
+    "exception": null,
+    "elapsed_ms": 517.226933
+  },
+  "initial_validation": {
+    "validator": "sysml-v2-pilot-implementation",
+    "validator_version": "0.64.0",
+    "valid": true,
+    "syntax_ok": true,
+    "diagnostics": [
+      {
+        "severity": "warning",
+        "category": "semantic",
+        "message": "Bound features should have conforming types",
+        "line": 181,
+        "column": 37,
+        "end_line": 181,
+        "end_column": 65,
+        "code": "validateBindingConnectorTypeConformance"
+      },
+      {
+        "severity": "warning",
+        "category": "semantic",
+        "message": "Bound features should have conforming types",
+        "line": 183,
+        "column": 31,
+        "end_line": 183,
+        "end_column": 44,
+        "code": "validateBindingConnectorTypeConformance"
+      }
+    ],
+    "model": {
+      "elements": [
+        {
+          "kind": "Package",
+          "name": "SmartHomeSystemModel",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel",
+          "owner": null,
+          "types": [],
+          "line": 1
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "ApplicationCommand",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::ApplicationCommand",
+          "owner": "SmartHomeSystemModel",
+          "types": [],
+          "line": 7
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "Command",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::Command",
+          "owner": "SmartHomeSystemModel",
+          "types": [],
+          "line": 8
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "SwitchCommand",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::SwitchCommand",
+          "owner": "SmartHomeSystemModel",
+          "types": [],
+          "line": 9
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "SetPointCommand",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::SetPointCommand",
+          "owner": "SmartHomeSystemModel",
+          "types": [],
+          "line": 10
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "LockCommand",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::LockCommand",
+          "owner": "SmartHomeSystemModel",
+          "types": [],
+          "line": 11
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "MotionEvent",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::MotionEvent",
+          "owner": "SmartHomeSystemModel",
+          "types": [],
+          "line": 12
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "VideoClip",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::VideoClip",
+          "owner": "SmartHomeSystemModel",
+          "types": [],
+          "line": 13
+        },
+        {
+          "kind": "ItemDefinition",
+          "name": "PushNotification",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::PushNotification",
+          "owner": "SmartHomeSystemModel",
+          "types": [],
+          "line": 14
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "SecureAppPort",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::SecureAppPort",
+          "owner": "SmartHomeSystemModel",
+          "types": [],
+          "line": 17
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "appCommand",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::SecureAppPort::appCommand",
+          "owner": "SmartHomeSystemModel::SecureAppPort",
+          "types": [
+            "SmartHomeSystemModel::ApplicationCommand"
+          ],
+          "line": 18
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "CommandPort",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::CommandPort",
+          "owner": "SmartHomeSystemModel",
+          "types": [],
+          "line": 20
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "command",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::CommandPort::command",
+          "owner": "SmartHomeSystemModel::CommandPort",
+          "types": [
+            "SmartHomeSystemModel::Command"
+          ],
+          "line": 21
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "EventPort",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::EventPort",
+          "owner": "SmartHomeSystemModel",
+          "types": [],
+          "line": 23
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "motionEvent",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::EventPort::motionEvent",
+          "owner": "SmartHomeSystemModel::EventPort",
+          "types": [
+            "SmartHomeSystemModel::MotionEvent"
+          ],
+          "line": 24
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "VideoRecordPort",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::VideoRecordPort",
+          "owner": "SmartHomeSystemModel",
+          "types": [],
+          "line": 26
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "clip",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::VideoRecordPort::clip",
+          "owner": "SmartHomeSystemModel::VideoRecordPort",
+          "types": [
+            "SmartHomeSystemModel::VideoClip"
+          ],
+          "line": 27
+        },
+        {
+          "kind": "PortDefinition",
+          "name": "NotificationPort",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::NotificationPort",
+          "owner": "SmartHomeSystemModel",
+          "types": [],
+          "line": 29
+        },
+        {
+          "kind": "ItemUsage",
+          "name": "notification",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::NotificationPort::notification",
+          "owner": "SmartHomeSystemModel::NotificationPort",
+          "types": [
+            "SmartHomeSystemModel::PushNotification"
+          ],
+          "line": 30
+        },
+        {
+          "kind": "InterfaceDefinition",
+          "name": "LocalNetworkInterface",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::LocalNetworkInterface",
+          "owner": "SmartHomeSystemModel",
+          "types": [],
+          "line": 33
+        },
+        {
+          "kind": "PortUsage",
+          "name": "mobileEnd",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::LocalNetworkInterface::mobileEnd",
+          "owner": "SmartHomeSystemModel::LocalNetworkInterface",
+          "types": [
+            "SmartHomeSystemModel::SecureAppPort"
+          ],
+          "line": 34
+        },
+        {
+          "kind": "PortUsage",
+          "name": "hubEnd",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::LocalNetworkInterface::hubEnd",
+          "owner": "SmartHomeSystemModel::LocalNetworkInterface",
+          "types": [
+            "SmartHomeSystemModel::SecureAppPort::'~SecureAppPort'"
+          ],
+          "line": 35
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "SmartHomeHub",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::SmartHomeHub",
+          "owner": "SmartHomeSystemModel",
+          "types": [],
+          "line": 39
+        },
+        {
+          "kind": "PortUsage",
+          "name": "appPort",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::SmartHomeHub::appPort",
+          "owner": "SmartHomeSystemModel::SmartHomeHub",
+          "types": [
+            "SmartHomeSystemModel::SecureAppPort::'~SecureAppPort'"
+          ],
+          "line": 40
+        },
+        {
+          "kind": "PortUsage",
+          "name": "lightingPort",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::SmartHomeHub::lightingPort",
+          "owner": "SmartHomeSystemModel::SmartHomeHub",
+          "types": [
+            "SmartHomeSystemModel::CommandPort"
+          ],
+          "line": 41
+        },
+        {
+          "kind": "PortUsage",
+          "name": "heatingPort",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::SmartHomeHub::heatingPort",
+          "owner": "SmartHomeSystemModel::SmartHomeHub",
+          "types": [
+            "SmartHomeSystemModel::CommandPort"
+          ],
+          "line": 42
+        },
+        {
+          "kind": "PortUsage",
+          "name": "lockPort",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::SmartHomeHub::lockPort",
+          "owner": "SmartHomeSystemModel::SmartHomeHub",
+          "types": [
+            "SmartHomeSystemModel::CommandPort"
+          ],
+          "line": 43
+        },
+        {
+          "kind": "PortUsage",
+          "name": "motionPort",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::SmartHomeHub::motionPort",
+          "owner": "SmartHomeSystemModel::SmartHomeHub",
+          "types": [
+            "SmartHomeSystemModel::EventPort::'~EventPort'"
+          ],
+          "line": 44
+        },
+        {
+          "kind": "PortUsage",
+          "name": "cameraPort",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::SmartHomeHub::cameraPort",
+          "owner": "SmartHomeSystemModel::SmartHomeHub",
+          "types": [
+            "SmartHomeSystemModel::VideoRecordPort"
+          ],
+          "line": 45
+        },
+        {
+          "kind": "PortUsage",
+          "name": "pushPort",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::SmartHomeHub::pushPort",
+          "owner": "SmartHomeSystemModel::SmartHomeHub",
+          "types": [
+            "SmartHomeSystemModel::NotificationPort"
+          ],
+          "line": 46
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "maxCommandLatency",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::SmartHomeHub::maxCommandLatency",
+          "owner": "SmartHomeSystemModel::SmartHomeHub",
+          "types": [
+            "ISQBase::DurationValue"
+          ],
+          "line": 48
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "hallwayLightsOffTime",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::SmartHomeHub::hallwayLightsOffTime",
+          "owner": "SmartHomeSystemModel::SmartHomeHub",
+          "types": [
+            "ScalarValues::String"
+          ],
+          "line": 49
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "powerLimit",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::SmartHomeHub::powerLimit",
+          "owner": "SmartHomeSystemModel::SmartHomeHub",
+          "types": [
+            "ISQMechanics::PowerValue"
+          ],
+          "line": 50
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "powerDraw",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::SmartHomeHub::powerDraw",
+          "owner": "SmartHomeSystemModel::SmartHomeHub",
+          "types": [
+            "ISQMechanics::PowerValue"
+          ],
+          "line": 51
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "awayModeActive",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::SmartHomeHub::awayModeActive",
+          "owner": "SmartHomeSystemModel::SmartHomeHub",
+          "types": [
+            "ScalarValues::Boolean"
+          ],
+          "line": 52
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "ResidentMobileApp",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::ResidentMobileApp",
+          "owner": "SmartHomeSystemModel",
+          "types": [],
+          "line": 55
+        },
+        {
+          "kind": "PortUsage",
+          "name": "hubPort",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::ResidentMobileApp::hubPort",
+          "owner": "SmartHomeSystemModel::ResidentMobileApp",
+          "types": [
+            "SmartHomeSystemModel::SecureAppPort"
+          ],
+          "line": 56
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "commandEffectLatency",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::ResidentMobileApp::commandEffectLatency",
+          "owner": "SmartHomeSystemModel::ResidentMobileApp",
+          "types": [
+            "ISQBase::DurationValue"
+          ],
+          "line": 58
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "LightingController",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::LightingController",
+          "owner": "SmartHomeSystemModel",
+          "types": [],
+          "line": 61
+        },
+        {
+          "kind": "PortUsage",
+          "name": "commandPort",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::LightingController::commandPort",
+          "owner": "SmartHomeSystemModel::LightingController",
+          "types": [
+            "SmartHomeSystemModel::CommandPort::'~CommandPort'"
+          ],
+          "line": 62
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "HeatingController",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::HeatingController",
+          "owner": "SmartHomeSystemModel",
+          "types": [],
+          "line": 65
+        },
+        {
+          "kind": "PortUsage",
+          "name": "commandPort",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::HeatingController::commandPort",
+          "owner": "SmartHomeSystemModel::HeatingController",
+          "types": [
+            "SmartHomeSystemModel::CommandPort::'~CommandPort'"
+          ],
+          "line": 66
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "DoorLock",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::DoorLock",
+          "owner": "SmartHomeSystemModel",
+          "types": [],
+          "line": 69
+        },
+        {
+          "kind": "PortUsage",
+          "name": "commandPort",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::DoorLock::commandPort",
+          "owner": "SmartHomeSystemModel::DoorLock",
+          "types": [
+            "SmartHomeSystemModel::CommandPort::'~CommandPort'"
+          ],
+          "line": 70
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "MotionSensor",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::MotionSensor",
+          "owner": "SmartHomeSystemModel",
+          "types": [],
+          "line": 73
+        },
+        {
+          "kind": "PortUsage",
+          "name": "eventPort",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::MotionSensor::eventPort",
+          "owner": "SmartHomeSystemModel::MotionSensor",
+          "types": [
+            "SmartHomeSystemModel::EventPort"
+          ],
+          "line": 74
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "SecurityCamera",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::SecurityCamera",
+          "owner": "SmartHomeSystemModel",
+          "types": [],
+          "line": 77
+        },
+        {
+          "kind": "PortUsage",
+          "name": "videoPort",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::SecurityCamera::videoPort",
+          "owner": "SmartHomeSystemModel::SecurityCamera",
+          "types": [
+            "SmartHomeSystemModel::VideoRecordPort::'~VideoRecordPort'"
+          ],
+          "line": 78
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "minClipDuration",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::SecurityCamera::minClipDuration",
+          "owner": "SmartHomeSystemModel::SecurityCamera",
+          "types": [
+            "ISQBase::DurationValue"
+          ],
+          "line": 80
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "PushNotificationService",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::PushNotificationService",
+          "owner": "SmartHomeSystemModel",
+          "types": [],
+          "line": 83
+        },
+        {
+          "kind": "PortUsage",
+          "name": "inPort",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::PushNotificationService::inPort",
+          "owner": "SmartHomeSystemModel::PushNotificationService",
+          "types": [
+            "SmartHomeSystemModel::NotificationPort::'~NotificationPort'"
+          ],
+          "line": 84
+        },
+        {
+          "kind": "PartDefinition",
+          "name": "SmartHomeSystem",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::SmartHomeSystem",
+          "owner": "SmartHomeSystemModel",
+          "types": [],
+          "line": 87
+        },
+        {
+          "kind": "PartUsage",
+          "name": "hub",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::SmartHomeSystem::hub",
+          "owner": "SmartHomeSystemModel::SmartHomeSystem",
+          "types": [
+            "SmartHomeSystemModel::SmartHomeHub"
+          ],
+          "line": 88
+        },
+        {
+          "kind": "PartUsage",
+          "name": "mobileApp",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::SmartHomeSystem::mobileApp",
+          "owner": "SmartHomeSystemModel::SmartHomeSystem",
+          "types": [
+            "SmartHomeSystemModel::ResidentMobileApp"
+          ],
+          "line": 89
+        },
+        {
+          "kind": "PartUsage",
+          "name": "lightingController",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::SmartHomeSystem::lightingController",
+          "owner": "SmartHomeSystemModel::SmartHomeSystem",
+          "types": [
+            "SmartHomeSystemModel::LightingController"
+          ],
+          "line": 90
+        },
+        {
+          "kind": "PartUsage",
+          "name": "heatingController",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::SmartHomeSystem::heatingController",
+          "owner": "SmartHomeSystemModel::SmartHomeSystem",
+          "types": [
+            "SmartHomeSystemModel::HeatingController"
+          ],
+          "line": 91
+        },
+        {
+          "kind": "PartUsage",
+          "name": "doorLock",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::SmartHomeSystem::doorLock",
+          "owner": "SmartHomeSystemModel::SmartHomeSystem",
+          "types": [
+            "SmartHomeSystemModel::DoorLock"
+          ],
+          "line": 92
+        },
+        {
+          "kind": "PartUsage",
+          "name": "motionSensor",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::SmartHomeSystem::motionSensor",
+          "owner": "SmartHomeSystemModel::SmartHomeSystem",
+          "types": [
+            "SmartHomeSystemModel::MotionSensor"
+          ],
+          "line": 93
+        },
+        {
+          "kind": "PartUsage",
+          "name": "securityCamera",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::SmartHomeSystem::securityCamera",
+          "owner": "SmartHomeSystemModel::SmartHomeSystem",
+          "types": [
+            "SmartHomeSystemModel::SecurityCamera"
+          ],
+          "line": 94
+        },
+        {
+          "kind": "PartUsage",
+          "name": "pushNotificationService",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::SmartHomeSystem::pushNotificationService",
+          "owner": "SmartHomeSystemModel::SmartHomeSystem",
+          "types": [
+            "SmartHomeSystemModel::PushNotificationService"
+          ],
+          "line": 95
+        },
+        {
+          "kind": "InterfaceUsage",
+          "name": "appLink",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::SmartHomeSystem::appLink",
+          "owner": "SmartHomeSystemModel::SmartHomeSystem",
+          "types": [
+            "SmartHomeSystemModel::LocalNetworkInterface"
+          ],
+          "line": 97
+        },
+        {
+          "kind": "PortUsage",
+          "name": "mobileEnd",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::SmartHomeSystem::appLink::mobileEnd",
+          "owner": "SmartHomeSystemModel::SmartHomeSystem::appLink",
+          "types": [],
+          "line": 98
+        },
+        {
+          "kind": "PortUsage",
+          "name": "hubEnd",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::SmartHomeSystem::appLink::hubEnd",
+          "owner": "SmartHomeSystemModel::SmartHomeSystem::appLink",
+          "types": [],
+          "line": 98
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "SmartHomeSystemModel::SmartHomeSystem",
+          "types": [],
+          "line": 99
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "SmartHomeSystemModel::SmartHomeSystem",
+          "types": [],
+          "line": 100
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "SmartHomeSystemModel::SmartHomeSystem",
+          "types": [],
+          "line": 101
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "SmartHomeSystemModel::SmartHomeSystem",
+          "types": [],
+          "line": 102
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "SmartHomeSystemModel::SmartHomeSystem",
+          "types": [],
+          "line": 103
+        },
+        {
+          "kind": "ConnectionUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "SmartHomeSystemModel::SmartHomeSystem",
+          "types": [],
+          "line": 104
+        },
+        {
+          "kind": "PartUsage",
+          "name": "smartHome",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::smartHome",
+          "owner": "SmartHomeSystemModel",
+          "types": [
+            "SmartHomeSystemModel::SmartHomeSystem"
+          ],
+          "line": 107
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "lightSwitchingFromApp",
+          "short_name": "SH-01",
+          "qualified_name": "SmartHomeSystemModel::lightSwitchingFromApp",
+          "owner": "SmartHomeSystemModel",
+          "types": [],
+          "line": 110
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "heatingSetPointMaintenance",
+          "short_name": "SH-02",
+          "qualified_name": "SmartHomeSystemModel::heatingSetPointMaintenance",
+          "owner": "SmartHomeSystemModel",
+          "types": [],
+          "line": 114
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "awayModeLocksDoors",
+          "short_name": "SH-03",
+          "qualified_name": "SmartHomeSystemModel::awayModeLocksDoors",
+          "owner": "SmartHomeSystemModel",
+          "types": [],
+          "line": 118
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "motionAlertInAwayMode",
+          "short_name": "SH-04",
+          "qualified_name": "SmartHomeSystemModel::motionAlertInAwayMode",
+          "owner": "SmartHomeSystemModel",
+          "types": [],
+          "line": 122
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "clipRecordingOnMotion",
+          "short_name": "SH-05",
+          "qualified_name": "SmartHomeSystemModel::clipRecordingOnMotion",
+          "owner": "SmartHomeSystemModel",
+          "types": [],
+          "line": 126
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "minDuration",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::clipRecordingOnMotion::minDuration",
+          "owner": "SmartHomeSystemModel::clipRecordingOnMotion",
+          "types": [
+            "ISQBase::DurationValue"
+          ],
+          "line": 129
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "SmartHomeSystemModel::clipRecordingOnMotion",
+          "types": [],
+          "line": 130
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "hallwayLightSchedule",
+          "short_name": "SH-06",
+          "qualified_name": "SmartHomeSystemModel::hallwayLightSchedule",
+          "owner": "SmartHomeSystemModel",
+          "types": [],
+          "line": 133
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "offTime",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::hallwayLightSchedule::offTime",
+          "owner": "SmartHomeSystemModel::hallwayLightSchedule",
+          "types": [
+            "ScalarValues::String"
+          ],
+          "line": 136
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "SmartHomeSystemModel::hallwayLightSchedule",
+          "types": [],
+          "line": 137
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "commandLatency",
+          "short_name": "SH-07",
+          "qualified_name": "SmartHomeSystemModel::commandLatency",
+          "owner": "SmartHomeSystemModel",
+          "types": [],
+          "line": 140
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "maxLatency",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::commandLatency::maxLatency",
+          "owner": "SmartHomeSystemModel::commandLatency",
+          "types": [
+            "ISQBase::DurationValue"
+          ],
+          "line": 143
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "SmartHomeSystemModel::commandLatency",
+          "types": [],
+          "line": 144
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "appLinkEncryption",
+          "short_name": "SH-08",
+          "qualified_name": "SmartHomeSystemModel::appLinkEncryption",
+          "owner": "SmartHomeSystemModel",
+          "types": [],
+          "line": 147
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "offlineAutomation",
+          "short_name": "SH-09",
+          "qualified_name": "SmartHomeSystemModel::offlineAutomation",
+          "owner": "SmartHomeSystemModel",
+          "types": [],
+          "line": 151
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "elderlyUsability",
+          "short_name": "SH-10",
+          "qualified_name": "SmartHomeSystemModel::elderlyUsability",
+          "owner": "SmartHomeSystemModel",
+          "types": [],
+          "line": 155
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "hubPowerConsumption",
+          "short_name": "SH-11",
+          "qualified_name": "SmartHomeSystemModel::hubPowerConsumption",
+          "owner": "SmartHomeSystemModel",
+          "types": [],
+          "line": 159
+        },
+        {
+          "kind": "AttributeUsage",
+          "name": "maxPower",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::hubPowerConsumption::maxPower",
+          "owner": "SmartHomeSystemModel::hubPowerConsumption",
+          "types": [
+            "ISQMechanics::PowerValue"
+          ],
+          "line": 162
+        },
+        {
+          "kind": "ConstraintUsage",
+          "name": null,
+          "short_name": null,
+          "qualified_name": null,
+          "owner": "SmartHomeSystemModel::hubPowerConsumption",
+          "types": [],
+          "line": 163
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifyLightSwitching",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::verifyLightSwitching",
+          "owner": "SmartHomeSystemModel",
+          "types": [],
+          "line": 196
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::verifyLightSwitching::obj",
+          "owner": "SmartHomeSystemModel::verifyLightSwitching",
+          "types": [],
+          "line": 198
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifyHeatingSetPoint",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::verifyHeatingSetPoint",
+          "owner": "SmartHomeSystemModel",
+          "types": [],
+          "line": 203
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::verifyHeatingSetPoint::obj",
+          "owner": "SmartHomeSystemModel::verifyHeatingSetPoint",
+          "types": [],
+          "line": 205
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifyAwayModeLocking",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::verifyAwayModeLocking",
+          "owner": "SmartHomeSystemModel",
+          "types": [],
+          "line": 210
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::verifyAwayModeLocking::obj",
+          "owner": "SmartHomeSystemModel::verifyAwayModeLocking",
+          "types": [],
+          "line": 212
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifyMotionAlertInAwayMode",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::verifyMotionAlertInAwayMode",
+          "owner": "SmartHomeSystemModel",
+          "types": [],
+          "line": 217
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::verifyMotionAlertInAwayMode::obj",
+          "owner": "SmartHomeSystemModel::verifyMotionAlertInAwayMode",
+          "types": [],
+          "line": 219
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifyClipRecording",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::verifyClipRecording",
+          "owner": "SmartHomeSystemModel",
+          "types": [],
+          "line": 224
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::verifyClipRecording::obj",
+          "owner": "SmartHomeSystemModel::verifyClipRecording",
+          "types": [],
+          "line": 226
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifyHallwayLightSchedule",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::verifyHallwayLightSchedule",
+          "owner": "SmartHomeSystemModel",
+          "types": [],
+          "line": 231
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::verifyHallwayLightSchedule::obj",
+          "owner": "SmartHomeSystemModel::verifyHallwayLightSchedule",
+          "types": [],
+          "line": 233
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifyCommandLatency",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::verifyCommandLatency",
+          "owner": "SmartHomeSystemModel",
+          "types": [],
+          "line": 238
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::verifyCommandLatency::obj",
+          "owner": "SmartHomeSystemModel::verifyCommandLatency",
+          "types": [],
+          "line": 240
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifyTls13Encryption",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::verifyTls13Encryption",
+          "owner": "SmartHomeSystemModel",
+          "types": [],
+          "line": 245
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::verifyTls13Encryption::obj",
+          "owner": "SmartHomeSystemModel::verifyTls13Encryption",
+          "types": [],
+          "line": 247
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifyOfflineAutomation",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::verifyOfflineAutomation",
+          "owner": "SmartHomeSystemModel",
+          "types": [],
+          "line": 252
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::verifyOfflineAutomation::obj",
+          "owner": "SmartHomeSystemModel::verifyOfflineAutomation",
+          "types": [],
+          "line": 254
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifyElderlyUsability",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::verifyElderlyUsability",
+          "owner": "SmartHomeSystemModel",
+          "types": [],
+          "line": 259
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::verifyElderlyUsability::obj",
+          "owner": "SmartHomeSystemModel::verifyElderlyUsability",
+          "types": [],
+          "line": 261
+        },
+        {
+          "kind": "VerificationCaseUsage",
+          "name": "verifyHubPowerDraw",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::verifyHubPowerDraw",
+          "owner": "SmartHomeSystemModel",
+          "types": [],
+          "line": 266
+        },
+        {
+          "kind": "RequirementUsage",
+          "name": "obj",
+          "short_name": null,
+          "qualified_name": "SmartHomeSystemModel::verifyHubPowerDraw::obj",
+          "owner": "SmartHomeSystemModel::verifyHubPowerDraw",
+          "types": [],
+          "line": 268
+        }
+      ],
+      "requirements": [
+        {
+          "role": "usage",
+          "name": "lightSwitchingFromApp",
+          "short_name": "SH-01",
+          "qualified_name": "SmartHomeSystemModel::lightSwitchingFromApp",
+          "req_id": "SH-01",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The resident shall be able to switch any light on or off from the mobile app. "
+          ],
+          "line": 110
+        },
+        {
+          "role": "usage",
+          "name": "heatingSetPointMaintenance",
+          "short_name": "SH-02",
+          "qualified_name": "SmartHomeSystemModel::heatingSetPointMaintenance",
+          "req_id": "SH-02",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The system shall maintain each room at the temperature set point defined in the heating schedule. "
+          ],
+          "line": 114
+        },
+        {
+          "role": "usage",
+          "name": "awayModeLocksDoors",
+          "short_name": "SH-03",
+          "qualified_name": "SmartHomeSystemModel::awayModeLocksDoors",
+          "req_id": "SH-03",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The system shall lock all external doors when the resident activates away mode. "
+          ],
+          "line": 118
+        },
+        {
+          "role": "usage",
+          "name": "motionAlertInAwayMode",
+          "short_name": "SH-04",
+          "qualified_name": "SmartHomeSystemModel::motionAlertInAwayMode",
+          "req_id": "SH-04",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The system shall send a push notification to the resident when motion is detected while away mode is active. "
+          ],
+          "line": 122
+        },
+        {
+          "role": "usage",
+          "name": "clipRecordingOnMotion",
+          "short_name": "SH-05",
+          "qualified_name": "SmartHomeSystemModel::clipRecordingOnMotion",
+          "req_id": "SH-05",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The system shall record a video clip of at least 30 seconds when a security camera detects motion. "
+          ],
+          "line": 126
+        },
+        {
+          "role": "usage",
+          "name": "hallwayLightSchedule",
+          "short_name": "SH-06",
+          "qualified_name": "SmartHomeSystemModel::hallwayLightSchedule",
+          "req_id": "SH-06",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The system shall turn on the hallway lights at sunset and turn them off at 23:00. "
+          ],
+          "line": 133
+        },
+        {
+          "role": "usage",
+          "name": "commandLatency",
+          "short_name": "SH-07",
+          "qualified_name": "SmartHomeSystemModel::commandLatency",
+          "req_id": "SH-07",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "Commands issued from the mobile app shall take effect within 1 second on the local network. "
+          ],
+          "line": 140
+        },
+        {
+          "role": "usage",
+          "name": "appLinkEncryption",
+          "short_name": "SH-08",
+          "qualified_name": "SmartHomeSystemModel::appLinkEncryption",
+          "req_id": "SH-08",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "All communication between the mobile app and the hub shall be encrypted using TLS 1.3. "
+          ],
+          "line": 147
+        },
+        {
+          "role": "usage",
+          "name": "offlineAutomation",
+          "short_name": "SH-09",
+          "qualified_name": "SmartHomeSystemModel::offlineAutomation",
+          "req_id": "SH-09",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The hub shall continue executing local automations when the internet connection is unavailable. "
+          ],
+          "line": 151
+        },
+        {
+          "role": "usage",
+          "name": "elderlyUsability",
+          "short_name": "SH-10",
+          "qualified_name": "SmartHomeSystemModel::elderlyUsability",
+          "req_id": "SH-10",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The mobile app shall be intuitive for elderly residents. "
+          ],
+          "line": 155
+        },
+        {
+          "role": "usage",
+          "name": "hubPowerConsumption",
+          "short_name": "SH-11",
+          "qualified_name": "SmartHomeSystemModel::hubPowerConsumption",
+          "req_id": "SH-11",
+          "definition": "Requirements::RequirementCheck",
+          "documentation": [
+            "The hub shall consume less than 5 W in normal operation. "
+          ],
+          "line": 159
+        }
+      ],
+      "satisfy": [
+        {
+          "requirement": "SmartHomeSystemModel::lightSwitchingFromApp",
+          "requirement_req_id": "SH-01",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "SmartHomeSystemModel::SmartHomeSystem::mobileApp",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "SmartHomeSystemModel::ResidentMobileApp"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "SmartHomeSystemModel",
+          "source_text": "satisfy lightSwitchingFromApp by smartHome.mobileApp;",
+          "line": 167
+        },
+        {
+          "requirement": "SmartHomeSystemModel::lightSwitchingFromApp",
+          "requirement_req_id": "SH-01",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "SmartHomeSystemModel::SmartHomeSystem::lightingController",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "SmartHomeSystemModel::LightingController"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "SmartHomeSystemModel",
+          "source_text": "satisfy lightSwitchingFromApp by smartHome.lightingController;",
+          "line": 168
+        },
+        {
+          "requirement": "SmartHomeSystemModel::heatingSetPointMaintenance",
+          "requirement_req_id": "SH-02",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "SmartHomeSystemModel::SmartHomeSystem::heatingController",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "SmartHomeSystemModel::HeatingController"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "SmartHomeSystemModel",
+          "source_text": "satisfy heatingSetPointMaintenance by smartHome.heatingController;",
+          "line": 170
+        },
+        {
+          "requirement": "SmartHomeSystemModel::awayModeLocksDoors",
+          "requirement_req_id": "SH-03",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "SmartHomeSystemModel::SmartHomeSystem::hub",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "SmartHomeSystemModel::SmartHomeHub"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "SmartHomeSystemModel",
+          "source_text": "satisfy awayModeLocksDoors by smartHome.hub;",
+          "line": 172
+        },
+        {
+          "requirement": "SmartHomeSystemModel::awayModeLocksDoors",
+          "requirement_req_id": "SH-03",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "SmartHomeSystemModel::SmartHomeSystem::doorLock",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "SmartHomeSystemModel::DoorLock"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "SmartHomeSystemModel",
+          "source_text": "satisfy awayModeLocksDoors by smartHome.doorLock;",
+          "line": 173
+        },
+        {
+          "requirement": "SmartHomeSystemModel::motionAlertInAwayMode",
+          "requirement_req_id": "SH-04",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "SmartHomeSystemModel::SmartHomeSystem::motionSensor",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "SmartHomeSystemModel::MotionSensor"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "SmartHomeSystemModel",
+          "source_text": "satisfy motionAlertInAwayMode by smartHome.motionSensor;",
+          "line": 175
+        },
+        {
+          "requirement": "SmartHomeSystemModel::motionAlertInAwayMode",
+          "requirement_req_id": "SH-04",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "SmartHomeSystemModel::SmartHomeSystem::hub",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "SmartHomeSystemModel::SmartHomeHub"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "SmartHomeSystemModel",
+          "source_text": "satisfy motionAlertInAwayMode by smartHome.hub;",
+          "line": 176
+        },
+        {
+          "requirement": "SmartHomeSystemModel::clipRecordingOnMotion",
+          "requirement_req_id": "SH-05",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "SmartHomeSystemModel::SmartHomeSystem::securityCamera",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "SmartHomeSystemModel::SecurityCamera"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "SmartHomeSystemModel",
+          "source_text": "satisfy clipRecordingOnMotion by smartHome.securityCamera;",
+          "line": 178
+        },
+        {
+          "requirement": "SmartHomeSystemModel::hallwayLightSchedule",
+          "requirement_req_id": "SH-06",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "SmartHomeSystemModel::SmartHomeSystem::hub",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "SmartHomeSystemModel::SmartHomeHub"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "SmartHomeSystemModel",
+          "source_text": "satisfy hallwayLightSchedule by smartHome.hub;",
+          "line": 180
+        },
+        {
+          "requirement": "SmartHomeSystemModel::hallwayLightSchedule",
+          "requirement_req_id": "SH-06",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "SmartHomeSystemModel::SmartHomeSystem::lightingController",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "SmartHomeSystemModel::LightingController"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "SmartHomeSystemModel",
+          "source_text": "satisfy hallwayLightSchedule by smartHome.lightingController;",
+          "line": 181
+        },
+        {
+          "requirement": "SmartHomeSystemModel::commandLatency",
+          "requirement_req_id": "SH-07",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "SmartHomeSystemModel::SmartHomeSystem::hub",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "SmartHomeSystemModel::SmartHomeHub"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "SmartHomeSystemModel",
+          "source_text": "satisfy commandLatency by smartHome.hub;",
+          "line": 183
+        },
+        {
+          "requirement": "SmartHomeSystemModel::commandLatency",
+          "requirement_req_id": "SH-07",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "SmartHomeSystemModel::SmartHomeSystem::mobileApp",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "SmartHomeSystemModel::ResidentMobileApp"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "SmartHomeSystemModel",
+          "source_text": "satisfy commandLatency by smartHome.mobileApp;",
+          "line": 184
+        },
+        {
+          "requirement": "SmartHomeSystemModel::appLinkEncryption",
+          "requirement_req_id": "SH-08",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "SmartHomeSystemModel::SmartHomeSystem::hub",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "SmartHomeSystemModel::SmartHomeHub"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "SmartHomeSystemModel",
+          "source_text": "satisfy appLinkEncryption by smartHome.hub;",
+          "line": 186
+        },
+        {
+          "requirement": "SmartHomeSystemModel::appLinkEncryption",
+          "requirement_req_id": "SH-08",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "SmartHomeSystemModel::SmartHomeSystem::mobileApp",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "SmartHomeSystemModel::ResidentMobileApp"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "SmartHomeSystemModel",
+          "source_text": "satisfy appLinkEncryption by smartHome.mobileApp;",
+          "line": 187
+        },
+        {
+          "requirement": "SmartHomeSystemModel::offlineAutomation",
+          "requirement_req_id": "SH-09",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "SmartHomeSystemModel::SmartHomeSystem::hub",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "SmartHomeSystemModel::SmartHomeHub"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "SmartHomeSystemModel",
+          "source_text": "satisfy offlineAutomation by smartHome.hub;",
+          "line": 189
+        },
+        {
+          "requirement": "SmartHomeSystemModel::elderlyUsability",
+          "requirement_req_id": "SH-10",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "SmartHomeSystemModel::SmartHomeSystem::mobileApp",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "SmartHomeSystemModel::ResidentMobileApp"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "SmartHomeSystemModel",
+          "source_text": "satisfy elderlyUsability by smartHome.mobileApp;",
+          "line": 191
+        },
+        {
+          "requirement": "SmartHomeSystemModel::hubPowerConsumption",
+          "requirement_req_id": "SH-11",
+          "requirement_resolved": true,
+          "declares_new_requirement": false,
+          "satisfied_by": "SmartHomeSystemModel::SmartHomeSystem::hub",
+          "satisfied_by_kind": "PartUsage",
+          "satisfied_by_types": [
+            "SmartHomeSystemModel::SmartHomeHub"
+          ],
+          "satisfied_by_resolved": true,
+          "owner": "SmartHomeSystemModel",
+          "source_text": "satisfy hubPowerConsumption by smartHome.hub;",
+          "line": 193
+        }
+      ],
+      "verify": [
+        {
+          "verification_case": "SmartHomeSystemModel::verifyLightSwitching",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "SmartHomeSystemModel::lightSwitchingFromApp",
+          "requirement_req_id": "SH-01",
+          "requirement_resolved": true,
+          "source_text": "lightSwitchingFromApp;",
+          "line": 199
+        },
+        {
+          "verification_case": "SmartHomeSystemModel::verifyHeatingSetPoint",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "SmartHomeSystemModel::heatingSetPointMaintenance",
+          "requirement_req_id": "SH-02",
+          "requirement_resolved": true,
+          "source_text": "heatingSetPointMaintenance;",
+          "line": 206
+        },
+        {
+          "verification_case": "SmartHomeSystemModel::verifyAwayModeLocking",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "SmartHomeSystemModel::awayModeLocksDoors",
+          "requirement_req_id": "SH-03",
+          "requirement_resolved": true,
+          "source_text": "awayModeLocksDoors;",
+          "line": 213
+        },
+        {
+          "verification_case": "SmartHomeSystemModel::verifyMotionAlertInAwayMode",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "SmartHomeSystemModel::motionAlertInAwayMode",
+          "requirement_req_id": "SH-04",
+          "requirement_resolved": true,
+          "source_text": "motionAlertInAwayMode;",
+          "line": 220
+        },
+        {
+          "verification_case": "SmartHomeSystemModel::verifyClipRecording",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "SmartHomeSystemModel::clipRecordingOnMotion",
+          "requirement_req_id": "SH-05",
+          "requirement_resolved": true,
+          "source_text": "clipRecordingOnMotion;",
+          "line": 227
+        },
+        {
+          "verification_case": "SmartHomeSystemModel::verifyHallwayLightSchedule",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "SmartHomeSystemModel::hallwayLightSchedule",
+          "requirement_req_id": "SH-06",
+          "requirement_resolved": true,
+          "source_text": "hallwayLightSchedule;",
+          "line": 234
+        },
+        {
+          "verification_case": "SmartHomeSystemModel::verifyCommandLatency",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "SmartHomeSystemModel::commandLatency",
+          "requirement_req_id": "SH-07",
+          "requirement_resolved": true,
+          "source_text": "commandLatency;",
+          "line": 241
+        },
+        {
+          "verification_case": "SmartHomeSystemModel::verifyTls13Encryption",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "SmartHomeSystemModel::appLinkEncryption",
+          "requirement_req_id": "SH-08",
+          "requirement_resolved": true,
+          "source_text": "appLinkEncryption;",
+          "line": 248
+        },
+        {
+          "verification_case": "SmartHomeSystemModel::verifyOfflineAutomation",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "SmartHomeSystemModel::offlineAutomation",
+          "requirement_req_id": "SH-09",
+          "requirement_resolved": true,
+          "source_text": "offlineAutomation;",
+          "line": 255
+        },
+        {
+          "verification_case": "SmartHomeSystemModel::verifyElderlyUsability",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "SmartHomeSystemModel::elderlyUsability",
+          "requirement_req_id": "SH-10",
+          "requirement_resolved": true,
+          "source_text": "elderlyUsability;",
+          "line": 262
+        },
+        {
+          "verification_case": "SmartHomeSystemModel::verifyHubPowerDraw",
+          "verification_case_kind": "VerificationCaseUsage",
+          "requirement": "SmartHomeSystemModel::hubPowerConsumption",
+          "requirement_req_id": "SH-11",
+          "requirement_resolved": true,
+          "source_text": "hubPowerConsumption;",
+          "line": 269
+        }
+      ]
+    },
+    "exception": null,
+    "elapsed_ms": 517.226933
+  },
+  "repair_attempts": [
+    {
+      "iteration": 0,
+      "model_path": "results/dev_runs/haiku-5.5/smart_home/rep1/agentic/models/model_v0.sysml",
+      "diagnostics_path": "results/dev_runs/haiku-5.5/smart_home/rep1/agentic/models/model_v0.diagnostics.json",
+      "valid": true,
+      "error_count": 0,
+      "error_signatures": [],
+      "unchanged_from_previous": false,
+      "lost_requirement_ids": [],
+      "note": null
+    }
+  ],
+  "repair_count": 0,
+  "repair_stop_reason": "valid",
+  "traceability": {
+    "analysis_basis": "parser_semantic_model",
+    "rows": [
+      {
+        "requirement_id": "SH-01",
+        "requirement_text": "The system shall enable the resident to switch any light on or off from the mobile app.",
+        "classification": "functional",
+        "model_element": "lightSwitchingFromApp",
+        "satisfied_by": [
+          "SmartHomeSystem::lightingController",
+          "SmartHomeSystem::mobileApp"
+        ],
+        "verified_by": [
+          "verifyLightSwitching"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "SH-02",
+        "requirement_text": "The system shall maintain each room at the temperature set point defined in the heating schedule.",
+        "classification": "functional",
+        "model_element": "heatingSetPointMaintenance",
+        "satisfied_by": [
+          "SmartHomeSystem::heatingController"
+        ],
+        "verified_by": [
+          "verifyHeatingSetPoint"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "SH-03",
+        "requirement_text": "The system shall lock all external doors when the resident activates away mode.",
+        "classification": "functional",
+        "model_element": "awayModeLocksDoors",
+        "satisfied_by": [
+          "SmartHomeSystem::doorLock",
+          "SmartHomeSystem::hub"
+        ],
+        "verified_by": [
+          "verifyAwayModeLocking"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "SH-04",
+        "requirement_text": "The system shall send a push notification to the resident when motion is detected while away mode is active.",
+        "classification": "functional",
+        "model_element": "motionAlertInAwayMode",
+        "satisfied_by": [
+          "SmartHomeSystem::hub",
+          "SmartHomeSystem::motionSensor"
+        ],
+        "verified_by": [
+          "verifyMotionAlertInAwayMode"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "SH-05",
+        "requirement_text": "The system shall record a video clip of at least 30 seconds when a security camera detects motion.",
+        "classification": "functional",
+        "model_element": "clipRecordingOnMotion",
+        "satisfied_by": [
+          "SmartHomeSystem::securityCamera"
+        ],
+        "verified_by": [
+          "verifyClipRecording"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "SH-06",
+        "requirement_text": "The system shall turn on the hallway lights at sunset and turn them off at 23:00.",
+        "classification": "functional",
+        "model_element": "hallwayLightSchedule",
+        "satisfied_by": [
+          "SmartHomeSystem::hub",
+          "SmartHomeSystem::lightingController"
+        ],
+        "verified_by": [
+          "verifyHallwayLightSchedule"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "SH-07",
+        "requirement_text": "The system shall cause commands issued from the mobile app to take effect within 1 second on the local network.",
+        "classification": "non-functional (performance)",
+        "model_element": "commandLatency",
+        "satisfied_by": [
+          "SmartHomeSystem::hub",
+          "SmartHomeSystem::mobileApp"
+        ],
+        "verified_by": [
+          "verifyCommandLatency"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "SH-08",
+        "requirement_text": "The system shall encrypt all communication between the mobile app and the hub using TLS 1.3.",
+        "classification": "non-functional (security)",
+        "model_element": "appLinkEncryption",
+        "satisfied_by": [
+          "SmartHomeSystem::hub",
+          "SmartHomeSystem::mobileApp"
+        ],
+        "verified_by": [
+          "verifyTls13Encryption"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "SH-09",
+        "requirement_text": "The hub shall continue executing local automations when the internet connection is unavailable.",
+        "classification": "non-functional (reliability)",
+        "model_element": "offlineAutomation",
+        "satisfied_by": [
+          "SmartHomeSystem::hub"
+        ],
+        "verified_by": [
+          "verifyOfflineAutomation"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "SH-10",
+        "requirement_text": "The mobile app shall be intuitive for elderly residents.",
+        "classification": "non-functional (usability)",
+        "model_element": "elderlyUsability",
+        "satisfied_by": [
+          "SmartHomeSystem::mobileApp"
+        ],
+        "verified_by": [
+          "verifyElderlyUsability"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      },
+      {
+        "requirement_id": "SH-11",
+        "requirement_text": "The hub shall consume less than 5 W in normal operation.",
+        "classification": "non-functional (environmental)",
+        "model_element": "hubPowerConsumption",
+        "satisfied_by": [
+          "SmartHomeSystem::hub"
+        ],
+        "verified_by": [
+          "verifyHubPowerDraw"
+        ],
+        "satisfaction_status": "linked",
+        "verification_status": "linked",
+        "issues": []
+      }
+    ],
+    "issues": [],
+    "satisfaction_coverage": 1.0,
+    "verification_coverage": 1.0,
+    "requirement_element_coverage": 1.0,
+    "n_requirements": 11,
+    "note": "Coverage measures the *existence* of well-formed, resolved links in the parsed model. It does not establish that a link is semantically correct, and a modeled verification case does not mean the real system has passed verification."
+  },
+  "llm_calls": [
+    {
+      "stage": "extract",
+      "provider": "claude-cli",
+      "model": "claude-haiku-5-5",
+      "input_tokens": 2,
+      "output_tokens": 6779,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 2467,
+      "cost_usd": 0.0038831000000000004,
+      "latency_s": 26.561,
+      "prompt_path": "results/dev_runs/haiku-5.5/smart_home/rep1/agentic/llm/01_extract.prompt.md",
+      "response_path": "results/dev_runs/haiku-5.5/smart_home/rep1/agentic/llm/01_extract.response.md",
+      "error": null
+    },
+    {
+      "stage": "classify",
+      "provider": "claude-cli",
+      "model": "claude-haiku-5-5",
+      "input_tokens": 2,
+      "output_tokens": 1266,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 1475,
+      "cost_usd": 0.0009282,
+      "latency_s": 7.453,
+      "prompt_path": "results/dev_runs/haiku-5.5/smart_home/rep1/agentic/llm/02_classify.prompt.md",
+      "response_path": "results/dev_runs/haiku-5.5/smart_home/rep1/agentic/llm/02_classify.response.md",
+      "error": null
+    },
+    {
+      "stage": "architecture",
+      "provider": "claude-cli",
+      "model": "claude-haiku-5-5",
+      "input_tokens": 2,
+      "output_tokens": 10114,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 2921,
+      "cost_usd": 0.0056413999999999995,
+      "latency_s": 41.341,
+      "prompt_path": "results/dev_runs/haiku-5.5/smart_home/rep1/agentic/llm/03_architecture.prompt.md",
+      "response_path": "results/dev_runs/haiku-5.5/smart_home/rep1/agentic/llm/03_architecture.response.md",
+      "error": null
+    },
+    {
+      "stage": "generate",
+      "provider": "claude-cli",
+      "model": "claude-haiku-5-5",
+      "input_tokens": 2,
+      "output_tokens": 14119,
+      "cache_read_tokens": 3080,
+      "cache_write_tokens": 8319,
+      "cost_usd": 0.0087543,
+      "latency_s": 53.95,
+      "prompt_path": "results/dev_runs/haiku-5.5/smart_home/rep1/agentic/llm/04_generate.prompt.md",
+      "response_path": "results/dev_runs/haiku-5.5/smart_home/rep1/agentic/llm/04_generate.response.md",
+      "error": null
+    }
+  ],
+  "errors": [],
+  "elapsed_s": 133.526
+}
