@@ -32,7 +32,8 @@ that disagree with the reference are on SC-N08 ("easy to maintain"), which the m
 allocated to every component, and on SC-N06 (availability). For both, the reference
 expects a central classroom controller, which this architecture does not have: it uses
 separate lighting and climate controllers. The rest are SC-F08 (ventilation allocated to
-the HVAC unit, not a separate ventilation controller) and the `configurationGateway`,
+the HVAC unit, not a separate ventilation controller), SC-N02 (temperature tolerance also
+allocated to the sensor) and the `configurationGateway`,
 which matches none of the reference aliases for the configuration service. These are
 design or naming differences, not necessarily errors. They show why the satisfaction
 metrics are reported as agreement with *one* reference allocation.
