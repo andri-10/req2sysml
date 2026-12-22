@@ -60,3 +60,17 @@ def test_unparsed_model_is_reported_not_guessed():
     rep = analyze_traceability(_reqs("R1"), None)
     assert rep.analysis_basis == "unavailable" and rep.satisfaction_coverage == 0
     assert rep.issues[0].kind == "model_not_parsed"
+
+
+def test_ambiguous_requirements_are_reported_in_the_matrix():
+    from req2sysml.schemas import Requirement, RequirementSet, SemanticModel, ValidationResult
+    from req2sysml.traceability import analyze_traceability
+
+    reqs = RequirementSet(document="d", requirements=[
+        Requirement(id="R-1", original_text="The system should be easy to maintain.",
+                    normalized_text="The system should be easy to maintain.", type="non-functional",
+                    subtype="maintainability", ambiguity=["no measurable criterion"])])
+    result = ValidationResult(validator="test", valid=True, syntax_ok=True, model=SemanticModel())
+    report = analyze_traceability(reqs, result)
+    assert any(i.kind == "ambiguous_requirement" and i.requirement_id == "R-1" for i in report.issues)
+    assert any("ambiguous" in x for x in report.rows[0].issues)

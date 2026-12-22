@@ -408,6 +408,7 @@ class TraceIssue(BaseModel):
         "satisfied_by_non_structural_element",
         "satisfy_declares_new_requirement",
         "model_not_parsed",
+        "ambiguous_requirement",
     ]
     requirement_id: str | None = None
     detail: str

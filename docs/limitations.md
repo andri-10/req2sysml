@@ -10,7 +10,7 @@ A short, honest list of what Req2SysML does not do, or does only partly.
   sensible, complete or safe. A valid model can still be a poor design.
 * The pilot is the *reference* implementation, not a certified tool. Commercial
   tools may accept or reject slightly different models.
-* Validation needs a Java runtime (Java 21 is what CI and the Docker image use) and a
+* Validation needs a Java 21+ JDK (the pilot jar is compiled for Java 21) and a
   download of about 126 MB (`req2sysml setup-parser`).
   Without the parser, `validate` fails explicitly. There is no fallback.
 * Some standard-library units are not defined in 0.64.0, for example `ms`, `degC`,

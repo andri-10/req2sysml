@@ -111,6 +111,10 @@ def analyze_traceability(reqs: RequirementSet, result: ValidationResult | None) 
     for r in reqs.requirements:
         row = TraceRow(requirement_id=r.id, requirement_text=r.normalized_text,
                        classification=_classification(r.type, r.subtype))
+        if r.ambiguity:
+            # a link to a vague requirement is still a link; make the weakness visible in the RTM
+            row.issues.append("ambiguous source requirement: " + "; ".join(r.ambiguity))
+            issues.append(TraceIssue(kind="ambiguous_requirement", requirement_id=r.id, detail="; ".join(r.ambiguity)))
         prs = usages.get(r.id, [])
         if not prs:
             row.issues.append("no requirement element with this ID in the model")
