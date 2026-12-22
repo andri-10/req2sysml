@@ -93,7 +93,11 @@ def _segment_lines(lines: list[str], markdown: bool, page: int | None, doc_name:
             if m:
                 heading = m.group(2).strip()
         if heading is None and not markdown:
-            heading = _is_plain_heading(line) if not buf else None
+            if not buf:
+                heading = _is_plain_heading(line)
+            elif _NUMBERED_HEADING.match(line.strip()) and len(line.split()) <= 6 \
+                    and not line.rstrip().endswith((".", ";", ",")):
+                heading = line.strip()
         if heading is not None:
             flush(i - 1)
             section = heading
