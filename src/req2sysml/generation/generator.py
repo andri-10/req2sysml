@@ -6,14 +6,15 @@ import json
 from collections.abc import Callable
 
 from ..llm import LLMClient, LLMResponse, extract_code_block
-from ..prompting import render
+from ..prompting import guide_text, render
 from ..schemas import Architecture, RequirementSet, SourceDocument
 
 
 class SysMLGenerator:
     def __init__(self, client: LLMClient, on_response: Callable[[str, LLMResponse], None] | None = None,
-                 max_document_chars: int = 60000) -> None:
+                 max_document_chars: int = 60000, syntax_guide: bool = True) -> None:
         self.client = client
+        self.guide = guide_text(syntax_guide)
         self.on_response = on_response
         self.max_document_chars = max_document_chars
 
@@ -31,9 +32,9 @@ class SysMLGenerator:
                        for r in reqs.requirements]
         prompt = render("generate_user", requirements=json.dumps(req_payload, indent=1),
                         architecture=arch.model_dump_json(indent=1, exclude_none=True))
-        return self._call("generate", render("generate_system"), prompt)
+        return self._call("generate", render("generate_system", guide=self.guide), prompt)
 
     def single_shot(self, doc: SourceDocument) -> str:
         text = doc.text if len(doc.text) <= self.max_document_chars else doc.text[: self.max_document_chars]
         prompt = render("single_shot_user", document_name=doc.name, document=text)
-        return self._call("single_shot", render("single_shot_system"), prompt)
+        return self._call("single_shot", render("single_shot_system", guide=self.guide), prompt)

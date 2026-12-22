@@ -100,7 +100,8 @@ def run_benchmark(dataset: str | Path, config_path: str | Path, output_dir: str 
     def execute(task):
         m, rep, case, strat, rd = task
         settings = base.with_overrides(**{"llm.provider": m.get("provider"), "llm.model": m["model"],
-                                          "llm.base_url": m.get("base_url"), "pipeline.strategy": strat})
+                                          "llm.base_url": m.get("base_url"), "pipeline.strategy": strat,
+                                          "pipeline.syntax_guide": m.get("syntax_guide")})
         client = client_factory(m) if client_factory else None
         agent = Req2SysMLAgent(settings, client=client, validator=validator, progress=lambda *_: None)
         t0 = time.perf_counter()

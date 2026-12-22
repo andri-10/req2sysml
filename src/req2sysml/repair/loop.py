@@ -13,7 +13,7 @@ from collections.abc import Callable
 from dataclasses import dataclass, field
 
 from ..llm import LLMClient, LLMResponse, extract_code_block
-from ..prompting import number_lines, render
+from ..prompting import guide_text, number_lines, render
 from ..schemas import RepairAttempt, ValidationResult
 from ..validation.base import Validator
 
@@ -55,7 +55,8 @@ class RepairLoop:
     def __init__(self, client: LLMClient, validator: Validator, max_repairs: int = 5, patience: int = 2,
                  on_response: Callable[[str, LLMResponse], None] | None = None,
                  persist: Callable[[int, str, ValidationResult], tuple[str | None, str | None]] | None = None,
-                 required_ids: list[str] | None = None) -> None:
+                 required_ids: list[str] | None = None, syntax_guide: bool = True) -> None:
+        self.guide = guide_text(syntax_guide)
         self.client = client
         self.validator = validator
         self.max_repairs = max_repairs
@@ -94,7 +95,7 @@ class RepairLoop:
                 numbered_model=number_lines(model),
             )
             try:
-                resp = self.client.complete(render("repair_system"), prompt)
+                resp = self.client.complete(render("repair_system", guide=self.guide), prompt)
             except Exception as exc:  # LLM failure ends the loop honestly
                 attempts[-1].note = f"repair call failed: {exc}"
                 return RepairOutcome(best_model, best_result, attempts, "llm_error", i - 1)

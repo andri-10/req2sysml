@@ -195,7 +195,7 @@ class Req2SysMLAgent:
             self._leave(state, t0, components=len(state.architecture.components))
         elif stage in (Stage.GENERATE, Stage.GENERATE_SINGLE):
             t0 = self._enter(state, stage, run_dir, "generating SysML v2")
-            gen = SysMLGenerator(client, max_document_chars=p.max_document_chars)
+            gen = SysMLGenerator(client, max_document_chars=p.max_document_chars, syntax_guide=p.syntax_guide)
             if stage is Stage.GENERATE:
                 state.current_model = gen.generate(state.requirements, state.architecture)  # type: ignore[arg-type]
             else:
@@ -219,7 +219,8 @@ class Req2SysMLAgent:
         elif stage is Stage.REPAIR:
             t0 = self._enter(state, stage, run_dir, f"repair loop (max {p.max_repairs})")
             loop = RepairLoop(client, self.validator, max_repairs=p.max_repairs, patience=p.repeated_error_patience,
-                              persist=self._persist_model(run_dir, state), required_ids=state.requirements.ids())  # type: ignore[union-attr]
+                              persist=self._persist_model(run_dir, state), required_ids=state.requirements.ids(),  # type: ignore[union-attr]
+                              syntax_guide=p.syntax_guide)
             outcome = loop.run(state.current_model or "", initial=state.validation)
             state.current_model, state.validation = outcome.model, outcome.validation
             state.repair_attempts, state.repair_count = outcome.attempts, outcome.repairs_used

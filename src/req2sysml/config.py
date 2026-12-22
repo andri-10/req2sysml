@@ -45,6 +45,8 @@ class PipelineConfig(BaseModel):
     # Stop when the identical error set appears this many times in a row.
     repeated_error_patience: int = Field(default=2, ge=1)
     max_document_chars: int = 60000
+    # Ablation switch: include the validated SysML v2 syntax guide in generation/repair prompts.
+    syntax_guide: bool = True
 
 
 class ValidatorConfig(BaseModel):
