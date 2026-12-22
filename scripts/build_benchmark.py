@@ -194,7 +194,7 @@ def reference(case: dict) -> dict:
     }
 
 
-def build(out_root: Path) -> dict:
+def build(out_root: Path, force_binary: bool = False) -> dict:
     datasets, refs = out_root / "datasets", out_root / "references"
     datasets.mkdir(parents=True, exist_ok=True)
     refs.mkdir(parents=True, exist_ok=True)
@@ -212,6 +212,8 @@ def build(out_root: Path) -> dict:
             doc = cdir / f"requirements.{EXT[fmt]}"
             if fmt in ("markdown", "text"):
                 doc.write_text(render_markdown_or_text(case, md=(fmt == "markdown")), encoding="utf-8")
+            elif doc.exists() and not force_binary:
+                pass  # DOCX/PDF containers embed timestamps; keep the committed file unless --force
             elif fmt == "docx":
                 render_docx(case, doc)
             elif fmt == "pdf":
@@ -228,7 +230,7 @@ def build(out_root: Path) -> dict:
             "reference_sha256": _sha(ref_path), "features": ref["features"],
         })
     manifest = {
-        "name": "req2sysml-benchmark", "version": "1.0", "n_cases": len(manifest_cases),
+        "name": "req2sysml-benchmark", "version": "1.1", "n_cases": len(manifest_cases),
         "splits": {s: [c["id"] for c in manifest_cases if c["split"] == s] for s in ("dev", "test")},
         "annotation_status": ANNOTATION_STATUS,
         "frozen": True,
@@ -242,6 +244,7 @@ def build(out_root: Path) -> dict:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true")
+    ap.add_argument("--force", action="store_true", help="re-render DOCX/PDF documents too")
     args = ap.parse_args()
     if args.check:
         import tempfile
@@ -258,7 +261,7 @@ def main() -> int:
                 return 1
             print(f"benchmark OK: {len(m['cases'])} cases match their sources")
             return 0
-    m = build(ROOT / "benchmarks")
+    m = build(ROOT / "benchmarks", force_binary=args.force)
     MANIFEST.write_text(json.dumps(m, indent=2) + "\n", encoding="utf-8")
     print(f"built {m['n_cases']} cases: dev={len(m['splits']['dev'])} test={len(m['splits']['test'])}")
     return 0
