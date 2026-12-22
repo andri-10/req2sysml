@@ -212,7 +212,8 @@ def detail_tables(agg: pd.DataFrame) -> str:
         ("sat_precision", "Sat. P", True), ("sat_recall", "Sat. R", True), ("sat_f1", "Sat. F1", True),
         ("ver_precision", "Ver. P", True), ("ver_recall", "Ver. R", True), ("ver_f1", "Ver. F1", True),
         ("sat_coverage", "Sat. coverage", True), ("ver_coverage", "Ver. coverage", True),
-        ("incorrect_satisfy_links", "Incorrect sat. links", False), ("dangling_references", "Dangling refs", False)])
+        ("incorrect_satisfy_links", "Incorrect sat. links (as parsed)", False),
+        ("dangling_references", "Dangling refs (as parsed)", False)])
     table("Traceability - valid models only (denominator = valid runs)", [
         ("n_valid", "Valid runs", False), ("sat_f1_valid_only", "Sat. F1", True), ("ver_f1_valid_only", "Ver. F1", True)])
     table("Efficiency (per run)", [
@@ -238,6 +239,10 @@ def _style(ax, title: str, ylabel: str | None = None) -> None:
     ax.set_axisbelow(True)
 
 
+def _tick(model: str) -> str:
+    return model.replace("-noguide", "\n(no guide)")
+
+
 def _bars(ax, agg: pd.DataFrame, metric: str, models: list[str], pct: bool = True) -> None:
     import numpy as np
 
@@ -252,7 +257,7 @@ def _bars(ax, agg: pd.DataFrame, metric: str, models: list[str], pct: bool = Tru
             if v == v:
                 ax.annotate(f"{100 * v:.0f}%" if pct else f"{v:.2f}", (b.get_x() + b.get_width() / 2, b.get_height()),
                             ha="center", va="bottom", fontsize=8, color=INK, xytext=(0, 2), textcoords="offset points")
-    ax.set_xticks(x, models)
+    ax.set_xticks(x, [_tick(m) for m in models])
     if pct:
         ax.set_ylim(0, 1.12)
         ax.yaxis.set_major_formatter(__import__("matplotlib.ticker", fromlist=["PercentFormatter"]).PercentFormatter(1.0))
@@ -285,7 +290,7 @@ def plots(df: pd.DataFrame, agg: pd.DataFrame, out: Path) -> dict[str, Path]:
             if v == v:
                 ax.annotate(f"{100 * v:.0f}%", (b.get_x() + b.get_width() / 2, b.get_height()), ha="center",
                             va="bottom", fontsize=8, color=INK, xytext=(0, 2), textcoords="offset points")
-    ax.set_xticks(x, models)
+    ax.set_xticks(x, [_tick(m) for m in models])
     ax.set_ylim(0, 1.15)
     ax.yaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1.0))
     _style(ax, "Models accepted by the SysML v2 Pilot Implementation", "valid models (no errors)")
@@ -307,11 +312,10 @@ def plots(df: pd.DataFrame, agg: pd.DataFrame, out: Path) -> dict[str, Path]:
         if len(g):
             ax.plot(list(g.index.astype(str)), g.values, marker="o", markersize=7, linewidth=2, color=COLORS[s],
                     label=STRATEGY_LABEL[s])
-            ax.annotate(STRATEGY_LABEL[s].split(" ")[0], (len(g) - 1, g.values[-1]), xytext=(6, 0),
-                        textcoords="offset points", va="center", fontsize=8, color=INK)
     ax.set_ylim(0, 1.08)
+    ax.set_xlabel("complexity tercile (requirements + components + interfaces)", color=INK2)
     ax.yaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1.0))
-    _style(ax, "Final validity by case complexity (tercile of reqs + components + interfaces)", "valid models")
+    _style(ax, "Final validity by case complexity (all model configurations pooled)", "valid models")
     ax.legend(frameon=False, fontsize=8)
     fig.tight_layout()
     paths["complexity"] = out / "complexity_vs_success.png"
@@ -330,31 +334,33 @@ def plots(df: pd.DataFrame, agg: pd.DataFrame, out: Path) -> dict[str, Path]:
     fig.savefig(paths["traceability"], dpi=150)
     plt.close(fig)
 
-    # 4. repair iteration distribution (agentic)
-    fig, ax = plt.subplots(figsize=(7.5, 4))
+    # 4. repair iteration distribution (agentic): one panel per model configuration
     ag = df[df["strategy"] == "agentic"]
     maxr = int(ag["repairs"].max()) if len(ag) else 5
     bins = list(range(0, max(5, maxr) + 1))
-    for i, m in enumerate(models):
+    fig, axes = plt.subplots(1, max(1, len(models)), figsize=(2.6 * max(1, len(models)), 3.4), sharey=True,
+                             squeeze=False)
+    ymax = 1
+    for ax, m in zip(axes[0], models, strict=True):
         counts = [int((ag[ag["model"] == m]["repairs"] == b).sum()) for b in bins]
-        xs = [b + (i - (len(models) - 1) / 2) * (0.8 / len(models)) for b in bins]
-        bars = ax.bar(xs, counts, 0.8 / len(models) * 0.92, color=["#257de0", "#f47230", "#00b894"][i % 3],
-                      label=m)
-        for b, c in zip(bars, counts, strict=True):
+        ymax = max(ymax, *counts)
+        bars = ax.bar(bins, counts, 0.7, color=COLORS["agentic"])
+        for bar, c in zip(bars, counts, strict=True):
             if c:
-                ax.annotate(str(c), (b.get_x() + b.get_width() / 2, c), ha="center", va="bottom", fontsize=8,
+                ax.annotate(str(c), (bar.get_x() + bar.get_width() / 2, c), ha="center", va="bottom", fontsize=8,
                             color=INK, xytext=(0, 2), textcoords="offset points")
-    ax.set_xticks(bins)
-    ax.set_xlabel("repair iterations used", color=INK2)
-    _style(ax, "Distribution of repair iterations (strategy C)", "runs")
-    ax.legend(frameon=False, fontsize=8)
+        ax.set_xticks(bins)
+        ax.set_xlabel("repair iterations", color=INK2, fontsize=8)
+        _style(ax, m.replace("-noguide", " (no guide)"), "runs" if ax is axes[0][0] else None)
+    axes[0][0].set_ylim(0, ymax * 1.18)
+    fig.suptitle("Repair iterations used by strategy C (cap = 5)", x=0.01, ha="left", fontsize=11, color=INK)
     fig.tight_layout()
     paths["repairs"] = out / "repair_iterations.png"
     fig.savefig(paths["repairs"], dpi=150)
     plt.close(fig)
 
     # 5. cost vs quality
-    fig, ax = plt.subplots(figsize=(7.5, 4))
+    fig, ax = plt.subplots(figsize=(8.5, 4))
     markers = ["o", "s", "D", "^"]
     for _, r in agg.iterrows():
         if r["mean_cost_usd"] != r["mean_cost_usd"]:
@@ -362,12 +368,21 @@ def plots(df: pd.DataFrame, agg: pd.DataFrame, out: Path) -> dict[str, Path]:
         mi = models.index(r["model"]) % len(markers)
         ax.scatter(r["mean_cost_usd"], r["final_parse_success"], s=70, color=COLORS[r["strategy"]],
                    marker=markers[mi], edgecolors="white", linewidths=2, zorder=3)
-        ax.annotate(f"{r['model']} {STRATEGY_LABEL[r['strategy']].split(' ')[0]}", (r["mean_cost_usd"],
-                    r["final_parse_success"]), xytext=(6, 4), textcoords="offset points", fontsize=8, color=INK)
     ax.set_xlabel("mean cost per run (USD, as reported by the provider)", color=INK2)
     ax.set_ylim(0, 1.08)
     ax.yaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1.0))
     _style(ax, "Cost vs. final validity (colour = strategy, marker = model)", "valid models")
+    from matplotlib.lines import Line2D
+
+    strat_handles = [Line2D([], [], marker="o", linestyle="", markersize=8, color=COLORS[st], label=STRATEGY_LABEL[st])
+                     for st in STRATEGY_ORDER if st in set(agg["strategy"])]
+    model_handles = [Line2D([], [], marker=markers[i % len(markers)], linestyle="", markersize=8, color=INK2,
+                            label=m.replace("-noguide", " (no guide)")) for i, m in enumerate(models)]
+    leg = ax.legend(handles=strat_handles, frameon=False, fontsize=8, loc="center left", bbox_to_anchor=(1.01, 0.72),
+                    title="strategy", title_fontsize=8)
+    ax.add_artist(leg)
+    ax.legend(handles=model_handles, frameon=False, fontsize=8, loc="center left", bbox_to_anchor=(1.01, 0.25),
+              title="model", title_fontsize=8)
     fig.tight_layout()
     paths["cost_quality"] = out / "cost_vs_quality.png"
     fig.savefig(paths["cost_quality"], dpi=150)
