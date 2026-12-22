@@ -1,0 +1,20 @@
+{"classifications": [
+{"id": "SC-F01", "type": "functional", "subtype": null, "rationale": "Detects occupancy using sensors; a system function."},
+{"id": "SC-F02", "type": "functional", "subtype": null, "rationale": "Switches lights based on occupancy; the 10-minute delay is a rule parameter, not a quality limit."},
+{"id": "SC-F03", "type": "functional", "subtype": null, "rationale": "Adjusts light intensity based on daylight; a control behaviour."},
+{"id": "SC-F04", "type": "functional", "subtype": null, "rationale": "Regulates temperature to a configured set point; a control function."},
+{"id": "SC-F05", "type": "functional", "subtype": null, "rationale": "Records attendance by reading ID cards; a system function."},
+{"id": "SC-F06", "type": "functional", "subtype": null, "rationale": "Sends attendance records to an external service; a data exchange function."},
+{"id": "SC-F07", "type": "functional", "subtype": null, "rationale": "Lecturer can start the projector and select the input; a user-facing function."},
+{"id": "SC-F08", "type": "functional", "subtype": null, "rationale": "Measures CO2 and increases ventilation above a threshold; a control function."},
+{"id": "SC-F09", "type": "functional", "subtype": null, "rationale": "Displays room status on the control panel; a function."},
+{"id": "SC-F10", "type": "functional", "subtype": null, "rationale": "Remote configuration of schedules and set points; a function."},
+{"id": "SC-N01", "type": "non-functional", "subtype": "performance", "rationale": "The 2-second response time limit is the main point."},
+{"id": "SC-N02", "type": "non-functional", "subtype": "performance", "rationale": "Specifies a ±1 °C control accuracy bound."},
+{"id": "SC-N03", "type": "non-functional", "subtype": "security", "rationale": "Encryption in transit and at rest protects data confidentiality."},
+{"id": "SC-N04", "type": "non-functional", "subtype": "security", "rationale": "Authentication and access restriction for configuration changes."},
+{"id": "SC-N05", "type": "non-functional", "subtype": "usability", "rationale": "Learnability by first-time users without training."},
+{"id": "SC-N06", "type": "non-functional", "subtype": "availability", "rationale": "Specifies 99.5 % uptime during teaching hours."},
+{"id": "SC-N07", "type": "non-functional", "subtype": "reliability", "rationale": "Graceful degradation: basic lighting control continues during network loss (fault tolerance)."},
+{"id": "SC-N08", "type": "non-functional", "subtype": "maintainability", "rationale": "Ease of maintenance is a quality attribute, though it is vague and unmeasurable."}
+]}

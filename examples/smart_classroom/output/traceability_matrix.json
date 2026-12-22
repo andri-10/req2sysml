@@ -1,0 +1,376 @@
+{
+  "analysis_basis": "parser_semantic_model",
+  "rows": [
+    {
+      "requirement_id": "SC-F01",
+      "requirement_text": "The system shall detect whether the classroom is occupied using presence sensors.",
+      "classification": "functional",
+      "model_element": "occupancyDetection",
+      "satisfied_by": [
+        "SmartClassroomSystem::occupancySensor"
+      ],
+      "verified_by": [
+        "verifyOccupancyDetection"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "SC-F02",
+      "requirement_text": "The system shall switch the lights on when the classroom becomes occupied and switch them off when the classroom has been unoccupied for 10 minutes.",
+      "classification": "functional",
+      "model_element": "lightingSwitching",
+      "satisfied_by": [
+        "SmartClassroomSystem::lightingController",
+        "SmartClassroomSystem::luminaires"
+      ],
+      "verified_by": [
+        "verifyLightingLogic"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "SC-F03",
+      "requirement_text": "The system shall adjust the light intensity according to the measured daylight level.",
+      "classification": "functional",
+      "model_element": "daylightAdjustment",
+      "satisfied_by": [
+        "SmartClassroomSystem::daylightSensor",
+        "SmartClassroomSystem::lightingController",
+        "SmartClassroomSystem::luminaires"
+      ],
+      "verified_by": [
+        "verifyLightingLogic"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": [
+        "ambiguous source requirement: The mapping between daylight level and light intensity is not specified; No daylight sensor or measurement unit stated"
+      ]
+    },
+    {
+      "requirement_id": "SC-F04",
+      "requirement_text": "The system shall regulate the room temperature to the set point configured by the facility manager.",
+      "classification": "functional",
+      "model_element": "temperatureRegulation",
+      "satisfied_by": [
+        "SmartClassroomSystem::climateController",
+        "SmartClassroomSystem::environmentSensor",
+        "SmartClassroomSystem::hvacUnit"
+      ],
+      "verified_by": [
+        "verifyTemperatureControl"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "SC-F05",
+      "requirement_text": "The system shall record student attendance by reading student ID cards at the classroom entrance.",
+      "classification": "functional",
+      "model_element": "attendanceRecording",
+      "satisfied_by": [
+        "SmartClassroomSystem::attendanceRecorder",
+        "SmartClassroomSystem::cardReader"
+      ],
+      "verified_by": [
+        "verifyAttendanceCapture"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "SC-F06",
+      "requirement_text": "The system shall send attendance records to the campus identity management service at the end of each lecture.",
+      "classification": "functional",
+      "model_element": "attendanceTransmission",
+      "satisfied_by": [
+        "SmartClassroomSystem::attendanceRecorder"
+      ],
+      "verified_by": [
+        "verifyAttendanceCapture"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": [
+        "ambiguous source requirement: How the end of a lecture is determined is not specified"
+      ]
+    },
+    {
+      "requirement_id": "SC-F07",
+      "requirement_text": "The system shall allow the lecturer to start the projector and select the video input from the lectern control panel.",
+      "classification": "functional",
+      "model_element": "projectorControl",
+      "satisfied_by": [
+        "SmartClassroomSystem::lecternPanel"
+      ],
+      "verified_by": [
+        "verifyLecternFunctions"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "SC-F08",
+      "requirement_text": "The system shall measure the CO2 concentration and increase ventilation when the CO2 concentration exceeds 1000 ppm.",
+      "classification": "functional",
+      "model_element": "co2Ventilation",
+      "satisfied_by": [
+        "SmartClassroomSystem::climateController",
+        "SmartClassroomSystem::environmentSensor",
+        "SmartClassroomSystem::hvacUnit"
+      ],
+      "verified_by": [
+        "verifyCo2Ventilation"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": [
+        "ambiguous source requirement: Amount of ventilation increase is not specified"
+      ]
+    },
+    {
+      "requirement_id": "SC-F09",
+      "requirement_text": "The system shall display the current room status (occupancy, temperature, CO2) on the lectern control panel.",
+      "classification": "functional",
+      "model_element": "roomStatusDisplay",
+      "satisfied_by": [
+        "SmartClassroomSystem::lecternPanel"
+      ],
+      "verified_by": [
+        "verifyLecternFunctions"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "SC-F10",
+      "requirement_text": "The system shall allow the facility manager to configure schedules and set points remotely.",
+      "classification": "functional",
+      "model_element": "remoteConfiguration",
+      "satisfied_by": [
+        "SmartClassroomSystem::configurationGateway"
+      ],
+      "verified_by": [
+        "verifyRemoteConfiguration"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": [
+        "ambiguous source requirement: 'Remotely' is not defined (access channel/network not specified)"
+      ]
+    },
+    {
+      "requirement_id": "SC-N01",
+      "requirement_text": "The system shall switch the lights in response to an occupancy change within 2 seconds.",
+      "classification": "non-functional (performance)",
+      "model_element": "lightingResponseTime",
+      "satisfied_by": [
+        "SmartClassroomSystem::lightingController",
+        "SmartClassroomSystem::occupancySensor"
+      ],
+      "verified_by": [
+        "verifyLightingResponseTime"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "SC-N02",
+      "requirement_text": "The system shall keep the room temperature within \u00b11 \u00b0C of the set point during lectures.",
+      "classification": "non-functional (performance)",
+      "model_element": "temperatureAccuracy",
+      "satisfied_by": [
+        "SmartClassroomSystem::climateController",
+        "SmartClassroomSystem::environmentSensor",
+        "SmartClassroomSystem::hvacUnit"
+      ],
+      "verified_by": [
+        "verifyTemperatureControl"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": []
+    },
+    {
+      "requirement_id": "SC-N03",
+      "requirement_text": "The system shall encrypt attendance data in transit and at rest.",
+      "classification": "non-functional (security)",
+      "model_element": "attendanceEncryption",
+      "satisfied_by": [
+        "SmartClassroomSystem::attendanceRecorder",
+        "SmartClassroomSystem::cardReader"
+      ],
+      "verified_by": [
+        "verifyAttendanceEncryption"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": [
+        "ambiguous source requirement: Encryption algorithm and strength not specified"
+      ]
+    },
+    {
+      "requirement_id": "SC-N04",
+      "requirement_text": "The system shall allow only authenticated facility managers to change configuration settings.",
+      "classification": "non-functional (security)",
+      "model_element": "configurationAccessControl",
+      "satisfied_by": [
+        "SmartClassroomSystem::configurationGateway"
+      ],
+      "verified_by": [
+        "verifyConfigurationAccessControl"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": [
+        "ambiguous source requirement: Authentication mechanism not specified"
+      ]
+    },
+    {
+      "requirement_id": "SC-N05",
+      "requirement_text": "The lectern control panel shall be usable by a first-time lecturer without training.",
+      "classification": "non-functional (usability)",
+      "model_element": "lecternUsability",
+      "satisfied_by": [
+        "SmartClassroomSystem::lecternPanel"
+      ],
+      "verified_by": [
+        "verifyLecternUsability"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": [
+        "ambiguous source requirement: 'Usable' has no measurable criterion (e.g. task completion time or success rate)"
+      ]
+    },
+    {
+      "requirement_id": "SC-N06",
+      "requirement_text": "The system shall be available 99.5 % of the time during teaching hours.",
+      "classification": "non-functional (availability)",
+      "model_element": "systemAvailability",
+      "satisfied_by": [
+        "SmartClassroomSystem::climateController",
+        "SmartClassroomSystem::lecternPanel",
+        "SmartClassroomSystem::lightingController"
+      ],
+      "verified_by": [
+        "verifyAvailability"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": [
+        "ambiguous source requirement: 'Teaching hours' not defined; Measurement period for availability not specified"
+      ]
+    },
+    {
+      "requirement_id": "SC-N07",
+      "requirement_text": "The system shall continue basic lighting control if the network connection to the campus services is lost.",
+      "classification": "non-functional (reliability)",
+      "model_element": "offlineLighting",
+      "satisfied_by": [
+        "SmartClassroomSystem::lightingController"
+      ],
+      "verified_by": [
+        "verifyOfflineLighting"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": [
+        "ambiguous source requirement: 'Basic lighting control' is not defined"
+      ]
+    },
+    {
+      "requirement_id": "SC-N08",
+      "requirement_text": "The system should be easy to maintain.",
+      "classification": "non-functional (maintainability)",
+      "model_element": "maintainability",
+      "satisfied_by": [
+        "SmartClassroomSystem::attendanceRecorder",
+        "SmartClassroomSystem::cardReader",
+        "SmartClassroomSystem::climateController",
+        "SmartClassroomSystem::configurationGateway",
+        "SmartClassroomSystem::daylightSensor",
+        "SmartClassroomSystem::environmentSensor",
+        "SmartClassroomSystem::hvacUnit",
+        "SmartClassroomSystem::lecternPanel",
+        "SmartClassroomSystem::lightingController",
+        "SmartClassroomSystem::luminaires",
+        "SmartClassroomSystem::occupancySensor"
+      ],
+      "verified_by": [
+        "verifyMaintainability"
+      ],
+      "satisfaction_status": "linked",
+      "verification_status": "linked",
+      "issues": [
+        "ambiguous source requirement: 'Easy to maintain' is vague and has no measurable criterion; Uses 'should' rather than 'shall', indicating a weaker obligation"
+      ]
+    }
+  ],
+  "issues": [
+    {
+      "kind": "ambiguous_requirement",
+      "requirement_id": "SC-F03",
+      "detail": "The mapping between daylight level and light intensity is not specified; No daylight sensor or measurement unit stated"
+    },
+    {
+      "kind": "ambiguous_requirement",
+      "requirement_id": "SC-F06",
+      "detail": "How the end of a lecture is determined is not specified"
+    },
+    {
+      "kind": "ambiguous_requirement",
+      "requirement_id": "SC-F08",
+      "detail": "Amount of ventilation increase is not specified"
+    },
+    {
+      "kind": "ambiguous_requirement",
+      "requirement_id": "SC-F10",
+      "detail": "'Remotely' is not defined (access channel/network not specified)"
+    },
+    {
+      "kind": "ambiguous_requirement",
+      "requirement_id": "SC-N03",
+      "detail": "Encryption algorithm and strength not specified"
+    },
+    {
+      "kind": "ambiguous_requirement",
+      "requirement_id": "SC-N04",
+      "detail": "Authentication mechanism not specified"
+    },
+    {
+      "kind": "ambiguous_requirement",
+      "requirement_id": "SC-N05",
+      "detail": "'Usable' has no measurable criterion (e.g. task completion time or success rate)"
+    },
+    {
+      "kind": "ambiguous_requirement",
+      "requirement_id": "SC-N06",
+      "detail": "'Teaching hours' not defined; Measurement period for availability not specified"
+    },
+    {
+      "kind": "ambiguous_requirement",
+      "requirement_id": "SC-N07",
+      "detail": "'Basic lighting control' is not defined"
+    },
+    {
+      "kind": "ambiguous_requirement",
+      "requirement_id": "SC-N08",
+      "detail": "'Easy to maintain' is vague and has no measurable criterion; Uses 'should' rather than 'shall', indicating a weaker obligation"
+    }
+  ],
+  "satisfaction_coverage": 1.0,
+  "verification_coverage": 1.0,
+  "requirement_element_coverage": 1.0,
+  "n_requirements": 18,
+  "note": "Coverage measures the *existence* of well-formed, resolved links in the parsed model. It does not establish that a link is semantically correct, and a modeled verification case does not mean the real system has passed verification."
+}
