@@ -1,0 +1,60 @@
+id: ev_charging
+domain: Electric vehicle charging
+title: Public DC Fast-Charging Station
+split: test
+format: markdown
+style: table
+ids: true
+source: synthetic
+intro: >
+  The charging station provides DC fast charging for electric vehicles in public car parks. It is
+  connected to a charge point operator (CPO) back-end via OCPP. The electrical grid connection and the
+  vehicles are external to the system.
+context:
+  - "Priority M = mandatory, S = should have."
+components:
+  power_module: [power module, power converter, rectifier, power electronics, dc converter, power cabinet, charger]
+  charging_controller: [charging controller, charge controller, station controller, main controller, control unit, charge point controller]
+  connector: [connector, charging cable, ccs connector, cable, plug, charging connector]
+  hmi: [hmi, touchscreen, display, user interface, screen, human machine interface]
+  rfid_reader: [rfid reader, card reader, authentication reader, nfc reader, payment terminal]
+  energy_meter: [energy meter, meter, metering unit, electricity meter]
+  backend_interface: [ocpp client, backend interface, communication module, telemetry module, modem, network module, cpo interface]
+  insulation_monitor: [insulation monitor, isolation monitor, insulation monitoring device, safety monitor, protection unit]
+interfaces:
+  - [charging_controller, power_module]
+  - [power_module, connector]
+  - [charging_controller, hmi]
+  - [rfid_reader, charging_controller]
+  - [energy_meter, charging_controller]
+  - [charging_controller, backend_interface]
+  - [insulation_monitor, charging_controller]
+requirements:
+  - {id: EVC-001, type: F, by: [rfid_reader, charging_controller, backend_interface], verifiable: true, method: test,
+     text: "The station shall authorise a charging session by RFID card or by a remote start command from the CPO back-end."}
+  - {id: EVC-002, type: F, by: [charging_controller, connector], verifiable: true, method: test,
+     text: "The station shall negotiate charging parameters with the vehicle according to ISO 15118-2 before energy transfer starts."}
+  - {id: EVC-003, type: F, by: [power_module, charging_controller], verifiable: true, method: test,
+     text: "The station shall deliver DC charging power of up to 150 kW."}
+  - {id: EVC-004, type: F, by: [energy_meter], verifiable: true, method: test,
+     text: "The station shall measure the energy delivered in each session."}
+  - {id: EVC-005, type: F, by: [hmi, charging_controller], verifiable: true, method: demonstration,
+     text: "The display shall show the state of charge, the delivered energy and the elapsed time during charging."}
+  - {id: EVC-006, type: F, by: [backend_interface, charging_controller], verifiable: true, method: test,
+     text: "The station shall report session start, session stop and meter values to the CPO back-end using OCPP 2.0.1."}
+  - {id: EVC-007, type: F, by: [charging_controller, power_module], verifiable: true, method: test,
+     text: "The station shall stop energy transfer when the user presents the authorising RFID card again or presses the stop button."}
+  - {id: EVC-008, type: N, subtype: safety, by: [insulation_monitor, charging_controller], verifiable: true, method: test,
+     text: "The station shall interrupt charging within 100 ms when an insulation fault is detected."}
+  - {id: EVC-009, type: N, subtype: compliance, by: [energy_meter], verifiable: true, method: inspection,
+     text: "The energy meter shall be calibration-law compliant (MID class B)."}
+  - {id: EVC-010, type: N, subtype: availability, by: [charging_controller, backend_interface], verifiable: true, method: analysis,
+     text: "The station shall achieve an availability of at least 97 % per calendar year."}
+  - {id: EVC-011, type: N, subtype: environmental, by: [power_module, charging_controller], verifiable: true, method: test,
+     text: "The station shall operate at ambient temperatures from -25 °C to 45 °C."}
+  - {id: EVC-012, type: N, subtype: security, by: [backend_interface], verifiable: true, method: inspection,
+     text: "Communication with the CPO back-end shall use TLS with client certificates."}
+  - {id: EVC-013, type: N, subtype: usability, by: [hmi], verifiable: true, method: inspection,
+     text: "User instructions on the display shall be available in at least English and German."}
+annotation_notes:
+  - "EVC-003 is functional (core capability with a capacity value) by the annotation convention that the main point is the function."

@@ -1,0 +1,339 @@
+{
+  "case_id": "themas_excerpt",
+  "domain": "Building energy management",
+  "title": "THEMAS SRS excerpt (PURE dataset)",
+  "split": "test",
+  "source": "public",
+  "provenance": {
+    "original": "THEMAS - The Energy Management System, Software Requirements Specification D_THEMAS_SRS_001 (1998-10-14)",
+    "dataset": "PURE: A Dataset of Public Requirements Documents (Ferrari, Spagnolo, Gnesi, RE 2017), Zenodo record 1414117",
+    "dataset_url": "https://zenodo.org/records/1414117",
+    "license": "CC BY 4.0 (dataset license as published on Zenodo)",
+    "changes": "Excerpt of selected paragraphs; extraction artefacts (split words) repaired; intro sentence added."
+  },
+  "license": "CC BY 4.0 (dataset license as published on Zenodo)",
+  "annotation_status": "provisional: authored by the Req2SysML developers with AI assistance before any experiment was run; NOT validated by independent human domain experts",
+  "document_has_ids": false,
+  "components": [
+    {
+      "key": "themas_controller",
+      "aliases": [
+        "themas controller",
+        "control software",
+        "energy management controller",
+        "themas software",
+        "controller",
+        "central controller",
+        "monitoring module",
+        "temperature monitor",
+        "management system",
+        "themas system"
+      ]
+    },
+    {
+      "key": "thermostat",
+      "aliases": [
+        "thermostat",
+        "thermostats",
+        "thermostat interface"
+      ]
+    },
+    {
+      "key": "hvac_unit",
+      "aliases": [
+        "heating and cooling unit",
+        "heating cooling unit",
+        "hvac unit",
+        "heating unit",
+        "cooling unit",
+        "unit controller",
+        "heating cooling units",
+        "hvac controller"
+      ]
+    },
+    {
+      "key": "event_logger",
+      "aliases": [
+        "event logger",
+        "event log",
+        "event recorder",
+        "logger",
+        "event database",
+        "database",
+        "event manager"
+      ]
+    },
+    {
+      "key": "alarm_unit",
+      "aliases": [
+        "alarm",
+        "alarm unit",
+        "alarm generator",
+        "alarm system",
+        "alarm module",
+        "alarm manager"
+      ]
+    },
+    {
+      "key": "supervisor_interface",
+      "aliases": [
+        "supervisor interface",
+        "operator interface",
+        "user interface",
+        "supervisor console",
+        "gui",
+        "supervisor terminal"
+      ]
+    },
+    {
+      "key": "report_generator",
+      "aliases": [
+        "report generator",
+        "reporting module",
+        "reports",
+        "report module",
+        "statistics module"
+      ]
+    },
+    {
+      "key": "config_file",
+      "aliases": [
+        "initialization file",
+        "configuration file",
+        "initialization data",
+        "configuration store",
+        "configuration manager"
+      ]
+    }
+  ],
+  "interfaces": [
+    [
+      "thermostat",
+      "themas_controller"
+    ],
+    [
+      "themas_controller",
+      "hvac_unit"
+    ],
+    [
+      "themas_controller",
+      "event_logger"
+    ],
+    [
+      "themas_controller",
+      "alarm_unit"
+    ],
+    [
+      "supervisor_interface",
+      "themas_controller"
+    ],
+    [
+      "report_generator",
+      "event_logger"
+    ],
+    [
+      "config_file",
+      "themas_controller"
+    ]
+  ],
+  "requirements": [
+    {
+      "id": "TH-01",
+      "text": "The THEMAS system shall be designed to run on the Microsoft Windows NT operating system.",
+      "type": "non-functional",
+      "subtype": "portability",
+      "satisfied_by": [
+        "themas_controller"
+      ],
+      "verifiable": true,
+      "verification_method": "inspection",
+      "ambiguous": false
+    },
+    {
+      "id": "TH-02",
+      "text": "The THEMAS system shall control the heating and cooling units that are defined as part of the THEMAS system.",
+      "type": "functional",
+      "subtype": null,
+      "satisfied_by": [
+        "themas_controller",
+        "hvac_unit"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "TH-03",
+      "text": "Each thermostat shall have a unique identifier by which that thermostat is identified in the THEMAS system.",
+      "type": "functional",
+      "subtype": null,
+      "satisfied_by": [
+        "thermostat",
+        "config_file",
+        "themas_controller"
+      ],
+      "verifiable": true,
+      "verification_method": "inspection",
+      "ambiguous": false
+    },
+    {
+      "id": "TH-04",
+      "text": "There shall be a maximum number of heating or cooling units that can be on at any given time.",
+      "type": "functional",
+      "subtype": null,
+      "satisfied_by": [
+        "themas_controller",
+        "config_file"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "TH-05",
+      "text": "The THEMAS system shall ensure the temperature reported by a given thermostat shall not exceed a maximum deviation value of 3 degrees Fahrenheit.",
+      "type": "functional",
+      "subtype": null,
+      "satisfied_by": [
+        "themas_controller"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "TH-06",
+      "text": "When the THEMAS system is initialized, it shall first turn off all the heating and cooling units.",
+      "type": "functional",
+      "subtype": null,
+      "satisfied_by": [
+        "themas_controller",
+        "hvac_unit"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "TH-07",
+      "text": "Then, it shall check all the thermostats and determine if any thermostat's settings require a heating or cooling unit to be turned on back on.",
+      "type": "functional",
+      "subtype": null,
+      "satisfied_by": [
+        "themas_controller",
+        "thermostat"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "TH-08",
+      "text": "The THEMAS system shall only respond to temperatures from the thermostats that are within the specified valid range.",
+      "type": "functional",
+      "subtype": null,
+      "satisfied_by": [
+        "themas_controller"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "TH-09",
+      "text": "The THEMAS system shall determine when a reported temperature or a changed temperature setting exceeds the limits set by the overtemperature values.",
+      "type": "functional",
+      "subtype": null,
+      "satisfied_by": [
+        "themas_controller"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "TH-10",
+      "text": "When the current temperature value exceeds the current temperature setting by a pre-defined amount, the THEMAS system shall activate the appropriate heating or cooling unit.",
+      "type": "functional",
+      "subtype": null,
+      "satisfied_by": [
+        "themas_controller",
+        "hvac_unit"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "TH-11",
+      "text": "When a request for a heating unit or cooling to be turned is denied, an event shall be generated and the THEMAS system shall record that event.",
+      "type": "functional",
+      "subtype": null,
+      "satisfied_by": [
+        "event_logger",
+        "themas_controller"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "TH-12",
+      "text": "There are two events that shall result in an alarm condition: 1) an invalid temperature value is reported from a thermostat, or 2) the reported temperature has exceeded the defined limits.",
+      "type": "functional",
+      "subtype": null,
+      "satisfied_by": [
+        "alarm_unit",
+        "themas_controller"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "TH-13",
+      "text": "The THEMAS system shall provide the supervisor a mechanism to change the temperature setting of any of the thermostats in the system.",
+      "type": "functional",
+      "subtype": null,
+      "satisfied_by": [
+        "supervisor_interface",
+        "themas_controller"
+      ],
+      "verifiable": true,
+      "verification_method": "demonstration",
+      "ambiguous": false
+    },
+    {
+      "id": "TH-14",
+      "text": "The THEMAS shall provide the ability for the supervisor to select between two different types of reports: 1) the operational history of the THEMAS system for the past twelve months and 2) a statistical summary for any selected month.",
+      "type": "functional",
+      "subtype": null,
+      "satisfied_by": [
+        "report_generator",
+        "supervisor_interface"
+      ],
+      "verifiable": true,
+      "verification_method": "demonstration",
+      "ambiguous": false
+    }
+  ],
+  "annotation_notes": [
+    "No requirement IDs in the source (section numbers are not requirement IDs); TH-xx are annotation IDs matched by text.",
+    "TH-06 and TH-07 are two separate 'shall' clauses of one paragraph and are annotated separately; extractors that merge them lose one requirement.",
+    "TH-05 is phrased as an assurance with a value but describes monitoring behaviour; annotated functional.",
+    "Thermostats and heating/cooling units are external devices in the original SRS (software-only scope); they are accepted as satisfiers because a system model commonly includes them."
+  ],
+  "features": {
+    "n_requirements": 14,
+    "n_functional": 13,
+    "n_non_functional": 1,
+    "nfr_ratio": 0.071,
+    "n_components": 8,
+    "n_interfaces": 7,
+    "n_with_numbers": 3,
+    "n_ambiguous": 0,
+    "n_non_verifiable": 0,
+    "n_multi_component": 10,
+    "complexity": 29
+  }
+}

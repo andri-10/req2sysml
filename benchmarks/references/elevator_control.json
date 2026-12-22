@@ -1,0 +1,295 @@
+{
+  "case_id": "elevator_control",
+  "domain": "Elevator control",
+  "title": "Elevator Group Control System",
+  "split": "test",
+  "source": "synthetic",
+  "provenance": null,
+  "license": "CC BY 4.0",
+  "annotation_status": "provisional: authored by the Req2SysML developers with AI assistance before any experiment was run; NOT validated by independent human domain experts",
+  "document_has_ids": true,
+  "components": [
+    {
+      "key": "group_controller",
+      "aliases": [
+        "group controller",
+        "dispatcher",
+        "group dispatcher",
+        "elevator group controller",
+        "supervisory controller",
+        "dispatch controller"
+      ]
+    },
+    {
+      "key": "car_controller",
+      "aliases": [
+        "car controller",
+        "elevator controller",
+        "lift controller",
+        "drive controller",
+        "cabin controller"
+      ]
+    },
+    {
+      "key": "drive",
+      "aliases": [
+        "drive",
+        "motor drive",
+        "traction drive",
+        "motor",
+        "hoist machine",
+        "inverter"
+      ]
+    },
+    {
+      "key": "door_operator",
+      "aliases": [
+        "door operator",
+        "door controller",
+        "door drive",
+        "door system",
+        "doors"
+      ]
+    },
+    {
+      "key": "hall_panel",
+      "aliases": [
+        "hall call panel",
+        "landing panel",
+        "hall button",
+        "call buttons",
+        "hall station",
+        "landing call station"
+      ]
+    },
+    {
+      "key": "car_panel",
+      "aliases": [
+        "car operating panel",
+        "cabin panel",
+        "car panel",
+        "cabin control panel",
+        "car call panel"
+      ]
+    },
+    {
+      "key": "load_sensor",
+      "aliases": [
+        "load sensor",
+        "load weighing device",
+        "weight sensor",
+        "load cell"
+      ]
+    },
+    {
+      "key": "safety_chain",
+      "aliases": [
+        "safety chain",
+        "safety circuit",
+        "overspeed governor",
+        "safety gear",
+        "safety system",
+        "safety controller"
+      ]
+    },
+    {
+      "key": "intercom",
+      "aliases": [
+        "intercom",
+        "emergency intercom",
+        "alarm device",
+        "emergency communication",
+        "alarm button"
+      ]
+    }
+  ],
+  "interfaces": [
+    [
+      "hall_panel",
+      "group_controller"
+    ],
+    [
+      "group_controller",
+      "car_controller"
+    ],
+    [
+      "car_panel",
+      "car_controller"
+    ],
+    [
+      "car_controller",
+      "drive"
+    ],
+    [
+      "car_controller",
+      "door_operator"
+    ],
+    [
+      "load_sensor",
+      "car_controller"
+    ],
+    [
+      "safety_chain",
+      "car_controller"
+    ]
+  ],
+  "requirements": [
+    {
+      "id": "EL-1.1",
+      "text": "The group controller shall assign each hall call to the elevator with the shortest estimated arrival time.",
+      "type": "functional",
+      "subtype": null,
+      "satisfied_by": [
+        "group_controller",
+        "hall_panel"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "EL-1.2",
+      "text": "The elevator shall serve all registered car calls in its current direction of travel before reversing.",
+      "type": "functional",
+      "subtype": null,
+      "satisfied_by": [
+        "car_controller",
+        "car_panel"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "EL-1.3",
+      "text": "The doors shall reopen when an obstruction is detected while closing.",
+      "type": "functional",
+      "subtype": null,
+      "satisfied_by": [
+        "door_operator",
+        "car_controller"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "EL-1.4",
+      "text": "The elevator shall not depart and shall indicate overload when the car load exceeds 110 % of rated load.",
+      "type": "functional",
+      "subtype": null,
+      "satisfied_by": [
+        "car_controller",
+        "load_sensor"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "EL-1.5",
+      "text": "On receipt of the fire signal, all elevators shall travel to the ground floor and park with doors open.",
+      "type": "functional",
+      "subtype": null,
+      "satisfied_by": [
+        "group_controller",
+        "car_controller"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "EL-1.6",
+      "text": "Passengers shall be able to contact the 24-hour service centre via the emergency intercom in the car.",
+      "type": "functional",
+      "subtype": null,
+      "satisfied_by": [
+        "intercom"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "EL-2.1",
+      "text": "The average waiting time for hall calls shall not exceed 30 seconds during peak traffic.",
+      "type": "non-functional",
+      "subtype": "performance",
+      "satisfied_by": [
+        "group_controller"
+      ],
+      "verifiable": true,
+      "verification_method": "analysis",
+      "ambiguous": false
+    },
+    {
+      "id": "EL-2.2",
+      "text": "The car shall stop level with the landing within ±5 mm.",
+      "type": "non-functional",
+      "subtype": "performance",
+      "satisfied_by": [
+        "car_controller",
+        "drive"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "EL-2.3",
+      "text": "Car acceleration shall not exceed 1.0 m/s² to ensure passenger comfort.",
+      "type": "non-functional",
+      "subtype": "usability",
+      "satisfied_by": [
+        "drive",
+        "car_controller"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "EL-2.4",
+      "text": "The safety gear shall engage when the car speed exceeds 115 % of rated speed.",
+      "type": "non-functional",
+      "subtype": "safety",
+      "satisfied_by": [
+        "safety_chain"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "EL-2.5",
+      "text": "The installation shall comply with EN 81-20.",
+      "type": "non-functional",
+      "subtype": "compliance",
+      "satisfied_by": [
+        "safety_chain",
+        "car_controller"
+      ],
+      "verifiable": true,
+      "verification_method": "inspection",
+      "ambiguous": false
+    }
+  ],
+  "annotation_notes": [
+    "Rendered as a PDF with a text layer; tests PDF ingestion and dotted IDs (EL-1.1).",
+    "EL-2.3 is labelled usability (comfort); performance would also be defensible — classification is scored on the F/NF level only for the primary metric."
+  ],
+  "features": {
+    "n_requirements": 11,
+    "n_functional": 6,
+    "n_non_functional": 5,
+    "nfr_ratio": 0.455,
+    "n_components": 9,
+    "n_interfaces": 7,
+    "n_with_numbers": 7,
+    "n_ambiguous": 0,
+    "n_non_verifiable": 0,
+    "n_multi_component": 8,
+    "complexity": 27
+  }
+}

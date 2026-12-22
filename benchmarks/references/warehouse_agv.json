@@ -1,0 +1,277 @@
+{
+  "case_id": "warehouse_agv",
+  "domain": "Warehouse automation",
+  "title": "Automated Guided Vehicle Fleet for a Distribution Warehouse",
+  "split": "test",
+  "source": "synthetic",
+  "provenance": null,
+  "license": "CC BY 4.0",
+  "annotation_status": "provisional: authored by the Req2SysML developers with AI assistance before any experiment was run; NOT validated by independent human domain experts",
+  "document_has_ids": true,
+  "components": [
+    {
+      "key": "fleet_manager",
+      "aliases": [
+        "fleet manager",
+        "fleet management system",
+        "fleet controller",
+        "traffic manager",
+        "central controller",
+        "fleet server"
+      ]
+    },
+    {
+      "key": "agv",
+      "aliases": [
+        "agv",
+        "automated guided vehicle",
+        "vehicle",
+        "robot",
+        "mobile robot"
+      ]
+    },
+    {
+      "key": "navigation_unit",
+      "aliases": [
+        "navigation unit",
+        "navigation system",
+        "localisation system",
+        "localization system",
+        "lidar navigation",
+        "navigation controller"
+      ]
+    },
+    {
+      "key": "safety_scanner",
+      "aliases": [
+        "safety scanner",
+        "laser scanner",
+        "obstacle sensor",
+        "safety laser scanner",
+        "personnel detection"
+      ]
+    },
+    {
+      "key": "lift_unit",
+      "aliases": [
+        "lift unit",
+        "fork lift mechanism",
+        "lifting device",
+        "load handling unit",
+        "forks"
+      ]
+    },
+    {
+      "key": "battery_system",
+      "aliases": [
+        "battery system",
+        "battery",
+        "battery management system",
+        "battery pack"
+      ]
+    },
+    {
+      "key": "charging_station",
+      "aliases": [
+        "charging station",
+        "charger",
+        "charging dock"
+      ]
+    },
+    {
+      "key": "wms_interface",
+      "aliases": [
+        "wms interface",
+        "wms gateway",
+        "wms adapter",
+        "order interface",
+        "integration module"
+      ]
+    }
+  ],
+  "interfaces": [
+    [
+      "wms_interface",
+      "fleet_manager"
+    ],
+    [
+      "fleet_manager",
+      "agv"
+    ],
+    [
+      "navigation_unit",
+      "agv"
+    ],
+    [
+      "safety_scanner",
+      "agv"
+    ],
+    [
+      "battery_system",
+      "agv"
+    ],
+    [
+      "charging_station",
+      "battery_system"
+    ]
+  ],
+  "requirements": [
+    {
+      "id": "AGV-01",
+      "text": "The fleet manager shall receive transport orders from the WMS and assign each order to an available AGV.",
+      "type": "functional",
+      "subtype": null,
+      "satisfied_by": [
+        "wms_interface",
+        "fleet_manager"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "AGV-02",
+      "text": "Each AGV shall navigate to pick-up and drop-off locations without physical guide lines.",
+      "type": "functional",
+      "subtype": null,
+      "satisfied_by": [
+        "navigation_unit",
+        "agv"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "AGV-03",
+      "text": "Each AGV shall lift and lower standard EUR pallets with a load of up to 1,000 kg.",
+      "type": "functional",
+      "subtype": null,
+      "satisfied_by": [
+        "lift_unit",
+        "agv"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "AGV-04",
+      "text": "The fleet manager shall prevent two AGVs from entering the same aisle segment in opposite directions.",
+      "type": "functional",
+      "subtype": null,
+      "satisfied_by": [
+        "fleet_manager"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "AGV-05",
+      "text": "An AGV shall drive to a free charging station when its battery level falls below 20 %.",
+      "type": "functional",
+      "subtype": null,
+      "satisfied_by": [
+        "battery_system",
+        "fleet_manager",
+        "charging_station"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "AGV-06",
+      "text": "The fleet manager shall report the completion of each transport order to the WMS.",
+      "type": "functional",
+      "subtype": null,
+      "satisfied_by": [
+        "fleet_manager",
+        "wms_interface"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "AGV-07",
+      "text": "An AGV shall stop before contact when a person is detected within 1 m in its direction of travel.",
+      "type": "non-functional",
+      "subtype": "safety",
+      "satisfied_by": [
+        "safety_scanner",
+        "agv"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "AGV-08",
+      "text": "AGVs shall travel at a maximum speed of 2 m/s when unloaded and 1.2 m/s when loaded.",
+      "type": "non-functional",
+      "subtype": "performance",
+      "satisfied_by": [
+        "agv"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "AGV-09",
+      "text": "The fleet shall handle at least 120 pallet movements per hour.",
+      "type": "non-functional",
+      "subtype": "performance",
+      "satisfied_by": [
+        "fleet_manager",
+        "agv"
+      ],
+      "verifiable": true,
+      "verification_method": "analysis",
+      "ambiguous": false
+    },
+    {
+      "id": "AGV-10",
+      "text": "AGVs shall position pallets at drop-off locations with an accuracy of ±10 mm.",
+      "type": "non-functional",
+      "subtype": "performance",
+      "satisfied_by": [
+        "navigation_unit"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "AGV-11",
+      "text": "If communication with the fleet manager is lost, an AGV shall stop safely and wait for reconnection.",
+      "type": "non-functional",
+      "subtype": "reliability",
+      "satisfied_by": [
+        "fleet_manager",
+        "agv"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    }
+  ],
+  "annotation_notes": [
+    "Delivered as a Word document with a requirements table."
+  ],
+  "features": {
+    "n_requirements": 11,
+    "n_functional": 6,
+    "n_non_functional": 5,
+    "nfr_ratio": 0.455,
+    "n_components": 8,
+    "n_interfaces": 6,
+    "n_with_numbers": 6,
+    "n_ambiguous": 0,
+    "n_non_verifiable": 0,
+    "n_multi_component": 8,
+    "complexity": 25
+  }
+}

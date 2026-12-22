@@ -1,0 +1,292 @@
+{
+  "case_id": "insulin_pump",
+  "domain": "Medical devices",
+  "title": "Ambulatory Insulin Pump",
+  "split": "test",
+  "source": "synthetic",
+  "provenance": null,
+  "license": "CC BY 4.0",
+  "annotation_status": "provisional: authored by the Req2SysML developers with AI assistance before any experiment was run; NOT validated by independent human domain experts",
+  "document_has_ids": true,
+  "components": [
+    {
+      "key": "pump_controller",
+      "aliases": [
+        "pump controller",
+        "main controller",
+        "controller",
+        "microcontroller",
+        "control unit",
+        "delivery controller"
+      ]
+    },
+    {
+      "key": "delivery_mechanism",
+      "aliases": [
+        "delivery mechanism",
+        "pump mechanism",
+        "drive mechanism",
+        "motor",
+        "piston drive",
+        "actuator"
+      ]
+    },
+    {
+      "key": "occlusion_sensor",
+      "aliases": [
+        "occlusion sensor",
+        "pressure sensor",
+        "force sensor"
+      ]
+    },
+    {
+      "key": "reservoir_monitor",
+      "aliases": [
+        "reservoir sensor",
+        "reservoir monitor",
+        "insulin level sensor",
+        "cartridge sensor"
+      ]
+    },
+    {
+      "key": "user_interface",
+      "aliases": [
+        "user interface",
+        "display",
+        "buttons",
+        "keypad",
+        "screen",
+        "hmi"
+      ]
+    },
+    {
+      "key": "alarm_unit",
+      "aliases": [
+        "alarm unit",
+        "buzzer",
+        "vibration motor",
+        "alarm",
+        "alarm system",
+        "alert unit"
+      ]
+    },
+    {
+      "key": "ble_module",
+      "aliases": [
+        "bluetooth module",
+        "ble module",
+        "wireless module",
+        "communication module",
+        "radio"
+      ]
+    },
+    {
+      "key": "battery",
+      "aliases": [
+        "battery",
+        "power supply",
+        "battery management"
+      ]
+    },
+    {
+      "key": "safety_monitor",
+      "aliases": [
+        "safety monitor",
+        "watchdog",
+        "independent safety processor",
+        "supervisor"
+      ]
+    }
+  ],
+  "interfaces": [
+    [
+      "pump_controller",
+      "delivery_mechanism"
+    ],
+    [
+      "occlusion_sensor",
+      "pump_controller"
+    ],
+    [
+      "reservoir_monitor",
+      "pump_controller"
+    ],
+    [
+      "user_interface",
+      "pump_controller"
+    ],
+    [
+      "pump_controller",
+      "alarm_unit"
+    ],
+    [
+      "ble_module",
+      "pump_controller"
+    ],
+    [
+      "safety_monitor",
+      "pump_controller"
+    ]
+  ],
+  "requirements": [
+    {
+      "id": "IP-01",
+      "text": "The pump shall deliver basal insulin according to a programmable 24-hour profile.",
+      "type": "functional",
+      "subtype": null,
+      "satisfied_by": [
+        "pump_controller",
+        "delivery_mechanism"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "IP-02",
+      "text": "The patient shall be able to request a bolus dose between 0.05 and 25 units.",
+      "type": "functional",
+      "subtype": null,
+      "satisfied_by": [
+        "pump_controller",
+        "user_interface",
+        "delivery_mechanism"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "IP-03",
+      "text": "The pump shall receive glucose readings from the CGM every 5 minutes.",
+      "type": "functional",
+      "subtype": null,
+      "satisfied_by": [
+        "ble_module",
+        "pump_controller"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "IP-04",
+      "text": "The pump shall suspend basal delivery when the CGM glucose value falls below 70 mg/dL.",
+      "type": "functional",
+      "subtype": null,
+      "satisfied_by": [
+        "pump_controller"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "IP-05",
+      "text": "The pump shall display the remaining insulin, the battery status and the last bolus.",
+      "type": "functional",
+      "subtype": null,
+      "satisfied_by": [
+        "user_interface",
+        "pump_controller"
+      ],
+      "verifiable": true,
+      "verification_method": "demonstration",
+      "ambiguous": false
+    },
+    {
+      "id": "IP-06",
+      "text": "The pump shall detect an occlusion and alarm before more than 1 unit of insulin is missed.",
+      "type": "non-functional",
+      "subtype": "safety",
+      "satisfied_by": [
+        "occlusion_sensor",
+        "alarm_unit",
+        "pump_controller"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "IP-07",
+      "text": "A single fault shall not result in delivery of more than 0.5 units of insulin above the programmed amount.",
+      "type": "non-functional",
+      "subtype": "safety",
+      "satisfied_by": [
+        "safety_monitor",
+        "delivery_mechanism"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "IP-08",
+      "text": "Delivery accuracy shall be within ±5 % for bolus volumes of 1 unit or more.",
+      "type": "non-functional",
+      "subtype": "performance",
+      "satisfied_by": [
+        "delivery_mechanism"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "IP-09",
+      "text": "The pump shall warn the patient at least 4 hours before the battery or the reservoir is depleted.",
+      "type": "non-functional",
+      "subtype": "reliability",
+      "satisfied_by": [
+        "battery",
+        "alarm_unit",
+        "reservoir_monitor"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "IP-10",
+      "text": "Only paired devices shall be able to send commands to the pump.",
+      "type": "non-functional",
+      "subtype": "security",
+      "satisfied_by": [
+        "ble_module"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "IP-11",
+      "text": "The pump software shall be developed according to IEC 62304 class C.",
+      "type": "non-functional",
+      "subtype": "compliance",
+      "satisfied_by": [
+        "pump_controller",
+        "safety_monitor"
+      ],
+      "verifiable": true,
+      "verification_method": "inspection",
+      "ambiguous": false
+    }
+  ],
+  "annotation_notes": [
+    "IP-04 is functional (closed-loop behaviour); IP-06/07 safety."
+  ],
+  "features": {
+    "n_requirements": 11,
+    "n_functional": 5,
+    "n_non_functional": 6,
+    "nfr_ratio": 0.545,
+    "n_components": 9,
+    "n_interfaces": 7,
+    "n_with_numbers": 9,
+    "n_ambiguous": 0,
+    "n_non_verifiable": 0,
+    "n_multi_component": 8,
+    "complexity": 27
+  }
+}

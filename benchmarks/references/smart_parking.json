@@ -1,0 +1,244 @@
+{
+  "case_id": "smart_parking",
+  "domain": "Smart parking",
+  "title": "Smart Parking Guidance System",
+  "split": "test",
+  "source": "synthetic",
+  "provenance": null,
+  "license": "CC BY 4.0",
+  "annotation_status": "provisional: authored by the Req2SysML developers with AI assistance before any experiment was run; NOT validated by independent human domain experts",
+  "document_has_ids": false,
+  "components": [
+    {
+      "key": "bay_sensor",
+      "aliases": [
+        "bay sensor",
+        "parking sensor",
+        "occupancy sensor",
+        "space sensor",
+        "vehicle detector",
+        "ultrasonic sensor"
+      ]
+    },
+    {
+      "key": "guidance_display",
+      "aliases": [
+        "guidance display",
+        "display sign",
+        "dynamic sign",
+        "variable message sign",
+        "led display",
+        "signage",
+        "display"
+      ]
+    },
+    {
+      "key": "entry_gate",
+      "aliases": [
+        "entry gate",
+        "barrier",
+        "gate controller",
+        "entrance barrier",
+        "gate"
+      ]
+    },
+    {
+      "key": "anpr_camera",
+      "aliases": [
+        "anpr camera",
+        "licence plate camera",
+        "license plate recognition camera",
+        "plate reader",
+        "camera"
+      ]
+    },
+    {
+      "key": "parking_server",
+      "aliases": [
+        "parking server",
+        "central server",
+        "management server",
+        "parking controller",
+        "backend",
+        "central controller",
+        "parking management system"
+      ]
+    },
+    {
+      "key": "mobile_app",
+      "aliases": [
+        "mobile app",
+        "parking app",
+        "smartphone app",
+        "app",
+        "web portal"
+      ]
+    }
+  ],
+  "interfaces": [
+    [
+      "bay_sensor",
+      "parking_server"
+    ],
+    [
+      "parking_server",
+      "guidance_display"
+    ],
+    [
+      "anpr_camera",
+      "parking_server"
+    ],
+    [
+      "parking_server",
+      "entry_gate"
+    ],
+    [
+      "parking_server",
+      "mobile_app"
+    ]
+  ],
+  "requirements": [
+    {
+      "id": "SP-01",
+      "text": "Each parking space shall be equipped with a sensor that detects whether a vehicle occupies it.",
+      "type": "functional",
+      "subtype": null,
+      "satisfied_by": [
+        "bay_sensor"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "SP-02",
+      "text": "The system shall show the number of free spaces per level on the display at the entrance of each level.",
+      "type": "functional",
+      "subtype": null,
+      "satisfied_by": [
+        "guidance_display",
+        "parking_server"
+      ],
+      "verifiable": true,
+      "verification_method": "demonstration",
+      "ambiguous": false
+    },
+    {
+      "id": "SP-03",
+      "text": "The system shall read the licence plate of each vehicle entering or leaving the car park.",
+      "type": "functional",
+      "subtype": null,
+      "satisfied_by": [
+        "anpr_camera",
+        "parking_server"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "SP-04",
+      "text": "The entry barrier shall stay closed when the car park is full, except for vehicles with a valid season ticket.",
+      "type": "functional",
+      "subtype": null,
+      "satisfied_by": [
+        "entry_gate",
+        "parking_server"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "SP-05",
+      "text": "Drivers shall be able to check the current number of free spaces in a mobile app before arriving.",
+      "type": "functional",
+      "subtype": null,
+      "satisfied_by": [
+        "mobile_app",
+        "parking_server"
+      ],
+      "verifiable": true,
+      "verification_method": "demonstration",
+      "ambiguous": false
+    },
+    {
+      "id": "SP-06",
+      "text": "The system shall transmit the parking duration of each vehicle to the city payment platform when the vehicle leaves.",
+      "type": "functional",
+      "subtype": null,
+      "satisfied_by": [
+        "parking_server"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "SP-07",
+      "text": "Displayed occupancy figures shall be updated no later than 5 seconds after a space changes state.",
+      "type": "non-functional",
+      "subtype": "performance",
+      "satisfied_by": [
+        "guidance_display",
+        "parking_server",
+        "bay_sensor"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "SP-08",
+      "text": "Licence plates shall be recognised correctly in at least 98 percent of passages in daylight.",
+      "type": "non-functional",
+      "subtype": "performance",
+      "satisfied_by": [
+        "anpr_camera"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "SP-09",
+      "text": "Space sensors shall operate at ambient temperatures between -20 °C and 50 °C.",
+      "type": "non-functional",
+      "subtype": "environmental",
+      "satisfied_by": [
+        "bay_sensor"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "SP-10",
+      "text": "Licence plate data shall be deleted 24 hours after the vehicle has left, unless payment is outstanding.",
+      "type": "non-functional",
+      "subtype": "privacy",
+      "satisfied_by": [
+        "parking_server"
+      ],
+      "verifiable": true,
+      "verification_method": "inspection",
+      "ambiguous": false
+    }
+  ],
+  "annotation_notes": [
+    "The document has no requirement identifiers; IDs above are annotation IDs and requirements are matched by text."
+  ],
+  "features": {
+    "n_requirements": 10,
+    "n_functional": 6,
+    "n_non_functional": 4,
+    "nfr_ratio": 0.4,
+    "n_components": 6,
+    "n_interfaces": 5,
+    "n_with_numbers": 4,
+    "n_ambiguous": 0,
+    "n_non_verifiable": 0,
+    "n_multi_component": 5,
+    "complexity": 21
+  }
+}

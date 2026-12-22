@@ -1,0 +1,199 @@
+{
+  "case_id": "smart_lock",
+  "domain": "Access control",
+  "title": "Office Smart Lock System",
+  "split": "test",
+  "source": "synthetic",
+  "provenance": null,
+  "license": "CC BY 4.0",
+  "annotation_status": "provisional: authored by the Req2SysML developers with AI assistance before any experiment was run; NOT validated by independent human domain experts",
+  "document_has_ids": true,
+  "components": [
+    {
+      "key": "lock_unit",
+      "aliases": [
+        "lock unit",
+        "smart lock",
+        "lock",
+        "door lock",
+        "lock controller",
+        "lock module"
+      ]
+    },
+    {
+      "key": "nfc_reader",
+      "aliases": [
+        "nfc reader",
+        "card reader",
+        "credential reader",
+        "rfid reader",
+        "reader"
+      ]
+    },
+    {
+      "key": "ble_module",
+      "aliases": [
+        "ble module",
+        "bluetooth module",
+        "wireless module",
+        "radio module"
+      ]
+    },
+    {
+      "key": "battery",
+      "aliases": [
+        "battery",
+        "battery pack",
+        "power supply"
+      ]
+    },
+    {
+      "key": "access_gateway",
+      "aliases": [
+        "access gateway",
+        "gateway",
+        "bridge",
+        "hub",
+        "access controller"
+      ]
+    }
+  ],
+  "interfaces": [
+    [
+      "nfc_reader",
+      "lock_unit"
+    ],
+    [
+      "ble_module",
+      "lock_unit"
+    ],
+    [
+      "battery",
+      "lock_unit"
+    ],
+    [
+      "access_gateway",
+      "ble_module"
+    ]
+  ],
+  "requirements": [
+    {
+      "id": "LK-1",
+      "text": "The lock shall open when an authorised NFC badge is presented.",
+      "type": "functional",
+      "subtype": null,
+      "satisfied_by": [
+        "nfc_reader",
+        "lock_unit"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "LK-2",
+      "text": "The lock shall open when an authorised smartphone sends an unlock command via Bluetooth Low Energy.",
+      "type": "functional",
+      "subtype": null,
+      "satisfied_by": [
+        "ble_module",
+        "lock_unit"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "LK-3",
+      "text": "The lock shall relock automatically 5 seconds after opening.",
+      "type": "functional",
+      "subtype": null,
+      "satisfied_by": [
+        "lock_unit"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "LK-4",
+      "text": "The lock shall record every access attempt and upload it via the gateway.",
+      "type": "functional",
+      "subtype": null,
+      "satisfied_by": [
+        "access_gateway",
+        "lock_unit"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "LK-5",
+      "text": "Updated access rights shall be applied to the lock within 1 minute of a change in the cloud service.",
+      "type": "functional",
+      "subtype": null,
+      "satisfied_by": [
+        "access_gateway",
+        "lock_unit"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "LK-6",
+      "text": "The battery shall last for at least 40,000 openings.",
+      "type": "non-functional",
+      "subtype": "physical",
+      "satisfied_by": [
+        "battery",
+        "lock_unit"
+      ],
+      "verifiable": true,
+      "verification_method": "analysis",
+      "ambiguous": false
+    },
+    {
+      "id": "LK-7",
+      "text": "The door shall always be openable from the inside without a credential.",
+      "type": "non-functional",
+      "subtype": "safety",
+      "satisfied_by": [
+        "lock_unit"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "LK-8",
+      "text": "Credentials shall be protected against cloning and replay attacks.",
+      "type": "non-functional",
+      "subtype": "security",
+      "satisfied_by": [
+        "ble_module",
+        "nfc_reader"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    }
+  ],
+  "annotation_notes": [
+    "Smallest case (8 requirements, 5 components)."
+  ],
+  "features": {
+    "n_requirements": 8,
+    "n_functional": 5,
+    "n_non_functional": 3,
+    "nfr_ratio": 0.375,
+    "n_components": 5,
+    "n_interfaces": 4,
+    "n_with_numbers": 3,
+    "n_ambiguous": 0,
+    "n_non_verifiable": 0,
+    "n_multi_component": 6,
+    "complexity": 17
+  }
+}

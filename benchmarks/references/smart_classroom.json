@@ -1,0 +1,429 @@
+{
+  "case_id": "smart_classroom",
+  "domain": "Smart classroom",
+  "title": "Smart Classroom System (case study)",
+  "split": "dev",
+  "source": "synthetic",
+  "provenance": null,
+  "license": "CC BY 4.0",
+  "annotation_status": "provisional: authored by the Req2SysML developers with AI assistance before any experiment was run; NOT validated by independent human domain experts",
+  "document_has_ids": true,
+  "components": [
+    {
+      "key": "presence_sensor",
+      "aliases": [
+        "presence sensor",
+        "presence sensors",
+        "occupancy sensor",
+        "presence sensor array",
+        "motion sensor"
+      ]
+    },
+    {
+      "key": "lighting_controller",
+      "aliases": [
+        "lighting controller",
+        "light controller",
+        "lighting control unit",
+        "lighting system",
+        "luminaires",
+        "lights",
+        "dimmer"
+      ]
+    },
+    {
+      "key": "daylight_sensor",
+      "aliases": [
+        "daylight sensor",
+        "light sensor",
+        "ambient light sensor",
+        "environment sensor unit",
+        "environmental sensor"
+      ]
+    },
+    {
+      "key": "hvac_controller",
+      "aliases": [
+        "hvac controller",
+        "climate controller",
+        "temperature controller",
+        "heating controller",
+        "thermostat",
+        "hvac"
+      ]
+    },
+    {
+      "key": "temperature_sensor",
+      "aliases": [
+        "temperature sensor",
+        "environment sensor unit",
+        "environmental sensor"
+      ]
+    },
+    {
+      "key": "co2_sensor",
+      "aliases": [
+        "co2 sensor",
+        "air quality sensor",
+        "environment sensor unit",
+        "environmental sensor",
+        "gas sensor"
+      ]
+    },
+    {
+      "key": "ventilation_controller",
+      "aliases": [
+        "ventilation controller",
+        "ventilation unit",
+        "ventilation system",
+        "fan controller",
+        "hvac controller"
+      ]
+    },
+    {
+      "key": "card_reader",
+      "aliases": [
+        "card reader",
+        "id card reader",
+        "attendance reader",
+        "badge reader",
+        "rfid reader"
+      ]
+    },
+    {
+      "key": "attendance_manager",
+      "aliases": [
+        "attendance manager",
+        "attendance service",
+        "attendance controller",
+        "attendance system",
+        "attendance module"
+      ]
+    },
+    {
+      "key": "projector",
+      "aliases": [
+        "projector",
+        "projector controller",
+        "projection system",
+        "av controller"
+      ]
+    },
+    {
+      "key": "lectern_panel",
+      "aliases": [
+        "lectern control panel",
+        "lectern panel",
+        "control panel",
+        "touch panel",
+        "lectern"
+      ]
+    },
+    {
+      "key": "classroom_controller",
+      "aliases": [
+        "classroom controller",
+        "room controller",
+        "central controller",
+        "edge controller",
+        "room edge controller",
+        "main controller",
+        "classroom server"
+      ]
+    },
+    {
+      "key": "configuration_service",
+      "aliases": [
+        "configuration service",
+        "configuration manager",
+        "remote configuration",
+        "management service",
+        "room configuration service",
+        "facility management interface"
+      ]
+    }
+  ],
+  "interfaces": [
+    [
+      "presence_sensor",
+      "lighting_controller"
+    ],
+    [
+      "daylight_sensor",
+      "lighting_controller"
+    ],
+    [
+      "temperature_sensor",
+      "hvac_controller"
+    ],
+    [
+      "co2_sensor",
+      "ventilation_controller"
+    ],
+    [
+      "card_reader",
+      "attendance_manager"
+    ],
+    [
+      "lectern_panel",
+      "projector"
+    ],
+    [
+      "classroom_controller",
+      "lectern_panel"
+    ],
+    [
+      "configuration_service",
+      "classroom_controller"
+    ]
+  ],
+  "requirements": [
+    {
+      "id": "SC-F01",
+      "text": "The system shall detect whether the classroom is occupied using presence sensors.",
+      "type": "functional",
+      "subtype": null,
+      "satisfied_by": [
+        "presence_sensor",
+        "classroom_controller"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "SC-F02",
+      "text": "The system shall switch the lights on when the classroom becomes occupied and switch them off when it has been unoccupied for 10 minutes.",
+      "type": "functional",
+      "subtype": null,
+      "satisfied_by": [
+        "lighting_controller",
+        "classroom_controller"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "SC-F03",
+      "text": "The system shall adjust the light intensity according to the measured daylight level.",
+      "type": "functional",
+      "subtype": null,
+      "satisfied_by": [
+        "lighting_controller",
+        "daylight_sensor"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "SC-F04",
+      "text": "The system shall regulate the room temperature to the set point configured by the facility manager.",
+      "type": "functional",
+      "subtype": null,
+      "satisfied_by": [
+        "hvac_controller",
+        "temperature_sensor"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "SC-F05",
+      "text": "The system shall record student attendance by reading student ID cards at the classroom entrance.",
+      "type": "functional",
+      "subtype": null,
+      "satisfied_by": [
+        "card_reader",
+        "attendance_manager"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "SC-F06",
+      "text": "The system shall send attendance records to the campus identity management service at the end of each lecture.",
+      "type": "functional",
+      "subtype": null,
+      "satisfied_by": [
+        "attendance_manager",
+        "classroom_controller"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "SC-F07",
+      "text": "The lecturer shall be able to start the projector and select the video input from the lectern control panel.",
+      "type": "functional",
+      "subtype": null,
+      "satisfied_by": [
+        "lectern_panel",
+        "projector"
+      ],
+      "verifiable": true,
+      "verification_method": "demonstration",
+      "ambiguous": false
+    },
+    {
+      "id": "SC-F08",
+      "text": "The system shall measure the CO2 concentration and increase ventilation when it exceeds 1000 ppm.",
+      "type": "functional",
+      "subtype": null,
+      "satisfied_by": [
+        "co2_sensor",
+        "ventilation_controller"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "SC-F09",
+      "text": "The system shall display the current room status (occupancy, temperature, CO2) on the lectern control panel.",
+      "type": "functional",
+      "subtype": null,
+      "satisfied_by": [
+        "lectern_panel",
+        "classroom_controller"
+      ],
+      "verifiable": true,
+      "verification_method": "demonstration",
+      "ambiguous": false
+    },
+    {
+      "id": "SC-F10",
+      "text": "The system shall allow the facility manager to configure schedules and set points remotely.",
+      "type": "functional",
+      "subtype": null,
+      "satisfied_by": [
+        "configuration_service",
+        "classroom_controller"
+      ],
+      "verifiable": true,
+      "verification_method": "demonstration",
+      "ambiguous": false
+    },
+    {
+      "id": "SC-N01",
+      "text": "The lights shall respond to an occupancy change within 2 seconds.",
+      "type": "non-functional",
+      "subtype": "performance",
+      "satisfied_by": [
+        "lighting_controller",
+        "presence_sensor"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "SC-N02",
+      "text": "The room temperature shall be kept within ±1 °C of the set point during lectures.",
+      "type": "non-functional",
+      "subtype": "performance",
+      "satisfied_by": [
+        "hvac_controller"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "SC-N03",
+      "text": "Attendance data shall be encrypted in transit and at rest.",
+      "type": "non-functional",
+      "subtype": "security",
+      "satisfied_by": [
+        "attendance_manager",
+        "card_reader"
+      ],
+      "verifiable": true,
+      "verification_method": "inspection",
+      "ambiguous": false
+    },
+    {
+      "id": "SC-N04",
+      "text": "Only authenticated facility managers shall be able to change configuration settings.",
+      "type": "non-functional",
+      "subtype": "security",
+      "satisfied_by": [
+        "configuration_service",
+        "classroom_controller"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "SC-N05",
+      "text": "The lectern control panel shall be usable by a first-time lecturer without training.",
+      "type": "non-functional",
+      "subtype": "usability",
+      "satisfied_by": [
+        "lectern_panel"
+      ],
+      "verifiable": true,
+      "verification_method": "demonstration",
+      "ambiguous": true
+    },
+    {
+      "id": "SC-N06",
+      "text": "The system shall be available 99.5 % of the time during teaching hours.",
+      "type": "non-functional",
+      "subtype": "availability",
+      "satisfied_by": [
+        "classroom_controller"
+      ],
+      "verifiable": true,
+      "verification_method": "analysis",
+      "ambiguous": false
+    },
+    {
+      "id": "SC-N07",
+      "text": "The system shall continue basic lighting control if the network connection to the campus services is lost.",
+      "type": "non-functional",
+      "subtype": "reliability",
+      "satisfied_by": [
+        "lighting_controller",
+        "classroom_controller"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "SC-N08",
+      "text": "The system should be easy to maintain.",
+      "type": "non-functional",
+      "subtype": "maintainability",
+      "satisfied_by": [
+        "classroom_controller"
+      ],
+      "verifiable": false,
+      "verification_method": "none",
+      "ambiguous": true
+    }
+  ],
+  "annotation_notes": [
+    "Sensors combined into one 'environment sensor unit' are accepted via aliases for daylight, temperature and CO2 sensors.",
+    "SC-N05 is verifiable by demonstration with first-time users (observable pass/fail) although 'usable' is vague; SC-N08 is not verifiable."
+  ],
+  "features": {
+    "n_requirements": 18,
+    "n_functional": 10,
+    "n_non_functional": 8,
+    "nfr_ratio": 0.444,
+    "n_components": 13,
+    "n_interfaces": 8,
+    "n_with_numbers": 6,
+    "n_ambiguous": 2,
+    "n_non_verifiable": 1,
+    "n_multi_component": 14,
+    "complexity": 39
+  }
+}

@@ -1,0 +1,270 @@
+{
+  "case_id": "cubesat_eps",
+  "domain": "Space systems",
+  "title": "CubeSat Electrical Power Subsystem",
+  "split": "test",
+  "source": "synthetic",
+  "provenance": null,
+  "license": "CC BY 4.0",
+  "annotation_status": "provisional: authored by the Req2SysML developers with AI assistance before any experiment was run; NOT validated by independent human domain experts",
+  "document_has_ids": true,
+  "components": [
+    {
+      "key": "solar_array",
+      "aliases": [
+        "solar array",
+        "solar panels",
+        "solar cells",
+        "solar panel"
+      ]
+    },
+    {
+      "key": "mppt",
+      "aliases": [
+        "mppt",
+        "maximum power point tracker",
+        "charge regulator",
+        "power conditioning unit",
+        "solar charger",
+        "battery charge regulator"
+      ]
+    },
+    {
+      "key": "battery_pack",
+      "aliases": [
+        "battery pack",
+        "battery",
+        "li-ion battery",
+        "batteries"
+      ]
+    },
+    {
+      "key": "pdu",
+      "aliases": [
+        "power distribution unit",
+        "pdu",
+        "distribution unit",
+        "load switches",
+        "power distribution module",
+        "switches"
+      ]
+    },
+    {
+      "key": "eps_controller",
+      "aliases": [
+        "eps controller",
+        "power controller",
+        "eps microcontroller",
+        "controller",
+        "eps management unit"
+      ]
+    },
+    {
+      "key": "telemetry_interface",
+      "aliases": [
+        "telemetry interface",
+        "i2c interface",
+        "obc interface",
+        "can interface",
+        "data interface",
+        "communication interface"
+      ]
+    },
+    {
+      "key": "battery_heater",
+      "aliases": [
+        "battery heater",
+        "heater",
+        "thermal control"
+      ]
+    }
+  ],
+  "interfaces": [
+    [
+      "solar_array",
+      "mppt"
+    ],
+    [
+      "mppt",
+      "battery_pack"
+    ],
+    [
+      "battery_pack",
+      "pdu"
+    ],
+    [
+      "eps_controller",
+      "pdu"
+    ],
+    [
+      "eps_controller",
+      "telemetry_interface"
+    ],
+    [
+      "battery_heater",
+      "battery_pack"
+    ]
+  ],
+  "requirements": [
+    {
+      "id": "EPS-010",
+      "text": "The EPS shall harvest power from the body-mounted solar arrays using maximum power point tracking.",
+      "type": "functional",
+      "subtype": null,
+      "satisfied_by": [
+        "solar_array",
+        "mppt"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "EPS-020",
+      "text": "The EPS shall store energy in a lithium-ion battery pack for eclipse operation.",
+      "type": "functional",
+      "subtype": null,
+      "satisfied_by": [
+        "battery_pack",
+        "mppt"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "EPS-030",
+      "text": "The EPS shall provide regulated 3.3 V and 5 V buses and an unregulated battery bus.",
+      "type": "functional",
+      "subtype": null,
+      "satisfied_by": [
+        "pdu"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "EPS-040",
+      "text": "Each payload output shall have an individually switchable, current-limited channel.",
+      "type": "functional",
+      "subtype": null,
+      "satisfied_by": [
+        "pdu",
+        "eps_controller"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "EPS-050",
+      "text": "The EPS shall report bus voltages, currents and battery temperature to the OBC on request.",
+      "type": "functional",
+      "subtype": null,
+      "satisfied_by": [
+        "eps_controller",
+        "telemetry_interface"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "EPS-060",
+      "text": "The EPS shall switch off non-essential loads when the battery voltage drops below 6.4 V.",
+      "type": "functional",
+      "subtype": null,
+      "satisfied_by": [
+        "eps_controller",
+        "pdu"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "EPS-070",
+      "text": "The EPS shall heat the battery when its temperature falls below 0 °C.",
+      "type": "functional",
+      "subtype": null,
+      "satisfied_by": [
+        "battery_heater",
+        "eps_controller"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "EPS-080",
+      "text": "The EPS shall provide an orbit-average power of at least 6 W at end of life.",
+      "type": "non-functional",
+      "subtype": "performance",
+      "satisfied_by": [
+        "solar_array",
+        "mppt"
+      ],
+      "verifiable": true,
+      "verification_method": "analysis",
+      "ambiguous": false
+    },
+    {
+      "id": "EPS-090",
+      "text": "The EPS boards and battery shall have a total mass not exceeding 350 g.",
+      "type": "non-functional",
+      "subtype": "physical",
+      "satisfied_by": [
+        "battery_pack",
+        "pdu",
+        "eps_controller",
+        "mppt"
+      ],
+      "verifiable": true,
+      "verification_method": "inspection",
+      "ambiguous": false
+    },
+    {
+      "id": "EPS-100",
+      "text": "The EPS shall recover automatically from a single-event latch-up.",
+      "type": "non-functional",
+      "subtype": "reliability",
+      "satisfied_by": [
+        "eps_controller"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "EPS-110",
+      "text": "The EPS shall withstand a total ionising dose of 10 krad.",
+      "type": "non-functional",
+      "subtype": "environmental",
+      "satisfied_by": [
+        "battery_pack",
+        "pdu",
+        "eps_controller"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    }
+  ],
+  "annotation_notes": [
+    "Physical/mass requirement EPS-090 is shared by all EPS hardware; any EPS component is accepted."
+  ],
+  "features": {
+    "n_requirements": 11,
+    "n_functional": 7,
+    "n_non_functional": 4,
+    "nfr_ratio": 0.364,
+    "n_components": 7,
+    "n_interfaces": 6,
+    "n_with_numbers": 6,
+    "n_ambiguous": 0,
+    "n_non_verifiable": 0,
+    "n_multi_component": 9,
+    "complexity": 24
+  }
+}

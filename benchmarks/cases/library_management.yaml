@@ -1,0 +1,55 @@
+id: library_management
+domain: Library management
+title: University Library Self-Service System
+split: dev
+format: markdown
+style: sectioned
+ids: true
+source: synthetic
+intro: >
+  The self-service system lets university members borrow and return books without staff assistance.
+  It integrates with the existing library catalogue and the university single sign-on (SSO) service.
+context:
+  - "The library holds about 800,000 items."
+components:
+  kiosk: [self-service kiosk, kiosk, self-checkout station, terminal, self-service terminal]
+  rfid_pad: [rfid pad, rfid reader, item reader, tag reader]
+  card_reader: [card reader, member card reader, id card reader, badge reader]
+  return_machine: [return machine, book drop, return station, automated return, sorter]
+  security_gate: [security gate, gate, rfid gate, exit gate, anti-theft gate]
+  circulation_service: [circulation service, loan service, library server, backend, lms connector, catalogue interface, library management system, server]
+  notification_service: [notification service, email service, notifier, messaging service]
+  receipt_printer: [receipt printer, printer]
+interfaces:
+  - [rfid_pad, kiosk]
+  - [card_reader, kiosk]
+  - [kiosk, circulation_service]
+  - [return_machine, circulation_service]
+  - [security_gate, circulation_service]
+  - [circulation_service, notification_service]
+  - [kiosk, receipt_printer]
+requirements:
+  - {id: LIB-01, type: F, by: [card_reader, kiosk, circulation_service], verifiable: true, method: test,
+     text: "The kiosk shall identify the borrower by reading the university ID card."}
+  - {id: LIB-02, type: F, by: [rfid_pad, kiosk, circulation_service], verifiable: true, method: test,
+     text: "The kiosk shall register a loan for every item placed on the RFID pad and deactivate its security tag."}
+  - {id: LIB-03, type: F, by: [kiosk, circulation_service], verifiable: true, method: test,
+     text: "The kiosk shall refuse a loan if the borrower has overdue items or unpaid fees above 10 EUR."}
+  - {id: LIB-04, type: F, by: [receipt_printer, kiosk], verifiable: true, method: demonstration,
+     text: "The kiosk shall print or email a receipt listing all borrowed items and their due dates."}
+  - {id: LIB-05, type: F, by: [return_machine, circulation_service], verifiable: true, method: test,
+     text: "The return machine shall accept returned items at any time and reactivate their security tags."}
+  - {id: LIB-06, type: F, by: [security_gate], verifiable: true, method: test,
+     text: "The security gate shall raise an alarm when an item with an active security tag passes through it."}
+  - {id: LIB-07, type: F, by: [notification_service, circulation_service], verifiable: true, method: test,
+     text: "The system shall send a reminder email three days before the due date of each loan."}
+  - {id: LIB-08, type: N, subtype: performance, by: [kiosk, circulation_service], verifiable: true, method: test,
+     text: "A complete loan transaction of up to five items shall take less than 30 seconds."}
+  - {id: LIB-09, type: N, subtype: security, by: [kiosk, circulation_service], verifiable: true, method: test,
+     text: "Borrowers shall authenticate via the university SSO service before viewing their loan history."}
+  - {id: LIB-10, type: N, subtype: usability, by: [kiosk], verifiable: true, method: inspection,
+     text: "The kiosk user interface shall conform to WCAG 2.1 level AA."}
+  - {id: LIB-11, type: N, subtype: availability, by: [kiosk, circulation_service], verifiable: true, method: analysis,
+     text: "The self-service system shall be available during all library opening hours."}
+annotation_notes:
+  - "LIB-04 allows print or email; receipt printer and kiosk accepted."

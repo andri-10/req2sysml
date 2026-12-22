@@ -1,0 +1,255 @@
+{
+  "case_id": "fleet_telematics",
+  "domain": "Transportation",
+  "title": "Truck Fleet Telematics System",
+  "split": "test",
+  "source": "synthetic",
+  "provenance": null,
+  "license": "CC BY 4.0",
+  "annotation_status": "provisional: authored by the Req2SysML developers with AI assistance before any experiment was run; NOT validated by independent human domain experts",
+  "document_has_ids": true,
+  "components": [
+    {
+      "key": "telematics_unit",
+      "aliases": [
+        "telematics unit",
+        "on-board unit",
+        "telematics control unit",
+        "tcu",
+        "vehicle unit",
+        "tracker"
+      ]
+    },
+    {
+      "key": "gnss_module",
+      "aliases": [
+        "gnss module",
+        "gps module",
+        "gps receiver",
+        "gnss receiver",
+        "gps"
+      ]
+    },
+    {
+      "key": "temperature_logger",
+      "aliases": [
+        "temperature logger",
+        "temperature sensor",
+        "reefer sensor",
+        "cargo temperature sensor",
+        "reefer monitor"
+      ]
+    },
+    {
+      "key": "driver_app",
+      "aliases": [
+        "driver app",
+        "driver terminal",
+        "tablet app",
+        "in-cab display",
+        "mobile app"
+      ]
+    },
+    {
+      "key": "fleet_backend",
+      "aliases": [
+        "fleet backend",
+        "fleet server",
+        "cloud backend",
+        "telematics platform",
+        "backend",
+        "fleet management platform",
+        "server"
+      ]
+    },
+    {
+      "key": "dispatcher_portal",
+      "aliases": [
+        "dispatcher portal",
+        "web portal",
+        "dispatcher dashboard",
+        "dashboard",
+        "fleet portal"
+      ]
+    },
+    {
+      "key": "tachograph_interface",
+      "aliases": [
+        "tachograph interface",
+        "tachograph reader",
+        "can interface",
+        "vehicle bus interface"
+      ]
+    }
+  ],
+  "interfaces": [
+    [
+      "gnss_module",
+      "telematics_unit"
+    ],
+    [
+      "temperature_logger",
+      "telematics_unit"
+    ],
+    [
+      "tachograph_interface",
+      "telematics_unit"
+    ],
+    [
+      "telematics_unit",
+      "fleet_backend"
+    ],
+    [
+      "fleet_backend",
+      "dispatcher_portal"
+    ],
+    [
+      "fleet_backend",
+      "driver_app"
+    ]
+  ],
+  "requirements": [
+    {
+      "id": "FT-01",
+      "text": "Each truck shall report its position to the fleet backend every 60 seconds while the ignition is on.",
+      "type": "functional",
+      "subtype": null,
+      "satisfied_by": [
+        "gnss_module",
+        "telematics_unit"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "FT-02",
+      "text": "The system shall log the cargo temperature every 2 minutes.",
+      "type": "functional",
+      "subtype": null,
+      "satisfied_by": [
+        "temperature_logger",
+        "telematics_unit"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "FT-03",
+      "text": "The system shall alert the dispatcher when the cargo temperature leaves the range set for the shipment.",
+      "type": "functional",
+      "subtype": null,
+      "satisfied_by": [
+        "fleet_backend",
+        "dispatcher_portal"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "FT-04",
+      "text": "Dispatchers shall see all trucks on a live map.",
+      "type": "functional",
+      "subtype": null,
+      "satisfied_by": [
+        "dispatcher_portal",
+        "fleet_backend"
+      ],
+      "verifiable": true,
+      "verification_method": "demonstration",
+      "ambiguous": false
+    },
+    {
+      "id": "FT-05",
+      "text": "Drivers shall receive new transport orders on the in-cab tablet.",
+      "type": "functional",
+      "subtype": null,
+      "satisfied_by": [
+        "driver_app",
+        "fleet_backend"
+      ],
+      "verifiable": true,
+      "verification_method": "demonstration",
+      "ambiguous": false
+    },
+    {
+      "id": "FT-06",
+      "text": "The system shall download driving and rest times from the digital tachograph.",
+      "type": "functional",
+      "subtype": null,
+      "satisfied_by": [
+        "tachograph_interface",
+        "telematics_unit"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "FT-07",
+      "text": "Delivery confirmations shall be forwarded to the customer TMS.",
+      "type": "functional",
+      "subtype": null,
+      "satisfied_by": [
+        "fleet_backend"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "FT-08",
+      "text": "The telematics unit shall store up to 30 days of data while out of network coverage.",
+      "type": "non-functional",
+      "subtype": "reliability",
+      "satisfied_by": [
+        "telematics_unit"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "FT-09",
+      "text": "Driver location data outside working hours shall not be visible to dispatchers.",
+      "type": "non-functional",
+      "subtype": "privacy",
+      "satisfied_by": [
+        "fleet_backend"
+      ],
+      "verifiable": true,
+      "verification_method": "inspection",
+      "ambiguous": false
+    },
+    {
+      "id": "FT-10",
+      "text": "The backend shall provide a REST API for integration with third-party TMS products.",
+      "type": "non-functional",
+      "subtype": "interoperability",
+      "satisfied_by": [
+        "fleet_backend"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    }
+  ],
+  "annotation_notes": [
+    "Prose style with inline IDs in parentheses."
+  ],
+  "features": {
+    "n_requirements": 10,
+    "n_functional": 7,
+    "n_non_functional": 3,
+    "nfr_ratio": 0.3,
+    "n_components": 7,
+    "n_interfaces": 6,
+    "n_with_numbers": 3,
+    "n_ambiguous": 0,
+    "n_non_verifiable": 0,
+    "n_multi_component": 6,
+    "complexity": 23
+  }
+}

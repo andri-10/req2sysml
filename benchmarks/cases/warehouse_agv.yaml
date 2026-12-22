@@ -1,0 +1,54 @@
+id: warehouse_agv
+domain: Warehouse automation
+title: Automated Guided Vehicle Fleet for a Distribution Warehouse
+split: test
+format: docx
+style: table
+ids: true
+source: synthetic
+intro: >
+  A fleet of automated guided vehicles (AGVs) moves pallets between receiving, storage and shipping
+  areas. The warehouse management system (WMS) issues transport orders and is external to the system.
+context:
+  - "The warehouse floor area is 18,000 square metres."
+components:
+  fleet_manager: [fleet manager, fleet management system, fleet controller, traffic manager, central controller, fleet server]
+  agv: [agv, automated guided vehicle, vehicle, robot, mobile robot]
+  navigation_unit: [navigation unit, navigation system, localisation system, localization system, lidar navigation, navigation controller]
+  safety_scanner: [safety scanner, laser scanner, obstacle sensor, safety laser scanner, personnel detection]
+  lift_unit: [lift unit, fork lift mechanism, lifting device, load handling unit, forks]
+  battery_system: [battery system, battery, battery management system, battery pack]
+  charging_station: [charging station, charger, charging dock]
+  wms_interface: [wms interface, wms gateway, wms adapter, order interface, integration module]
+interfaces:
+  - [wms_interface, fleet_manager]
+  - [fleet_manager, agv]
+  - [navigation_unit, agv]
+  - [safety_scanner, agv]
+  - [battery_system, agv]
+  - [charging_station, battery_system]
+requirements:
+  - {id: AGV-01, type: F, by: [wms_interface, fleet_manager], verifiable: true, method: test,
+     text: "The fleet manager shall receive transport orders from the WMS and assign each order to an available AGV."}
+  - {id: AGV-02, type: F, by: [navigation_unit, agv], verifiable: true, method: test,
+     text: "Each AGV shall navigate to pick-up and drop-off locations without physical guide lines."}
+  - {id: AGV-03, type: F, by: [lift_unit, agv], verifiable: true, method: test,
+     text: "Each AGV shall lift and lower standard EUR pallets with a load of up to 1,000 kg."}
+  - {id: AGV-04, type: F, by: [fleet_manager], verifiable: true, method: test,
+     text: "The fleet manager shall prevent two AGVs from entering the same aisle segment in opposite directions."}
+  - {id: AGV-05, type: F, by: [battery_system, fleet_manager, charging_station], verifiable: true, method: test,
+     text: "An AGV shall drive to a free charging station when its battery level falls below 20 %."}
+  - {id: AGV-06, type: F, by: [fleet_manager, wms_interface], verifiable: true, method: test,
+     text: "The fleet manager shall report the completion of each transport order to the WMS."}
+  - {id: AGV-07, type: N, subtype: safety, by: [safety_scanner, agv], verifiable: true, method: test,
+     text: "An AGV shall stop before contact when a person is detected within 1 m in its direction of travel."}
+  - {id: AGV-08, type: N, subtype: performance, by: [agv], verifiable: true, method: test,
+     text: "AGVs shall travel at a maximum speed of 2 m/s when unloaded and 1.2 m/s when loaded."}
+  - {id: AGV-09, type: N, subtype: performance, by: [fleet_manager, agv], verifiable: true, method: analysis,
+     text: "The fleet shall handle at least 120 pallet movements per hour."}
+  - {id: AGV-10, type: N, subtype: performance, by: [navigation_unit], verifiable: true, method: test,
+     text: "AGVs shall position pallets at drop-off locations with an accuracy of ±10 mm."}
+  - {id: AGV-11, type: N, subtype: reliability, by: [fleet_manager, agv], verifiable: true, method: test,
+     text: "If communication with the fleet manager is lost, an AGV shall stop safely and wait for reconnection."}
+annotation_notes:
+  - "Delivered as a Word document with a requirements table."

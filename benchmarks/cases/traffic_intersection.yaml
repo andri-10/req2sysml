@@ -1,0 +1,51 @@
+id: traffic_intersection
+domain: Traffic management
+title: Adaptive Traffic Signal Controller
+split: test
+format: markdown
+style: table
+ids: true
+source: synthetic
+intro: >
+  The adaptive signal controller operates a four-arm urban intersection with pedestrian crossings and
+  a tram line. The city traffic management centre (TMC) is external.
+context:
+  - "The intersection carries about 25,000 vehicles per day."
+components:
+  signal_controller: [signal controller, traffic controller, intersection controller, controller, traffic signal controller]
+  signal_heads: [signal heads, traffic lights, signals, signal groups, lamps, traffic light]
+  vehicle_detector: [vehicle detector, loop detector, inductive loop, detector, radar detector, camera detector]
+  pedestrian_pushbutton: [pedestrian push button, push button, pedestrian button, pedestrian request button]
+  tram_detector: [tram detector, tram priority receiver, public transport detector, priority detector]
+  tmc_interface: [tmc interface, communication module, central system interface, network interface, ntcip interface]
+  conflict_monitor: [conflict monitor, malfunction management unit, safety monitor, signal monitor, mmu]
+interfaces:
+  - [vehicle_detector, signal_controller]
+  - [pedestrian_pushbutton, signal_controller]
+  - [tram_detector, signal_controller]
+  - [signal_controller, signal_heads]
+  - [signal_controller, tmc_interface]
+  - [conflict_monitor, signal_heads]
+requirements:
+  - {id: TS-01, type: F, by: [signal_controller, vehicle_detector], verifiable: true, method: test,
+     text: "The controller shall adapt green times to the traffic volumes measured by the vehicle detectors."}
+  - {id: TS-02, type: F, by: [signal_controller, pedestrian_pushbutton], verifiable: true, method: test,
+     text: "The controller shall serve a pedestrian request in the next signal cycle after the push button is pressed."}
+  - {id: TS-03, type: F, by: [signal_controller, tram_detector], verifiable: true, method: test,
+     text: "Approaching trams shall receive priority by extending or advancing their green phase."}
+  - {id: TS-04, type: F, by: [tmc_interface, signal_controller], verifiable: true, method: test,
+     text: "The controller shall send its signal plan status and detector counts to the TMC every minute."}
+  - {id: TS-05, type: F, by: [signal_controller, tmc_interface], verifiable: true, method: test,
+     text: "The TMC shall be able to switch the controller to a predefined fixed-time plan remotely."}
+  - {id: TS-06, type: N, subtype: safety, by: [conflict_monitor], verifiable: true, method: test,
+     text: "The system shall switch all signals to flashing amber within 300 ms if conflicting green signals are detected."}
+  - {id: TS-07, type: N, subtype: safety, by: [signal_controller], verifiable: true, method: test,
+     text: "Pedestrian green times shall be long enough to cross at a walking speed of 1.2 m/s."}
+  - {id: TS-08, type: N, subtype: reliability, by: [signal_controller], verifiable: true, method: test,
+     text: "If all detectors fail, the controller shall fall back to the fixed-time plan."}
+  - {id: TS-09, type: N, subtype: environmental, by: [signal_controller, signal_heads], verifiable: true, method: test,
+     text: "The equipment shall operate between -25 °C and 60 °C."}
+  - {id: TS-10, type: N, subtype: compliance, by: [signal_controller, conflict_monitor], verifiable: true, method: inspection,
+     text: "The controller shall comply with EN 12675 for functional safety of traffic signal controllers."}
+annotation_notes:
+  - "TS-07 constrains the timing logic; signal controller is the satisfier."

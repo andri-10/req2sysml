@@ -1,0 +1,236 @@
+{
+  "case_id": "bike_sharing",
+  "domain": "Urban mobility",
+  "title": "Station-Based E-Bike Sharing System",
+  "split": "dev",
+  "source": "synthetic",
+  "provenance": null,
+  "license": "CC BY 4.0",
+  "annotation_status": "provisional: authored by the Req2SysML developers with AI assistance before any experiment was run; NOT validated by independent human domain experts",
+  "document_has_ids": true,
+  "components": [
+    {
+      "key": "docking_station",
+      "aliases": [
+        "docking station",
+        "dock",
+        "station",
+        "docking point",
+        "station controller"
+      ]
+    },
+    {
+      "key": "station_terminal",
+      "aliases": [
+        "station terminal",
+        "kiosk",
+        "terminal",
+        "station display"
+      ]
+    },
+    {
+      "key": "ebike",
+      "aliases": [
+        "e-bike",
+        "bike",
+        "electric bicycle",
+        "bicycle"
+      ]
+    },
+    {
+      "key": "bike_lock",
+      "aliases": [
+        "bike lock",
+        "lock",
+        "docking lock",
+        "lock mechanism"
+      ]
+    },
+    {
+      "key": "charging_unit",
+      "aliases": [
+        "charging unit",
+        "charger",
+        "charging module",
+        "dock charger"
+      ]
+    },
+    {
+      "key": "backend",
+      "aliases": [
+        "backend",
+        "central system",
+        "server",
+        "sharing platform",
+        "management system",
+        "central server"
+      ]
+    },
+    {
+      "key": "user_app",
+      "aliases": [
+        "user app",
+        "mobile app",
+        "app",
+        "smartphone app"
+      ]
+    }
+  ],
+  "interfaces": [
+    [
+      "docking_station",
+      "backend"
+    ],
+    [
+      "station_terminal",
+      "docking_station"
+    ],
+    [
+      "bike_lock",
+      "docking_station"
+    ],
+    [
+      "charging_unit",
+      "ebike"
+    ],
+    [
+      "user_app",
+      "backend"
+    ]
+  ],
+  "requirements": [
+    {
+      "id": "BS-01",
+      "text": "Users shall be able to unlock a bike with the app or with a contactless card at the station terminal.",
+      "type": "functional",
+      "subtype": null,
+      "satisfied_by": [
+        "user_app",
+        "backend",
+        "bike_lock"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "BS-02",
+      "text": "The system shall end a rental when the bike is locked into any docking point.",
+      "type": "functional",
+      "subtype": null,
+      "satisfied_by": [
+        "docking_station",
+        "bike_lock",
+        "backend"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "BS-03",
+      "text": "Docking stations shall charge the battery of each docked e-bike.",
+      "type": "functional",
+      "subtype": null,
+      "satisfied_by": [
+        "charging_unit",
+        "docking_station"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "BS-04",
+      "text": "The app shall show the number of available bikes and free docks at each station in real time.",
+      "type": "functional",
+      "subtype": null,
+      "satisfied_by": [
+        "backend",
+        "user_app"
+      ],
+      "verifiable": true,
+      "verification_method": "demonstration",
+      "ambiguous": false
+    },
+    {
+      "id": "BS-05",
+      "text": "The system shall charge the user through the PSP at the end of each rental.",
+      "type": "functional",
+      "subtype": null,
+      "satisfied_by": [
+        "backend"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "BS-06",
+      "text": "A bike shall be released within 3 seconds after a valid unlock request.",
+      "type": "non-functional",
+      "subtype": "performance",
+      "satisfied_by": [
+        "bike_lock",
+        "docking_station"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "BS-07",
+      "text": "A fully charged e-bike shall provide at least 50 km of assisted range.",
+      "type": "non-functional",
+      "subtype": "performance",
+      "satisfied_by": [
+        "ebike",
+        "charging_unit"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "BS-08",
+      "text": "Payment card data shall never be stored by the operator's systems.",
+      "type": "non-functional",
+      "subtype": "security",
+      "satisfied_by": [
+        "backend"
+      ],
+      "verifiable": true,
+      "verification_method": "inspection",
+      "ambiguous": false
+    },
+    {
+      "id": "BS-09",
+      "text": "Stations and bikes shall be weatherproof to IP65.",
+      "type": "non-functional",
+      "subtype": "environmental",
+      "satisfied_by": [
+        "docking_station",
+        "ebike"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    }
+  ],
+  "annotation_notes": [
+    "BS-08 is satisfied by delegating card data to the PSP; backend accepted."
+  ],
+  "features": {
+    "n_requirements": 9,
+    "n_functional": 5,
+    "n_non_functional": 4,
+    "nfr_ratio": 0.444,
+    "n_components": 7,
+    "n_interfaces": 5,
+    "n_with_numbers": 3,
+    "n_ambiguous": 0,
+    "n_non_verifiable": 0,
+    "n_multi_component": 7,
+    "complexity": 21
+  }
+}

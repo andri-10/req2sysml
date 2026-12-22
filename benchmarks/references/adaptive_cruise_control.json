@@ -1,0 +1,246 @@
+{
+  "case_id": "adaptive_cruise_control",
+  "domain": "Automotive",
+  "title": "Adaptive Cruise Control Function",
+  "split": "test",
+  "source": "synthetic",
+  "provenance": null,
+  "license": "CC BY 4.0",
+  "annotation_status": "provisional: authored by the Req2SysML developers with AI assistance before any experiment was run; NOT validated by independent human domain experts",
+  "document_has_ids": true,
+  "components": [
+    {
+      "key": "radar_sensor",
+      "aliases": [
+        "radar sensor",
+        "front radar",
+        "radar",
+        "long-range radar",
+        "object sensor",
+        "distance sensor"
+      ]
+    },
+    {
+      "key": "acc_controller",
+      "aliases": [
+        "acc controller",
+        "acc ecu",
+        "cruise controller",
+        "control unit",
+        "longitudinal controller",
+        "adas controller"
+      ]
+    },
+    {
+      "key": "driver_interface",
+      "aliases": [
+        "driver interface",
+        "steering wheel buttons",
+        "instrument cluster",
+        "hmi",
+        "display",
+        "cluster",
+        "switches"
+      ]
+    },
+    {
+      "key": "powertrain_interface",
+      "aliases": [
+        "powertrain interface",
+        "engine interface",
+        "torque request",
+        "powertrain controller",
+        "engine control unit"
+      ]
+    },
+    {
+      "key": "brake_interface",
+      "aliases": [
+        "brake interface",
+        "brake controller",
+        "esc interface",
+        "braking system",
+        "brake request"
+      ]
+    },
+    {
+      "key": "vehicle_speed_sensor",
+      "aliases": [
+        "vehicle speed sensor",
+        "speed sensor",
+        "wheel speed sensor"
+      ]
+    }
+  ],
+  "interfaces": [
+    [
+      "radar_sensor",
+      "acc_controller"
+    ],
+    [
+      "driver_interface",
+      "acc_controller"
+    ],
+    [
+      "acc_controller",
+      "powertrain_interface"
+    ],
+    [
+      "acc_controller",
+      "brake_interface"
+    ],
+    [
+      "vehicle_speed_sensor",
+      "acc_controller"
+    ]
+  ],
+  "requirements": [
+    {
+      "id": "ACC-01",
+      "text": "The driver shall be able to activate ACC and set a target speed between 30 and 180 km/h.",
+      "type": "functional",
+      "subtype": null,
+      "satisfied_by": [
+        "acc_controller",
+        "driver_interface"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "ACC-02",
+      "text": "ACC shall maintain the set speed when no vehicle is detected ahead.",
+      "type": "functional",
+      "subtype": null,
+      "satisfied_by": [
+        "acc_controller",
+        "powertrain_interface",
+        "vehicle_speed_sensor"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "ACC-03",
+      "text": "ACC shall detect a preceding vehicle in the same lane up to 150 m ahead.",
+      "type": "functional",
+      "subtype": null,
+      "satisfied_by": [
+        "radar_sensor",
+        "acc_controller"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "ACC-04",
+      "text": "ACC shall adjust the vehicle speed to keep the time gap selected by the driver to the preceding vehicle.",
+      "type": "functional",
+      "subtype": null,
+      "satisfied_by": [
+        "acc_controller",
+        "brake_interface",
+        "powertrain_interface"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "ACC-05",
+      "text": "The driver shall be able to select one of three time gaps: 1.0 s, 1.5 s or 2.0 s.",
+      "type": "functional",
+      "subtype": null,
+      "satisfied_by": [
+        "driver_interface",
+        "acc_controller"
+      ],
+      "verifiable": true,
+      "verification_method": "demonstration",
+      "ambiguous": false
+    },
+    {
+      "id": "ACC-06",
+      "text": "ACC shall deactivate immediately when the driver presses the brake pedal.",
+      "type": "functional",
+      "subtype": null,
+      "satisfied_by": [
+        "acc_controller",
+        "brake_interface"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "ACC-07",
+      "text": "ACC shall warn the driver acoustically and visually when the required deceleration exceeds the ACC braking limit.",
+      "type": "functional",
+      "subtype": null,
+      "satisfied_by": [
+        "driver_interface",
+        "acc_controller"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "ACC-08",
+      "text": "The deceleration commanded by ACC shall not exceed 3.5 m/s².",
+      "type": "non-functional",
+      "subtype": "safety",
+      "satisfied_by": [
+        "acc_controller",
+        "brake_interface"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "ACC-09",
+      "text": "The ACC function shall be developed according to ISO 26262 ASIL B.",
+      "type": "non-functional",
+      "subtype": "safety",
+      "satisfied_by": [
+        "acc_controller"
+      ],
+      "verifiable": true,
+      "verification_method": "inspection",
+      "ambiguous": false
+    },
+    {
+      "id": "ACC-10",
+      "text": "ACC shall react to a cut-in vehicle within 300 ms of its detection.",
+      "type": "non-functional",
+      "subtype": "performance",
+      "satisfied_by": [
+        "acc_controller",
+        "radar_sensor"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    }
+  ],
+  "annotation_notes": [
+    "ACC-08 is a comfort/safety limit; safety subtype per ISO 15622 framing."
+  ],
+  "features": {
+    "n_requirements": 10,
+    "n_functional": 7,
+    "n_non_functional": 3,
+    "nfr_ratio": 0.3,
+    "n_components": 6,
+    "n_interfaces": 5,
+    "n_with_numbers": 6,
+    "n_ambiguous": 0,
+    "n_non_verifiable": 0,
+    "n_multi_component": 9,
+    "complexity": 21
+  }
+}

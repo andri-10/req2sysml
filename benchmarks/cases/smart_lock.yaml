@@ -1,0 +1,42 @@
+id: smart_lock
+domain: Access control
+title: Office Smart Lock System
+split: test
+format: text
+style: sectioned
+ids: true
+source: synthetic
+intro: >
+  Battery-powered smart locks control access to offices in a co-working building. Access rights are
+  managed in the building's cloud access-control service, which is external.
+context: []
+components:
+  lock_unit: [lock unit, smart lock, lock, door lock, lock controller, lock module]
+  nfc_reader: [nfc reader, card reader, credential reader, rfid reader, reader]
+  ble_module: [ble module, bluetooth module, wireless module, radio module]
+  battery: [battery, battery pack, power supply]
+  access_gateway: [access gateway, gateway, bridge, hub, access controller]
+interfaces:
+  - [nfc_reader, lock_unit]
+  - [ble_module, lock_unit]
+  - [battery, lock_unit]
+  - [access_gateway, ble_module]
+requirements:
+  - {id: LK-1, type: F, by: [nfc_reader, lock_unit], verifiable: true, method: test,
+     text: "The lock shall open when an authorised NFC badge is presented."}
+  - {id: LK-2, type: F, by: [ble_module, lock_unit], verifiable: true, method: test,
+     text: "The lock shall open when an authorised smartphone sends an unlock command via Bluetooth Low Energy."}
+  - {id: LK-3, type: F, by: [lock_unit], verifiable: true, method: test,
+     text: "The lock shall relock automatically 5 seconds after opening."}
+  - {id: LK-4, type: F, by: [access_gateway, lock_unit], verifiable: true, method: test,
+     text: "The lock shall record every access attempt and upload it via the gateway."}
+  - {id: LK-5, type: F, by: [access_gateway, lock_unit], verifiable: true, method: test,
+     text: "Updated access rights shall be applied to the lock within 1 minute of a change in the cloud service."}
+  - {id: LK-6, type: N, subtype: physical, by: [battery, lock_unit], verifiable: true, method: analysis,
+     text: "The battery shall last for at least 40,000 openings."}
+  - {id: LK-7, type: N, subtype: safety, by: [lock_unit], verifiable: true, method: test,
+     text: "The door shall always be openable from the inside without a credential."}
+  - {id: LK-8, type: N, subtype: security, by: [ble_module, nfc_reader], verifiable: true, method: test,
+     text: "Credentials shall be protected against cloning and replay attacks."}
+annotation_notes:
+  - "Smallest case (8 requirements, 5 components)."

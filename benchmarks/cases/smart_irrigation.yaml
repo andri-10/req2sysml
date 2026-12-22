@@ -1,0 +1,50 @@
+id: smart_irrigation
+domain: Smart irrigation
+title: Smart Irrigation Controller for Orchards
+split: test
+format: text
+style: prose
+ids: false
+source: synthetic
+intro: >
+  The irrigation controller waters an apple orchard of 12 hectares divided into six zones. Water comes
+  from a well with an electric pump. The regional weather service is an external data source.
+context:
+  - "The orchard owner currently irrigates manually twice a week."
+  - "Soil in the orchard is mostly sandy loam."
+components:
+  irrigation_controller: [irrigation controller, controller, main controller, control unit, central controller, scheduler]
+  soil_moisture_sensor: [soil moisture sensor, moisture sensor, soil sensor, sensor node]
+  valve: [valve, zone valve, solenoid valve, valves, valve actuator]
+  pump: [pump, well pump, pump controller, water pump]
+  flow_meter: [flow meter, water meter, flow sensor]
+  weather_client: [weather service client, weather interface, forecast module, weather module, communication module]
+  web_dashboard: [web dashboard, dashboard, web interface, mobile app, user interface, app]
+interfaces:
+  - [soil_moisture_sensor, irrigation_controller]
+  - [irrigation_controller, valve]
+  - [irrigation_controller, pump]
+  - [flow_meter, irrigation_controller]
+  - [weather_client, irrigation_controller]
+  - [irrigation_controller, web_dashboard]
+requirements:
+  - {id: IR-01, type: F, by: [soil_moisture_sensor], verifiable: true, method: test,
+     text: "The system shall measure the soil moisture in each zone."}
+  - {id: IR-02, type: F, by: [irrigation_controller, valve], verifiable: true, method: test,
+     text: "The system shall open the valve of a zone when its soil moisture falls below the configured threshold."}
+  - {id: IR-03, type: F, by: [irrigation_controller, weather_client], verifiable: true, method: test,
+     text: "The system shall skip scheduled irrigation if the weather forecast predicts more than 5 mm of rain in the next 24 hours."}
+  - {id: IR-04, type: F, by: [irrigation_controller, pump], verifiable: true, method: test,
+     text: "The pump shall only run while at least one zone valve is open."}
+  - {id: IR-05, type: F, by: [flow_meter, irrigation_controller], verifiable: true, method: test,
+     text: "The system shall record the water volume used per zone and per day."}
+  - {id: IR-06, type: F, by: [web_dashboard], verifiable: true, method: demonstration,
+     text: "The farmer shall be able to view moisture levels and water consumption on a web dashboard."}
+  - {id: IR-07, type: N, subtype: reliability, by: [flow_meter, irrigation_controller, pump], verifiable: true, method: test,
+     text: "The system shall stop the pump and raise an alarm if the measured flow indicates a burst pipe."}
+  - {id: IR-08, type: N, subtype: physical, by: [soil_moisture_sensor], verifiable: true, method: test,
+     text: "Sensor nodes shall operate for at least two years on one battery set."}
+  - {id: IR-09, type: N, subtype: usability, by: [web_dashboard], verifiable: false, method: none, ambiguous: true,
+     text: "The dashboard should be simple enough for farmers with little computer experience."}
+annotation_notes:
+  - "IR-07 detection of a burst pipe needs a flow criterion that the text does not state; still verifiable by test with a simulated burst."

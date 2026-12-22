@@ -1,0 +1,244 @@
+{
+  "case_id": "hospital_scheduling",
+  "domain": "Hospital scheduling",
+  "title": "Outpatient Appointment Scheduling System",
+  "split": "test",
+  "source": "synthetic",
+  "provenance": null,
+  "license": "CC BY 4.0",
+  "annotation_status": "provisional: authored by the Req2SysML developers with AI assistance before any experiment was run; NOT validated by independent human domain experts",
+  "document_has_ids": false,
+  "components": [
+    {
+      "key": "booking_portal",
+      "aliases": [
+        "booking portal",
+        "patient portal",
+        "web portal",
+        "online booking",
+        "patient app",
+        "web application"
+      ]
+    },
+    {
+      "key": "scheduling_engine",
+      "aliases": [
+        "scheduling engine",
+        "scheduler",
+        "appointment manager",
+        "scheduling service",
+        "booking engine",
+        "appointment service"
+      ]
+    },
+    {
+      "key": "staff_console",
+      "aliases": [
+        "staff console",
+        "clinic console",
+        "staff interface",
+        "administration interface",
+        "receptionist interface",
+        "staff application"
+      ]
+    },
+    {
+      "key": "reminder_service",
+      "aliases": [
+        "reminder service",
+        "notification service",
+        "sms service",
+        "messaging service",
+        "notifier"
+      ]
+    },
+    {
+      "key": "his_interface",
+      "aliases": [
+        "his interface",
+        "his gateway",
+        "hl7 interface",
+        "his adapter",
+        "integration engine",
+        "fhir interface"
+      ]
+    },
+    {
+      "key": "database",
+      "aliases": [
+        "database",
+        "appointment database",
+        "data store",
+        "repository"
+      ]
+    }
+  ],
+  "interfaces": [
+    [
+      "booking_portal",
+      "scheduling_engine"
+    ],
+    [
+      "staff_console",
+      "scheduling_engine"
+    ],
+    [
+      "scheduling_engine",
+      "reminder_service"
+    ],
+    [
+      "scheduling_engine",
+      "his_interface"
+    ],
+    [
+      "scheduling_engine",
+      "database"
+    ]
+  ],
+  "requirements": [
+    {
+      "id": "HS-01",
+      "text": "Patients shall be able to book, reschedule and cancel appointments online.",
+      "type": "functional",
+      "subtype": null,
+      "satisfied_by": [
+        "booking_portal",
+        "scheduling_engine"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "HS-02",
+      "text": "The system shall only offer time slots in which the required clinician and examination room are both available.",
+      "type": "functional",
+      "subtype": null,
+      "satisfied_by": [
+        "scheduling_engine"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "HS-03",
+      "text": "The system shall send an SMS reminder 48 hours before each appointment.",
+      "type": "functional",
+      "subtype": null,
+      "satisfied_by": [
+        "reminder_service",
+        "scheduling_engine"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "HS-04",
+      "text": "Clinic staff shall be able to block time slots for holidays and training.",
+      "type": "functional",
+      "subtype": null,
+      "satisfied_by": [
+        "staff_console",
+        "scheduling_engine"
+      ],
+      "verifiable": true,
+      "verification_method": "demonstration",
+      "ambiguous": false
+    },
+    {
+      "id": "HS-05",
+      "text": "Confirmed appointments shall be transferred to the hospital information system.",
+      "type": "functional",
+      "subtype": null,
+      "satisfied_by": [
+        "scheduling_engine",
+        "his_interface"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "HS-06",
+      "text": "When an appointment is cancelled, the system shall offer the freed slot to patients on the waiting list.",
+      "type": "functional",
+      "subtype": null,
+      "satisfied_by": [
+        "scheduling_engine",
+        "reminder_service"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "HS-07",
+      "text": "The booking pages should load quickly even at peak times.",
+      "type": "non-functional",
+      "subtype": "performance",
+      "satisfied_by": [
+        "booking_portal",
+        "scheduling_engine"
+      ],
+      "verifiable": false,
+      "verification_method": "none",
+      "ambiguous": true
+    },
+    {
+      "id": "HS-08",
+      "text": "Patient data shall be processed in accordance with the GDPR.",
+      "type": "non-functional",
+      "subtype": "privacy",
+      "satisfied_by": [
+        "database",
+        "scheduling_engine"
+      ],
+      "verifiable": true,
+      "verification_method": "inspection",
+      "ambiguous": false
+    },
+    {
+      "id": "HS-09",
+      "text": "Staff users shall log in with two-factor authentication.",
+      "type": "non-functional",
+      "subtype": "security",
+      "satisfied_by": [
+        "staff_console"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "HS-10",
+      "text": "The system should be highly available.",
+      "type": "non-functional",
+      "subtype": "availability",
+      "satisfied_by": [
+        "booking_portal",
+        "scheduling_engine"
+      ],
+      "verifiable": false,
+      "verification_method": "none",
+      "ambiguous": true
+    }
+  ],
+  "annotation_notes": [
+    "HS-07 and HS-10 are intentionally vague (no measurable criterion) and marked non-verifiable."
+  ],
+  "features": {
+    "n_requirements": 10,
+    "n_functional": 6,
+    "n_non_functional": 4,
+    "nfr_ratio": 0.4,
+    "n_components": 6,
+    "n_interfaces": 5,
+    "n_with_numbers": 1,
+    "n_ambiguous": 2,
+    "n_non_verifiable": 2,
+    "n_multi_component": 8,
+    "complexity": 21
+  }
+}

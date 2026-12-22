@@ -1,0 +1,50 @@
+id: hospital_scheduling
+domain: Hospital scheduling
+title: Outpatient Appointment Scheduling System
+split: test
+format: markdown
+style: prose
+ids: false
+source: synthetic
+intro: >
+  The scheduling system manages outpatient appointments for a regional hospital with 14 clinics. The
+  hospital information system (HIS) holds patient records and is external.
+context:
+  - "Some clinics currently book appointments by telephone only."
+  - "The hospital wants to reduce no-shows."
+components:
+  booking_portal: [booking portal, patient portal, web portal, online booking, patient app, web application]
+  scheduling_engine: [scheduling engine, scheduler, appointment manager, scheduling service, booking engine, appointment service]
+  staff_console: [staff console, clinic console, staff interface, administration interface, receptionist interface, staff application]
+  reminder_service: [reminder service, notification service, sms service, messaging service, notifier]
+  his_interface: [his interface, his gateway, hl7 interface, his adapter, integration engine, fhir interface]
+  database: [database, appointment database, data store, repository]
+interfaces:
+  - [booking_portal, scheduling_engine]
+  - [staff_console, scheduling_engine]
+  - [scheduling_engine, reminder_service]
+  - [scheduling_engine, his_interface]
+  - [scheduling_engine, database]
+requirements:
+  - {id: HS-01, type: F, by: [booking_portal, scheduling_engine], verifiable: true, method: test,
+     text: "Patients shall be able to book, reschedule and cancel appointments online."}
+  - {id: HS-02, type: F, by: [scheduling_engine], verifiable: true, method: test,
+     text: "The system shall only offer time slots in which the required clinician and examination room are both available."}
+  - {id: HS-03, type: F, by: [reminder_service, scheduling_engine], verifiable: true, method: test,
+     text: "The system shall send an SMS reminder 48 hours before each appointment."}
+  - {id: HS-04, type: F, by: [staff_console, scheduling_engine], verifiable: true, method: demonstration,
+     text: "Clinic staff shall be able to block time slots for holidays and training."}
+  - {id: HS-05, type: F, by: [scheduling_engine, his_interface], verifiable: true, method: test,
+     text: "Confirmed appointments shall be transferred to the hospital information system."}
+  - {id: HS-06, type: F, by: [scheduling_engine, reminder_service], verifiable: true, method: test,
+     text: "When an appointment is cancelled, the system shall offer the freed slot to patients on the waiting list."}
+  - {id: HS-07, type: N, subtype: performance, by: [booking_portal, scheduling_engine], verifiable: false, method: none, ambiguous: true,
+     text: "The booking pages should load quickly even at peak times."}
+  - {id: HS-08, type: N, subtype: privacy, by: [database, scheduling_engine], verifiable: true, method: inspection,
+     text: "Patient data shall be processed in accordance with the GDPR."}
+  - {id: HS-09, type: N, subtype: security, by: [staff_console], verifiable: true, method: test,
+     text: "Staff users shall log in with two-factor authentication."}
+  - {id: HS-10, type: N, subtype: availability, by: [booking_portal, scheduling_engine], verifiable: false, method: none, ambiguous: true,
+     text: "The system should be highly available."}
+annotation_notes:
+  - "HS-07 and HS-10 are intentionally vague (no measurable criterion) and marked non-verifiable."

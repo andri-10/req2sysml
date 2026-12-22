@@ -1,0 +1,57 @@
+id: elevator_control
+domain: Elevator control
+title: Elevator Group Control System
+split: test
+format: pdf
+style: numbered
+ids: true
+source: synthetic
+intro: >
+  The control system operates a group of three passenger elevators in a ten-storey office building.
+  The building fire alarm system is external and provides a fire signal.
+context:
+  - "Peak traffic occurs between 08:00 and 09:00."
+components:
+  group_controller: [group controller, dispatcher, group dispatcher, elevator group controller, supervisory controller, dispatch controller]
+  car_controller: [car controller, elevator controller, lift controller, drive controller, cabin controller]
+  drive: [drive, motor drive, traction drive, motor, hoist machine, inverter]
+  door_operator: [door operator, door controller, door drive, door system, doors]
+  hall_panel: [hall call panel, landing panel, hall button, call buttons, hall station, landing call station]
+  car_panel: [car operating panel, cabin panel, car panel, cabin control panel, car call panel]
+  load_sensor: [load sensor, load weighing device, weight sensor, load cell]
+  safety_chain: [safety chain, safety circuit, overspeed governor, safety gear, safety system, safety controller]
+  intercom: [intercom, emergency intercom, alarm device, emergency communication, alarm button]
+interfaces:
+  - [hall_panel, group_controller]
+  - [group_controller, car_controller]
+  - [car_panel, car_controller]
+  - [car_controller, drive]
+  - [car_controller, door_operator]
+  - [load_sensor, car_controller]
+  - [safety_chain, car_controller]
+requirements:
+  - {id: EL-1.1, type: F, by: [group_controller, hall_panel], verifiable: true, method: test,
+     text: "The group controller shall assign each hall call to the elevator with the shortest estimated arrival time."}
+  - {id: EL-1.2, type: F, by: [car_controller, car_panel], verifiable: true, method: test,
+     text: "The elevator shall serve all registered car calls in its current direction of travel before reversing."}
+  - {id: EL-1.3, type: F, by: [door_operator, car_controller], verifiable: true, method: test,
+     text: "The doors shall reopen when an obstruction is detected while closing."}
+  - {id: EL-1.4, type: F, by: [car_controller, load_sensor], verifiable: true, method: test,
+     text: "The elevator shall not depart and shall indicate overload when the car load exceeds 110 % of rated load."}
+  - {id: EL-1.5, type: F, by: [group_controller, car_controller], verifiable: true, method: test,
+     text: "On receipt of the fire signal, all elevators shall travel to the ground floor and park with doors open."}
+  - {id: EL-1.6, type: F, by: [intercom], verifiable: true, method: test,
+     text: "Passengers shall be able to contact the 24-hour service centre via the emergency intercom in the car."}
+  - {id: EL-2.1, type: N, subtype: performance, by: [group_controller], verifiable: true, method: analysis,
+     text: "The average waiting time for hall calls shall not exceed 30 seconds during peak traffic."}
+  - {id: EL-2.2, type: N, subtype: performance, by: [car_controller, drive], verifiable: true, method: test,
+     text: "The car shall stop level with the landing within ±5 mm."}
+  - {id: EL-2.3, type: N, subtype: usability, by: [drive, car_controller], verifiable: true, method: test,
+     text: "Car acceleration shall not exceed 1.0 m/s² to ensure passenger comfort."}
+  - {id: EL-2.4, type: N, subtype: safety, by: [safety_chain], verifiable: true, method: test,
+     text: "The safety gear shall engage when the car speed exceeds 115 % of rated speed."}
+  - {id: EL-2.5, type: N, subtype: compliance, by: [safety_chain, car_controller], verifiable: true, method: inspection,
+     text: "The installation shall comply with EN 81-20."}
+annotation_notes:
+  - "Rendered as a PDF with a text layer; tests PDF ingestion and dotted IDs (EL-1.1)."
+  - "EL-2.3 is labelled usability (comfort); performance would also be defensible — classification is scored on the F/NF level only for the primary metric."

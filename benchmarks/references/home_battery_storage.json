@@ -1,0 +1,225 @@
+{
+  "case_id": "home_battery_storage",
+  "domain": "Energy",
+  "title": "Residential Battery Energy Storage System",
+  "split": "test",
+  "source": "synthetic",
+  "provenance": null,
+  "license": "CC BY 4.0",
+  "annotation_status": "provisional: authored by the Req2SysML developers with AI assistance before any experiment was run; NOT validated by independent human domain experts",
+  "document_has_ids": true,
+  "components": [
+    {
+      "key": "battery_modules",
+      "aliases": [
+        "battery modules",
+        "battery",
+        "battery pack",
+        "battery cells",
+        "battery stack"
+      ]
+    },
+    {
+      "key": "bms",
+      "aliases": [
+        "battery management system",
+        "bms",
+        "battery controller"
+      ]
+    },
+    {
+      "key": "hybrid_inverter",
+      "aliases": [
+        "hybrid inverter",
+        "inverter",
+        "battery inverter",
+        "power converter",
+        "power conversion system"
+      ]
+    },
+    {
+      "key": "energy_manager",
+      "aliases": [
+        "energy manager",
+        "energy management system",
+        "ems",
+        "controller",
+        "system controller"
+      ]
+    },
+    {
+      "key": "smart_meter_interface",
+      "aliases": [
+        "smart meter interface",
+        "energy meter",
+        "meter",
+        "grid meter",
+        "power meter"
+      ]
+    },
+    {
+      "key": "app",
+      "aliases": [
+        "mobile app",
+        "app",
+        "monitoring app",
+        "web portal",
+        "user interface"
+      ]
+    }
+  ],
+  "interfaces": [
+    [
+      "battery_modules",
+      "bms"
+    ],
+    [
+      "bms",
+      "hybrid_inverter"
+    ],
+    [
+      "energy_manager",
+      "hybrid_inverter"
+    ],
+    [
+      "smart_meter_interface",
+      "energy_manager"
+    ],
+    [
+      "energy_manager",
+      "app"
+    ]
+  ],
+  "requirements": [
+    {
+      "id": "BESS-01",
+      "text": "The system shall charge the battery from PV surplus that would otherwise be exported to the grid.",
+      "type": "functional",
+      "subtype": null,
+      "satisfied_by": [
+        "energy_manager",
+        "hybrid_inverter"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "BESS-02",
+      "text": "The system shall discharge the battery to cover household consumption when PV production is insufficient.",
+      "type": "functional",
+      "subtype": null,
+      "satisfied_by": [
+        "energy_manager",
+        "hybrid_inverter",
+        "smart_meter_interface"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "BESS-03",
+      "text": "During a grid outage the system shall supply backup power to the essential-loads circuit.",
+      "type": "functional",
+      "subtype": null,
+      "satisfied_by": [
+        "hybrid_inverter",
+        "energy_manager"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "BESS-04",
+      "text": "The owner shall be able to view state of charge and energy flows in the app.",
+      "type": "functional",
+      "subtype": null,
+      "satisfied_by": [
+        "app",
+        "energy_manager"
+      ],
+      "verifiable": true,
+      "verification_method": "demonstration",
+      "ambiguous": false
+    },
+    {
+      "id": "BESS-05",
+      "text": "The usable battery capacity shall be at least 10 kWh.",
+      "type": "non-functional",
+      "subtype": "performance",
+      "satisfied_by": [
+        "battery_modules"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "BESS-06",
+      "text": "Switch-over to backup mode shall take less than 20 ms.",
+      "type": "non-functional",
+      "subtype": "performance",
+      "satisfied_by": [
+        "hybrid_inverter"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "BESS-07",
+      "text": "The BMS shall disconnect the battery if any cell temperature exceeds 60 °C.",
+      "type": "non-functional",
+      "subtype": "safety",
+      "satisfied_by": [
+        "bms"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "BESS-08",
+      "text": "The battery shall retain at least 70 % of its capacity after 6,000 full cycles.",
+      "type": "non-functional",
+      "subtype": "reliability",
+      "satisfied_by": [
+        "battery_modules",
+        "bms"
+      ],
+      "verifiable": true,
+      "verification_method": "analysis",
+      "ambiguous": false
+    },
+    {
+      "id": "BESS-09",
+      "text": "Grid connection shall comply with VDE-AR-N 4105.",
+      "type": "non-functional",
+      "subtype": "compliance",
+      "satisfied_by": [
+        "hybrid_inverter"
+      ],
+      "verifiable": true,
+      "verification_method": "inspection",
+      "ambiguous": false
+    }
+  ],
+  "annotation_notes": [
+    "Table-style document; small case (9 requirements)."
+  ],
+  "features": {
+    "n_requirements": 9,
+    "n_functional": 4,
+    "n_non_functional": 5,
+    "nfr_ratio": 0.556,
+    "n_components": 6,
+    "n_interfaces": 5,
+    "n_with_numbers": 5,
+    "n_ambiguous": 0,
+    "n_non_verifiable": 0,
+    "n_multi_component": 5,
+    "complexity": 20
+  }
+}

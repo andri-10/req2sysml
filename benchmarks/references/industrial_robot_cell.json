@@ -1,0 +1,295 @@
+{
+  "case_id": "industrial_robot_cell",
+  "domain": "Industrial robotics",
+  "title": "Collaborative Robot Assembly Cell",
+  "split": "test",
+  "source": "synthetic",
+  "provenance": null,
+  "license": "CC BY 4.0",
+  "annotation_status": "provisional: authored by the Req2SysML developers with AI assistance before any experiment was run; NOT validated by independent human domain experts",
+  "document_has_ids": true,
+  "components": [
+    {
+      "key": "robot_arm",
+      "aliases": [
+        "robot arm",
+        "robot",
+        "manipulator",
+        "cobot",
+        "collaborative robot",
+        "six-axis robot"
+      ]
+    },
+    {
+      "key": "robot_controller",
+      "aliases": [
+        "robot controller",
+        "cell controller",
+        "motion controller",
+        "controller",
+        "plc"
+      ]
+    },
+    {
+      "key": "gripper",
+      "aliases": [
+        "gripper",
+        "end effector",
+        "vacuum gripper",
+        "tool"
+      ]
+    },
+    {
+      "key": "vision_system",
+      "aliases": [
+        "vision system",
+        "camera",
+        "vision camera",
+        "machine vision",
+        "vision sensor"
+      ]
+    },
+    {
+      "key": "safety_scanner",
+      "aliases": [
+        "safety scanner",
+        "laser scanner",
+        "area scanner",
+        "safety laser scanner",
+        "presence sensor"
+      ]
+    },
+    {
+      "key": "safety_controller",
+      "aliases": [
+        "safety controller",
+        "safety plc",
+        "safety relay",
+        "safety unit"
+      ]
+    },
+    {
+      "key": "emergency_stop",
+      "aliases": [
+        "emergency stop",
+        "e-stop",
+        "emergency stop button",
+        "estop"
+      ]
+    },
+    {
+      "key": "operator_panel",
+      "aliases": [
+        "operator panel",
+        "hmi",
+        "teach pendant",
+        "operator interface",
+        "touch panel"
+      ]
+    },
+    {
+      "key": "conveyor",
+      "aliases": [
+        "conveyor",
+        "feeder",
+        "board conveyor",
+        "transport system"
+      ]
+    }
+  ],
+  "interfaces": [
+    [
+      "robot_controller",
+      "robot_arm"
+    ],
+    [
+      "robot_arm",
+      "gripper"
+    ],
+    [
+      "vision_system",
+      "robot_controller"
+    ],
+    [
+      "safety_scanner",
+      "safety_controller"
+    ],
+    [
+      "emergency_stop",
+      "safety_controller"
+    ],
+    [
+      "safety_controller",
+      "robot_controller"
+    ],
+    [
+      "operator_panel",
+      "robot_controller"
+    ],
+    [
+      "conveyor",
+      "robot_controller"
+    ]
+  ],
+  "requirements": [
+    {
+      "id": "RC-F1",
+      "text": "The robot shall pick components from the feeder and insert them into the circuit board.",
+      "type": "functional",
+      "subtype": null,
+      "satisfied_by": [
+        "robot_arm",
+        "gripper",
+        "robot_controller"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "RC-F2",
+      "text": "The vision system shall determine the position and orientation of each circuit board before insertion.",
+      "type": "functional",
+      "subtype": null,
+      "satisfied_by": [
+        "vision_system"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "RC-F3",
+      "text": "The cell shall reject boards on which a component is missing after insertion.",
+      "type": "functional",
+      "subtype": null,
+      "satisfied_by": [
+        "vision_system",
+        "robot_controller"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "RC-F4",
+      "text": "The cell shall transport finished boards to the outfeed conveyor.",
+      "type": "functional",
+      "subtype": null,
+      "satisfied_by": [
+        "conveyor",
+        "robot_controller"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "RC-F5",
+      "text": "The operator shall be able to select the product variant on the operator panel.",
+      "type": "functional",
+      "subtype": null,
+      "satisfied_by": [
+        "operator_panel",
+        "robot_controller"
+      ],
+      "verifiable": true,
+      "verification_method": "demonstration",
+      "ambiguous": false
+    },
+    {
+      "id": "RC-F6",
+      "text": "The cell shall report the number of good and rejected boards to the MES after each shift.",
+      "type": "functional",
+      "subtype": null,
+      "satisfied_by": [
+        "robot_controller"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "RC-N1",
+      "text": "The robot shall reduce its speed to 250 mm/s when a person enters the collaborative zone.",
+      "type": "non-functional",
+      "subtype": "safety",
+      "satisfied_by": [
+        "safety_scanner",
+        "safety_controller",
+        "robot_controller"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "RC-N2",
+      "text": "Pressing an emergency stop button shall stop all robot motion within 500 ms.",
+      "type": "non-functional",
+      "subtype": "safety",
+      "satisfied_by": [
+        "emergency_stop",
+        "safety_controller"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "RC-N3",
+      "text": "The contact force of the robot on a human body region shall not exceed the limits of ISO/TS 15066.",
+      "type": "non-functional",
+      "subtype": "safety",
+      "satisfied_by": [
+        "robot_arm",
+        "robot_controller"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "RC-N4",
+      "text": "The cycle time per board shall not exceed 45 seconds.",
+      "type": "non-functional",
+      "subtype": "performance",
+      "satisfied_by": [
+        "robot_controller",
+        "robot_arm"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "RC-N5",
+      "text": "Components shall be placed with a positional accuracy of ±0.1 mm.",
+      "type": "non-functional",
+      "subtype": "performance",
+      "satisfied_by": [
+        "robot_arm",
+        "gripper"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    }
+  ],
+  "annotation_notes": [
+    "Safety functions may legitimately be allocated to the safety controller, scanner or robot controller."
+  ],
+  "features": {
+    "n_requirements": 11,
+    "n_functional": 6,
+    "n_non_functional": 5,
+    "nfr_ratio": 0.455,
+    "n_components": 9,
+    "n_interfaces": 8,
+    "n_with_numbers": 5,
+    "n_ambiguous": 0,
+    "n_non_verifiable": 0,
+    "n_multi_component": 9,
+    "complexity": 28
+  }
+}

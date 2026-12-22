@@ -1,0 +1,313 @@
+{
+  "case_id": "ev_charging",
+  "domain": "Electric vehicle charging",
+  "title": "Public DC Fast-Charging Station",
+  "split": "test",
+  "source": "synthetic",
+  "provenance": null,
+  "license": "CC BY 4.0",
+  "annotation_status": "provisional: authored by the Req2SysML developers with AI assistance before any experiment was run; NOT validated by independent human domain experts",
+  "document_has_ids": true,
+  "components": [
+    {
+      "key": "power_module",
+      "aliases": [
+        "power module",
+        "power converter",
+        "rectifier",
+        "power electronics",
+        "dc converter",
+        "power cabinet",
+        "charger"
+      ]
+    },
+    {
+      "key": "charging_controller",
+      "aliases": [
+        "charging controller",
+        "charge controller",
+        "station controller",
+        "main controller",
+        "control unit",
+        "charge point controller"
+      ]
+    },
+    {
+      "key": "connector",
+      "aliases": [
+        "connector",
+        "charging cable",
+        "ccs connector",
+        "cable",
+        "plug",
+        "charging connector"
+      ]
+    },
+    {
+      "key": "hmi",
+      "aliases": [
+        "hmi",
+        "touchscreen",
+        "display",
+        "user interface",
+        "screen",
+        "human machine interface"
+      ]
+    },
+    {
+      "key": "rfid_reader",
+      "aliases": [
+        "rfid reader",
+        "card reader",
+        "authentication reader",
+        "nfc reader",
+        "payment terminal"
+      ]
+    },
+    {
+      "key": "energy_meter",
+      "aliases": [
+        "energy meter",
+        "meter",
+        "metering unit",
+        "electricity meter"
+      ]
+    },
+    {
+      "key": "backend_interface",
+      "aliases": [
+        "ocpp client",
+        "backend interface",
+        "communication module",
+        "telemetry module",
+        "modem",
+        "network module",
+        "cpo interface"
+      ]
+    },
+    {
+      "key": "insulation_monitor",
+      "aliases": [
+        "insulation monitor",
+        "isolation monitor",
+        "insulation monitoring device",
+        "safety monitor",
+        "protection unit"
+      ]
+    }
+  ],
+  "interfaces": [
+    [
+      "charging_controller",
+      "power_module"
+    ],
+    [
+      "power_module",
+      "connector"
+    ],
+    [
+      "charging_controller",
+      "hmi"
+    ],
+    [
+      "rfid_reader",
+      "charging_controller"
+    ],
+    [
+      "energy_meter",
+      "charging_controller"
+    ],
+    [
+      "charging_controller",
+      "backend_interface"
+    ],
+    [
+      "insulation_monitor",
+      "charging_controller"
+    ]
+  ],
+  "requirements": [
+    {
+      "id": "EVC-001",
+      "text": "The station shall authorise a charging session by RFID card or by a remote start command from the CPO back-end.",
+      "type": "functional",
+      "subtype": null,
+      "satisfied_by": [
+        "rfid_reader",
+        "charging_controller",
+        "backend_interface"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "EVC-002",
+      "text": "The station shall negotiate charging parameters with the vehicle according to ISO 15118-2 before energy transfer starts.",
+      "type": "functional",
+      "subtype": null,
+      "satisfied_by": [
+        "charging_controller",
+        "connector"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "EVC-003",
+      "text": "The station shall deliver DC charging power of up to 150 kW.",
+      "type": "functional",
+      "subtype": null,
+      "satisfied_by": [
+        "power_module",
+        "charging_controller"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "EVC-004",
+      "text": "The station shall measure the energy delivered in each session.",
+      "type": "functional",
+      "subtype": null,
+      "satisfied_by": [
+        "energy_meter"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "EVC-005",
+      "text": "The display shall show the state of charge, the delivered energy and the elapsed time during charging.",
+      "type": "functional",
+      "subtype": null,
+      "satisfied_by": [
+        "hmi",
+        "charging_controller"
+      ],
+      "verifiable": true,
+      "verification_method": "demonstration",
+      "ambiguous": false
+    },
+    {
+      "id": "EVC-006",
+      "text": "The station shall report session start, session stop and meter values to the CPO back-end using OCPP 2.0.1.",
+      "type": "functional",
+      "subtype": null,
+      "satisfied_by": [
+        "backend_interface",
+        "charging_controller"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "EVC-007",
+      "text": "The station shall stop energy transfer when the user presents the authorising RFID card again or presses the stop button.",
+      "type": "functional",
+      "subtype": null,
+      "satisfied_by": [
+        "charging_controller",
+        "power_module"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "EVC-008",
+      "text": "The station shall interrupt charging within 100 ms when an insulation fault is detected.",
+      "type": "non-functional",
+      "subtype": "safety",
+      "satisfied_by": [
+        "insulation_monitor",
+        "charging_controller"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "EVC-009",
+      "text": "The energy meter shall be calibration-law compliant (MID class B).",
+      "type": "non-functional",
+      "subtype": "compliance",
+      "satisfied_by": [
+        "energy_meter"
+      ],
+      "verifiable": true,
+      "verification_method": "inspection",
+      "ambiguous": false
+    },
+    {
+      "id": "EVC-010",
+      "text": "The station shall achieve an availability of at least 97 % per calendar year.",
+      "type": "non-functional",
+      "subtype": "availability",
+      "satisfied_by": [
+        "charging_controller",
+        "backend_interface"
+      ],
+      "verifiable": true,
+      "verification_method": "analysis",
+      "ambiguous": false
+    },
+    {
+      "id": "EVC-011",
+      "text": "The station shall operate at ambient temperatures from -25 °C to 45 °C.",
+      "type": "non-functional",
+      "subtype": "environmental",
+      "satisfied_by": [
+        "power_module",
+        "charging_controller"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "EVC-012",
+      "text": "Communication with the CPO back-end shall use TLS with client certificates.",
+      "type": "non-functional",
+      "subtype": "security",
+      "satisfied_by": [
+        "backend_interface"
+      ],
+      "verifiable": true,
+      "verification_method": "inspection",
+      "ambiguous": false
+    },
+    {
+      "id": "EVC-013",
+      "text": "User instructions on the display shall be available in at least English and German.",
+      "type": "non-functional",
+      "subtype": "usability",
+      "satisfied_by": [
+        "hmi"
+      ],
+      "verifiable": true,
+      "verification_method": "inspection",
+      "ambiguous": false
+    }
+  ],
+  "annotation_notes": [
+    "EVC-003 is functional (core capability with a capacity value) by the annotation convention that the main point is the function."
+  ],
+  "features": {
+    "n_requirements": 13,
+    "n_functional": 7,
+    "n_non_functional": 6,
+    "nfr_ratio": 0.462,
+    "n_components": 8,
+    "n_interfaces": 7,
+    "n_with_numbers": 6,
+    "n_ambiguous": 0,
+    "n_non_verifiable": 0,
+    "n_multi_component": 9,
+    "complexity": 28
+  }
+}

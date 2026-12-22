@@ -1,0 +1,53 @@
+id: cubesat_eps
+domain: Space systems
+title: CubeSat Electrical Power Subsystem
+split: test
+format: markdown
+style: numbered
+ids: true
+source: synthetic
+intro: >
+  The electrical power subsystem (EPS) of a 3U CubeSat generates, stores and distributes electrical
+  power. The on-board computer (OBC) and the payload are external to the EPS.
+context:
+  - "The satellite will operate in a 550 km sun-synchronous orbit."
+components:
+  solar_array: [solar array, solar panels, solar cells, solar panel]
+  mppt: [mppt, maximum power point tracker, charge regulator, power conditioning unit, solar charger, battery charge regulator]
+  battery_pack: [battery pack, battery, li-ion battery, batteries]
+  pdu: [power distribution unit, pdu, distribution unit, load switches, power distribution module, switches]
+  eps_controller: [eps controller, power controller, eps microcontroller, controller, eps management unit]
+  telemetry_interface: [telemetry interface, i2c interface, obc interface, can interface, data interface, communication interface]
+  battery_heater: [battery heater, heater, thermal control]
+interfaces:
+  - [solar_array, mppt]
+  - [mppt, battery_pack]
+  - [battery_pack, pdu]
+  - [eps_controller, pdu]
+  - [eps_controller, telemetry_interface]
+  - [battery_heater, battery_pack]
+requirements:
+  - {id: EPS-010, type: F, by: [solar_array, mppt], verifiable: true, method: test,
+     text: "The EPS shall harvest power from the body-mounted solar arrays using maximum power point tracking."}
+  - {id: EPS-020, type: F, by: [battery_pack, mppt], verifiable: true, method: test,
+     text: "The EPS shall store energy in a lithium-ion battery pack for eclipse operation."}
+  - {id: EPS-030, type: F, by: [pdu], verifiable: true, method: test,
+     text: "The EPS shall provide regulated 3.3 V and 5 V buses and an unregulated battery bus."}
+  - {id: EPS-040, type: F, by: [pdu, eps_controller], verifiable: true, method: test,
+     text: "Each payload output shall have an individually switchable, current-limited channel."}
+  - {id: EPS-050, type: F, by: [eps_controller, telemetry_interface], verifiable: true, method: test,
+     text: "The EPS shall report bus voltages, currents and battery temperature to the OBC on request."}
+  - {id: EPS-060, type: F, by: [eps_controller, pdu], verifiable: true, method: test,
+     text: "The EPS shall switch off non-essential loads when the battery voltage drops below 6.4 V."}
+  - {id: EPS-070, type: F, by: [battery_heater, eps_controller], verifiable: true, method: test,
+     text: "The EPS shall heat the battery when its temperature falls below 0 °C."}
+  - {id: EPS-080, type: N, subtype: performance, by: [solar_array, mppt], verifiable: true, method: analysis,
+     text: "The EPS shall provide an orbit-average power of at least 6 W at end of life."}
+  - {id: EPS-090, type: N, subtype: physical, by: [battery_pack, pdu, eps_controller, mppt], verifiable: true, method: inspection,
+     text: "The EPS boards and battery shall have a total mass not exceeding 350 g."}
+  - {id: EPS-100, type: N, subtype: reliability, by: [eps_controller], verifiable: true, method: test,
+     text: "The EPS shall recover automatically from a single-event latch-up."}
+  - {id: EPS-110, type: N, subtype: environmental, by: [battery_pack, pdu, eps_controller], verifiable: true, method: test,
+     text: "The EPS shall withstand a total ionising dose of 10 krad."}
+annotation_notes:
+  - "Physical/mass requirement EPS-090 is shared by all EPS hardware; any EPS component is accepted."

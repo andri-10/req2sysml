@@ -1,0 +1,57 @@
+id: ertms_excerpt
+domain: Railway signalling
+title: ERTMS/ETCS FRS excerpt (PURE dataset)
+split: test
+format: text
+style: file
+document_file: benchmarks/cases/sources/ertms_frs_excerpt.txt
+ids: true
+source: public
+provenance:
+  original: "ERA/ERTMS/003204 ERTMS/ETCS Functional Requirements Specification FRS v5.00 (2007-06-21)"
+  dataset: "PURE: A Dataset of Public Requirements Documents (Ferrari, Spagnolo, Gnesi, RE 2017), Zenodo record 1414117"
+  dataset_url: "https://zenodo.org/records/1414117"
+  license: "CC BY 4.0 (dataset license as published on Zenodo)"
+  changes: "Excerpt of 13 requirements; priority marker 'M' rendered as '[M]'; section titles paraphrased; intro sentence added."
+components:
+  onboard_unit: [etcs on-board unit, on-board unit, onboard unit, evc, european vital computer, etcs onboard, on-board equipment, trainborne equipment, onboard computer, obu]
+  rbc: [radio block centre, radio block center, rbc, trackside, rbc controller]
+  dmi: [driver machine interface, dmi, driver display, cab display]
+  radio: [radio, gsm-r radio, euroradio, mobile terminal, on-board radio, radio unit, communication unit, gsm-r]
+  train_interface: [train interface unit, tiu, brake interface, train interface, brake controller]
+interfaces:
+  - [onboard_unit, rbc]
+  - [onboard_unit, dmi]
+  - [onboard_unit, radio]
+  - [onboard_unit, train_interface]
+requirements:
+  - {id: "4.9.5.1", type: F, by: [onboard_unit, radio], verifiable: true, method: test,
+     text: "The ETCS on-board shall be capable of sending to the trackside train integrity information detected by a system outside ETCS"}
+  - {id: "4.9.5.4", type: F, by: [dmi, onboard_unit], verifiable: true, method: test,
+     text: "The driver shall be able to confirm the train integrity to the RBC manually. The confirmation requires the train to be stationary."}
+  - {id: "4.9.9.1", type: F, by: [onboard_unit, radio], verifiable: true, method: test,
+     text: "The on board shall be capable of sending train data to the trackside after confirmation by the driver, or when entering the RBC area"}
+  - {id: "4.9.10.1", type: F, by: [rbc, onboard_unit], verifiable: true, method: test,
+     text: "It shall be possible to revoke a Movement Authority that has already been issued to a train in a co-operative way between RBC and train."}
+  - {id: "4.9.10.2", type: F, by: [rbc], verifiable: true, method: test,
+     text: "The co-operative revocation of the MA shall be possible to a new target location, proposed from RBC."}
+  - {id: "4.9.10.3", type: F, by: [onboard_unit], verifiable: true, method: test,
+     text: "The new target location shall be checked for acceptance by the on board."}
+  - {id: "4.9.10.4", type: F, by: [onboard_unit], verifiable: true, method: test,
+     text: "If a train cannot stop at the proposed new target location it shall reject the request and keep the old target location."}
+  - {id: "4.9.12.1", type: F, by: [onboard_unit, rbc, radio], verifiable: true, method: test,
+     text: "The train shall be able to automatically pass from one RBC area to another without driver intervention."}
+  - {id: "4.9.12.2", type: N, subtype: performance, by: [radio, onboard_unit], verifiable: true, method: test,
+     text: "If the train is equipped with two operational radios there shall be no performance penalty as a result of a transition from one RBC to another (train spacing and train speed)."}
+  - {id: "4.9.12.3", type: N, subtype: reliability, by: [radio, onboard_unit], verifiable: true, method: test, ambiguous: true,
+     text: "If the train is equipped with only one operational radio, passing from one RBC to another shall still be possible but might result in a performance penalty."}
+  - {id: "5.2.1.1", type: N, subtype: safety, by: [onboard_unit, train_interface], verifiable: true, method: test,
+     text: "If there are failures of the trainborne equipment which compromise the safety of train supervision, the ETCS trainborne equipment shall immediately command the brake and bring the train to a stop."}
+  - {id: "5.2.1.2a", type: F, by: [dmi], verifiable: true, method: test,
+     text: "The occurrence of a failure shall be displayed on the DMI."}
+  - {id: "5.2.1.2c", type: F, by: [onboard_unit, radio], verifiable: false, method: none, ambiguous: true,
+     text: "In ETCS with RBC this restriction on performance shall, if possible be transmitted to the RBC."}
+annotation_notes:
+  - "Public excerpt; the RBC is part of ETCS trackside and therefore inside the system boundary."
+  - "5.2.1.2c depends on context (5.2.1.2b) not included in the PURE XML and contains 'if possible'; marked non-verifiable and ambiguous."
+  - "4.9.12.3 classification is debatable (functional capability vs. reliability under degraded radio); reliability chosen."

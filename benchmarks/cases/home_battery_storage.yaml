@@ -1,0 +1,47 @@
+id: home_battery_storage
+domain: Energy
+title: Residential Battery Energy Storage System
+split: test
+format: markdown
+style: table
+ids: true
+source: synthetic
+intro: >
+  The residential battery energy storage system stores surplus photovoltaic (PV) energy and supplies
+  the household in the evening. The PV inverter, the grid and the household loads are external.
+context:
+  - "Typical households have a PV system of 8 kWp."
+components:
+  battery_modules: [battery modules, battery, battery pack, battery cells, battery stack]
+  bms: [battery management system, bms, battery controller]
+  hybrid_inverter: [hybrid inverter, inverter, battery inverter, power converter, power conversion system]
+  energy_manager: [energy manager, energy management system, ems, controller, system controller]
+  smart_meter_interface: [smart meter interface, energy meter, meter, grid meter, power meter]
+  app: [mobile app, app, monitoring app, web portal, user interface]
+interfaces:
+  - [battery_modules, bms]
+  - [bms, hybrid_inverter]
+  - [energy_manager, hybrid_inverter]
+  - [smart_meter_interface, energy_manager]
+  - [energy_manager, app]
+requirements:
+  - {id: BESS-01, type: F, by: [energy_manager, hybrid_inverter], verifiable: true, method: test,
+     text: "The system shall charge the battery from PV surplus that would otherwise be exported to the grid."}
+  - {id: BESS-02, type: F, by: [energy_manager, hybrid_inverter, smart_meter_interface], verifiable: true, method: test,
+     text: "The system shall discharge the battery to cover household consumption when PV production is insufficient."}
+  - {id: BESS-03, type: F, by: [hybrid_inverter, energy_manager], verifiable: true, method: test,
+     text: "During a grid outage the system shall supply backup power to the essential-loads circuit."}
+  - {id: BESS-04, type: F, by: [app, energy_manager], verifiable: true, method: demonstration,
+     text: "The owner shall be able to view state of charge and energy flows in the app."}
+  - {id: BESS-05, type: N, subtype: performance, by: [battery_modules], verifiable: true, method: test,
+     text: "The usable battery capacity shall be at least 10 kWh."}
+  - {id: BESS-06, type: N, subtype: performance, by: [hybrid_inverter], verifiable: true, method: test,
+     text: "Switch-over to backup mode shall take less than 20 ms."}
+  - {id: BESS-07, type: N, subtype: safety, by: [bms], verifiable: true, method: test,
+     text: "The BMS shall disconnect the battery if any cell temperature exceeds 60 °C."}
+  - {id: BESS-08, type: N, subtype: reliability, by: [battery_modules, bms], verifiable: true, method: analysis,
+     text: "The battery shall retain at least 70 % of its capacity after 6,000 full cycles."}
+  - {id: BESS-09, type: N, subtype: compliance, by: [hybrid_inverter], verifiable: true, method: inspection,
+     text: "Grid connection shall comply with VDE-AR-N 4105."}
+annotation_notes:
+  - "Table-style document; small case (9 requirements)."

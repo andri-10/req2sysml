@@ -1,0 +1,281 @@
+{
+  "case_id": "library_management",
+  "domain": "Library management",
+  "title": "University Library Self-Service System",
+  "split": "dev",
+  "source": "synthetic",
+  "provenance": null,
+  "license": "CC BY 4.0",
+  "annotation_status": "provisional: authored by the Req2SysML developers with AI assistance before any experiment was run; NOT validated by independent human domain experts",
+  "document_has_ids": true,
+  "components": [
+    {
+      "key": "kiosk",
+      "aliases": [
+        "self-service kiosk",
+        "kiosk",
+        "self-checkout station",
+        "terminal",
+        "self-service terminal"
+      ]
+    },
+    {
+      "key": "rfid_pad",
+      "aliases": [
+        "rfid pad",
+        "rfid reader",
+        "item reader",
+        "tag reader"
+      ]
+    },
+    {
+      "key": "card_reader",
+      "aliases": [
+        "card reader",
+        "member card reader",
+        "id card reader",
+        "badge reader"
+      ]
+    },
+    {
+      "key": "return_machine",
+      "aliases": [
+        "return machine",
+        "book drop",
+        "return station",
+        "automated return",
+        "sorter"
+      ]
+    },
+    {
+      "key": "security_gate",
+      "aliases": [
+        "security gate",
+        "gate",
+        "rfid gate",
+        "exit gate",
+        "anti-theft gate"
+      ]
+    },
+    {
+      "key": "circulation_service",
+      "aliases": [
+        "circulation service",
+        "loan service",
+        "library server",
+        "backend",
+        "lms connector",
+        "catalogue interface",
+        "library management system",
+        "server"
+      ]
+    },
+    {
+      "key": "notification_service",
+      "aliases": [
+        "notification service",
+        "email service",
+        "notifier",
+        "messaging service"
+      ]
+    },
+    {
+      "key": "receipt_printer",
+      "aliases": [
+        "receipt printer",
+        "printer"
+      ]
+    }
+  ],
+  "interfaces": [
+    [
+      "rfid_pad",
+      "kiosk"
+    ],
+    [
+      "card_reader",
+      "kiosk"
+    ],
+    [
+      "kiosk",
+      "circulation_service"
+    ],
+    [
+      "return_machine",
+      "circulation_service"
+    ],
+    [
+      "security_gate",
+      "circulation_service"
+    ],
+    [
+      "circulation_service",
+      "notification_service"
+    ],
+    [
+      "kiosk",
+      "receipt_printer"
+    ]
+  ],
+  "requirements": [
+    {
+      "id": "LIB-01",
+      "text": "The kiosk shall identify the borrower by reading the university ID card.",
+      "type": "functional",
+      "subtype": null,
+      "satisfied_by": [
+        "card_reader",
+        "kiosk",
+        "circulation_service"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "LIB-02",
+      "text": "The kiosk shall register a loan for every item placed on the RFID pad and deactivate its security tag.",
+      "type": "functional",
+      "subtype": null,
+      "satisfied_by": [
+        "rfid_pad",
+        "kiosk",
+        "circulation_service"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "LIB-03",
+      "text": "The kiosk shall refuse a loan if the borrower has overdue items or unpaid fees above 10 EUR.",
+      "type": "functional",
+      "subtype": null,
+      "satisfied_by": [
+        "kiosk",
+        "circulation_service"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "LIB-04",
+      "text": "The kiosk shall print or email a receipt listing all borrowed items and their due dates.",
+      "type": "functional",
+      "subtype": null,
+      "satisfied_by": [
+        "receipt_printer",
+        "kiosk"
+      ],
+      "verifiable": true,
+      "verification_method": "demonstration",
+      "ambiguous": false
+    },
+    {
+      "id": "LIB-05",
+      "text": "The return machine shall accept returned items at any time and reactivate their security tags.",
+      "type": "functional",
+      "subtype": null,
+      "satisfied_by": [
+        "return_machine",
+        "circulation_service"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "LIB-06",
+      "text": "The security gate shall raise an alarm when an item with an active security tag passes through it.",
+      "type": "functional",
+      "subtype": null,
+      "satisfied_by": [
+        "security_gate"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "LIB-07",
+      "text": "The system shall send a reminder email three days before the due date of each loan.",
+      "type": "functional",
+      "subtype": null,
+      "satisfied_by": [
+        "notification_service",
+        "circulation_service"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "LIB-08",
+      "text": "A complete loan transaction of up to five items shall take less than 30 seconds.",
+      "type": "non-functional",
+      "subtype": "performance",
+      "satisfied_by": [
+        "kiosk",
+        "circulation_service"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "LIB-09",
+      "text": "Borrowers shall authenticate via the university SSO service before viewing their loan history.",
+      "type": "non-functional",
+      "subtype": "security",
+      "satisfied_by": [
+        "kiosk",
+        "circulation_service"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "LIB-10",
+      "text": "The kiosk user interface shall conform to WCAG 2.1 level AA.",
+      "type": "non-functional",
+      "subtype": "usability",
+      "satisfied_by": [
+        "kiosk"
+      ],
+      "verifiable": true,
+      "verification_method": "inspection",
+      "ambiguous": false
+    },
+    {
+      "id": "LIB-11",
+      "text": "The self-service system shall be available during all library opening hours.",
+      "type": "non-functional",
+      "subtype": "availability",
+      "satisfied_by": [
+        "kiosk",
+        "circulation_service"
+      ],
+      "verifiable": true,
+      "verification_method": "analysis",
+      "ambiguous": false
+    }
+  ],
+  "annotation_notes": [
+    "LIB-04 allows print or email; receipt printer and kiosk accepted."
+  ],
+  "features": {
+    "n_requirements": 11,
+    "n_functional": 7,
+    "n_non_functional": 4,
+    "nfr_ratio": 0.364,
+    "n_components": 8,
+    "n_interfaces": 7,
+    "n_with_numbers": 3,
+    "n_ambiguous": 0,
+    "n_non_verifiable": 0,
+    "n_multi_component": 9,
+    "complexity": 26
+  }
+}

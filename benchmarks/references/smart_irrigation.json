@@ -1,0 +1,239 @@
+{
+  "case_id": "smart_irrigation",
+  "domain": "Smart irrigation",
+  "title": "Smart Irrigation Controller for Orchards",
+  "split": "test",
+  "source": "synthetic",
+  "provenance": null,
+  "license": "CC BY 4.0",
+  "annotation_status": "provisional: authored by the Req2SysML developers with AI assistance before any experiment was run; NOT validated by independent human domain experts",
+  "document_has_ids": false,
+  "components": [
+    {
+      "key": "irrigation_controller",
+      "aliases": [
+        "irrigation controller",
+        "controller",
+        "main controller",
+        "control unit",
+        "central controller",
+        "scheduler"
+      ]
+    },
+    {
+      "key": "soil_moisture_sensor",
+      "aliases": [
+        "soil moisture sensor",
+        "moisture sensor",
+        "soil sensor",
+        "sensor node"
+      ]
+    },
+    {
+      "key": "valve",
+      "aliases": [
+        "valve",
+        "zone valve",
+        "solenoid valve",
+        "valves",
+        "valve actuator"
+      ]
+    },
+    {
+      "key": "pump",
+      "aliases": [
+        "pump",
+        "well pump",
+        "pump controller",
+        "water pump"
+      ]
+    },
+    {
+      "key": "flow_meter",
+      "aliases": [
+        "flow meter",
+        "water meter",
+        "flow sensor"
+      ]
+    },
+    {
+      "key": "weather_client",
+      "aliases": [
+        "weather service client",
+        "weather interface",
+        "forecast module",
+        "weather module",
+        "communication module"
+      ]
+    },
+    {
+      "key": "web_dashboard",
+      "aliases": [
+        "web dashboard",
+        "dashboard",
+        "web interface",
+        "mobile app",
+        "user interface",
+        "app"
+      ]
+    }
+  ],
+  "interfaces": [
+    [
+      "soil_moisture_sensor",
+      "irrigation_controller"
+    ],
+    [
+      "irrigation_controller",
+      "valve"
+    ],
+    [
+      "irrigation_controller",
+      "pump"
+    ],
+    [
+      "flow_meter",
+      "irrigation_controller"
+    ],
+    [
+      "weather_client",
+      "irrigation_controller"
+    ],
+    [
+      "irrigation_controller",
+      "web_dashboard"
+    ]
+  ],
+  "requirements": [
+    {
+      "id": "IR-01",
+      "text": "The system shall measure the soil moisture in each zone.",
+      "type": "functional",
+      "subtype": null,
+      "satisfied_by": [
+        "soil_moisture_sensor"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "IR-02",
+      "text": "The system shall open the valve of a zone when its soil moisture falls below the configured threshold.",
+      "type": "functional",
+      "subtype": null,
+      "satisfied_by": [
+        "irrigation_controller",
+        "valve"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "IR-03",
+      "text": "The system shall skip scheduled irrigation if the weather forecast predicts more than 5 mm of rain in the next 24 hours.",
+      "type": "functional",
+      "subtype": null,
+      "satisfied_by": [
+        "irrigation_controller",
+        "weather_client"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "IR-04",
+      "text": "The pump shall only run while at least one zone valve is open.",
+      "type": "functional",
+      "subtype": null,
+      "satisfied_by": [
+        "irrigation_controller",
+        "pump"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "IR-05",
+      "text": "The system shall record the water volume used per zone and per day.",
+      "type": "functional",
+      "subtype": null,
+      "satisfied_by": [
+        "flow_meter",
+        "irrigation_controller"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "IR-06",
+      "text": "The farmer shall be able to view moisture levels and water consumption on a web dashboard.",
+      "type": "functional",
+      "subtype": null,
+      "satisfied_by": [
+        "web_dashboard"
+      ],
+      "verifiable": true,
+      "verification_method": "demonstration",
+      "ambiguous": false
+    },
+    {
+      "id": "IR-07",
+      "text": "The system shall stop the pump and raise an alarm if the measured flow indicates a burst pipe.",
+      "type": "non-functional",
+      "subtype": "reliability",
+      "satisfied_by": [
+        "flow_meter",
+        "irrigation_controller",
+        "pump"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "IR-08",
+      "text": "Sensor nodes shall operate for at least two years on one battery set.",
+      "type": "non-functional",
+      "subtype": "physical",
+      "satisfied_by": [
+        "soil_moisture_sensor"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "IR-09",
+      "text": "The dashboard should be simple enough for farmers with little computer experience.",
+      "type": "non-functional",
+      "subtype": "usability",
+      "satisfied_by": [
+        "web_dashboard"
+      ],
+      "verifiable": false,
+      "verification_method": "none",
+      "ambiguous": true
+    }
+  ],
+  "annotation_notes": [
+    "IR-07 detection of a burst pipe needs a flow criterion that the text does not state; still verifiable by test with a simulated burst."
+  ],
+  "features": {
+    "n_requirements": 9,
+    "n_functional": 6,
+    "n_non_functional": 3,
+    "nfr_ratio": 0.333,
+    "n_components": 7,
+    "n_interfaces": 6,
+    "n_with_numbers": 1,
+    "n_ambiguous": 1,
+    "n_non_verifiable": 1,
+    "n_multi_component": 5,
+    "complexity": 22
+  }
+}

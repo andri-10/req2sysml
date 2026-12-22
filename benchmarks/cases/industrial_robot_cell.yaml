@@ -1,0 +1,58 @@
+id: industrial_robot_cell
+domain: Industrial robotics
+title: Collaborative Robot Assembly Cell
+split: test
+format: markdown
+style: sectioned
+ids: true
+source: synthetic
+intro: >
+  The assembly cell uses a six-axis collaborative robot to insert components into printed circuit
+  boards while an operator works at the same bench. The plant manufacturing execution system (MES)
+  is external.
+context:
+  - "Cycle times are agreed with the production planning department."
+components:
+  robot_arm: [robot arm, robot, manipulator, cobot, collaborative robot, six-axis robot]
+  robot_controller: [robot controller, cell controller, motion controller, controller, plc]
+  gripper: [gripper, end effector, vacuum gripper, tool]
+  vision_system: [vision system, camera, vision camera, machine vision, vision sensor]
+  safety_scanner: [safety scanner, laser scanner, area scanner, safety laser scanner, presence sensor]
+  safety_controller: [safety controller, safety plc, safety relay, safety unit]
+  emergency_stop: [emergency stop, e-stop, emergency stop button, estop]
+  operator_panel: [operator panel, hmi, teach pendant, operator interface, touch panel]
+  conveyor: [conveyor, feeder, board conveyor, transport system]
+interfaces:
+  - [robot_controller, robot_arm]
+  - [robot_arm, gripper]
+  - [vision_system, robot_controller]
+  - [safety_scanner, safety_controller]
+  - [emergency_stop, safety_controller]
+  - [safety_controller, robot_controller]
+  - [operator_panel, robot_controller]
+  - [conveyor, robot_controller]
+requirements:
+  - {id: RC-F1, type: F, by: [robot_arm, gripper, robot_controller], verifiable: true, method: test,
+     text: "The robot shall pick components from the feeder and insert them into the circuit board."}
+  - {id: RC-F2, type: F, by: [vision_system], verifiable: true, method: test,
+     text: "The vision system shall determine the position and orientation of each circuit board before insertion."}
+  - {id: RC-F3, type: F, by: [vision_system, robot_controller], verifiable: true, method: test,
+     text: "The cell shall reject boards on which a component is missing after insertion."}
+  - {id: RC-F4, type: F, by: [conveyor, robot_controller], verifiable: true, method: test,
+     text: "The cell shall transport finished boards to the outfeed conveyor."}
+  - {id: RC-F5, type: F, by: [operator_panel, robot_controller], verifiable: true, method: demonstration,
+     text: "The operator shall be able to select the product variant on the operator panel."}
+  - {id: RC-F6, type: F, by: [robot_controller], verifiable: true, method: test,
+     text: "The cell shall report the number of good and rejected boards to the MES after each shift."}
+  - {id: RC-N1, type: N, subtype: safety, by: [safety_scanner, safety_controller, robot_controller], verifiable: true, method: test,
+     text: "The robot shall reduce its speed to 250 mm/s when a person enters the collaborative zone."}
+  - {id: RC-N2, type: N, subtype: safety, by: [emergency_stop, safety_controller], verifiable: true, method: test,
+     text: "Pressing an emergency stop button shall stop all robot motion within 500 ms."}
+  - {id: RC-N3, type: N, subtype: safety, by: [robot_arm, robot_controller], verifiable: true, method: test,
+     text: "The contact force of the robot on a human body region shall not exceed the limits of ISO/TS 15066."}
+  - {id: RC-N4, type: N, subtype: performance, by: [robot_controller, robot_arm], verifiable: true, method: test,
+     text: "The cycle time per board shall not exceed 45 seconds."}
+  - {id: RC-N5, type: N, subtype: performance, by: [robot_arm, gripper], verifiable: true, method: test,
+     text: "Components shall be placed with a positional accuracy of ±0.1 mm."}
+annotation_notes:
+  - "Safety functions may legitimately be allocated to the safety controller, scanner or robot controller."

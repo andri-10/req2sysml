@@ -1,0 +1,49 @@
+id: adaptive_cruise_control
+domain: Automotive
+title: Adaptive Cruise Control Function
+split: test
+format: markdown
+style: sectioned
+ids: true
+source: synthetic
+intro: >
+  Adaptive cruise control (ACC) keeps a driver-selected speed and automatically maintains a safe
+  distance to the vehicle ahead. The powertrain and brake systems are existing vehicle systems.
+context:
+  - "The function is intended for highways and rural roads."
+components:
+  radar_sensor: [radar sensor, front radar, radar, long-range radar, object sensor, distance sensor]
+  acc_controller: [acc controller, acc ecu, cruise controller, control unit, longitudinal controller, adas controller]
+  driver_interface: [driver interface, steering wheel buttons, instrument cluster, hmi, display, cluster, switches]
+  powertrain_interface: [powertrain interface, engine interface, torque request, powertrain controller, engine control unit]
+  brake_interface: [brake interface, brake controller, esc interface, braking system, brake request]
+  vehicle_speed_sensor: [vehicle speed sensor, speed sensor, wheel speed sensor]
+interfaces:
+  - [radar_sensor, acc_controller]
+  - [driver_interface, acc_controller]
+  - [acc_controller, powertrain_interface]
+  - [acc_controller, brake_interface]
+  - [vehicle_speed_sensor, acc_controller]
+requirements:
+  - {id: ACC-01, type: F, by: [acc_controller, driver_interface], verifiable: true, method: test,
+     text: "The driver shall be able to activate ACC and set a target speed between 30 and 180 km/h."}
+  - {id: ACC-02, type: F, by: [acc_controller, powertrain_interface, vehicle_speed_sensor], verifiable: true, method: test,
+     text: "ACC shall maintain the set speed when no vehicle is detected ahead."}
+  - {id: ACC-03, type: F, by: [radar_sensor, acc_controller], verifiable: true, method: test,
+     text: "ACC shall detect a preceding vehicle in the same lane up to 150 m ahead."}
+  - {id: ACC-04, type: F, by: [acc_controller, brake_interface, powertrain_interface], verifiable: true, method: test,
+     text: "ACC shall adjust the vehicle speed to keep the time gap selected by the driver to the preceding vehicle."}
+  - {id: ACC-05, type: F, by: [driver_interface, acc_controller], verifiable: true, method: demonstration,
+     text: "The driver shall be able to select one of three time gaps: 1.0 s, 1.5 s or 2.0 s."}
+  - {id: ACC-06, type: F, by: [acc_controller, brake_interface], verifiable: true, method: test,
+     text: "ACC shall deactivate immediately when the driver presses the brake pedal."}
+  - {id: ACC-07, type: F, by: [driver_interface, acc_controller], verifiable: true, method: test,
+     text: "ACC shall warn the driver acoustically and visually when the required deceleration exceeds the ACC braking limit."}
+  - {id: ACC-08, type: N, subtype: safety, by: [acc_controller, brake_interface], verifiable: true, method: test,
+     text: "The deceleration commanded by ACC shall not exceed 3.5 m/s²."}
+  - {id: ACC-09, type: N, subtype: safety, by: [acc_controller], verifiable: true, method: inspection,
+     text: "The ACC function shall be developed according to ISO 26262 ASIL B."}
+  - {id: ACC-10, type: N, subtype: performance, by: [acc_controller, radar_sensor], verifiable: true, method: test,
+     text: "ACC shall react to a cut-in vehicle within 300 ms of its detection."}
+annotation_notes:
+  - "ACC-08 is a comfort/safety limit; safety subtype per ISO 15622 framing."

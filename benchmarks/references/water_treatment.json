@@ -1,0 +1,252 @@
+{
+  "case_id": "water_treatment",
+  "domain": "Water treatment",
+  "title": "Drinking Water Chlorination Control",
+  "split": "test",
+  "source": "synthetic",
+  "provenance": null,
+  "license": "CC BY 4.0",
+  "annotation_status": "provisional: authored by the Req2SysML developers with AI assistance before any experiment was run; NOT validated by independent human domain experts",
+  "document_has_ids": true,
+  "components": [
+    {
+      "key": "dosing_controller",
+      "aliases": [
+        "dosing controller",
+        "plc",
+        "controller",
+        "chlorination controller",
+        "control unit"
+      ]
+    },
+    {
+      "key": "dosing_pump",
+      "aliases": [
+        "dosing pump",
+        "metering pump",
+        "chemical pump",
+        "pump"
+      ]
+    },
+    {
+      "key": "chlorine_analyser",
+      "aliases": [
+        "chlorine analyser",
+        "chlorine analyzer",
+        "residual chlorine sensor",
+        "chlorine sensor",
+        "analyser"
+      ]
+    },
+    {
+      "key": "flow_meter",
+      "aliases": [
+        "flow meter",
+        "flowmeter",
+        "flow sensor"
+      ]
+    },
+    {
+      "key": "tank_level_sensor",
+      "aliases": [
+        "tank level sensor",
+        "level sensor",
+        "chemical tank level sensor",
+        "level switch"
+      ]
+    },
+    {
+      "key": "scada_interface",
+      "aliases": [
+        "scada interface",
+        "communication module",
+        "modbus interface",
+        "telemetry interface",
+        "network interface"
+      ]
+    },
+    {
+      "key": "local_hmi",
+      "aliases": [
+        "local hmi",
+        "operator panel",
+        "hmi",
+        "touch panel",
+        "display"
+      ]
+    }
+  ],
+  "interfaces": [
+    [
+      "chlorine_analyser",
+      "dosing_controller"
+    ],
+    [
+      "flow_meter",
+      "dosing_controller"
+    ],
+    [
+      "dosing_controller",
+      "dosing_pump"
+    ],
+    [
+      "tank_level_sensor",
+      "dosing_controller"
+    ],
+    [
+      "dosing_controller",
+      "scada_interface"
+    ],
+    [
+      "local_hmi",
+      "dosing_controller"
+    ]
+  ],
+  "requirements": [
+    {
+      "id": "WT-1",
+      "text": "The system shall dose hypochlorite proportionally to the measured water flow.",
+      "type": "functional",
+      "subtype": null,
+      "satisfied_by": [
+        "dosing_controller",
+        "dosing_pump",
+        "flow_meter"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "WT-2",
+      "text": "The system shall correct the dose to keep the residual free chlorine at the outlet at 0.3 mg/L.",
+      "type": "functional",
+      "subtype": null,
+      "satisfied_by": [
+        "dosing_controller",
+        "chlorine_analyser"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "WT-3",
+      "text": "The system shall raise an alarm when the residual chlorine is below 0.1 mg/L or above 0.6 mg/L for more than 5 minutes.",
+      "type": "functional",
+      "subtype": null,
+      "satisfied_by": [
+        "dosing_controller",
+        "chlorine_analyser"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "WT-4",
+      "text": "The system shall warn the operator when the hypochlorite tank level falls below 15 %.",
+      "type": "functional",
+      "subtype": null,
+      "satisfied_by": [
+        "tank_level_sensor",
+        "dosing_controller"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "WT-5",
+      "text": "The system shall transmit measured values and alarms to the utility SCADA system.",
+      "type": "functional",
+      "subtype": null,
+      "satisfied_by": [
+        "scada_interface",
+        "dosing_controller"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "WT-6",
+      "text": "Operators shall be able to switch between automatic and manual dosing on the local HMI.",
+      "type": "functional",
+      "subtype": null,
+      "satisfied_by": [
+        "local_hmi"
+      ],
+      "verifiable": true,
+      "verification_method": "demonstration",
+      "ambiguous": false
+    },
+    {
+      "id": "WT-7",
+      "text": "Dosing shall stop automatically when the water flow is zero.",
+      "type": "non-functional",
+      "subtype": "safety",
+      "satisfied_by": [
+        "dosing_controller",
+        "dosing_pump"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "WT-8",
+      "text": "The chlorine analyser shall have a measurement accuracy of ±0.02 mg/L.",
+      "type": "non-functional",
+      "subtype": "performance",
+      "satisfied_by": [
+        "chlorine_analyser"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "WT-9",
+      "text": "Remote access to the controller shall be protected according to IEC 62443 security level 2.",
+      "type": "non-functional",
+      "subtype": "security",
+      "satisfied_by": [
+        "scada_interface",
+        "local_hmi"
+      ],
+      "verifiable": true,
+      "verification_method": "inspection",
+      "ambiguous": false
+    },
+    {
+      "id": "WT-10",
+      "text": "Records of chlorine values shall be retained for at least 3 years to meet drinking water regulations.",
+      "type": "non-functional",
+      "subtype": "compliance",
+      "satisfied_by": [
+        "dosing_controller",
+        "chlorine_analyser"
+      ],
+      "verifiable": true,
+      "verification_method": "inspection",
+      "ambiguous": false
+    }
+  ],
+  "annotation_notes": [
+    "WT-10 retention could be the SCADA's responsibility; dosing controller/analyser accepted as in-boundary satisfiers."
+  ],
+  "features": {
+    "n_requirements": 10,
+    "n_functional": 6,
+    "n_non_functional": 4,
+    "nfr_ratio": 0.4,
+    "n_components": 7,
+    "n_interfaces": 6,
+    "n_with_numbers": 6,
+    "n_ambiguous": 0,
+    "n_non_verifiable": 0,
+    "n_multi_component": 8,
+    "complexity": 23
+  }
+}

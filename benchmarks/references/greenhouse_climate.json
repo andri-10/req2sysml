@@ -1,0 +1,234 @@
+{
+  "case_id": "greenhouse_climate",
+  "domain": "Agriculture",
+  "title": "Greenhouse Climate Control",
+  "split": "test",
+  "source": "synthetic",
+  "provenance": null,
+  "license": "CC BY 4.0",
+  "annotation_status": "provisional: authored by the Req2SysML developers with AI assistance before any experiment was run; NOT validated by independent human domain experts",
+  "document_has_ids": false,
+  "components": [
+    {
+      "key": "climate_computer",
+      "aliases": [
+        "climate computer",
+        "climate controller",
+        "controller",
+        "greenhouse controller",
+        "control unit"
+      ]
+    },
+    {
+      "key": "climate_sensors",
+      "aliases": [
+        "climate sensors",
+        "sensor box",
+        "temperature sensor",
+        "humidity sensor",
+        "measuring box",
+        "sensors"
+      ]
+    },
+    {
+      "key": "vents",
+      "aliases": [
+        "vents",
+        "roof vents",
+        "window actuators",
+        "ventilation",
+        "vent actuators"
+      ]
+    },
+    {
+      "key": "heating_valve",
+      "aliases": [
+        "heating valve",
+        "heating system",
+        "mixing valve",
+        "heating circuit",
+        "heating"
+      ]
+    },
+    {
+      "key": "screen",
+      "aliases": [
+        "energy screen",
+        "thermal screen",
+        "screen",
+        "shading screen",
+        "curtain"
+      ]
+    },
+    {
+      "key": "co2_doser",
+      "aliases": [
+        "co2 dosing",
+        "co2 doser",
+        "co2 valve",
+        "co2 system"
+      ]
+    },
+    {
+      "key": "grower_terminal",
+      "aliases": [
+        "grower terminal",
+        "user interface",
+        "pc software",
+        "dashboard",
+        "operator interface",
+        "app"
+      ]
+    }
+  ],
+  "interfaces": [
+    [
+      "climate_sensors",
+      "climate_computer"
+    ],
+    [
+      "climate_computer",
+      "vents"
+    ],
+    [
+      "climate_computer",
+      "heating_valve"
+    ],
+    [
+      "climate_computer",
+      "screen"
+    ],
+    [
+      "climate_computer",
+      "co2_doser"
+    ],
+    [
+      "grower_terminal",
+      "climate_computer"
+    ]
+  ],
+  "requirements": [
+    {
+      "id": "GH-01",
+      "text": "The system shall keep the greenhouse air temperature at the setpoint chosen by the grower for day and night.",
+      "type": "functional",
+      "subtype": null,
+      "satisfied_by": [
+        "climate_computer",
+        "climate_sensors",
+        "heating_valve",
+        "vents"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "GH-02",
+      "text": "The roof vents shall open when the humidity is too high.",
+      "type": "functional",
+      "subtype": null,
+      "satisfied_by": [
+        "climate_computer",
+        "vents"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "GH-03",
+      "text": "The energy screen shall close at night to reduce heat loss.",
+      "type": "functional",
+      "subtype": null,
+      "satisfied_by": [
+        "screen",
+        "climate_computer"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "GH-04",
+      "text": "CO2 shall be dosed during daylight when the vents are closed.",
+      "type": "functional",
+      "subtype": null,
+      "satisfied_by": [
+        "co2_doser",
+        "climate_computer"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "GH-05",
+      "text": "The grower shall be able to change setpoints from the office PC.",
+      "type": "functional",
+      "subtype": null,
+      "satisfied_by": [
+        "grower_terminal"
+      ],
+      "verifiable": true,
+      "verification_method": "demonstration",
+      "ambiguous": false
+    },
+    {
+      "id": "GH-06",
+      "text": "The system should use as little energy as possible.",
+      "type": "non-functional",
+      "subtype": "environmental",
+      "satisfied_by": [
+        "climate_computer",
+        "screen",
+        "heating_valve"
+      ],
+      "verifiable": false,
+      "verification_method": "none",
+      "ambiguous": true
+    },
+    {
+      "id": "GH-07",
+      "text": "If the climate computer fails, the vents shall move to a safe position.",
+      "type": "non-functional",
+      "subtype": "reliability",
+      "satisfied_by": [
+        "climate_computer",
+        "vents"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "GH-08",
+      "text": "The screens of the software should be clear and not overloaded.",
+      "type": "non-functional",
+      "subtype": "usability",
+      "satisfied_by": [
+        "grower_terminal"
+      ],
+      "verifiable": false,
+      "verification_method": "none",
+      "ambiguous": true
+    }
+  ],
+  "annotation_notes": [
+    "Deliberately ambiguous document: no IDs, vague thresholds ('too high'), two non-verifiable statements.",
+    "GH-02 lacks a humidity threshold but is still testable against a configured threshold; marked verifiable."
+  ],
+  "features": {
+    "n_requirements": 8,
+    "n_functional": 5,
+    "n_non_functional": 3,
+    "nfr_ratio": 0.375,
+    "n_components": 7,
+    "n_interfaces": 6,
+    "n_with_numbers": 1,
+    "n_ambiguous": 2,
+    "n_non_verifiable": 2,
+    "n_multi_component": 6,
+    "complexity": 21
+  }
+}

@@ -1,0 +1,51 @@
+id: fleet_telematics
+domain: Transportation
+title: Truck Fleet Telematics System
+split: test
+format: markdown
+style: prose
+ids: true
+source: synthetic
+intro: >
+  The telematics system tracks a fleet of 200 refrigerated trucks and supports dispatchers and drivers.
+  The customer's transport management system (TMS) is external.
+context:
+  - "Trucks operate across the EU."
+components:
+  telematics_unit: [telematics unit, on-board unit, telematics control unit, tcu, vehicle unit, tracker]
+  gnss_module: [gnss module, gps module, gps receiver, gnss receiver, gps]
+  temperature_logger: [temperature logger, temperature sensor, reefer sensor, cargo temperature sensor, reefer monitor]
+  driver_app: [driver app, driver terminal, tablet app, in-cab display, mobile app]
+  fleet_backend: [fleet backend, fleet server, cloud backend, telematics platform, backend, fleet management platform, server]
+  dispatcher_portal: [dispatcher portal, web portal, dispatcher dashboard, dashboard, fleet portal]
+  tachograph_interface: [tachograph interface, tachograph reader, can interface, vehicle bus interface]
+interfaces:
+  - [gnss_module, telematics_unit]
+  - [temperature_logger, telematics_unit]
+  - [tachograph_interface, telematics_unit]
+  - [telematics_unit, fleet_backend]
+  - [fleet_backend, dispatcher_portal]
+  - [fleet_backend, driver_app]
+requirements:
+  - {id: FT-01, type: F, by: [gnss_module, telematics_unit], verifiable: true, method: test,
+     text: "Each truck shall report its position to the fleet backend every 60 seconds while the ignition is on."}
+  - {id: FT-02, type: F, by: [temperature_logger, telematics_unit], verifiable: true, method: test,
+     text: "The system shall log the cargo temperature every 2 minutes."}
+  - {id: FT-03, type: F, by: [fleet_backend, dispatcher_portal], verifiable: true, method: test,
+     text: "The system shall alert the dispatcher when the cargo temperature leaves the range set for the shipment."}
+  - {id: FT-04, type: F, by: [dispatcher_portal, fleet_backend], verifiable: true, method: demonstration,
+     text: "Dispatchers shall see all trucks on a live map."}
+  - {id: FT-05, type: F, by: [driver_app, fleet_backend], verifiable: true, method: demonstration,
+     text: "Drivers shall receive new transport orders on the in-cab tablet."}
+  - {id: FT-06, type: F, by: [tachograph_interface, telematics_unit], verifiable: true, method: test,
+     text: "The system shall download driving and rest times from the digital tachograph."}
+  - {id: FT-07, type: F, by: [fleet_backend], verifiable: true, method: test,
+     text: "Delivery confirmations shall be forwarded to the customer TMS."}
+  - {id: FT-08, type: N, subtype: reliability, by: [telematics_unit], verifiable: true, method: test,
+     text: "The telematics unit shall store up to 30 days of data while out of network coverage."}
+  - {id: FT-09, type: N, subtype: privacy, by: [fleet_backend], verifiable: true, method: inspection,
+     text: "Driver location data outside working hours shall not be visible to dispatchers."}
+  - {id: FT-10, type: N, subtype: interoperability, by: [fleet_backend], verifiable: true, method: test,
+     text: "The backend shall provide a REST API for integration with third-party TMS products."}
+annotation_notes:
+  - "Prose style with inline IDs in parentheses."

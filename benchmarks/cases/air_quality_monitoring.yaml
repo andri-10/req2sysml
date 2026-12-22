@@ -1,0 +1,51 @@
+id: air_quality_monitoring
+domain: Environmental monitoring
+title: Urban Air Quality Monitoring Network
+split: dev
+format: markdown
+style: sectioned
+ids: true
+source: synthetic
+intro: >
+  A network of solar-powered sensor stations measures air pollutants across a city and publishes the
+  data on an open-data portal. The national environment agency receives official reports and is external.
+context:
+  - "The city plans 40 stations in the first phase."
+components:
+  sensor_station: [sensor station, monitoring station, station, measurement station, sensor node]
+  gas_sensor: [gas sensor, no2 sensor, ozone sensor, pollutant sensor, sensor module, sensor array]
+  particulate_sensor: [particulate sensor, pm sensor, pm2.5 sensor, dust sensor, sensor module, sensor array]
+  power_supply: [power supply, solar panel, battery, solar power unit, power system, energy module]
+  modem: [modem, lte modem, communication module, cellular module, radio, telemetry unit]
+  data_platform: [data platform, central server, backend, cloud platform, data server, monitoring server, data management system]
+  open_data_portal: [open data portal, public portal, web portal, dashboard, public website]
+interfaces:
+  - [gas_sensor, sensor_station]
+  - [particulate_sensor, sensor_station]
+  - [power_supply, sensor_station]
+  - [sensor_station, modem]
+  - [modem, data_platform]
+  - [data_platform, open_data_portal]
+requirements:
+  - {id: AQ-01, type: F, by: [gas_sensor, sensor_station], verifiable: true, method: test,
+     text: "Each station shall measure NO2 and O3 concentrations."}
+  - {id: AQ-02, type: F, by: [particulate_sensor, sensor_station], verifiable: true, method: test,
+     text: "Each station shall measure PM2.5 and PM10 concentrations."}
+  - {id: AQ-03, type: F, by: [sensor_station, modem], verifiable: true, method: test,
+     text: "Stations shall transmit 10-minute averages to the data platform."}
+  - {id: AQ-04, type: F, by: [data_platform], verifiable: true, method: test,
+     text: "The data platform shall flag measurements that fail plausibility checks."}
+  - {id: AQ-05, type: F, by: [open_data_portal, data_platform], verifiable: true, method: demonstration,
+     text: "Validated hourly values shall be published on the open-data portal."}
+  - {id: AQ-06, type: F, by: [data_platform], verifiable: true, method: test,
+     text: "The platform shall alert the operator when a PM10 daily mean exceeds 50 µg/m³."}
+  - {id: AQ-07, type: N, subtype: physical, by: [power_supply], verifiable: true, method: test,
+     text: "Stations shall operate autonomously on solar power for at least 5 days without sunshine."}
+  - {id: AQ-08, type: N, subtype: performance, by: [gas_sensor, particulate_sensor], verifiable: true, method: test,
+     text: "Measurement uncertainty shall not exceed 25 % for NO2 at the hourly limit value."}
+  - {id: AQ-09, type: N, subtype: reliability, by: [sensor_station, modem], verifiable: true, method: test,
+     text: "Stations shall buffer at least 7 days of data locally when the mobile network is unavailable."}
+  - {id: AQ-10, type: N, subtype: compliance, by: [data_platform], verifiable: true, method: inspection,
+     text: "Data exports shall follow the INSPIRE data specification for environmental monitoring facilities."}
+annotation_notes:
+  - "Sensor arrays combining gas and particulate sensing are accepted through aliases."

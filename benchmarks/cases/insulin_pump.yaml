@@ -1,0 +1,56 @@
+id: insulin_pump
+domain: Medical devices
+title: Ambulatory Insulin Pump
+split: test
+format: markdown
+style: sectioned
+ids: true
+source: synthetic
+intro: >
+  The ambulatory insulin pump delivers basal and bolus insulin to patients with type 1 diabetes. A
+  continuous glucose monitor (CGM) and the patient's smartphone are external devices.
+context:
+  - "This specification covers the pump only, not the infusion set."
+components:
+  pump_controller: [pump controller, main controller, controller, microcontroller, control unit, delivery controller]
+  delivery_mechanism: [delivery mechanism, pump mechanism, drive mechanism, motor, piston drive, actuator]
+  occlusion_sensor: [occlusion sensor, pressure sensor, force sensor]
+  reservoir_monitor: [reservoir sensor, reservoir monitor, insulin level sensor, cartridge sensor]
+  user_interface: [user interface, display, buttons, keypad, screen, hmi]
+  alarm_unit: [alarm unit, buzzer, vibration motor, alarm, alarm system, alert unit]
+  ble_module: [bluetooth module, ble module, wireless module, communication module, radio]
+  battery: [battery, power supply, battery management]
+  safety_monitor: [safety monitor, watchdog, independent safety processor, supervisor]
+interfaces:
+  - [pump_controller, delivery_mechanism]
+  - [occlusion_sensor, pump_controller]
+  - [reservoir_monitor, pump_controller]
+  - [user_interface, pump_controller]
+  - [pump_controller, alarm_unit]
+  - [ble_module, pump_controller]
+  - [safety_monitor, pump_controller]
+requirements:
+  - {id: IP-01, type: F, by: [pump_controller, delivery_mechanism], verifiable: true, method: test,
+     text: "The pump shall deliver basal insulin according to a programmable 24-hour profile."}
+  - {id: IP-02, type: F, by: [pump_controller, user_interface, delivery_mechanism], verifiable: true, method: test,
+     text: "The patient shall be able to request a bolus dose between 0.05 and 25 units."}
+  - {id: IP-03, type: F, by: [ble_module, pump_controller], verifiable: true, method: test,
+     text: "The pump shall receive glucose readings from the CGM every 5 minutes."}
+  - {id: IP-04, type: F, by: [pump_controller], verifiable: true, method: test,
+     text: "The pump shall suspend basal delivery when the CGM glucose value falls below 70 mg/dL."}
+  - {id: IP-05, type: F, by: [user_interface, pump_controller], verifiable: true, method: demonstration,
+     text: "The pump shall display the remaining insulin, the battery status and the last bolus."}
+  - {id: IP-06, type: N, subtype: safety, by: [occlusion_sensor, alarm_unit, pump_controller], verifiable: true, method: test,
+     text: "The pump shall detect an occlusion and alarm before more than 1 unit of insulin is missed."}
+  - {id: IP-07, type: N, subtype: safety, by: [safety_monitor, delivery_mechanism], verifiable: true, method: test,
+     text: "A single fault shall not result in delivery of more than 0.5 units of insulin above the programmed amount."}
+  - {id: IP-08, type: N, subtype: performance, by: [delivery_mechanism], verifiable: true, method: test,
+     text: "Delivery accuracy shall be within ±5 % for bolus volumes of 1 unit or more."}
+  - {id: IP-09, type: N, subtype: reliability, by: [battery, alarm_unit, reservoir_monitor], verifiable: true, method: test,
+     text: "The pump shall warn the patient at least 4 hours before the battery or the reservoir is depleted."}
+  - {id: IP-10, type: N, subtype: security, by: [ble_module], verifiable: true, method: test,
+     text: "Only paired devices shall be able to send commands to the pump."}
+  - {id: IP-11, type: N, subtype: compliance, by: [pump_controller, safety_monitor], verifiable: true, method: inspection,
+     text: "The pump software shall be developed according to IEC 62304 class C."}
+annotation_notes:
+  - "IP-04 is functional (closed-loop behaviour); IP-06/07 safety."

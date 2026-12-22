@@ -1,0 +1,259 @@
+{
+  "case_id": "air_quality_monitoring",
+  "domain": "Environmental monitoring",
+  "title": "Urban Air Quality Monitoring Network",
+  "split": "dev",
+  "source": "synthetic",
+  "provenance": null,
+  "license": "CC BY 4.0",
+  "annotation_status": "provisional: authored by the Req2SysML developers with AI assistance before any experiment was run; NOT validated by independent human domain experts",
+  "document_has_ids": true,
+  "components": [
+    {
+      "key": "sensor_station",
+      "aliases": [
+        "sensor station",
+        "monitoring station",
+        "station",
+        "measurement station",
+        "sensor node"
+      ]
+    },
+    {
+      "key": "gas_sensor",
+      "aliases": [
+        "gas sensor",
+        "no2 sensor",
+        "ozone sensor",
+        "pollutant sensor",
+        "sensor module",
+        "sensor array"
+      ]
+    },
+    {
+      "key": "particulate_sensor",
+      "aliases": [
+        "particulate sensor",
+        "pm sensor",
+        "pm2.5 sensor",
+        "dust sensor",
+        "sensor module",
+        "sensor array"
+      ]
+    },
+    {
+      "key": "power_supply",
+      "aliases": [
+        "power supply",
+        "solar panel",
+        "battery",
+        "solar power unit",
+        "power system",
+        "energy module"
+      ]
+    },
+    {
+      "key": "modem",
+      "aliases": [
+        "modem",
+        "lte modem",
+        "communication module",
+        "cellular module",
+        "radio",
+        "telemetry unit"
+      ]
+    },
+    {
+      "key": "data_platform",
+      "aliases": [
+        "data platform",
+        "central server",
+        "backend",
+        "cloud platform",
+        "data server",
+        "monitoring server",
+        "data management system"
+      ]
+    },
+    {
+      "key": "open_data_portal",
+      "aliases": [
+        "open data portal",
+        "public portal",
+        "web portal",
+        "dashboard",
+        "public website"
+      ]
+    }
+  ],
+  "interfaces": [
+    [
+      "gas_sensor",
+      "sensor_station"
+    ],
+    [
+      "particulate_sensor",
+      "sensor_station"
+    ],
+    [
+      "power_supply",
+      "sensor_station"
+    ],
+    [
+      "sensor_station",
+      "modem"
+    ],
+    [
+      "modem",
+      "data_platform"
+    ],
+    [
+      "data_platform",
+      "open_data_portal"
+    ]
+  ],
+  "requirements": [
+    {
+      "id": "AQ-01",
+      "text": "Each station shall measure NO2 and O3 concentrations.",
+      "type": "functional",
+      "subtype": null,
+      "satisfied_by": [
+        "gas_sensor",
+        "sensor_station"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "AQ-02",
+      "text": "Each station shall measure PM2.5 and PM10 concentrations.",
+      "type": "functional",
+      "subtype": null,
+      "satisfied_by": [
+        "particulate_sensor",
+        "sensor_station"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "AQ-03",
+      "text": "Stations shall transmit 10-minute averages to the data platform.",
+      "type": "functional",
+      "subtype": null,
+      "satisfied_by": [
+        "sensor_station",
+        "modem"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "AQ-04",
+      "text": "The data platform shall flag measurements that fail plausibility checks.",
+      "type": "functional",
+      "subtype": null,
+      "satisfied_by": [
+        "data_platform"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "AQ-05",
+      "text": "Validated hourly values shall be published on the open-data portal.",
+      "type": "functional",
+      "subtype": null,
+      "satisfied_by": [
+        "open_data_portal",
+        "data_platform"
+      ],
+      "verifiable": true,
+      "verification_method": "demonstration",
+      "ambiguous": false
+    },
+    {
+      "id": "AQ-06",
+      "text": "The platform shall alert the operator when a PM10 daily mean exceeds 50 µg/m³.",
+      "type": "functional",
+      "subtype": null,
+      "satisfied_by": [
+        "data_platform"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "AQ-07",
+      "text": "Stations shall operate autonomously on solar power for at least 5 days without sunshine.",
+      "type": "non-functional",
+      "subtype": "physical",
+      "satisfied_by": [
+        "power_supply"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "AQ-08",
+      "text": "Measurement uncertainty shall not exceed 25 % for NO2 at the hourly limit value.",
+      "type": "non-functional",
+      "subtype": "performance",
+      "satisfied_by": [
+        "gas_sensor",
+        "particulate_sensor"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "AQ-09",
+      "text": "Stations shall buffer at least 7 days of data locally when the mobile network is unavailable.",
+      "type": "non-functional",
+      "subtype": "reliability",
+      "satisfied_by": [
+        "sensor_station",
+        "modem"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "AQ-10",
+      "text": "Data exports shall follow the INSPIRE data specification for environmental monitoring facilities.",
+      "type": "non-functional",
+      "subtype": "compliance",
+      "satisfied_by": [
+        "data_platform"
+      ],
+      "verifiable": true,
+      "verification_method": "inspection",
+      "ambiguous": false
+    }
+  ],
+  "annotation_notes": [
+    "Sensor arrays combining gas and particulate sensing are accepted through aliases."
+  ],
+  "features": {
+    "n_requirements": 10,
+    "n_functional": 6,
+    "n_non_functional": 4,
+    "nfr_ratio": 0.4,
+    "n_components": 7,
+    "n_interfaces": 6,
+    "n_with_numbers": 7,
+    "n_ambiguous": 0,
+    "n_non_verifiable": 0,
+    "n_multi_component": 6,
+    "complexity": 23
+  }
+}

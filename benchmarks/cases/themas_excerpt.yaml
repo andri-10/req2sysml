@@ -1,0 +1,66 @@
+id: themas_excerpt
+domain: Building energy management
+title: THEMAS SRS excerpt (PURE dataset)
+split: test
+format: text
+style: file
+document_file: benchmarks/cases/sources/themas_srs_excerpt.txt
+ids: false
+source: public
+provenance:
+  original: "THEMAS - The Energy Management System, Software Requirements Specification D_THEMAS_SRS_001 (1998-10-14)"
+  dataset: "PURE: A Dataset of Public Requirements Documents (Ferrari, Spagnolo, Gnesi, RE 2017), Zenodo record 1414117"
+  dataset_url: "https://zenodo.org/records/1414117"
+  license: "CC BY 4.0 (dataset license as published on Zenodo)"
+  changes: "Excerpt of selected paragraphs; extraction artefacts (split words) repaired; intro sentence added."
+components:
+  themas_controller: [themas controller, control software, energy management controller, themas software, controller, central controller, monitoring module, temperature monitor, management system, themas system]
+  thermostat: [thermostat, thermostats, thermostat interface]
+  hvac_unit: [heating and cooling unit, heating cooling unit, hvac unit, heating unit, cooling unit, unit controller, heating cooling units, hvac controller]
+  event_logger: [event logger, event log, event recorder, logger, event database, database, event manager]
+  alarm_unit: [alarm, alarm unit, alarm generator, alarm system, alarm module, alarm manager]
+  supervisor_interface: [supervisor interface, operator interface, user interface, supervisor console, gui, supervisor terminal]
+  report_generator: [report generator, reporting module, reports, report module, statistics module]
+  config_file: [initialization file, configuration file, initialization data, configuration store, configuration manager]
+interfaces:
+  - [thermostat, themas_controller]
+  - [themas_controller, hvac_unit]
+  - [themas_controller, event_logger]
+  - [themas_controller, alarm_unit]
+  - [supervisor_interface, themas_controller]
+  - [report_generator, event_logger]
+  - [config_file, themas_controller]
+requirements:
+  - {id: TH-01, type: N, subtype: portability, by: [themas_controller], verifiable: true, method: inspection,
+     text: "The THEMAS system shall be designed to run on the Microsoft Windows NT operating system."}
+  - {id: TH-02, type: F, by: [themas_controller, hvac_unit], verifiable: true, method: test,
+     text: "The THEMAS system shall control the heating and cooling units that are defined as part of the THEMAS system."}
+  - {id: TH-03, type: F, by: [thermostat, config_file, themas_controller], verifiable: true, method: inspection,
+     text: "Each thermostat shall have a unique identifier by which that thermostat is identified in the THEMAS system."}
+  - {id: TH-04, type: F, by: [themas_controller, config_file], verifiable: true, method: test,
+     text: "There shall be a maximum number of heating or cooling units that can be on at any given time."}
+  - {id: TH-05, type: F, by: [themas_controller], verifiable: true, method: test,
+     text: "The THEMAS system shall ensure the temperature reported by a given thermostat shall not exceed a maximum deviation value of 3 degrees Fahrenheit."}
+  - {id: TH-06, type: F, by: [themas_controller, hvac_unit], verifiable: true, method: test,
+     text: "When the THEMAS system is initialized, it shall first turn off all the heating and cooling units."}
+  - {id: TH-07, type: F, by: [themas_controller, thermostat], verifiable: true, method: test,
+     text: "Then, it shall check all the thermostats and determine if any thermostat's settings require a heating or cooling unit to be turned on back on."}
+  - {id: TH-08, type: F, by: [themas_controller], verifiable: true, method: test,
+     text: "The THEMAS system shall only respond to temperatures from the thermostats that are within the specified valid range."}
+  - {id: TH-09, type: F, by: [themas_controller], verifiable: true, method: test,
+     text: "The THEMAS system shall determine when a reported temperature or a changed temperature setting exceeds the limits set by the overtemperature values."}
+  - {id: TH-10, type: F, by: [themas_controller, hvac_unit], verifiable: true, method: test,
+     text: "When the current temperature value exceeds the current temperature setting by a pre-defined amount, the THEMAS system shall activate the appropriate heating or cooling unit."}
+  - {id: TH-11, type: F, by: [event_logger, themas_controller], verifiable: true, method: test,
+     text: "When a request for a heating unit or cooling to be turned is denied, an event shall be generated and the THEMAS system shall record that event."}
+  - {id: TH-12, type: F, by: [alarm_unit, themas_controller], verifiable: true, method: test,
+     text: "There are two events that shall result in an alarm condition: 1) an invalid temperature value is reported from a thermostat, or 2) the reported temperature has exceeded the defined limits."}
+  - {id: TH-13, type: F, by: [supervisor_interface, themas_controller], verifiable: true, method: demonstration,
+     text: "The THEMAS system shall provide the supervisor a mechanism to change the temperature setting of any of the thermostats in the system."}
+  - {id: TH-14, type: F, by: [report_generator, supervisor_interface], verifiable: true, method: demonstration,
+     text: "The THEMAS shall provide the ability for the supervisor to select between two different types of reports: 1) the operational history of the THEMAS system for the past twelve months and 2) a statistical summary for any selected month."}
+annotation_notes:
+  - "No requirement IDs in the source (section numbers are not requirement IDs); TH-xx are annotation IDs matched by text."
+  - "TH-06 and TH-07 are two separate 'shall' clauses of one paragraph and are annotated separately; extractors that merge them lose one requirement."
+  - "TH-05 is phrased as an assurance with a value but describes monitoring behaviour; annotated functional."
+  - "Thermostats and heating/cooling units are external devices in the original SRS (software-only scope); they are accepted as satisfiers because a system model commonly includes them."

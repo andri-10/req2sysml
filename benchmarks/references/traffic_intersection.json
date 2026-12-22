@@ -1,0 +1,254 @@
+{
+  "case_id": "traffic_intersection",
+  "domain": "Traffic management",
+  "title": "Adaptive Traffic Signal Controller",
+  "split": "test",
+  "source": "synthetic",
+  "provenance": null,
+  "license": "CC BY 4.0",
+  "annotation_status": "provisional: authored by the Req2SysML developers with AI assistance before any experiment was run; NOT validated by independent human domain experts",
+  "document_has_ids": true,
+  "components": [
+    {
+      "key": "signal_controller",
+      "aliases": [
+        "signal controller",
+        "traffic controller",
+        "intersection controller",
+        "controller",
+        "traffic signal controller"
+      ]
+    },
+    {
+      "key": "signal_heads",
+      "aliases": [
+        "signal heads",
+        "traffic lights",
+        "signals",
+        "signal groups",
+        "lamps",
+        "traffic light"
+      ]
+    },
+    {
+      "key": "vehicle_detector",
+      "aliases": [
+        "vehicle detector",
+        "loop detector",
+        "inductive loop",
+        "detector",
+        "radar detector",
+        "camera detector"
+      ]
+    },
+    {
+      "key": "pedestrian_pushbutton",
+      "aliases": [
+        "pedestrian push button",
+        "push button",
+        "pedestrian button",
+        "pedestrian request button"
+      ]
+    },
+    {
+      "key": "tram_detector",
+      "aliases": [
+        "tram detector",
+        "tram priority receiver",
+        "public transport detector",
+        "priority detector"
+      ]
+    },
+    {
+      "key": "tmc_interface",
+      "aliases": [
+        "tmc interface",
+        "communication module",
+        "central system interface",
+        "network interface",
+        "ntcip interface"
+      ]
+    },
+    {
+      "key": "conflict_monitor",
+      "aliases": [
+        "conflict monitor",
+        "malfunction management unit",
+        "safety monitor",
+        "signal monitor",
+        "mmu"
+      ]
+    }
+  ],
+  "interfaces": [
+    [
+      "vehicle_detector",
+      "signal_controller"
+    ],
+    [
+      "pedestrian_pushbutton",
+      "signal_controller"
+    ],
+    [
+      "tram_detector",
+      "signal_controller"
+    ],
+    [
+      "signal_controller",
+      "signal_heads"
+    ],
+    [
+      "signal_controller",
+      "tmc_interface"
+    ],
+    [
+      "conflict_monitor",
+      "signal_heads"
+    ]
+  ],
+  "requirements": [
+    {
+      "id": "TS-01",
+      "text": "The controller shall adapt green times to the traffic volumes measured by the vehicle detectors.",
+      "type": "functional",
+      "subtype": null,
+      "satisfied_by": [
+        "signal_controller",
+        "vehicle_detector"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "TS-02",
+      "text": "The controller shall serve a pedestrian request in the next signal cycle after the push button is pressed.",
+      "type": "functional",
+      "subtype": null,
+      "satisfied_by": [
+        "signal_controller",
+        "pedestrian_pushbutton"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "TS-03",
+      "text": "Approaching trams shall receive priority by extending or advancing their green phase.",
+      "type": "functional",
+      "subtype": null,
+      "satisfied_by": [
+        "signal_controller",
+        "tram_detector"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "TS-04",
+      "text": "The controller shall send its signal plan status and detector counts to the TMC every minute.",
+      "type": "functional",
+      "subtype": null,
+      "satisfied_by": [
+        "tmc_interface",
+        "signal_controller"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "TS-05",
+      "text": "The TMC shall be able to switch the controller to a predefined fixed-time plan remotely.",
+      "type": "functional",
+      "subtype": null,
+      "satisfied_by": [
+        "signal_controller",
+        "tmc_interface"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "TS-06",
+      "text": "The system shall switch all signals to flashing amber within 300 ms if conflicting green signals are detected.",
+      "type": "non-functional",
+      "subtype": "safety",
+      "satisfied_by": [
+        "conflict_monitor"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "TS-07",
+      "text": "Pedestrian green times shall be long enough to cross at a walking speed of 1.2 m/s.",
+      "type": "non-functional",
+      "subtype": "safety",
+      "satisfied_by": [
+        "signal_controller"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "TS-08",
+      "text": "If all detectors fail, the controller shall fall back to the fixed-time plan.",
+      "type": "non-functional",
+      "subtype": "reliability",
+      "satisfied_by": [
+        "signal_controller"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "TS-09",
+      "text": "The equipment shall operate between -25 °C and 60 °C.",
+      "type": "non-functional",
+      "subtype": "environmental",
+      "satisfied_by": [
+        "signal_controller",
+        "signal_heads"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "TS-10",
+      "text": "The controller shall comply with EN 12675 for functional safety of traffic signal controllers.",
+      "type": "non-functional",
+      "subtype": "compliance",
+      "satisfied_by": [
+        "signal_controller",
+        "conflict_monitor"
+      ],
+      "verifiable": true,
+      "verification_method": "inspection",
+      "ambiguous": false
+    }
+  ],
+  "annotation_notes": [
+    "TS-07 constrains the timing logic; signal controller is the satisfier."
+  ],
+  "features": {
+    "n_requirements": 10,
+    "n_functional": 5,
+    "n_non_functional": 5,
+    "nfr_ratio": 0.5,
+    "n_components": 7,
+    "n_interfaces": 6,
+    "n_with_numbers": 4,
+    "n_ambiguous": 0,
+    "n_non_verifiable": 0,
+    "n_multi_component": 7,
+    "complexity": 23
+  }
+}

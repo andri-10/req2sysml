@@ -1,0 +1,266 @@
+{
+  "case_id": "smart_home",
+  "domain": "Smart home",
+  "title": "Smart Home Automation Hub",
+  "split": "dev",
+  "source": "synthetic",
+  "provenance": null,
+  "license": "CC BY 4.0",
+  "annotation_status": "provisional: authored by the Req2SysML developers with AI assistance before any experiment was run; NOT validated by independent human domain experts",
+  "document_has_ids": true,
+  "components": [
+    {
+      "key": "hub",
+      "aliases": [
+        "home hub",
+        "smart home hub",
+        "central hub",
+        "hub controller",
+        "home controller",
+        "gateway"
+      ]
+    },
+    {
+      "key": "mobile_app",
+      "aliases": [
+        "mobile app",
+        "mobile application",
+        "smartphone app",
+        "app"
+      ]
+    },
+    {
+      "key": "lighting_module",
+      "aliases": [
+        "lighting module",
+        "smart lights",
+        "light controller",
+        "lighting controller",
+        "lights"
+      ]
+    },
+    {
+      "key": "thermostat",
+      "aliases": [
+        "smart thermostat",
+        "thermostat",
+        "heating controller",
+        "climate controller"
+      ]
+    },
+    {
+      "key": "door_lock",
+      "aliases": [
+        "smart lock",
+        "door lock",
+        "lock controller",
+        "lock"
+      ]
+    },
+    {
+      "key": "camera",
+      "aliases": [
+        "security camera",
+        "camera",
+        "cameras",
+        "video camera"
+      ]
+    },
+    {
+      "key": "motion_sensor",
+      "aliases": [
+        "motion sensor",
+        "presence sensor",
+        "pir sensor"
+      ]
+    }
+  ],
+  "interfaces": [
+    [
+      "hub",
+      "mobile_app"
+    ],
+    [
+      "hub",
+      "lighting_module"
+    ],
+    [
+      "hub",
+      "thermostat"
+    ],
+    [
+      "hub",
+      "door_lock"
+    ],
+    [
+      "hub",
+      "camera"
+    ],
+    [
+      "motion_sensor",
+      "hub"
+    ]
+  ],
+  "requirements": [
+    {
+      "id": "SH-01",
+      "text": "The resident shall be able to switch any light on or off from the mobile app.",
+      "type": "functional",
+      "subtype": null,
+      "satisfied_by": [
+        "mobile_app",
+        "hub",
+        "lighting_module"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "SH-02",
+      "text": "The system shall maintain each room at the temperature set point defined in the heating schedule.",
+      "type": "functional",
+      "subtype": null,
+      "satisfied_by": [
+        "thermostat",
+        "hub"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "SH-03",
+      "text": "The system shall lock all external doors when the resident activates away mode.",
+      "type": "functional",
+      "subtype": null,
+      "satisfied_by": [
+        "door_lock",
+        "hub",
+        "mobile_app"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "SH-04",
+      "text": "The system shall send a push notification to the resident when motion is detected while away mode is active.",
+      "type": "functional",
+      "subtype": null,
+      "satisfied_by": [
+        "motion_sensor",
+        "hub",
+        "mobile_app"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "SH-05",
+      "text": "The system shall record a video clip of at least 30 seconds when a security camera detects motion.",
+      "type": "functional",
+      "subtype": null,
+      "satisfied_by": [
+        "camera",
+        "hub"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "SH-06",
+      "text": "The system shall turn on the hallway lights at sunset and turn them off at 23:00.",
+      "type": "functional",
+      "subtype": null,
+      "satisfied_by": [
+        "hub",
+        "lighting_module"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "SH-07",
+      "text": "Commands issued from the mobile app shall take effect within 1 second on the local network.",
+      "type": "non-functional",
+      "subtype": "performance",
+      "satisfied_by": [
+        "hub",
+        "lighting_module"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "SH-08",
+      "text": "All communication between the mobile app and the hub shall be encrypted using TLS 1.3.",
+      "type": "non-functional",
+      "subtype": "security",
+      "satisfied_by": [
+        "hub",
+        "mobile_app"
+      ],
+      "verifiable": true,
+      "verification_method": "inspection",
+      "ambiguous": false
+    },
+    {
+      "id": "SH-09",
+      "text": "The hub shall continue executing local automations when the internet connection is unavailable.",
+      "type": "non-functional",
+      "subtype": "reliability",
+      "satisfied_by": [
+        "hub"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    },
+    {
+      "id": "SH-10",
+      "text": "The mobile app shall be intuitive for elderly residents.",
+      "type": "non-functional",
+      "subtype": "usability",
+      "satisfied_by": [
+        "mobile_app"
+      ],
+      "verifiable": false,
+      "verification_method": "none",
+      "ambiguous": true
+    },
+    {
+      "id": "SH-11",
+      "text": "The hub shall consume less than 5 W in normal operation.",
+      "type": "non-functional",
+      "subtype": "physical",
+      "satisfied_by": [
+        "hub"
+      ],
+      "verifiable": true,
+      "verification_method": "test",
+      "ambiguous": false
+    }
+  ],
+  "annotation_notes": [
+    "SH-01 and SH-07 involve the whole command chain; app, hub and lighting module are all acceptable satisfiers.",
+    "SH-10 is marked non-verifiable: 'intuitive' has no acceptance criterion."
+  ],
+  "features": {
+    "n_requirements": 11,
+    "n_functional": 6,
+    "n_non_functional": 5,
+    "nfr_ratio": 0.455,
+    "n_components": 7,
+    "n_interfaces": 6,
+    "n_with_numbers": 5,
+    "n_ambiguous": 1,
+    "n_non_verifiable": 1,
+    "n_multi_component": 8,
+    "complexity": 24
+  }
+}

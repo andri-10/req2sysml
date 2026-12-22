@@ -1,0 +1,48 @@
+id: bike_sharing
+domain: Urban mobility
+title: Station-Based E-Bike Sharing System
+split: dev
+format: markdown
+style: sectioned
+ids: true
+source: synthetic
+intro: >
+  The e-bike sharing system offers 500 electric bicycles at 50 docking stations. Payments are
+  processed by an external payment service provider (PSP).
+context:
+  - "The service is operated by the municipal transport company."
+components:
+  docking_station: [docking station, dock, station, docking point, station controller]
+  station_terminal: [station terminal, kiosk, terminal, station display]
+  ebike: [e-bike, bike, electric bicycle, bicycle]
+  bike_lock: [bike lock, lock, docking lock, lock mechanism]
+  charging_unit: [charging unit, charger, charging module, dock charger]
+  backend: [backend, central system, server, sharing platform, management system, central server]
+  user_app: [user app, mobile app, app, smartphone app]
+interfaces:
+  - [docking_station, backend]
+  - [station_terminal, docking_station]
+  - [bike_lock, docking_station]
+  - [charging_unit, ebike]
+  - [user_app, backend]
+requirements:
+  - {id: BS-01, type: F, by: [user_app, backend, bike_lock], verifiable: true, method: test,
+     text: "Users shall be able to unlock a bike with the app or with a contactless card at the station terminal."}
+  - {id: BS-02, type: F, by: [docking_station, bike_lock, backend], verifiable: true, method: test,
+     text: "The system shall end a rental when the bike is locked into any docking point."}
+  - {id: BS-03, type: F, by: [charging_unit, docking_station], verifiable: true, method: test,
+     text: "Docking stations shall charge the battery of each docked e-bike."}
+  - {id: BS-04, type: F, by: [backend, user_app], verifiable: true, method: demonstration,
+     text: "The app shall show the number of available bikes and free docks at each station in real time."}
+  - {id: BS-05, type: F, by: [backend], verifiable: true, method: test,
+     text: "The system shall charge the user through the PSP at the end of each rental."}
+  - {id: BS-06, type: N, subtype: performance, by: [bike_lock, docking_station], verifiable: true, method: test,
+     text: "A bike shall be released within 3 seconds after a valid unlock request."}
+  - {id: BS-07, type: N, subtype: performance, by: [ebike, charging_unit], verifiable: true, method: test,
+     text: "A fully charged e-bike shall provide at least 50 km of assisted range."}
+  - {id: BS-08, type: N, subtype: security, by: [backend], verifiable: true, method: inspection,
+     text: "Payment card data shall never be stored by the operator's systems."}
+  - {id: BS-09, type: N, subtype: environmental, by: [docking_station, ebike], verifiable: true, method: test,
+     text: "Stations and bikes shall be weatherproof to IP65."}
+annotation_notes:
+  - "BS-08 is satisfied by delegating card data to the PSP; backend accepted."

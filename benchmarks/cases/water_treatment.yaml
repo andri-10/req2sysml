@@ -1,0 +1,51 @@
+id: water_treatment
+domain: Water treatment
+title: Drinking Water Chlorination Control
+split: test
+format: text
+style: numbered
+ids: true
+source: synthetic
+intro: >
+  The chlorination control system doses sodium hypochlorite into the outlet of a small drinking water
+  treatment plant. The SCADA system of the water utility is external.
+context:
+  - "The plant supplies a town of 15,000 inhabitants."
+components:
+  dosing_controller: [dosing controller, plc, controller, chlorination controller, control unit]
+  dosing_pump: [dosing pump, metering pump, chemical pump, pump]
+  chlorine_analyser: [chlorine analyser, chlorine analyzer, residual chlorine sensor, chlorine sensor, analyser]
+  flow_meter: [flow meter, flowmeter, flow sensor]
+  tank_level_sensor: [tank level sensor, level sensor, chemical tank level sensor, level switch]
+  scada_interface: [scada interface, communication module, modbus interface, telemetry interface, network interface]
+  local_hmi: [local hmi, operator panel, hmi, touch panel, display]
+interfaces:
+  - [chlorine_analyser, dosing_controller]
+  - [flow_meter, dosing_controller]
+  - [dosing_controller, dosing_pump]
+  - [tank_level_sensor, dosing_controller]
+  - [dosing_controller, scada_interface]
+  - [local_hmi, dosing_controller]
+requirements:
+  - {id: WT-1, type: F, by: [dosing_controller, dosing_pump, flow_meter], verifiable: true, method: test,
+     text: "The system shall dose hypochlorite proportionally to the measured water flow."}
+  - {id: WT-2, type: F, by: [dosing_controller, chlorine_analyser], verifiable: true, method: test,
+     text: "The system shall correct the dose to keep the residual free chlorine at the outlet at 0.3 mg/L."}
+  - {id: WT-3, type: F, by: [dosing_controller, chlorine_analyser], verifiable: true, method: test,
+     text: "The system shall raise an alarm when the residual chlorine is below 0.1 mg/L or above 0.6 mg/L for more than 5 minutes."}
+  - {id: WT-4, type: F, by: [tank_level_sensor, dosing_controller], verifiable: true, method: test,
+     text: "The system shall warn the operator when the hypochlorite tank level falls below 15 %."}
+  - {id: WT-5, type: F, by: [scada_interface, dosing_controller], verifiable: true, method: test,
+     text: "The system shall transmit measured values and alarms to the utility SCADA system."}
+  - {id: WT-6, type: F, by: [local_hmi], verifiable: true, method: demonstration,
+     text: "Operators shall be able to switch between automatic and manual dosing on the local HMI."}
+  - {id: WT-7, type: N, subtype: safety, by: [dosing_controller, dosing_pump], verifiable: true, method: test,
+     text: "Dosing shall stop automatically when the water flow is zero."}
+  - {id: WT-8, type: N, subtype: performance, by: [chlorine_analyser], verifiable: true, method: test,
+     text: "The chlorine analyser shall have a measurement accuracy of ±0.02 mg/L."}
+  - {id: WT-9, type: N, subtype: security, by: [scada_interface, local_hmi], verifiable: true, method: inspection,
+     text: "Remote access to the controller shall be protected according to IEC 62443 security level 2."}
+  - {id: WT-10, type: N, subtype: compliance, by: [dosing_controller, chlorine_analyser], verifiable: true, method: inspection,
+     text: "Records of chlorine values shall be retained for at least 3 years to meet drinking water regulations."}
+annotation_notes:
+  - "WT-10 retention could be the SCADA's responsibility; dosing controller/analyser accepted as in-boundary satisfiers."

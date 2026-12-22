@@ -1,0 +1,57 @@
+id: drone_monitoring
+domain: Drone monitoring
+title: Pipeline Inspection Drone System
+split: test
+format: markdown
+style: numbered
+ids: true
+source: synthetic
+intro: >
+  The system uses a quadcopter drone to inspect overground oil pipelines and transmits findings to a
+  ground control station. Air traffic control and the pipeline operator's asset database are external.
+context:
+  - "Inspection flights typically cover 20 km of pipeline."
+components:
+  flight_controller: [flight controller, autopilot, flight control unit, flight computer, navigation controller]
+  gnss_receiver: [gnss receiver, gps receiver, gps, gnss, positioning unit]
+  thermal_camera: [thermal camera, infrared camera, ir camera, camera, payload camera, imaging payload, sensor payload]
+  datalink: [datalink, radio link, telemetry radio, communication link, radio, telemetry module, communication module]
+  battery: [battery, battery pack, power system, power module, battery management system]
+  ground_station: [ground control station, ground station, gcs, control station, operator station]
+  detect_avoid: [detect and avoid, obstacle avoidance, collision avoidance, obstacle sensor, lidar, daa unit]
+  image_processor: [image processor, onboard computer, anomaly detector, image analysis, mission computer, edge computer]
+interfaces:
+  - [gnss_receiver, flight_controller]
+  - [flight_controller, datalink]
+  - [datalink, ground_station]
+  - [thermal_camera, image_processor]
+  - [image_processor, datalink]
+  - [battery, flight_controller]
+  - [detect_avoid, flight_controller]
+requirements:
+  - {id: DM-1, type: F, by: [flight_controller, gnss_receiver], verifiable: true, method: test,
+     text: "The drone shall fly a pre-planned route along the pipeline autonomously using GNSS waypoints."}
+  - {id: DM-2, type: F, by: [thermal_camera], verifiable: true, method: test,
+     text: "The drone shall capture thermal images of the pipeline during flight."}
+  - {id: DM-3, type: F, by: [image_processor, thermal_camera], verifiable: true, method: test,
+     text: "The system shall detect temperature anomalies that indicate possible leaks."}
+  - {id: DM-4, type: F, by: [datalink, image_processor, ground_station], verifiable: true, method: test,
+     text: "Detected anomalies shall be transmitted to the ground control station together with their GNSS position."}
+  - {id: DM-5, type: F, by: [flight_controller, battery], verifiable: true, method: test,
+     text: "The drone shall return to the launch point automatically when the battery charge drops below 25 %."}
+  - {id: DM-6, type: F, by: [flight_controller, datalink], verifiable: true, method: test,
+     text: "The drone shall return to the launch point if the datalink is lost for more than 10 seconds."}
+  - {id: DM-7, type: F, by: [ground_station], verifiable: true, method: demonstration,
+     text: "The operator shall be able to abort the mission from the ground control station at any time."}
+  - {id: DM-8, type: N, subtype: performance, by: [battery, flight_controller], verifiable: true, method: test,
+     text: "The drone shall have a flight endurance of at least 40 minutes with the thermal payload."}
+  - {id: DM-9, type: N, subtype: performance, by: [datalink], verifiable: true, method: test,
+     text: "The datalink shall have a range of at least 5 km in line of sight."}
+  - {id: DM-10, type: N, subtype: safety, by: [detect_avoid, flight_controller], verifiable: true, method: test,
+     text: "The drone shall avoid collisions with obstacles larger than 0.5 m in its flight path."}
+  - {id: DM-11, type: N, subtype: environmental, by: [flight_controller, battery], verifiable: true, method: test,
+     text: "The drone shall be operable in wind speeds up to 12 m/s."}
+  - {id: DM-12, type: N, subtype: compliance, by: [flight_controller], verifiable: true, method: inspection,
+     text: "The drone shall not exceed a flight altitude of 120 m above ground level."}
+annotation_notes:
+  - "DM-12 is a regulatory limit (EU specific category); compliance subtype accepted, safety also plausible."

@@ -1,0 +1,56 @@
+id: smart_home
+domain: Smart home
+title: Smart Home Automation Hub
+split: dev
+format: markdown
+style: sectioned
+ids: true
+source: synthetic
+intro: >
+  The Smart Home Automation Hub coordinates lighting, heating, door locks and security cameras in a
+  single-family house. Residents interact through a mobile app. Cloud services from the device
+  manufacturers are outside the scope of this system.
+context:
+  - "The house has two floors and eight rooms."
+  - "Residents typically use iOS or Android phones."
+components:
+  hub: [home hub, smart home hub, central hub, hub controller, home controller, gateway]
+  mobile_app: [mobile app, mobile application, smartphone app, app]
+  lighting_module: [lighting module, smart lights, light controller, lighting controller, lights]
+  thermostat: [smart thermostat, thermostat, heating controller, climate controller]
+  door_lock: [smart lock, door lock, lock controller, lock]
+  camera: [security camera, camera, cameras, video camera]
+  motion_sensor: [motion sensor, presence sensor, pir sensor]
+interfaces:
+  - [hub, mobile_app]
+  - [hub, lighting_module]
+  - [hub, thermostat]
+  - [hub, door_lock]
+  - [hub, camera]
+  - [motion_sensor, hub]
+requirements:
+  - {id: SH-01, type: F, by: [mobile_app, hub, lighting_module], verifiable: true, method: test,
+     text: "The resident shall be able to switch any light on or off from the mobile app."}
+  - {id: SH-02, type: F, by: [thermostat, hub], verifiable: true, method: test,
+     text: "The system shall maintain each room at the temperature set point defined in the heating schedule."}
+  - {id: SH-03, type: F, by: [door_lock, hub, mobile_app], verifiable: true, method: test,
+     text: "The system shall lock all external doors when the resident activates away mode."}
+  - {id: SH-04, type: F, by: [motion_sensor, hub, mobile_app], verifiable: true, method: test,
+     text: "The system shall send a push notification to the resident when motion is detected while away mode is active."}
+  - {id: SH-05, type: F, by: [camera, hub], verifiable: true, method: test,
+     text: "The system shall record a video clip of at least 30 seconds when a security camera detects motion."}
+  - {id: SH-06, type: F, by: [hub, lighting_module], verifiable: true, method: test,
+     text: "The system shall turn on the hallway lights at sunset and turn them off at 23:00."}
+  - {id: SH-07, type: N, subtype: performance, by: [hub, lighting_module], verifiable: true, method: test,
+     text: "Commands issued from the mobile app shall take effect within 1 second on the local network."}
+  - {id: SH-08, type: N, subtype: security, by: [hub, mobile_app], verifiable: true, method: inspection,
+     text: "All communication between the mobile app and the hub shall be encrypted using TLS 1.3."}
+  - {id: SH-09, type: N, subtype: reliability, by: [hub], verifiable: true, method: test,
+     text: "The hub shall continue executing local automations when the internet connection is unavailable."}
+  - {id: SH-10, type: N, subtype: usability, by: [mobile_app], verifiable: false, method: none, ambiguous: true,
+     text: "The mobile app shall be intuitive for elderly residents."}
+  - {id: SH-11, type: N, subtype: physical, by: [hub], verifiable: true, method: test,
+     text: "The hub shall consume less than 5 W in normal operation."}
+annotation_notes:
+  - "SH-01 and SH-07 involve the whole command chain; app, hub and lighting module are all acceptable satisfiers."
+  - "SH-10 is marked non-verifiable: 'intuitive' has no acceptance criterion."
