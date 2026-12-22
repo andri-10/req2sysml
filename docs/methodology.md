@@ -82,13 +82,17 @@ usages with short-name IDs). Text-level pattern matching is never used for this.
    table (analyser/analyzer/monitor/detector/probe → sensor; control/ecu → controller;
    application → app). The tokens are then compared with every alias of every reference
    component. Score 1.0 for equal token sequences, 0.9 when all alias tokens are
-   contained, otherwise Jaccard similarity. The match threshold is 0.6. If the element
+   contained, otherwise Jaccard similarity. The match threshold is 0.6. If the best alias
+   is listed under several components (a shared alias such as a combined "environment
+   sensor unit"), the link counts as correct if any of them is acceptable. If the element
    itself does not match, its parent path segments are tried. The package and the
    system-of-interest are excluded, since they would match everything.
 3. A link whose target is not a structural element (a part or port usage or
    definition) is not counted as a satisfaction link.
 
-These rules were fixed on the dev split before the test run. The two dev-split
+These rules were fixed on the dev split before the test run. One later change, the
+shared-alias rule, can only affect cases that have shared aliases, and none of the test
+cases does. The two dev-split
 changes (the system-of-interest exclusion and the synonym table) are listed in
 `benchmarks/CHANGELOG.md`.
 

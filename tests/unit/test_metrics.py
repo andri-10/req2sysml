@@ -102,3 +102,14 @@ def test_invalid_models_contribute_no_links_in_strict_view():
     s = _scored(valid=False)
     assert s.sat["pred_pairs"] == 0 and s.sat["recall"] == 0
     assert s.sat_parsed["pred_pairs"] == 3
+
+
+def test_shared_alias_maps_to_all_components_listing_it():
+    from req2sysml.evaluation.dataset import RefComponent
+    from req2sysml.evaluation.matching import map_satisfier_all
+
+    comps = [RefComponent(key="daylight_sensor", aliases=["daylight sensor", "environment sensor unit"]),
+             RefComponent(key="co2_sensor", aliases=["co2 sensor", "environment sensor unit"]),
+             RefComponent(key="lighting_controller", aliases=["lighting controller"])]
+    assert map_satisfier_all("P::Sys::environmentSensorUnit", [], comps) == ["daylight_sensor", "co2_sensor"]
+    assert map_satisfier_all("P::Sys::lightingController", [], comps) == ["lighting_controller"]

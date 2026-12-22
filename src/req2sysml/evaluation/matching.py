@@ -103,18 +103,31 @@ def _alias_score(cand: list[str], alias: list[str]) -> float:
     return len(a & b) / len(a | b)
 
 
-def match_component(candidates: Iterable[str], components: list[RefComponent]) -> tuple[str | None, float]:
-    best: tuple[str | None, float] = (None, 0.0)
+def match_components(candidates: Iterable[str], components: list[RefComponent]) -> tuple[list[str], float]:
+    """Best-matching reference component(s). Several keys are returned only when the best alias is
+    *shared* (identical alias listed under several components, e.g. a combined "environment sensor
+    unit"); coincidental equal scores of different aliases keep the first match, as before.
+    Empty if below threshold."""
+    best_keys: list[str] = []
+    best, best_alias = 0.0, None
     for cand in candidates:
         ct = tokens(cand)
         for comp in components:
             for alias in [comp.key.replace("_", " "), *comp.aliases]:
-                s = _alias_score(ct, tokens(alias))
-                if s > best[1]:
-                    best = (comp.key, s)
-        if best[1] >= COMPONENT_THRESHOLD:
-            return best
-    return (best[0], best[1]) if best[1] >= COMPONENT_THRESHOLD else (None, best[1])
+                at = tokens(alias)
+                score = _alias_score(ct, at)
+                if score > best:
+                    best, best_alias, best_keys = score, at, [comp.key]
+                elif score == best and score > 0 and at == best_alias and comp.key not in best_keys:
+                    best_keys.append(comp.key)
+        if best >= COMPONENT_THRESHOLD:
+            return best_keys, best
+    return (best_keys, best) if best >= COMPONENT_THRESHOLD else ([], best)
+
+
+def match_component(candidates: Iterable[str], components: list[RefComponent]) -> tuple[str | None, float]:
+    keys, score = match_components(candidates, components)
+    return (keys[0] if keys else None), score
 
 
 def satisfier_candidates(qualified_name: str, types: list[str]) -> list[list[str]]:
@@ -131,9 +144,15 @@ def satisfier_candidates(qualified_name: str, types: list[str]) -> list[list[str
     return groups
 
 
-def map_satisfier(qualified_name: str, types: list[str], components: list[RefComponent]) -> str | None:
+def map_satisfier_all(qualified_name: str, types: list[str], components: list[RefComponent]) -> list[str]:
+    """Reference components a satisfying element maps to (several only on a tied shared alias)."""
     for group in satisfier_candidates(qualified_name, types):
-        key, score = match_component(group, components)
-        if key is not None:
-            return key
-    return None
+        keys, _ = match_components(group, components)
+        if keys:
+            return keys
+    return []
+
+
+def map_satisfier(qualified_name: str, types: list[str], components: list[RefComponent]) -> str | None:
+    keys = map_satisfier_all(qualified_name, types, components)
+    return keys[0] if keys else None

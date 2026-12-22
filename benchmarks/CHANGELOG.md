@@ -1,5 +1,12 @@
 # Benchmark changelog
 
+## Evaluation rule note (2026-12-22, during the test run; no annotation changed)
+- Shared aliases: when the best-matching alias of a satisfying element is listed under several
+  reference components (only in the dev cases `smart_classroom` and `air_quality_monitoring`, e.g.
+  a combined "environment sensor unit"), the link is credited if *any* of those components is
+  acceptable. Previously the first listed component was taken. No test-split reference has a shared
+  alias, so test-split scores are unaffected by construction; the committed dev scores did not change.
+
 ## 1.1 (2026-12-22) — before any TEST-split experiment
 Corrections found while debugging the pipeline on the **dev** split (no test case changed):
 - `bike_sharing` BS-01: added `station_terminal` as acceptable satisfier (the requirement text names

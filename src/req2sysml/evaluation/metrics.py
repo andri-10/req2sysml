@@ -14,7 +14,7 @@ from dataclasses import asdict, dataclass, field
 from ..schemas import RequirementSet, ValidationResult
 from ..traceability import STRUCTURAL_KINDS, analyze_traceability
 from .dataset import Reference
-from .matching import map_satisfier, match_requirements
+from .matching import map_satisfier_all, match_requirements
 
 
 def prf(tp: int, n_pred: int, n_ref: int) -> tuple[float | None, float | None, float | None]:
@@ -142,7 +142,10 @@ def _links(result: ValidationResult | None, qn_to_ref: dict[str, str], ref: Refe
         if s.satisfied_by_kind not in STRUCTURAL_KINDS:
             continue
         rid = qn_to_ref.get(s.requirement or "", f"UNMATCHED:{s.requirement}")
-        comp = map_satisfier(s.satisfied_by or "", s.satisfied_by_types, ref.components)
+        keys = map_satisfier_all(s.satisfied_by or "", s.satisfied_by_types, ref.components)
+        # on a tied shared alias, credit the link if any tied component is acceptable
+        ok = [k for k in keys if rid in rb and k in rb[rid].satisfied_by]
+        comp = ok[0] if ok else (keys[0] if keys else None)
         if comp is None:
             sat.unmapped_targets += 1
         pairs.add((rid, comp or f"UNMAPPED:{s.satisfied_by}"))
