@@ -134,9 +134,121 @@ server with an MCP client, for example Claude Code:
 claude mcp add req2sysml -- req2sysml-mcp
 ```
 
-<!-- EXAMPLE -->
+## Example: Smart Classroom
 
-<!-- RESULTS -->
+[`examples/smart_classroom/`](examples/smart_classroom/) contains a **synthetic** 18-requirement
+specification and the complete, unedited output of one agentic run (Claude Sonnet 5.5):
+
+* All 18 requirements were extracted with their source IDs, and all were classified
+  correctly. The vague ones (SC-N05, SC-N07, SC-N08) are flagged in the traceability
+  matrix.
+* [`model.sysml`](examples/smart_classroom/output/model.sysml) (452 lines) passed the
+  pilot implementation on the first attempt: 0 errors, 9 warnings, no repair needed.
+* Every requirement has a resolved `satisfy` and `verify` link. Against the provisional
+  reference, satisfaction P 0.56 / R 0.78 and verification P 0.94 / R 1.00. The
+  [case-study README](examples/smart_classroom/README.md) explains the disagreements.
+  Most come from a different, defensible architecture: separate controllers instead of
+  one central classroom controller.
+
+```sysml
+requirement <'SC-F02'> lightingSwitching {
+    doc /* The system shall switch the lights on when the classroom becomes occupied and switch them off when it has been unoccupied for 10 minutes. */
+    subject lc : LightingController;
+    attribute delayLimit : DurationValue = 10 [min];
+    require constraint { lc.unoccupiedDelay == delayLimit }
+}
+satisfy lightingSwitching by smartClassroomSystem.lightingController;
+```
+
+## Experimental results
+
+The held-out **test split** has 19 cases (201 requirements). Strategies: **A** single-shot,
+**B** pipeline without repair, and **C** agentic with parser-driven repair (≤ 5
+iterations). Models: Claude Haiku 5.5 and Claude Sonnet 5.5 via the Claude Code CLI,
+each **with** the syntax guide (main configuration) and **without** it (ablation). That
+is 152 LLM runs, 3.9 h of run time and **US $14.61** (CLI-reported) in total. B is scored on
+C's pre-repair model (paired design, see [methodology](docs/methodology.md)).
+
+* Every validity number below comes from re-running the OMG pilot implementation on the
+  saved model files (`req2sysml report`).
+* Each configuration was run **once**. The 95 % intervals are Wilson intervals over
+  19 cases.
+* The traceability metrics measure agreement with **provisional** references.
+
+Full tables: [`results/results.md`](results/results.md). Raw runs (every prompt,
+response, model version and diagnostic): [`results/runs/`](results/runs/).
+
+| Model | Strategy | Initial valid | Final valid (95% CI) | Sat. F1 | Ver. F1 | Avg. repairs | Cost / run |
+|---|---|---|---|---|---|---|---|
+| Haiku 5.5 | A single-shot | 78.9% | 78.9% [0.57, 0.91] | 0.53 | 0.87 | – | $0.005 |
+| Haiku 5.5 | B pipeline | 47.4% | 47.4% [0.27, 0.68] | 0.44 | 0.67 | – | $0.018 |
+| Haiku 5.5 | **C agentic** | 47.4% | **100% [0.83, 1.00]** | **0.63** | **0.98** | 0.53 | $0.020 |
+| Sonnet 5.5 | A single-shot | 78.9% | 78.9% [0.57, 0.91] | 0.60 | 0.86 | – | $0.049 |
+| Sonnet 5.5 | B pipeline | 73.7% | 73.7% [0.51, 0.88] | 0.58 | 0.82 | – | $0.259 |
+| Sonnet 5.5 | **C agentic** | 73.7% | **100% [0.83, 1.00]** | **0.65** | **0.98** | 0.26 | $0.282 |
+| Haiku 5.5, no guide | A single-shot | 0.0% | 0.0% [0.00, 0.17] | 0.00 | 0.00 | – | $0.009 |
+| Haiku 5.5, no guide | B pipeline | 21.1% | 21.1% [0.09, 0.43] | 0.24 | 0.35 | – | $0.022 |
+| Haiku 5.5, no guide | **C agentic** | 21.1% | **94.7% [0.75, 0.99]** | **0.61** | **0.89** | 1.26 | $0.028 |
+| Sonnet 5.5, no guide | A single-shot | 21.1% | 21.1% [0.09, 0.43] | 0.24 | 0.32 | – | $0.054 |
+| Sonnet 5.5, no guide | B pipeline | 21.1% | 21.1% [0.09, 0.43] | 0.17 | 0.33 | – | $0.248 |
+| Sonnet 5.5, no guide | **C agentic** | 21.1% | **100% [0.83, 1.00]** | **0.61** | **0.98** | 0.79 | $0.323 |
+
+Sat./Ver. F1 are *strict*: an invalid model contributes no links. Requirement
+extraction F1 was ≥ 98.8 % in every condition, F/NF classification accuracy 94–96 %, and
+NFR subtype accuracy 78–87 %.
+
+![Parse success before and after repair](results/plots/parse_success_before_after_repair.png)
+
+**Findings**
+
+1. **Parser-driven repair is what makes the output reliably valid.** In C, 75 of 76 runs
+   ended valid, against 31/76 for the same models before repair (B, same runs). Every
+   initially invalid model in the main configuration was fixed in **exactly one**
+   iteration (10/10 Haiku, 5/5 Sonnet). Without the guide, 29 of 30 were fixed (mean 1.3
+   iterations). The one failure (Haiku, no guide, `greenhouse_climate`) oscillated
+   between 4 and 5 errors around misplaced `verify` statements until the cap. Repair
+   added little cost: +$0.002 (Haiku) and +$0.023 (Sonnet) per run on average. No
+   repair removed a requirement (`lost_requirement_ids` was empty in all 54
+   iterations).
+2. **Decomposition alone did not improve validity.** With the guide, single-shot A was
+   valid more often than pipeline B (79 % vs 47 % for Haiku, 79 % vs 74 % for Sonnet).
+   The staged models are larger, with verification cases for every requirement, ports,
+   interfaces and constraints, which gives more room for errors. Haiku's B errors were
+   mostly syntax errors around `require`/constraint expressions and misplaced closing braces. The pipeline pays
+   off only together with repair: C reaches the highest strict satisfaction F1 (0.63 and
+   0.65) and verification F1 (0.98).
+3. **The syntax guide matters a great deal for first attempts, and repair largely
+   compensates when it is missing.** Without it, initial validity drops to 0–21 %.
+   The most frequent errors were attributes typed by non-attribute definitions,
+   `Real` used without importing `ScalarValues`, and non-referential usages inside port
+   definitions. Repair still brings final
+   validity to 95–100 %, at roughly twice the repair iterations.
+4. **Repair fixes form, not allocation.** On valid models, satisfaction F1 is similar
+   with and without repair (Sonnet: B 0.69 on its 14 valid runs, C 0.65 on all 19).
+   C's gain in strict F1 comes from turning invalid models into usable ones. Agreement
+   with the reference allocation stays around 0.6. The reference is one reasonable
+   design among several; see the [Smart Classroom](examples/smart_classroom/README.md)
+   case.
+5. **Robustness.** Final validity of C did not depend on case complexity (97–100 % in
+   every tercile) or on input format (MD/TXT/DOCX/PDF). The DOCX and PDF cases are only
+   two runs each per model, too few to conclude anything. On the two public PURE
+   excerpts, C was valid in 4/4 runs, but mean per-run satisfaction F1 was lower (0.43 vs 0.67
+   on synthetic cases): plausibly because these real
+   requirements name the responsible components less explicitly (2 cases only).
+6. **Cost.** Sonnet costs 10–15× more per run than Haiku here, for similar validity
+   after repair and +0.02 satisfaction F1. Haiku + C is the cost-effective configuration
+   in this benchmark.
+
+| | |
+|---|---|
+| ![Traceability by strategy](results/plots/traceability_by_strategy.png) | ![Repair iterations](results/plots/repair_iterations.png) |
+| ![Cost vs. quality](results/plots/cost_vs_quality.png) | ![Complexity vs. success](results/plots/complexity_vs_success.png) |
+
+The experiment ran with the pipeline code of commit `026cbcb` (recorded in
+`results/runs/experiment_*.json`). Later commits changed only scoring and reporting:
+the shared-alias rule, which does not affect test cases, and plot layout. All tables
+above were regenerated from the committed raw runs with the current code. The results
+for the dev split (5 cases, Haiku, guide) are in [`results/dev_runs/`](results/dev_runs/results.md).
 
 ## How it works
 
