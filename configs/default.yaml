@@ -1,0 +1,30 @@
+# Req2SysML default configuration. Secrets are NEVER stored here: API keys are
+# read from the environment (see .env.example).
+llm:
+  provider: claude-cli        # mock | anthropic | openai | claude-cli
+  model: claude-haiku-5-5
+  temperature: 0.0            # ignored by providers that do not expose it (claude-cli)
+  max_tokens: 16000
+  timeout_s: 900
+  base_url: null              # e.g. http://localhost:11434/v1 for Ollama (provider: openai)
+  max_retries: 2
+
+pipeline:
+  strategy: agentic           # single-shot (A) | pipeline (B) | agentic (C)
+  max_repairs: 5
+  separate_classification: true
+  repeated_error_patience: 2
+  max_document_chars: 60000
+
+validator:
+  kind: pilot                 # OMG SysML v2 Pilot Implementation (Xtext parser + validator)
+  pilot_version: "0.64.0"
+  pilot_release: "2026-10"
+  home: ~/.cache/req2sysml/pilot-0.64.0
+  java: java
+  javac: javac
+  timeout_s: 120
+  jvm_args: ["-Xmx2g"]
+
+output_dir: outputs
+log_level: INFO

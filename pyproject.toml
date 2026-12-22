@@ -1,0 +1,70 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "req2sysml"
+version = "0.1.0"
+description = "Autonomous agent that turns natural-language requirements into validated, traceable SysML v2 models using an iterative parser-driven repair loop."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Andri" }]
+keywords = ["sysml", "sysml-v2", "mbse", "requirements-engineering", "llm", "agent", "traceability"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Scientific/Engineering",
+  "Intended Audience :: Science/Research",
+]
+dependencies = [
+  "pydantic>=2.7",
+  "typer>=0.12",
+  "rich>=13",
+  "pyyaml>=6",
+  "python-dotenv>=1.0",
+  "pypdf>=4",
+  "python-docx>=1.1",
+  "pandas>=2.1",
+  "matplotlib>=3.8",
+]
+
+[project.optional-dependencies]
+anthropic = ["anthropic>=0.40"]
+openai = ["openai>=1.40"]
+mcp = ["mcp>=1.2"]
+all = ["anthropic>=0.40", "openai>=1.40", "mcp>=1.2"]
+dev = ["pytest>=8", "pytest-cov>=5", "ruff>=0.6", "fpdf2>=2.7"]
+
+[project.scripts]
+req2sysml = "req2sysml.cli:app"
+req2sysml-mcp = "req2sysml.mcp_server:main"
+
+[project.urls]
+Repository = "https://github.com/andri-10/req2sysml"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/req2sysml"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"prompts" = "req2sysml/_prompts"
+"java/src" = "req2sysml/_java"
+"configs" = "req2sysml/_configs"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+  "parser: requires the SysML v2 Pilot Implementation (Java + kernel jar)",
+  "real_llm: calls a real LLM provider (disabled by default; set REQ2SYSML_REAL_LLM_TESTS=1)",
+]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["E501", "B008"]
