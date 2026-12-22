@@ -50,6 +50,9 @@ def test_component_matching_rules():
     assert match_component(["coffeeMachine"], REF.components)[0] is None
     # parent fallback: nested part of the lighting controller
     assert map_satisfier("P::Sys::lightingController::dimmerChip", [], REF.components) == "lighting_controller"
+    # the system of interest itself is never credited
+    assert map_satisfier("P::LightingControllerSystem::coffeeMachine", [], REF.components) is None
+    assert match_component(["gasAnalyser"], [*REF.components, type(REF.components[0])(key="gas_sensor", aliases=["gas sensor"])])[0] == "gas_sensor"
 
 
 def test_prf_edge_cases():

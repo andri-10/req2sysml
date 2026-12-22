@@ -25,6 +25,9 @@ from .dataset import RefComponent, RefRequirement
 REQ_TEXT_THRESHOLD = 0.55
 COMPONENT_THRESHOLD = 0.6
 _STOP = {"the", "a", "an", "of", "and", "for", "def", "usage", "part", "system"}
+# Head-noun synonym classes (finalised on the DEV split before the held-out run).
+_SYNONYMS = {"analyser": "sensor", "analyzer": "sensor", "monitor": "sensor", "detector": "sensor",
+             "probe": "sensor", "control": "controller", "ecu": "controller", "application": "app"}
 
 
 def normalize_id(rid: str) -> str:
@@ -41,6 +44,7 @@ def tokens(name: str) -> list[str]:
     for t in toks:
         if len(t) > 3 and t.endswith("s") and not t.endswith("ss"):
             t = t[:-1]
+        t = _SYNONYMS.get(t, t)
         if t not in _STOP:
             out.append(t)
     return out
@@ -114,11 +118,15 @@ def match_component(candidates: Iterable[str], components: list[RefComponent]) -
 
 
 def satisfier_candidates(qualified_name: str, types: list[str]) -> list[list[str]]:
-    """Candidate name groups, tried in order (leaf + its types first, then parents)."""
+    """Candidate name groups, tried in order (leaf + its types first, then parents).
+
+    Parents exclude the package and the system of interest (``Pkg::System::...``): a link to a
+    part nested inside a component is credited to that component, never to the whole system.
+    """
     parts = qualified_name.split("::")
     leaf = parts[-1]
     groups = [[leaf, *[t.split("::")[-1] for t in types]]]
-    for parent in reversed(parts[1:-1]):
+    for parent in reversed(parts[2:-1]):
         groups.append([parent])
     return groups
 
