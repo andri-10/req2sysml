@@ -1,0 +1,52 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Cache SysML v2 Pilot Implementation
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/req2sysml
+          key: pilot-0.64.0-${{ hashFiles('java/src/Req2SysMLBridge.java') }}
+      - name: Install
+        run: pip install -e ".[dev,mcp]"
+      - name: Lint
+        run: ruff check src tests scripts
+      - name: Set up the SysML v2 parser
+        run: req2sysml setup-parser
+      - name: Benchmark references unchanged
+        run: python scripts/build_benchmark.py --check
+      - name: Validate the Req2SysML architecture model
+        run: req2sysml validate docs/architecture.sysml
+      - name: Tests (mocked LLM, real parser; no paid API credentials)
+        run: pytest -q
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build image
+        run: docker build -t req2sysml:ci .
+      - name: Smoke test
+        run: docker run --rm req2sysml:ci validate docs/architecture.sysml
